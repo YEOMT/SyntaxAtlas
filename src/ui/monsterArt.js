@@ -41,7 +41,12 @@ export function attachMonster(element,enemy,name,prepared){
     const normalBody=Math.max(baseNormal,Math.min(baseNormal*1.5,stageRect.height*.78));
     const body=(bottom-top)*unit;
     const desired=boss?normalBody*2/body:Math.max(art.scale,Math.min(art.scale*1.5,stageRect.height*.78/body));
+    // The one-row short-landscape board gave this stage extra height in 0.18.4.
+    // Limit only that combat layout; keep the ground line and preparation sizing.
+    const shortLandscape=landscape&&doc.defaultView.matchMedia('(max-height:340px)').matches;
+    const bodyLimit=shortLandscape?stageRect.height*(boss ? .82 : .66):Infinity;
     const scale=Math.max(0,Math.min(desired,
+      bodyLimit/body,
       (portrait?r.width/2-8:center-l.right-8)/(r.width/2-x-left*unit),
       (portrait?r.width/2-8:rr.left-center-8)/(x+right*unit-r.width/2),
       (ground-stageRect.top-verticalInset)/body));
