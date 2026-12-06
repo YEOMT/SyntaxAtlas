@@ -29,13 +29,13 @@ try{for(const [width,height] of cases){
  if([[1440,900],[844,390],[390,690]].some(([w,h])=>w===width&&h===height))await page.screenshot({path:out+`/battle-${width}x${height}.png`});
  // Both guides must be separate hit targets, including a real mechanic boss.
  await page.evaluate(()=>q.assign(4,true));await page.waitForFunction(()=>document.querySelector('.monster-image[data-ready=true]'));await page.waitForTimeout(50);
- const guides=await page.locator('.battle-target-guide > button').evaluateAll(ns=>ns.map(n=>n.getBoundingClientRect().toJSON()));assert.equal(guides.length,2);assert.equal(overlap(...guides),0);
+ const guides=await page.locator('.battle-guide-actions > button').evaluateAll(ns=>ns.map(n=>n.getBoundingClientRect().toJSON()));assert.equal(guides.length,2);assert.equal(overlap(...guides),0);
  const beforeHelp=await page.evaluate(()=>JSON.stringify(q.c.getState()));await page.locator('.target-grammar').click();await expect(page.locator('dialog[open]')).toContainText('4형식');await page.keyboard.press('Escape');await page.locator('.boss-guide-button').click();await expect(page.locator('dialog[open]')).toContainText('장막');await page.keyboard.press('Escape');assert.equal(await page.evaluate(()=>JSON.stringify(q.c.getState())),beforeHelp);
  if(width===1440)await page.screenshot({path:out+'/boss-guides-1440.png'});
  if(landscape){await page.locator('.rune-order-toggle').first().tap();await page.locator('.rune-down').first().tap();assert.equal(await page.evaluate(()=>q.c.getState().runes.orderedInstanceIds[1]),'rune.longSentence');await page.locator('.rune-info').first().tap();await expect(page.locator('dialog[open]')).toContainText('Lv.2');await page.keyboard.press('Escape');}
  if(landscape){
   await page.evaluate(()=>{q.assign(4);const s=q.c.getState();s.progress={stageId:'stage.final',roundIndex:1,battleNumber:49};s.combat.enemyState=q.getEncounter('stage.final',1,s.version);Object.assign(s.combat.enemyState.bossMechanic,{orderedSealTargets:s.runes.orderedInstanceIds.slice(0,2).map(id=>s.runes.instances[id]),completedRuneSeals:0,sealedRuneInstanceId:s.runes.orderedInstanceIds[0],activeTask:{type:'TENSE',target:'PRESENT_PERFECT'},pendingNextRuneSeal:false,sealedWordIds:s.combat.handIds.slice(0,2)});q.c._state=s;q.show();});
-  await page.waitForTimeout(70);await expect(page.locator('.battle-target-guide > strong')).toHaveCount(0);
+  await page.waitForTimeout(70);await expect(page.locator('.battle-target-guide .region-bonus-line')).toHaveCount(0);
   const status=await page.locator('.boss-status-compact').boundingBox(),info=await page.locator('.enemy-info').boundingBox();assert.ok(status.y>=info.y&&status.y+status.height<=info.y+info.height+.5,'live Deep status visible');
   await page.locator('.boss-guide-button').tap();await expect(page.locator('dialog[open]')).toContainText('딥 스트럭처');await page.keyboard.press('Escape');
   if(width===844&&height===390){

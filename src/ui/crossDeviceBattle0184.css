@@ -77,3 +77,25 @@ html[data-handheld=true][data-portrait=false] body[data-stage-theme] .responsive
 @media(max-height:340px) {
  html[data-handheld=true][data-portrait=false] body[data-stage-theme] .game-shell.responsive-battle { --mobile-middle:72px; }
 }
+
+/* Hotfix: one summary row and one independent help row, in every layout. */
+html[data-portable][data-portrait] body[data-stage-theme] .responsive-battle .battle-target-guide {
+ --guide-font:12px; display:flex; flex-direction:column; align-items:stretch; justify-content:center;
+ gap:4px; height:auto; min-height:0; padding-block:2px; line-height:1.25;
+}
+html[data-handheld=true][data-portrait] body[data-stage-theme] .responsive-battle .battle-target-guide { --guide-font:10px; gap:3px; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .battle-target-guide { --guide-font:9px; align-self:center; }
+html[data-portable][data-portrait] body[data-stage-theme] .responsive-battle .region-bonus-line {
+ display:flex; align-items:baseline; gap:6px; min-width:0; font-size:var(--guide-font); line-height:1.25;
+}
+html[data-portable][data-portrait] body[data-stage-theme] .responsive-battle .region-bonus-line > strong { flex:none; font:inherit; color:var(--stage-muted); }
+html[data-portable][data-portrait] body[data-stage-theme] .responsive-battle .region-bonus-line .region-bonus {
+ position:static; inset:auto; flex:1; min-width:0; margin:0; padding:0; border:0; background:none; font:inherit; text-align:left; white-space:normal;
+}
+.responsive-battle .region-bonus-rate { font-weight:700; color:var(--stage-accent); white-space:nowrap; }
+.responsive-battle .battle-guide-actions { display:flex; align-items:center; gap:5px; }
+html[data-portable][data-portrait] body[data-stage-theme] .responsive-battle .battle-guide-actions > button {
+ flex:1; width:auto; min-width:0; height:30px; min-height:30px; padding:3px 5px; margin:0;
+ font-size:var(--guide-font); line-height:1.25; border:1px solid var(--battle-edge); border-radius:5px;
+}
+html[data-handheld=true][data-portrait] body[data-stage-theme] .responsive-battle .battle-guide-actions > button { height:24px; min-height:24px; padding:2px 3px; }

@@ -1,3 +1,7 @@
+# 0.18.4 UI Hotfix 인계
+
+최신 main `20d2cc8cfd3146ad34b51b6f9a91324a506da129`에서 시작했다. 앱·원정·언어·저장 버전은 그대로다. 카드 장식/별만 철회하고 portable 상세/선택 분리와 페이지·조합대 정책을 유지한다. `cardPolish0184.css`는 입력 겹침 보완만 남기며 기존 styles가 카드 paint를 담당한다. 보너스 안내는 summary/actions 두 행이다. `monsterArt`의 max-height:340px 가로 전투에만 실물 높이 상한을 적용하며 준비 화면의 크기 정책은 건드리지 않는다. [실제 검증](UI_HOTFIX_0.18.4_REPORT.md).
+
 # 0.18.4 Cross-device UX & Card Polish 인계
 
 기준 main `18042597e4190303e5cbf270f61e1c4c491946e1`, 브랜치 `codex/v0.18.4-cross-device-card-polish`. 앱0.18.4만 변경하며 원정·언어·점수·연마·저장 정책은 기존대로다. 실제 저장소 이름 `YEOMT/SyntaxAtlas`와 Pages `/SyntaxAtlas/` HTTP200을 확인해 공식 링크/manifest의 대소문자를 맞췄다. 소문자 경로는404였으며 이번 작업은 이름 변경·main 병합·배포를 수행하지 않는다.
