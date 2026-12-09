@@ -21,6 +21,33 @@ export function runeVoicePlan({rarity='COMMON',level=1,kind='multiply',sound='ge
   return ratios.map((ratio,i)=>({frequency:base*ratio,wave:sound==='metal'?'triangle':'sine',duration:kind==='add'?.14:kind==='resource'?.16:kind==='release'?.32:.20+(i===0&&rarity==='RARE'?.08:0),delay:i*.012,gain:(.075+.006*(l-1))/ratios.length,endRatio:kind==='add'?1.02:kind==='release'?1.5:1.12}));
 }
 
+/** Committed presentation data only: no score/RNG/state is changed by voicing. */
+export function impactVoicePlan({power=0,tier=0,layers=1,kind='hit',actualHpLoss=0}={}) {
+  if (kind==='grammar') return [];
+  if (kind==='blocked' || (kind==='protected' && !(actualHpLoss>0))) {
+    return [{frequency:kind==='protected'?280:190,endRatio:.7,wave:'triangle',duration:.12,delay:0,gain:.055}];
+  }
+  if (!Number.isFinite(power) || !(power>0) || !(actualHpLoss>0)) return [];
+  const level=clamp(Number.isFinite(tier)?Math.floor(tier):0,0,6);
+  const count=clamp(Number.isFinite(layers)?Math.floor(layers):1,1,4);
+  // The first transient stays clear; energy comes from spectrum and duration,
+  // not unbounded amplitude. The whole four-layer plan peaks at 0.22 pre-bus.
+  return [
+    {frequency:260+level*12,endRatio:.35,wave:'triangle',duration:.11+level*.01,delay:0,gain:.115},
+    {frequency:520+level*20,endRatio:.35,wave:'triangle',duration:.22,delay:.008,gain:.05},
+    {frequency:145,endRatio:.5,wave:'triangle',duration:.24,delay:0,gain:.037},
+    {frequency:780,endRatio:.68,wave:'sine',duration:.38,delay:.025,gain:.018},
+  ].slice(0,count);
+}
+
+export function releaseVoicePlan({power=0,tier=0,kind='hit'}={}) {
+  if (!Number.isFinite(power) || !(power>0) || kind==='grammar') return [];
+  const level=clamp(Number.isFinite(tier)?Math.floor(tier):0,0,6);
+  const tones=[{frequency:210+level*18,endRatio:2.4,wave:'triangle',duration:.10+level*.006,delay:0,gain:.055}];
+  if(level>=4)tones.push({frequency:420,endRatio:1.8,wave:'sine',duration:.14,delay:.008,gain:.025});
+  return tones;
+}
+
 /** One AudioContext / Master / SFX bus, bounded synthesis, and an independent persistent BGM bus. */
 export class AudioManager {
   /** @param {{contextFactory?: Function, maxVoices?: number}} [options] */
@@ -36,6 +63,7 @@ export class AudioManager {
     this.bgmBus=null;this.bgmVolume=1;this.bgmSources=new Set();this.currentBgm=null;
     this.bgmEpoch=0;this.bgmLoad=null;this.bgmLoadingEpoch=null;this.fetchAudio=fetchAudio;this.fadeSeconds=fadeSeconds;
     this.bgmStatus='IDLE';this.bgmWarnings=new Set();this.listeners=new Set();this.resumeOffsets=new Map();
+    this.attackSounds=new Set();this.impactDuck=null;
   }
 
   /** Call from a real user gesture. Autoplay rejection is a silent, recoverable false result. */
@@ -69,10 +97,12 @@ export class AudioManager {
 
   /** @param {{muted?: boolean, volume?: number}} settings */
   configure({ muted = this.muted, volume = this.volume, bgmVolume = this.bgmVolume } = {}) {
+    const previous=[this.muted,this.volume,this.bgmVolume];
     this.muted = Boolean(muted);
     this.volume = Number.isFinite(volume) ? clamp(volume, 0, 1) : this.volume;
     this.bgmVolume=Number.isFinite(bgmVolume)?clamp(bgmVolume,0,1):this.bgmVolume;
-    if(this.bgmBus)this.bgmBus.gain.value=this.muted?0:.8*this.bgmVolume;
+    // Explicit user settings take precedence over temporary presentation gain.
+    if(!this.impactDuck||previous[0]!==this.muted||previous[1]!==this.volume||previous[2]!==this.bgmVolume)this.resetImpactDuck();
     if (this.master) this.master.gain.value = this.muted ? 0 : .7;
     if (this.sfx) this.sfx.gain.value = this.volume;
     if (this.muted) this.stopAll();
@@ -129,13 +159,84 @@ export class AudioManager {
     return this.playRune({level:l,rarity:l===3?'RARE':l===2?'UNCOMMON':'COMMON',kind:kind==='success'?'release':'add',sound:'metal',step:l-1});
   }
 
+  /** Called once at LUNGE. Returned cancellation never touches other SFX/BGM. */
+  playRelease(profile={}) { return this.playAttackTones(releaseVoicePlan(profile)); }
+
+  /** Called once at IMPACT; all layers share the existing voice budget/SFX bus. */
+  playImpact(profile={}) {
+    const cancelSound=this.playAttackTones(impactVoicePlan(profile));
+    const duck=this.duckImpact(profile);
+    return ()=>{cancelSound();this.resetImpactDuck(duck);};
+  }
+
+  playAttackTones(tones) {
+    const voices=new Set(),group={voices};
+    const cleanup=()=>{for(const voice of [...voices])this.stopVoice(voice);this.attackSounds.delete(group);};
+    if(!tones.length||this.muted||this.volume===0||!this.context||this.context.state!=='running'||!this.sfx)return cleanup;
+    this.attackSounds.add(group);
+    try {
+      const context=this.context;
+      for(const tone of tones){
+        while(this.voices.size>=this.maxVoices)this.stopVoice(this.voices.values().next().value);
+        const oscillator=context.createOscillator(),gain=context.createGain(),now=context.currentTime+tone.delay;
+        const voice={oscillator,gain,attackGroup:group};voices.add(voice);this.voices.add(voice);this.attackSounds.add(group);
+        oscillator.type=tone.wave;oscillator.frequency.setValueAtTime(tone.frequency,now);
+        oscillator.frequency.exponentialRampToValueAtTime(tone.frequency*tone.endRatio,now+tone.duration);
+        gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(tone.gain,now+.006);
+        gain.gain.exponentialRampToValueAtTime(.0001,now+tone.duration);
+        oscillator.connect(gain);gain.connect(this.sfx);oscillator.onended=()=>this.stopVoice(voice);
+        oscillator.start(now);oscillator.stop(now+tone.duration+.01);
+      }
+    } catch {cleanup();}
+    return cleanup;
+  }
+
+  /** A short envelope on the existing bus, independent of per-track fades. */
+  duckImpact({power=0,actualHpLoss=0,kind='hit',duckGain}={}) {
+    if(!Number.isFinite(power)||!(power>=1000)||!(actualHpLoss>0)||kind==='grammar'||kind==='blocked'||this.muted||this.volume===0||!this.bgmBus||this.context?.state!=='running')return null;
+    const now=this.context.currentTime,previous=this.impactDuck;
+    const ratio=Number.isFinite(duckGain)?clamp(duckGain,.55,1):power>=5000?.6:power>=2000?.7:.8;
+    if(ratio>=1)return null;
+    let from=1;
+    if(previous&&now<previous.end){
+      from=now<previous.bottom?previous.from+(previous.ratio-previous.from)*clamp((now-previous.start)/.018,0,1):previous.ratio+(1-previous.ratio)*clamp((now-previous.bottom)/.32,0,1);
+    }
+    const duck={start:now,bottom:now+.018,end:now+.338,from,ratio};
+    try {
+      const gain=this.bgmBus.gain,base=.8*this.bgmVolume;
+      gain.cancelScheduledValues(now);gain.setValueAtTime(base*from,now);
+      gain.linearRampToValueAtTime(base*ratio,duck.bottom);gain.linearRampToValueAtTime(base,duck.end);
+      this.impactDuck=duck;return duck;
+    } catch {this.resetImpactDuck();return null;}
+  }
+
+  resetImpactDuck(expected) {
+    if(arguments.length&&(!expected||this.impactDuck!==expected))return;
+    this.impactDuck=null;
+    if(!this.bgmBus)return;
+    try {this.bgmBus.gain.cancelScheduledValues?.(this.context?.currentTime??0);this.bgmBus.gain.value=this.muted?0:.8*this.bgmVolume;}catch{/* Audio is best effort. */}
+  }
+
+  /** Attack completion/cancel/visibility cleanup; persistent BGM keeps playing. */
+  resetImpact() {
+    for(const group of [...this.attackSounds]){
+      for(const voice of [...group.voices])this.stopVoice(voice);
+      this.attackSounds.delete(group);
+    }
+    this.resetImpactDuck();
+  }
+
   stopVoice(voice) {
     if (!voice || !this.voices.has(voice)) return;
     this.voices.delete(voice);
-    try { voice.oscillator.onended = null; voice.oscillator.stop(); voice.oscillator.disconnect(); voice.gain.disconnect(); } catch { /* already ended */ }
+    const group=voice.attackGroup;
+    if(group){group.voices.delete(voice);if(!group.voices.size)this.attackSounds.delete(group);}
+    voice.oscillator.onended = null;
+    try { voice.oscillator.stop(); } catch { /* already ended */ }
+    try { voice.oscillator.disconnect();voice.gain.disconnect(); } catch { /* detached */ }
   }
 
-  stopAll() { for (const voice of [...this.voices]) this.stopVoice(voice); }
+  stopAll() { this.resetImpact();for (const voice of [...this.voices]) this.stopVoice(voice); }
 
   /** Idempotent scene request; resolves immediately and never gates a game transition. */
   setBgmAsset(assetId, manifest = {},{sequential=false}={}) {

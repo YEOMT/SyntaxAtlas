@@ -216,8 +216,11 @@ body[data-stage-theme] .responsive-battle:has(.combat-backdrop) .enemy-area{colu
 .responsive-battle .monster-slot .enemy-avatar{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center}
 .monster-art-motion{position:absolute;inset:0;transform:translateY(var(--monster-foot-shift,0px)) scale(var(--monster-scale,1));transform-origin:50% 100%;pointer-events:none}
 .monster-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;visibility:hidden}
+.monster-impact-motion{position:absolute;inset:0;pointer-events:none}
 .has-monster-art[data-monster-pose=idle] .monster-art-motion{animation:monster-breathe 3.8s ease-in-out infinite}
 .has-monster-art[data-monster-pose=idle] .monster-art-motion[data-motion=float]{animation-name:monster-float}
+.has-monster-art[data-impact-hold=true] .monster-art-motion{animation:monster-breathe 3.8s ease-in-out infinite;animation-play-state:paused}
+.has-monster-art[data-impact-hold=true] .monster-art-motion[data-motion=float]{animation-name:monster-float}
 @keyframes monster-float{50%{translate:0 -2px}}
 @keyframes monster-breathe{50%{scale:1.008}}
 .effects-off .monster-art-motion,.has-monster-art[data-static-motion=true] .monster-art-motion{animation:none!important}

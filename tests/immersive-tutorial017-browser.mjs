@@ -65,7 +65,10 @@ try {
   await inspect(9);await activate(card(6));
   await inspect(10);if(portrait)await activate(page.locator('#guided-move'));else await drag(card(6),()=>boundary(0));
   await inspect(11);await page.screenshot({path:`${out}/${width}x${height}-first-submit.png`});await activate(page.locator('#attack-submit'));
-  await inspect(13);await expect(page.locator('.enemy-hp')).toContainText('37 / 77');await activate(page.locator('#guided-confirm'));
+  // v0.18.5's saved rarity policy makes this fixed-card attack 60 (HP 17).
+  // Legacy runs retain the original 40-point attack (HP 37); do not rescore them.
+  const firstAttackHp=initial.wordPolishPolicy==='word-polish.0.18.5'?17:37;
+  await inspect(13);await expect(page.locator('.enemy-hp')).toContainText(`${firstAttackHp} / 77`);await activate(page.locator('#guided-confirm'));
   await inspect(20);for(const i of [7,8,9])await activate(card(i));
   await inspect(21);await activate(page.locator('.prepare-button'));
   await inspect(22);if(portrait)await activate(page.locator('#guided-insert'));else await drag(card(10),()=>boundary(1));
