@@ -1,3 +1,7 @@
+## 0.18.6 표시 계층
+
+`AttackResolution → impactProfile → presentation(IMPACT hold / RECOIL release)`는 상태를 쓰지 않는다. `combatImpact`의 임시 SVG clip은 실제 무대에서 HP·이름·지역 안내·점수의 사각형을 차감한다. 배경 진동은 원본 DOM을 유지한 전투 영역의 일시적 복사본이며 기존 overscan 안에서만 움직인다. `monsterArt`는 공통 캔버스/발 fitting과 반동 transform을 분리한다. 완료·취소·가시 영역 변경 시 반동·FX·공격 음향을 정리한다.
+
 # 0.18.5 카드 표시와 희귀도 점수 경계
 
 - `wordBaseScore(definition/model/snapshot, policy)`와 `wordCardScore`가 UI·CARD_BASE·기여 제외·연마 거래의 동일 점수를 계산한다. 신규 정책은 명시적 rarity가 필요하고 운영/장애물은 WORD 점수로 취급하지 않는다.

@@ -1,0 +1,930 @@
+{
+  "scope": "Display fixtures separate from assigned registered-card controller attacks. Not natural campaign, not physical device.",
+  "sourceMain": "20c82c4be50f1f64426ebd322d1249916feed965",
+  "displayFixtureViewports": [
+    {
+      "width": 1440,
+      "height": 900,
+      "status": "PASS",
+      "handheld": "false",
+      "particles": 48,
+      "stage": {
+        "x": 12,
+        "y": 52,
+        "width": 1416,
+        "height": 405,
+        "top": 52,
+        "right": 1428,
+        "bottom": 457,
+        "left": 12
+      },
+      "hudFixed": true,
+      "baseScaleBefore": "2.1573670338030078",
+      "baseScaleAfter": "2.1573670338030078"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "status": "PASS",
+      "handheld": "false",
+      "particles": 48,
+      "stage": {
+        "x": 12,
+        "y": 41,
+        "width": 1256,
+        "height": 250,
+        "top": 41,
+        "right": 1268,
+        "bottom": 291,
+        "left": 12
+      },
+      "hudFixed": true,
+      "baseScaleBefore": "1.797760140237495",
+      "baseScaleAfter": "1.797760140237495"
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "status": "PASS",
+      "handheld": "false",
+      "particles": 48,
+      "stage": {
+        "x": 12,
+        "y": 32,
+        "width": 1000,
+        "height": 339,
+        "top": 32,
+        "right": 1012,
+        "bottom": 371,
+        "left": 12
+      },
+      "hudFixed": true,
+      "baseScaleBefore": "1.9298042023033546",
+      "baseScaleAfter": "1.9298042023033546"
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "status": "PASS",
+      "handheld": "false",
+      "particles": 48,
+      "stage": {
+        "x": 12,
+        "y": 32,
+        "width": 1000,
+        "height": 171,
+        "top": 32,
+        "right": 1012,
+        "bottom": 203,
+        "left": 12
+      },
+      "hudFixed": true,
+      "baseScaleBefore": "1.53381785469094",
+      "baseScaleAfter": "1.53381785469094"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "status": "PASS",
+      "handheld": "true",
+      "particles": 24,
+      "stage": {
+        "x": 6,
+        "y": 26,
+        "width": 832,
+        "height": 117,
+        "top": 26,
+        "right": 838,
+        "bottom": 143,
+        "left": 6
+      },
+      "hudFixed": true,
+      "baseScaleBefore": "1.4927130585850787",
+      "baseScaleAfter": "1.4927130585850787"
+    },
+    {
+      "width": 844,
+      "height": 310,
+      "status": "PASS",
+      "handheld": "true",
+      "particles": 12,
+      "stage": {
+        "x": 6,
+        "y": 26,
+        "width": 832,
+        "height": 103,
+        "top": 26,
+        "right": 838,
+        "bottom": 129,
+        "left": 6
+      },
+      "hudFixed": true,
+      "baseScaleBefore": "1.0384441656210792",
+      "baseScaleAfter": "1.0384441656210792"
+    },
+    {
+      "width": 390,
+      "height": 690,
+      "status": "PASS",
+      "handheld": "true",
+      "particles": 24,
+      "stage": {
+        "x": 4,
+        "y": 37,
+        "width": 382,
+        "height": 188,
+        "top": 37,
+        "right": 386,
+        "bottom": 225,
+        "left": 4
+      },
+      "hudFixed": true,
+      "baseScaleBefore": "1.4410953506698183",
+      "baseScaleAfter": "1.4410953506698183"
+    },
+    {
+      "width": 320,
+      "height": 480,
+      "status": "PASS",
+      "handheld": "true",
+      "particles": 24,
+      "stage": {
+        "x": 4,
+        "y": 31,
+        "width": 312,
+        "height": 90,
+        "top": 31,
+        "right": 316,
+        "bottom": 121,
+        "left": 4
+      },
+      "hudFixed": true,
+      "baseScaleBefore": "1.39857800083647",
+      "baseScaleAfter": "1.39857800083647"
+    }
+  ],
+  "profiles": [
+    {
+      "power": 1,
+      "profile": {
+        "power": 1,
+        "actualHpLoss": 1,
+        "maxHp": 10000,
+        "tier": 0,
+        "kind": "hit",
+        "killed": false,
+        "phaseBreak": false,
+        "overkill": 0,
+        "damageRatio": 0.0001,
+        "recoil": 1.0009,
+        "shake": 0,
+        "hitStop": 0,
+        "flash": 30,
+        "compression": 0.005,
+        "particles": 4,
+        "layers": 1,
+        "color": "#fff3db",
+        "duckGain": 1,
+        "settle": 300
+      }
+    },
+    {
+      "power": 99,
+      "profile": {
+        "power": 99,
+        "actualHpLoss": 99,
+        "maxHp": 10000,
+        "tier": 0,
+        "kind": "hit",
+        "killed": false,
+        "phaseBreak": false,
+        "overkill": 0,
+        "damageRatio": 0.0099,
+        "recoil": 1.0891,
+        "shake": 0,
+        "hitStop": 0,
+        "flash": 30,
+        "compression": 0.005,
+        "particles": 4,
+        "layers": 1,
+        "color": "#fff0d0",
+        "duckGain": 1,
+        "settle": 300
+      }
+    },
+    {
+      "power": 100,
+      "profile": {
+        "power": 100,
+        "actualHpLoss": 100,
+        "maxHp": 10000,
+        "tier": 1,
+        "kind": "hit",
+        "killed": false,
+        "phaseBreak": false,
+        "overkill": 0,
+        "damageRatio": 0.01,
+        "recoil": 1.09,
+        "shake": 1,
+        "hitStop": 25,
+        "flash": 40,
+        "compression": 0.01,
+        "particles": 8,
+        "layers": 2,
+        "color": "#fff0d0",
+        "duckGain": 1,
+        "settle": 300
+      }
+    },
+    {
+      "power": 299,
+      "profile": {
+        "power": 299,
+        "actualHpLoss": 299,
+        "maxHp": 10000,
+        "tier": 1,
+        "kind": "hit",
+        "killed": false,
+        "phaseBreak": false,
+        "overkill": 0,
+        "damageRatio": 0.0299,
+        "recoil": 1.2691,
+        "shake": 1,
+        "hitStop": 25,
+        "flash": 40,
+        "compression": 0.01,
+        "particles": 8,
+        "layers": 2,
+        "color": "#ffe096",
+        "duckGain": 1,
+        "settle": 300
+      }
+    },
+    {
+      "power": 300,
+      "profile": {
+        "power": 300,
+        "actualHpLoss": 300,
+        "maxHp": 10000,
+        "tier": 2,
+        "kind": "hit",
+        "killed": false,
+        "phaseBreak": false,
+        "overkill": 0,
+        "damageRatio": 0.03,
+        "recoil": 1.27,
+        "shake": 2,
+        "hitStop": 40,
+        "flash": 50,
+        "compression": 0.015,
+        "particles": 12,
+        "layers": 2,
+        "color": "#ffe096",
+        "duckGain": 1,
+        "settle": 300
+      }
+    },
+    {
+      "power": 599,
+      "profile": {
+        "power": 599,
+        "actualHpLoss": 599,
+        "maxHp": 10000,
+        "tier": 2,
+        "kind": "hit",
+        "killed": false,
+        "phaseBreak": false,
+        "overkill": 0,
+        "damageRatio": 0.0599,
+        "recoil": 1.5391,
+        "shake": 2,
+        "hitStop": 40,
+        "flash": 50,
+        "compression": 0.015,
+        "particles": 12,
+        "layers": 2,
+        "color": "#ffd371",
+        "duckGain": 1,
+        "settle": 300
+      }
+    },
+    {
+      "power": 600,
+      "profile": {
+        "power": 600,
+        "actualHpLoss": 600,
+        "maxHp": 10000,
+        "tier": 3,
+        "kind": "hit",
+        "killed": false,
+        "phaseBreak": false,
+        "overkill": 0,
+        "damageRatio": 0.06,
+        "recoil": 1.54,
+        "shake": 3,
+        "hitStop": 55,
+        "flash": 60,
+        "compression": 0.02,
+        "particles": 18,
+        "layers": 3,
+        "color": "#ffd371",
+        "duckGain": 1,
+        "settle": 300
+      }
+    },
+    {
+      "power": 999,
+      "profile": {
+        "power": 999,
+        "actualHpLoss": 999,
+        "maxHp": 10000,
+        "tier": 3,
+        "kind": "hit",
+        "killed": false,
+        "phaseBreak": false,
+        "overkill": 0,
+        "damageRatio": 0.0999,
+        "recoil": 1.8991,
+        "shake": 3,
+        "hitStop": 55,
+        "flash": 60,
+        "compression": 0.02,
+        "particles": 18,
+        "layers": 3,
+        "color": "#ffc25b",
+        "duckGain": 1,
+        "settle": 300
+      }
+    },
+    {
+      "power": 1000,
+      "profile": {
+        "power": 1000,
+        "actualHpLoss": 1000,
+        "maxHp": 10000,
+        "tier": 4,
+        "kind": "hit",
+        "killed": false,
+        "phaseBreak": false,
+        "overkill": 0,
+        "damageRatio": 0.1,
+        "recoil": 1.9,
+        "shake": 4,
+        "hitStop": 70,
+        "flash": 70,
+        "compression": 0.03,
+        "particles": 24,
+        "layers": 3,
+        "color": "#ffc25b",
+        "duckGain": 0.8,
+        "settle": 300
+      }
+    },
+    {
+      "power": 1999,
+      "profile": {
+        "power": 1999,
+        "actualHpLoss": 1999,
+        "maxHp": 10000,
+        "tier": 4,
+        "kind": "hit",
+        "killed": false,
+        "phaseBreak": false,
+        "overkill": 0,
+        "damageRatio": 0.1999,
+        "recoil": 2.7991,
+        "shake": 4,
+        "hitStop": 70,
+        "flash": 70,
+        "compression": 0.03,
+        "particles": 24,
+        "layers": 3,
+        "color": "#ff963a",
+        "duckGain": 0.8,
+        "settle": 300
+      }
+    },
+    {
+      "power": 2000,
+      "profile": {
+        "power": 2000,
+        "actualHpLoss": 2000,
+        "maxHp": 10000,
+        "tier": 5,
+        "kind": "hit",
+        "killed": false,
+        "phaseBreak": false,
+        "overkill": 0,
+        "damageRatio": 0.2,
+        "recoil": 2.8,
+        "shake": 6,
+        "hitStop": 90,
+        "flash": 85,
+        "compression": 0.04,
+        "particles": 36,
+        "layers": 4,
+        "color": "#ff963a",
+        "duckGain": 0.7,
+        "settle": 300
+      }
+    },
+    {
+      "power": 4999,
+      "profile": {
+        "power": 4999,
+        "actualHpLoss": 4999,
+        "maxHp": 10000,
+        "tier": 5,
+        "kind": "hit",
+        "killed": false,
+        "phaseBreak": false,
+        "overkill": 0,
+        "damageRatio": 0.4999,
+        "recoil": 5.4991,
+        "shake": 6,
+        "hitStop": 90,
+        "flash": 85,
+        "compression": 0.04,
+        "particles": 36,
+        "layers": 4,
+        "color": "#ff5438",
+        "duckGain": 0.7,
+        "settle": 300
+      }
+    },
+    {
+      "power": 5000,
+      "profile": {
+        "power": 5000,
+        "actualHpLoss": 5000,
+        "maxHp": 10000,
+        "tier": 6,
+        "kind": "hit",
+        "killed": false,
+        "phaseBreak": false,
+        "overkill": 0,
+        "damageRatio": 0.5,
+        "recoil": 5.5,
+        "shake": 8,
+        "hitStop": 110,
+        "flash": 100,
+        "compression": 0.05,
+        "particles": 48,
+        "layers": 4,
+        "color": "#ff5438",
+        "duckGain": 0.6,
+        "settle": 300
+      }
+    },
+    {
+      "power": 10000,
+      "profile": {
+        "power": 10000,
+        "actualHpLoss": 9000,
+        "maxHp": 10000,
+        "tier": 6,
+        "kind": "hit",
+        "killed": false,
+        "phaseBreak": false,
+        "overkill": 0,
+        "damageRatio": 0.9,
+        "recoil": 9.1,
+        "shake": 8,
+        "hitStop": 110,
+        "flash": 100,
+        "compression": 0.05,
+        "particles": 48,
+        "layers": 4,
+        "color": "#fff8ec",
+        "duckGain": 0.6,
+        "settle": 300
+      }
+    },
+    {
+      "kind": "grammar",
+      "profile": {
+        "power": 0,
+        "actualHpLoss": 0,
+        "maxHp": 10000,
+        "tier": 0,
+        "kind": "grammar",
+        "killed": false,
+        "phaseBreak": false,
+        "overkill": 0,
+        "damageRatio": 0,
+        "recoil": 0,
+        "shake": 0,
+        "hitStop": 0,
+        "flash": 30,
+        "compression": 0.005,
+        "particles": 0,
+        "layers": 1,
+        "color": "#ff956d",
+        "duckGain": 1,
+        "settle": 180
+      }
+    },
+    {
+      "kind": "blocked",
+      "profile": {
+        "power": 1000,
+        "actualHpLoss": 0,
+        "maxHp": 10000,
+        "tier": 4,
+        "kind": "blocked",
+        "killed": false,
+        "phaseBreak": false,
+        "overkill": 0,
+        "damageRatio": 0,
+        "recoil": 0,
+        "shake": 0,
+        "hitStop": 0,
+        "flash": 30,
+        "compression": 0.03,
+        "particles": 0,
+        "layers": 1,
+        "color": "#a9c8df",
+        "duckGain": 1,
+        "settle": 180
+      }
+    },
+    {
+      "kind": "protected",
+      "profile": {
+        "power": 1000,
+        "actualHpLoss": 0,
+        "maxHp": 10000,
+        "tier": 4,
+        "kind": "protected",
+        "killed": false,
+        "phaseBreak": false,
+        "overkill": 0,
+        "damageRatio": 0,
+        "recoil": 0,
+        "shake": 0,
+        "hitStop": 0,
+        "flash": 30,
+        "compression": 0.03,
+        "particles": 0,
+        "layers": 1,
+        "color": "#a9c8df",
+        "duckGain": 1,
+        "settle": 180
+      }
+    },
+    {
+      "kind": "phase",
+      "profile": {
+        "power": 1000,
+        "actualHpLoss": 1000,
+        "maxHp": 10000,
+        "tier": 4,
+        "kind": "phase",
+        "killed": false,
+        "phaseBreak": true,
+        "overkill": 0,
+        "damageRatio": 0.1,
+        "recoil": 1.9,
+        "shake": 4,
+        "hitStop": 70,
+        "flash": 70,
+        "compression": 0.03,
+        "particles": 24,
+        "layers": 3,
+        "color": "#ffc25b",
+        "duckGain": 0.8,
+        "settle": 300
+      }
+    },
+    {
+      "kind": "kill",
+      "profile": {
+        "power": 1000,
+        "actualHpLoss": 77,
+        "maxHp": 10000,
+        "tier": 4,
+        "kind": "kill",
+        "killed": true,
+        "phaseBreak": false,
+        "overkill": 923,
+        "damageRatio": 0.0077,
+        "recoil": 1.0693,
+        "shake": 4,
+        "hitStop": 70,
+        "flash": 70,
+        "compression": 0.03,
+        "particles": 24,
+        "layers": 3,
+        "color": "#ffc25b",
+        "duckGain": 0.8,
+        "settle": 450
+      }
+    }
+  ],
+  "actualAttacks": [
+    {
+      "speed": 1,
+      "long": 24,
+      "finalPower": 51065,
+      "actualHpLoss": 77,
+      "result": {
+        "status": "FINISHED",
+        "reason": null,
+        "attackId": "run.e570a4d6-1b3d-4cfc-8804-8a1500c3220b:battle.1:attack.1",
+        "plannedDuration": 27620,
+        "watchdogMs": 37287,
+        "viewWorkMs": 5260.9000000059605,
+        "elapsed": 33774.80000001192
+      },
+      "attacks": 1,
+      "turnBefore": 6,
+      "turnAfter": 5,
+      "stateStable": true,
+      "idempotent": true
+    },
+    {
+      "speed": 1.5,
+      "long": 24,
+      "finalPower": 51065,
+      "actualHpLoss": 77,
+      "result": {
+        "status": "FINISHED",
+        "reason": null,
+        "attackId": "run.6bf1f32b-0a17-4de0-ac1a-fcd20674b109:battle.1:attack.1",
+        "plannedDuration": 18424,
+        "watchdogMs": 24872,
+        "viewWorkMs": 5123.5000000447035,
+        "elapsed": 24439.09999999404
+      },
+      "attacks": 1,
+      "turnBefore": 6,
+      "turnAfter": 5,
+      "stateStable": true,
+      "idempotent": true
+    },
+    {
+      "speed": 2,
+      "long": 24,
+      "finalPower": 51065,
+      "actualHpLoss": 77,
+      "result": {
+        "status": "FINISHED",
+        "reason": null,
+        "attackId": "run.3e77cb62-8195-4e03-a5fb-8ff4ca0824e5:battle.1:attack.1",
+        "plannedDuration": 13870,
+        "watchdogMs": 18725,
+        "viewWorkMs": 5135.000000104308,
+        "elapsed": 20134.5
+      },
+      "attacks": 1,
+      "turnBefore": 6,
+      "turnAfter": 5,
+      "stateStable": true,
+      "idempotent": true
+    },
+    {
+      "speed": 1.5,
+      "long": 2,
+      "finalPower": 0,
+      "actualHpLoss": 0,
+      "result": {
+        "status": "FINISHED",
+        "reason": null,
+        "attackId": "run.653c07a9-b2e4-444b-8f27-a2088e08e6e7:battle.1:attack.1",
+        "plannedDuration": 1430,
+        "watchdogMs": 3430,
+        "viewWorkMs": 108.70000000298023,
+        "elapsed": 1591.2000000029802
+      },
+      "attacks": 1,
+      "turnBefore": 6,
+      "turnAfter": 5,
+      "stateStable": true,
+      "idempotent": true
+    },
+    {
+      "speed": 1.5,
+      "long": 2,
+      "finalPower": 88,
+      "actualHpLoss": 77,
+      "result": {
+        "status": "FINISHED",
+        "reason": null,
+        "attackId": "run.14bd469f-03f7-4746-962c-f9701703cb4c:battle.1:attack.1",
+        "plannedDuration": 2654,
+        "watchdogMs": 4654,
+        "viewWorkMs": 199.5,
+        "elapsed": 2922.5
+      },
+      "attacks": 1,
+      "turnBefore": 6,
+      "turnAfter": 5,
+      "stateStable": true,
+      "idempotent": true
+    },
+    {
+      "speed": 1.5,
+      "long": 2,
+      "finalPower": 88,
+      "actualHpLoss": 77,
+      "result": {
+        "status": "FINISHED",
+        "reason": null,
+        "attackId": "run.0efedb5c-f223-4edc-8451-d2f5c4a1bd94:battle.1:attack.1",
+        "plannedDuration": 2654,
+        "watchdogMs": 4654,
+        "viewWorkMs": 214.30000001192093,
+        "elapsed": 2957
+      },
+      "attacks": 1,
+      "turnBefore": 6,
+      "turnAfter": 5,
+      "stateStable": true,
+      "idempotent": true
+    },
+    {
+      "speed": 1.5,
+      "long": 2,
+      "finalPower": 88,
+      "actualHpLoss": 77,
+      "result": {
+        "status": "FAST_FORWARDED",
+        "reason": "aborted",
+        "attackId": "run.52033276-f776-4bb5-a45b-fc058de87007:battle.1:attack.1",
+        "plannedDuration": 2654,
+        "watchdogMs": 4654,
+        "viewWorkMs": 220.40000000596046,
+        "elapsed": 2491.7000000029802
+      },
+      "attacks": 1,
+      "turnBefore": 6,
+      "turnAfter": 5,
+      "stateStable": true,
+      "idempotent": true
+    },
+    {
+      "speed": 1.5,
+      "long": 2,
+      "finalPower": 88,
+      "actualHpLoss": 77,
+      "result": {
+        "status": "FAST_FORWARDED",
+        "reason": "hidden",
+        "attackId": "run.3fdbfb67-530c-4c58-b5b4-d4bdb84683d9:battle.1:attack.1",
+        "plannedDuration": 2654,
+        "watchdogMs": 4654,
+        "viewWorkMs": 214.3999999910593,
+        "elapsed": 2530.2000000029802
+      },
+      "attacks": 1,
+      "turnBefore": 6,
+      "turnAfter": 5,
+      "stateStable": true,
+      "idempotent": true
+    },
+    {
+      "speed": 1.5,
+      "long": 2,
+      "finalPower": 88,
+      "actualHpLoss": 77,
+      "result": {
+        "status": "FINISHED",
+        "reason": null,
+        "attackId": "run.d8c6afcb-79e9-4704-bef0-fbc809ea4d3c:battle.1:attack.1",
+        "plannedDuration": 2654,
+        "watchdogMs": 4654,
+        "viewWorkMs": 130.50000002980232,
+        "elapsed": 2841.7000000029802
+      },
+      "attacks": 1,
+      "turnBefore": 6,
+      "turnAfter": 5,
+      "stateStable": true,
+      "idempotent": true
+    }
+  ],
+  "focusedRun": {
+    "fullCommandExit": 1,
+    "fullCommandRemaining": "Transient CHARGE locator missed viewport trigger. Passed checks retained, not a PASS exit.",
+    "targetedCommand": "node tests/combat-impact0186-browser.mjs --flow=viewport",
+    "targetedExit": 0,
+    "viewportResult": "PASS",
+    "aggregateCoverage": "8 viewports + 19 display profiles + 9 actual attack cases; completed across full and targeted executions"
+  },
+  "notRun": [
+    "Physical iOS/Android touch and speakers",
+    "Cross-engine sweep",
+    "Natural 50-battle campaign / naturally earned high scores"
+  ],
+  "commands": [
+    {
+      "command": [
+        "npm.cmd",
+        "run",
+        "validate:data"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-12-09T10:36:28.231275+00:00",
+      "finishedAt": "2026-12-09T10:36:43.364346+00:00",
+      "logSha256": "7335224875ebb1893ebdf57e878ac2a0bd227840a2cd760b89a5f0066d6cb381"
+    },
+    {
+      "command": [
+        "node",
+        "tests/card-refinement0185-browser.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-12-09T10:36:30.117605+00:00",
+      "finishedAt": "2026-12-09T10:37:02.089290+00:00",
+      "logSha256": "68e51a68513fa1dd6f3ed267ed3c856949d9ad3b0a468588868b972a3223065e"
+    },
+    {
+      "command": [
+        "node",
+        "tests/cross-device-battle0184-browser.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-12-09T10:37:11.515866+00:00",
+      "finishedAt": "2026-12-09T10:37:34.569960+00:00",
+      "logSha256": "c0f2cb5f2e2ea22cbb81240076a0e76b242ef514eebedf9769a064aaec5b33b5"
+    },
+    {
+      "command": [
+        "node",
+        "tests/rune-identity-fx-browser.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-12-09T10:33:23.577977+00:00",
+      "finishedAt": "2026-12-09T10:34:14.614116+00:00",
+      "logSha256": "51c99e0084feab5775051ed17156eba6cc86ed3989c81eeec2c6f7476900648f"
+    },
+    {
+      "command": [
+        "node",
+        "tests/landscape-effects0184-browser.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-12-09T10:35:12.611600+00:00",
+      "finishedAt": "2026-12-09T10:35:24.980882+00:00",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "node",
+        "tests/score-heat0181-browser.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-12-09T11:00:32.110359+00:00",
+      "finishedAt": "2026-12-09T11:00:55.562613+00:00",
+      "logSha256": "f868b4ec4d281c2daf3455893586b089b504218dd879af413c7cae417251a6ea"
+    },
+    {
+      "command": [
+        "node",
+        "tests/immersive-tutorial017-browser.mjs"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-12-09T11:01:07.197189+00:00",
+      "finishedAt": "2026-12-09T11:01:55.567686+00:00",
+      "logSha256": "86a1a62b997dc5bdb5ea69c4e10cdbcd652f0ea4258f0f9985beb1e99c038e2f"
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "test"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-12-09T11:02:32.770905+00:00",
+      "finishedAt": "2026-12-09T11:03:46.743349+00:00",
+      "logSha256": "c159dac0f616f5297f4d222d18898f84c610c1da801f185d602d62e57454a7a7"
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "run",
+        "build"
+      ],
+      "status": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-12-09T11:04:05.526639+00:00",
+      "finishedAt": "2026-12-09T11:04:07.878396+00:00",
+      "logSha256": "c48ba9e31471dac006012ab6a53887cc1ef98283ada655a99f43686eee0a6dc8"
+    }
+  ],
+  "status": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "unitTests": {
+    "pass": 2163,
+    "fail": 0,
+    "skip": 0
+  },
+  "dataChecks": 3668,
+  "legacyFailure": "guided-browser.mjs rejects its obsolete initial-save fixture; current policy tutorial passed all 3 viewports (54 checks)."
+}

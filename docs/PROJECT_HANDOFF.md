@@ -1,3 +1,9 @@
+# 0.18.6 전투 타격감 인계
+
+기준 main `20c82c4be50f1f64426ebd322d1249916feed965`(PR #54), 브랜치 `codex/v0.18.6-combat-impact`. `impactProfile`은 확정 AttackResolution의 표시 전용 데이터다. `createCombatImpact`는 무대와 HUD 제외 clip 안에서만 그린다. `monsterArt`의 기존 fitting 아래 별도 반동 wrapper가 IMPACT 자세를 멈추고 RECOIL 때 해방한다. 같은 기존 AudioManager에서 발사/충돌 음향과 BGM 임시 duck을 처리한다.
+
+앱 0.18.6만 갱신한다. 원정·언어 0.14.0, `word-polish.0.18.5`, 구저장·영수증·랭킹 정책은 유지한다. [명세 시작값·실측·검사 결과](COMBAT_IMPACT_GAME_FEEL_0.18.6_REPORT.md). main 병합/배포는 별도 승인 사항이다.
+
 # 0.18.5 카드·희귀도 인계
 
 기준 main `f53a28b9399f2e4c43bac3ddcf906c44a3601334`, 브랜치 `codex/v0.18.5-card-refinement-rarity`. `cardRefinement0185`의 pointer 없는 별도 레이어로 프레임/세공을 그린다. 손패·내 덱·보상·상점·더미는 희귀도 표시, 조합대는 생략한다. 내 덱은 실제 소유 목록이며 사전과 분리했다.

@@ -11,8 +11,10 @@ export function attachMonster(element,enemy,name,prepared){
   element.classList.add('has-monster-art');element.setAttribute('role','img');element.setAttribute('aria-label',name);
   const fallback=doc.createElement('span');fallback.className='monster-fallback';fallback.textContent=enemy.emoji||'✦';
   const motion=doc.createElement('div');motion.className='monster-art-motion';motion.dataset.motion=art.motion;motion.style.setProperty('--monster-scale',art.scale);
+  // Reaction lives below the art-fit transform; it cannot overwrite the common canvas/foot fit.
+  const reaction=doc.createElement('div');reaction.className='monster-impact-motion';motion.append(reaction);
   element.replaceChildren(fallback,motion);fallback.hidden=true;
-  let alive=true,epoch=0,timer=null,pose='idle',dead=enemy.hp===0,animation=null,fitted=false,revealed=false;const seen=new Set(),images=new Map(),unbind=[];
+  let alive=true,epoch=0,timer=null,pose='idle',dead=enemy.hp===0,animation=null,fitted=false,revealed=false,pending=null;const seen=new Set(),images=new Map(),unbind=[];
   const imageFor=kind=>images.get(sceneAssetUrl(art[kind]));
   const show=()=>{if(!alive)return;const idle=imageFor('idle'),posed=imageFor(pose),image=posed?.dataset.ready==='true'?posed:idle?.dataset.ready==='true'?idle:null;
     for(const img of images.values())img.style.visibility=fitted&&revealed&&img===image?'visible':'hidden';
@@ -51,6 +53,7 @@ export function attachMonster(element,enemy,name,prepared){
       (portrait?r.width/2-8:rr.left-center-8)/(x+right*unit-r.width/2),
       (ground-stageRect.top-verticalInset)/body));
     motion.style.transformOrigin=`50% ${foot}px`;
+    reaction.style.transformOrigin=`50% ${foot}px`;
     motion.style.setProperty('--monster-foot-shift',`${shift}px`);
     motion.style.setProperty('--monster-scale',scale);
     // New original pairs sometimes have different canvas dimensions. Draw every pose on
@@ -63,9 +66,9 @@ export function attachMonster(element,enemy,name,prepared){
     if(boss){motion.dataset.bodyTarget=String(normalBody*2);motion.dataset.bodyHeight=String((bottom-top)*unit*scale);motion.dataset.safetyCapped=String(scale<desired);}
   };
   const resize=new ResizeObserver(fit);resize.observe(slot);fit();
-  for(const [kind,record] of Object.entries(prepared.assets)){if(kind==='background'||!record||images.has(record.url))continue;const img=doc.createElement('img');images.set(record.url,img);img.alt='';img.draggable=false;img.className='monster-image';img.dataset.sourceFile=record.url.split('/').at(-1);img.style.objectPosition=art.anchor;img.style.visibility='hidden';img.decoding='async';motion.append(img);
+  for(const [kind,record] of Object.entries(prepared.assets)){if(kind==='background'||!record||images.has(record.url))continue;const img=doc.createElement('img');images.set(record.url,img);img.alt='';img.draggable=false;img.className='monster-image';img.dataset.sourceFile=record.url.split('/').at(-1);img.style.objectPosition=art.anchor;img.style.visibility='hidden';img.decoding='async';reaction.append(img);
     unbind.push(bindPreparedImage(img,record,ok=>{if(!alive)return;if(ok)img.dataset.ready='true';else{img.dataset.failed='true';warnAsset(img.src);}fit();show();}));}
-  const reset=(killed,state)=>{epoch++;clearTimeout(timer);animation?.cancel();animation=null;dead=!!killed;setState(state);pose=dead?'hit':'idle';motion.style.opacity=dead?'0':'1';show();};
+  const reset=(killed,state)=>{epoch++;clearTimeout(timer);animation?.cancel();animation=null;pending=null;delete element.dataset.impactHold;motion.style.animationPlayState='';reaction.style.opacity='';reaction.style.filter='';dead=!!killed;setState(state);pose=dead?'hit':'idle';motion.style.opacity=dead?'0':'1';show();};
   const canvasRect=()=>art.sizes?motion.getBoundingClientRect():imageFor('idle').getBoundingClientRect();
   const view={impactPoint(){
       if(!art.impactAnchor){const b=this.visibleRect();return {x:b.left+b.width/2,y:b.top+b.height/2};}
@@ -76,11 +79,41 @@ export function attachMonster(element,enemy,name,prepared){
       const x=r.left+(r.width-w*unit)/2,y=r.bottom-h*unit;
       return {left:x+left*unit,top:y+top*unit,width:(right-left)*unit,height:(bottom-top)*unit};
     },begin(options={}){reset(false);element.dataset.staticMotion=String(!!(options.effectsOff||options.reducedMotion));},
-    impact({attackId,actualHpLoss,killed,bossStateAfter,phaseBreak=false,staticMotion=false}){
+    impact({attackId,actualHpLoss,killed,bossStateAfter,phaseBreak=false,staticMotion=false,coordinated=false,profile}){
       if(!alive||seen.has(attackId)||actualHpLoss<=0)return;seen.add(attackId);const token=++epoch;clearTimeout(timer);animation?.cancel();dead=killed;pose='hit';show();
+      if(coordinated){
+        pending={token,killed,bossStateAfter,phaseBreak,staticMotion};
+        element.dataset.impactHold='true';motion.style.animationPlayState='paused';
+        if(!staticMotion)reaction.style.filter=`brightness(${1.08+(profile?.tier??0)*.045})`;
+        return;
+      }
       if(killed){motion.style.opacity='0';animation=motion.animate([{opacity:1},{opacity:0}],{duration:staticMotion?100:360});}
       else if(!staticMotion)animation=motion.animate([{translate:'0 0',filter:'brightness(1.25)'},{translate:'3px 0'},{translate:'0 0',filter:'brightness(1)'}],{duration:200});
       timer=setTimeout(()=>{if(alive&&token===epoch){setState(bossStateAfter);pose='idle';show();}},phaseBreak?300:220);
-    },sync(state,killed){reset(killed,state);},reset,cleanup(){alive=false;epoch++;clearTimeout(timer);animation?.cancel();resize.disconnect();unbind.forEach(stop=>stop());views.delete(element);}};
+    },
+    recoil({profile,duration}){
+      if(!alive||!pending)return;const p=pending;pending=null;
+      const finish=()=>{if(!alive||p.token!==epoch)return;animation?.cancel();animation=null;reaction.style.filter='';delete element.dataset.impactHold;motion.style.animationPlayState='';motion.style.opacity=p.killed?'0':'1';setState(p.bossStateAfter);pose=p.killed?'hit':'idle';show();};
+      if(p.staticMotion){finish();return;}
+      // Convert screen-space recoil to this scaled virtual canvas once.
+      const scale=Number(motion.style.getPropertyValue('--monster-scale'))||1;
+      const body=this.visibleRect(),stage=slot.closest('.enemy-area').getBoundingClientRect(),center=motion.getBoundingClientRect().left+motion.getBoundingClientRect().width/2;
+      let left=stage.left+2,right=stage.right-2;
+      for(const hud of slot.closest('.enemy-area').querySelectorAll('.enemy-tactics,.enemy-info')){
+        const h=hud.getBoundingClientRect();if(h.bottom<=body.top||h.top>=body.top+body.height)continue;
+        if(h.right<=center)left=Math.max(left,h.right+2);else if(h.left>=center)right=Math.min(right,h.left-2);
+      }
+      const roomLeft=Math.max(0,body.left-left),roomRight=Math.max(0,right-body.left-body.width);
+      const span=Math.max(Math.abs(body.left-center),Math.abs(body.left+body.width-center),1);
+      const c=Math.min(profile.compression,Math.min(roomLeft,roomRight)/span*.5),expansion=span*c;
+      const amount=Math.max(0,Math.min(1,(roomRight-expansion)/Math.max(1,profile.recoil+profile.shake),(roomLeft-expansion)/Math.max(1,profile.shake)));
+      const x=profile.recoil*amount/scale,s=profile.shake*amount/scale;
+      const flash=reaction.style.filter||'brightness(1)';reaction.style.filter='';
+      const frames=p.killed?[{opacity:1,transform:'translate(0,0)',filter:flash},{offset:.35,opacity:.8,transform:`translate(${x}px,0) scale(${1+c},${1-c})`,filter:'brightness(1)'},{opacity:0,transform:`translate(${x}px,0)`}]:
+       [{transform:'translate(0,0)',filter:flash},{offset:.18,transform:`translate(${x+s}px,0) scale(${1+c},${1-c})`,filter:'brightness(1)'},{offset:.4,transform:`translate(${-s}px,0)`},{offset:.65,transform:`translate(${s/2}px,0)`},{transform:'translate(0,0)',filter:'brightness(1)'}];
+      try{animation=reaction.animate(frames,{duration,easing:'ease-out',fill:'forwards'});animation.finished.then(finish,()=>{});}catch{finish();}
+    },
+    pause(paused){motion.style.animationPlayState=paused||element.dataset.impactHold==='true'?'paused':'';if(animation){if(paused)animation.pause();else animation.play();}},
+    sync(state,killed){reset(killed,state);},reset,cleanup(){alive=false;epoch++;clearTimeout(timer);animation?.cancel();pending=null;resize.disconnect();unbind.forEach(stop=>stop());views.delete(element);}};
   views.set(element,view);reset(dead);return view.cleanup;
 }

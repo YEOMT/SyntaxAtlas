@@ -1,0 +1,20 @@
+/* Attack decorations live only in the existing monster stage. The additional
+   clipPath subtracts visible HUD / score rectangles; none of these rules alter
+   layout, monster fitting, card style or the fixed stage's own transform. */
+.combat-impact-stage{position:absolute;inset:0;z-index:4;overflow:hidden;contain:layout paint;pointer-events:none!important;isolation:isolate}
+.combat-impact-stage *{pointer-events:none!important}
+.combat-impact-clip{position:absolute;width:0;height:0;overflow:hidden}
+.combat-impact-field{position:absolute;inset:0;pointer-events:none}
+.combat-impact-scenery-layer{position:absolute;inset:0;z-index:-1;overflow:hidden;contain:layout paint;pointer-events:none!important}
+.combat-impact-scenery{position:absolute;pointer-events:none!important}
+.combat-impact-field>i{position:absolute;display:block;box-sizing:border-box;transform:translate(-50%,-50%);transform-origin:center;pointer-events:none}
+.combat-impact-energy{border-radius:50%;background:radial-gradient(ellipse,#fffde8 0 10%,var(--impact-color) 24%,color-mix(in srgb,var(--impact-color) 50%,transparent) 47%,transparent 72%);opacity:.8}
+.combat-impact-trail{border-radius:50%;background:linear-gradient(transparent,var(--impact-color),#fff8dd,transparent);opacity:0}
+.combat-impact-core{border-radius:50%;background:radial-gradient(circle,#fffdf0 0 8%,color-mix(in srgb,var(--impact-color) 92%,#fff) 18%,color-mix(in srgb,var(--impact-color) 48%,transparent) 38%,transparent 69%);opacity:.84}
+.combat-impact-shield{border-radius:50%;border:2px solid #b6d4e3;background:radial-gradient(ellipse,transparent 48%,#89a7bb28 70%,transparent 73%);opacity:.7}
+.combat-impact-glint,.combat-impact-particle{border-radius:35%;background:var(--impact-color);box-shadow:0 0 3px color-mix(in srgb,var(--impact-color) 65%,transparent)}
+.combat-impact-particle:nth-of-type(6n){background:#fff8da;border-radius:20%}
+.combat-impact-wave{border:1.5px solid var(--impact-color);border-radius:50%;box-shadow:inset 0 0 3px color-mix(in srgb,var(--impact-color) 35%,transparent);opacity:.8}
+.combat-impact-static{background:none;border:1px solid var(--impact-color);border-radius:50%;opacity:.45;box-shadow:none}
+.combat-impact-stage[data-static=true] :is(.combat-impact-energy,.combat-impact-trail,.combat-impact-particle,.combat-impact-glint,.combat-impact-wave){display:none}
+@media(prefers-reduced-motion:reduce){.combat-impact-stage :is(.combat-impact-energy,.combat-impact-trail,.combat-impact-particle,.combat-impact-glint,.combat-impact-wave){display:none}.combat-impact-stage .combat-impact-core{background:none;border:1px solid var(--impact-color);opacity:.4}}
