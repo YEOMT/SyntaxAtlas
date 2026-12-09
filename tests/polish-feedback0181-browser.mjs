@@ -8,16 +8,16 @@ const browser=await chromium.launch({args:['--proxy-server=direct://','--proxy-b
 const report={scope:'Designated shop and physical copy, real SHOP_SERVICE, presentation only',checks:[],errors:[],notRun:['Physical devices','Human listening']};
 page.on('pageerror',e=>report.errors.push(e.message));
 try{
- for(const modern of [false,true])for(const level of [0,1,2]){
+ for(const modern of [false,true,'rarity'])for(const level of [0,1,2]){
   await page.goto(base+`?debug=1&polishCase=${modern}-${level}#lobby`);await page.locator('#start-run').waitFor();
   await page.evaluate(async({modern,level})=>{
-   const {assignedCorridor,checked}=await import('/tests/helpers/corridor-state.js'),{PLAY_FEEDBACK_POLICY}=await import('/src/data/playFeedbackPolicy.js'),{WORD_POLISH_POLICY}=await import('/src/data/wordPolishPolicy.js'),{renderShop}=await import('/src/ui/shop.js'),{showTransactionFeedback}=await import('/src/ui/transactionFeedback.js');
+   const {assignedCorridor,checked}=await import('/tests/helpers/corridor-state.js'),{PLAY_FEEDBACK_POLICY}=await import('/src/data/playFeedbackPolicy.js'),{WORD_POLISH_POLICY,WORD_RARITY_POLICY}=await import('/src/data/wordPolishPolicy.js'),{renderShop}=await import('/src/ui/shop.js'),{showTransactionFeedback}=await import('/src/ui/transactionFeedback.js');
    const {c}=assignedCorridor({version:'0.14.0',entry:true}),s=c.getState();s.playFeedbackPolicy=PLAY_FEEDBACK_POLICY;s.contentManifest.playFeedbackPolicy=PLAY_FEEDBACK_POLICY;
-   if(modern){s.wordPolishPolicy=WORD_POLISH_POLICY;s.contentManifest.wordPolishPolicy=WORD_POLISH_POLICY;}
+   if(modern){s.wordPolishPolicy=s.contentManifest.wordPolishPolicy=modern==='rarity'?WORD_RARITY_POLICY:WORD_POLISH_POLICY;}
    const id=s.activeCardIds.find(id=>s.cardInstances[id].cardDefId==='card.be');s.cardInstances[id].polishLevel=level;s.economy.gold=100;c._state=s;checked(c,{type:'ENTER_STAGE'});
    window.polishQA={c,id,root:document.querySelector('#app'),sounds:[],show(){this.clean?.();this.clean=renderShop(this.root,c.getState(),{command:async command=>{const before=c.getState(),result=c.dispatch(command);this.last={before,after:c.getState(),result,command};if(result.ok){document.querySelectorAll('dialog[open]').forEach(d=>d.close());this.show();this.feedback=showTransactionFeedback(this.root,before,c.getState(),result,command,{speed:1,audio:{playPolish:s=>this.sounds.push(s)}});}return result;}});},replay(){const {before,after,result,command}=this.last;showTransactionFeedback(this.root,before,after,result,command,{audio:{playPolish:s=>this.sounds.push(s)}});}};polishQA.show();
   },{modern,level});
-  const before=await page.evaluate(()=>polishQA.c.getState()),id=await page.evaluate(()=>polishQA.id),scores=modern?[10,20,35,55]:[10,15,20,25];
+  const before=await page.evaluate(()=>polishQA.c.getState()),id=await page.evaluate(()=>polishQA.id),scores=modern==='rarity'?[15,25,40,60]:modern?[10,20,35,55]:[10,15,20,25];
   await page.getByRole('button',{name:'연마 대상 선택'}).click();
   const actualTarget=page.locator('.reward-target').filter({has:page.locator(`[data-card-id="${id}"]`)});
   // v0.18.2 shows the committed policy's AFTER card, never duplicate arithmetic.
@@ -40,5 +40,5 @@ try{
   const failed=await page.evaluate(async()=>{const {showTransactionFeedback}=await import('/src/ui/transactionFeedback.js'),before=polishQA.c.getState(),command={...polishQA.last.command,expectedRevision:before.revision,commandId:'already.used'},result=polishQA.c.dispatch(command);showTransactionFeedback(polishQA.root,before,polishQA.c.getState(),result,command,{audio:{playPolish:s=>polishQA.sounds.push(s)}});return {ok:result.ok,unchanged:JSON.stringify(before)===JSON.stringify(polishQA.c.getState()),sounds:polishQA.sounds.length};});assert.deepEqual(failed,{ok:false,unchanged:true,sounds:1});
   report.checks.push({modern,level,from:scores[level],to:scores[level+1],gold:92,duplicateCue:0,failedCue:0,viewportCleanup:true});
  }
- assert.deepEqual(report.errors,[]);report.status='PASS';console.log('PASS 6 real shop polish transitions, actual score previews, cancel/duplicate/failure/RNG/cleanup');
+ assert.deepEqual(report.errors,[]);report.status='PASS';console.log('PASS 9 real shop polish transitions, actual score previews, cancel/duplicate/failure/RNG/cleanup');
 }catch(e){report.status='FAIL';report.failure=e.stack;await page.screenshot({path:out+'/failure.png'});throw e;}finally{await fs.writeFile(out+'/report.json',JSON.stringify(report,null,2));await browser.close();}

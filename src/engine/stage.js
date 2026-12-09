@@ -121,7 +121,7 @@ export function resolveAttack({ analysis, cards, equippedRunes = [], enemy, stag
   validateWordPolishId(wordPolishPolicy);
   const temporary=['0.6.0','0.6.1','0.7.0','0.8.0','0.8.1','0.9.0','0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(policyVersion)?{consumedTemporaryCardIds:cards.filter(c=>temporaryCardMeta[c.instanceId]?.battleId===battleId).map(c=>c.instanceId)}:{};
   if (['0.2.2','0.3.0','0.4.0','0.5.0','0.5.1','0.6.0','0.6.1','0.7.0','0.8.0','0.8.1','0.9.0','0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(policyVersion) && analysis?.status === 'INVALID_CORE') {
-    const cardScoringSnapshot=validateCardScoringSnapshot(cards,scoreBalanceForVersion(policyVersion));
+    const cardScoringSnapshot=validateCardScoringSnapshot(cards,scoreBalanceForVersion(policyVersion),wordPolishPolicy);
     const hp=safeInteger(enemy.hp,'enemy hp',{min:0});
     return {schemaVersion:1,attackId,runId,battleId,expectedRevision,status:analysis.status,accepted:true,...temporary,...(wordPolishPolicy?{wordPolishPolicy}:{}),
       sentenceSnapshot,analysis,cardScoringSnapshot,runeSnapshot:[],comboEligibility,scoreableHitIds:[],
@@ -137,7 +137,7 @@ export function resolveAttack({ analysis, cards, equippedRunes = [], enemy, stag
     analysis, sentenceSnapshot, accepted: false, scoreTimeline: [], preRuneScore: 0, postRuneScore: 0, postRegionScore: 0,
     finalPower: 0, actualHpLoss: 0, overkill: 0, killed: false, proposedStateEffects: { consumeTurn: false, discardCardIds: [], killGold: 0 },
   };
-  const cardScoringSnapshot = validateCardScoringSnapshot(cards,scoreBalanceForVersion(policyVersion));
+  const cardScoringSnapshot = validateCardScoringSnapshot(cards,scoreBalanceForVersion(policyVersion),wordPolishPolicy);
   const eligibleAnalysis=scoreableAnalysis(analysis,comboEligibility);
   const version=policyVersion==='0.5.1'?'0.5.0':policyVersion??analysis.grammarVersion;
   const scoring = scoreAttack(analysis, cardScoringSnapshot, { attackId, eligibleAnalysis,balance:scoreBalanceForVersion(version),wordPolishPolicy });

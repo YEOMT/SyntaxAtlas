@@ -20,8 +20,8 @@ async function paint(url,label){
 const overlap=(a,b)=>Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left))*Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top));
 try{
  const current=await paint(base,'cards-restored');
- for(const r of current){assert.equal(r.stars,0);assert.equal(r.decorations,0);assert.doesNotMatch(r.text,/일반|고급|희귀/);}
- if(legacy){const previous=await paint(legacy,'cards-v0183');for(let i=0;i<12;i++){const keys=['paint','body','word','before','badge'];for(const k of keys)assert.deepEqual(current[i][k],previous[i][k],'original paint '+i+' '+k);}report.checks.push({name:'12 legacy frame/paint/badge combinations identical',status:'PASS'});}else report.notRun.push('Live v0.18.3 paint comparison: supply SB_HOTFIX_LEGACY_URL');
+ for(const r of current){assert.equal(r.stars,0);assert.equal(r.decorations,0);assert.match(r.text,/일반|고급|희귀/);}
+ if(legacy){const previous=await paint(legacy,'cards-v0183');for(let i=0;i<12;i++){assert.equal(current[i].badge,previous[i].badge);assert.equal(current[i].word.fontFamily,previous[i].word.fontFamily);assert.equal(current[i].word.color,previous[i].word.color);}report.checks.push({name:'12 legacy word font/color/badge combinations preserved; v0.18.5 frame intentionally replaced',status:'PASS'});}else report.notRun.push('Live v0.18.3 paint comparison: supply SB_HOTFIX_LEGACY_URL');
  for(const [width,height] of [[1440,900],[1024,600],[844,390],[844,310],[390,690],[320,480]]){
   const page=await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:width<1000});page.on('pageerror',e=>report.errors.push(e.message));await page.goto(base);await page.locator('#start-run').waitFor();await page.evaluate(mountCombatQA);
   await page.evaluate(()=>{q.reset();const s=q.c.getState();s.progress.stageId='stage.02';s.progress.roundIndex=3;q.c._beginBattle(s);q.c._state=s;q.show();});
@@ -33,7 +33,7 @@ try{
   await page.evaluate(()=>{q.reset();q.f.assignSentence(q.c,'I run fast.');const s=q.c.getState(),id=s.combat.sentenceSlots.at(-1).cardInstanceId;s.cardInstances[id].polishLevel=3;q.c._state=s;q.f.checked(q.c,{type:'RETURN_CARD',cardId:id});q.show();});
   const fast=page.locator('.hand-cards [data-lexeme-id="lex.fast.adverb"]'),id=await fast.getAttribute('data-card-id');
   const controls=await fast.evaluate(n=>{const r=s=>n.querySelector(s).getBoundingClientRect().toJSON();return{card:n.getBoundingClientRect().toJSON(),body:r('.card-body'),info:r('.card-info'),check:r('.card-select'),badge:r('.polish-badge')};});
-  assert.equal(overlap(controls.info,controls.check),0);assert.equal(overlap(controls.badge,controls.check),0);assert.ok(controls.badge.left>=controls.card.left-.5&&controls.badge.right<=controls.card.right+.5);
+  assert.equal(overlap(controls.info,controls.check),0);assert.equal(overlap(controls.badge,controls.check),0,JSON.stringify({width,height,controls}));assert.ok(controls.badge.left>=controls.card.left-.5&&controls.badge.right<=controls.card.right+.5);
   await fast.locator('.card-info').tap();await expect(page.locator('dialog[open]')).toContainText('연마 +3');await page.locator('dialog[open] .dialog-header button').tap();
   await fast.locator('.card-select').tap();await expect(fast.locator('.card-select')).toHaveAttribute('aria-pressed','true');await fast.locator('.card-select').tap();
   await fast.locator('.card-body').tap();assert.ok(await page.evaluate(id=>q.c.getState().combat.sentenceSlots.some(s=>s.cardInstanceId===id),id));assert.equal(await page.locator('dialog[open]').count(),0);

@@ -1,0 +1,75 @@
+/* Approved v0.18.5 finish: same box, type stripe, word and independent controls. */
+.word-card[data-rarity] { --metal-low:#aaa187; --metal-mid:#c1baa0; --metal-light:#eee6cd; --rarity-ink:#746c55; }
+.word-card[data-rarity=UNCOMMON] { --metal-low:#718395; --metal-mid:#a6b5c3; --metal-light:#f1f7fc; --rarity-ink:#52677e; }
+.word-card[data-rarity=RARE] { --metal-low:#9a712d; --metal-mid:#d5ad56; --metal-light:#fff0b3; --rarity-ink:#856323; }
+.word-card[data-rarity]:not(.frost-card) { border-inline-color:var(--metal-mid); border-bottom-color:var(--metal-low); }
+.card-rarity-finish { position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:2; }
+.card-rarity-finish::before {
+ content:""; position:absolute; inset:0; border-radius:inherit; padding:2px;
+ background:linear-gradient(118deg,var(--metal-light) 0%,var(--metal-mid) 19%,var(--metal-light) 34%,var(--metal-low) 57%,var(--metal-mid) 75%,var(--metal-light) 90%,var(--metal-low) 100%);
+ -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0); -webkit-mask-composite:xor;
+ mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0); mask-composite:exclude;
+}
+.card-rarity-finish::after { content:""; position:absolute; inset:2px 2px 3px; border-radius:4px; border-top:1px solid var(--metal-light); border-bottom:1px solid var(--metal-light); opacity:.9; }
+.word-card[data-rarity=COMMON] .card-rarity-finish::before { padding:1px; background:var(--metal-mid); }
+.word-card[data-rarity=COMMON] .card-rarity-finish::after { content:none; }
+.word-card[data-rarity]:not(.frost-card):not(.drop-before):not(.drop-after):not(.drop-replace):not(.comma-drop-before)::before { content:none; }
+.frost-card .card-rarity-finish { display:none; } /* Preserve its distinct ice material. */
+.word-card[data-polish] .card-body { box-shadow:none; }
+.card-engraving { position:absolute; inset:1px; pointer-events:none; z-index:0; color:var(--pos,#83979f); border-radius:5px; }
+.card-body > :is(.card-topline,.card-word,.operation-name,.operation-limit) { position:relative; z-index:1; }
+.engraving-corner { position:absolute; width:10%; height:12%; min-width:5px; min-height:4px; border:0 solid currentColor; border-top-width:1px; border-left-width:1px; border-radius:4px 0 0; }
+.engraving-corner.tl { left:0; top:0; }
+.engraving-corner.tr { right:0; top:0; transform:scaleX(-1); }
+.engraving-corner.bl { left:0; bottom:0; transform:scaleY(-1); }
+.engraving-corner.br { right:0; bottom:0; transform:scale(-1); }
+.word-card[data-polish="0"] .card-engraving { display:none; }
+.word-card[data-polish="2"] .engraving-corner,.word-card[data-polish="3"] .engraving-corner { width:15%; height:18%; border-width:0; border-top-width:2px; border-left-width:2px; border-radius:5px 0 0; }
+.engraving-line { display:none; position:absolute; inset:2px; border:1px solid currentColor; border-radius:4px; opacity:.38; clip-path:polygon(0 0,18% 0,18% 1%,82% 1%,82% 0,100% 0,100% 100%,0 100%); }
+.word-card[data-polish="2"] .engraving-line,.word-card[data-polish="3"] .engraving-line { display:block; }
+.word-card[data-polish="3"] .engraving-corner::after { content:""; position:absolute; inset:2px -2px -2px 2px; border:0 solid currentColor; border-top-width:1px; border-left-width:1px; border-radius:4px 0 0; box-shadow:-1px -1px 0 #fff9; }
+.word-card[data-polish="3"] .engraving-line { inset:1px; opacity:.55; box-shadow:inset 0 0 0 1px #fff8; }
+.word-card[data-polish="3"] .card-word { background-image:radial-gradient(ellipse at center,color-mix(in srgb,var(--pos) 13%,transparent),transparent 72%); }
+.word-card .card-rarity-label { color:var(--rarity-ink); font-weight:400; white-space:nowrap; }
+.word-card .card-metadata { display:flex; align-items:center; justify-content:space-between; gap:3px; min-width:0; width:100%; }
+.responsive-battle .hand-cards .card-metadata { flex-direction:column; align-items:flex-start; justify-content:center; gap:0; }
+.operation-card { --pos:#83979f; }
+.operation-card .operation-rarity { text-align:left; font-size:10px; line-height:1.1; }
+.operation-card .card-body { gap:0; }
+.operation-card .operation-bottom { display:flex; align-items:center; justify-content:space-between; gap:3px; position:relative; z-index:1; margin-top:auto; }
+.operation-card .operation-bottom .operation-limit { margin:0; }
+.operation-limit-short { display:none; }
+html[data-handheld=true] .responsive-battle .hand-cards .operation-card .card-body { padding-block:0; }
+html[data-handheld=true] .responsive-battle .hand-cards .operation-card .card-topline { min-height:10px; font-size:8px; line-height:10px; }
+html[data-handheld=true] .responsive-battle .hand-cards .operation-card .polish-badge { font-size:8px; line-height:10px; padding:0 1px; }
+html[data-handheld=true] .responsive-battle .hand-cards .operation-card .operation-name { font-size:12px; line-height:16px; margin:0; }
+html[data-handheld=true] .responsive-battle .hand-cards .operation-card .operation-bottom { min-height:10px; }
+html[data-handheld=true] .responsive-battle .hand-cards .operation-card .operation-limit { font-size:8px; line-height:10px; }
+html[data-handheld=true] .responsive-battle .hand-cards .operation-limit-full { display:none; }
+html[data-handheld=true] .responsive-battle .hand-cards .operation-limit-short { display:inline; }
+/* Metadata may use two short rows; the word/card/check boxes never shrink. */
+html[data-portable=true] .responsive-battle .hand-cards .card-metadata { flex-direction:column; align-items:flex-start; justify-content:center; gap:0; line-height:10px; }
+html[data-portable=true] .responsive-battle .hand-cards .card-rarity-label { font-size:8px; line-height:10px; }
+html[data-portable=true] .responsive-battle .hand-cards .card-metadata .polish-badge { font-size:8px; line-height:9px; padding:0 1px; }
+html[data-portable=true] .responsive-battle .hand-cards .card-detail-metadata { width:100%; }
+html[data-portable=true] .responsive-battle .hand-cards .card-footer-detail .card-metadata { flex-direction:column; gap:0; align-items:flex-start; justify-content:center; }
+html[data-portable=true] .responsive-battle .hand-cards .card-footer-detail > span[aria-hidden] { font-size:8px; line-height:8px; }
+html[data-portable=true][data-portrait=false] body[data-stage-theme] .responsive-battle .hand-cards .card-footer-detail { position:relative; }
+html[data-portable=true][data-portrait=false] body[data-stage-theme] .responsive-battle .hand-cards .card-footer-detail > span[aria-hidden] { position:absolute; right:0; top:1px; line-height:8px; }
+html[data-portable=true][data-portrait] body[data-stage-theme] .responsive-battle .card-detail-metadata .polish-badge { font-size:8px; line-height:9px; padding:0 1px; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .hand-cards .card-footer-detail { position:relative; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .hand-cards .card-footer-detail > span[aria-hidden] { position:absolute; right:0; top:1px; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .card-detail-metadata .polish-badge { font-size:7px; padding:0; }
+/* One metadata row fits the short portrait footer; its existing detail button
+   keeps the same hit box and accessible name, without a duplicate info glyph. */
+html[data-portrait=true][data-handheld=true] .responsive-battle .hand-cards .card-metadata { flex-direction:row; justify-content:space-between; gap:0; width:calc(100% + 2px); margin-left:-1px; }
+html[data-portrait=true][data-handheld=true] .responsive-battle .hand-cards .card-footline > .card-metadata { width:calc(100% - 22px); }
+html[data-portrait=true][data-handheld=true] .responsive-battle .hand-cards .card-footer-detail .card-metadata { flex-direction:row; justify-content:space-between; }
+html[data-portrait=true][data-handheld=true] .responsive-battle .hand-cards .card-rarity-label { font-size:7px; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .hand-cards .card-metadata .polish-badge { font-size:6.5px; padding:0; }
+html[data-portrait=true][data-handheld=true] .responsive-battle .hand-cards .card-footer-detail > span[aria-hidden] { display:none; }
+html[data-handheld=true] .responsive-battle .card-engraving { inset:1px; }
+html[data-handheld=true] .responsive-battle .engraving-corner { max-width:8px; max-height:7px; border-top-width:1px; border-left-width:1px; }
+html[data-handheld=true] .responsive-battle .engraving-line { opacity:.25; }
+html[data-handheld=true] .responsive-battle .card-rarity-finish::before { padding:1px; }
+html[data-handheld=true] .responsive-battle .card-rarity-finish::after { inset:1px; opacity:.75; }

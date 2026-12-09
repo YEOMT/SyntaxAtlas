@@ -1,4 +1,4 @@
-import {wordPolishBonus,wordCardScore,validateWordPolishId} from '../data/wordPolishPolicy.js';
+import {wordPolishBonus,wordCardScore,wordBaseScore,validateWordPolishId} from '../data/wordPolishPolicy.js';
 import {CLAUSE_INITIAL,PARTICIPIAL_LABELS} from '../data/clausePolicy.js';
 import {completeWordStructure} from './punctuation.js';
 import {corridorScoreEvidence} from './grammar/corridorEvidence.js';
@@ -14,7 +14,7 @@ const FRAME_LABELS = { 'frame.sv': '주절 · 1형식!', 'frame.svc.adj': '주�
 export function attackableAnalysis(analysis) { return Boolean(analysis && ATTACKABLE.has(analysis.status)); }
 
 /** Snapshot normalization does not reach into gameplay state or language data. */
-export function validateCardScoringSnapshot(cards, balance = SCORE_BALANCE) {
+export function validateCardScoringSnapshot(cards, balance = SCORE_BALANCE, wordPolishPolicy) {
   const maximum=balance.maxSubmittedCards===24?24:16;
   if (!Array.isArray(cards) || !cards.length || cards.length > maximum) throw new RangeError(`Scoring requires 1..${maximum} submitted cards`);
   const ids = new Set();
@@ -25,6 +25,7 @@ export function validateCardScoringSnapshot(cards, balance = SCORE_BALANCE) {
     const polishLevel = safeInteger(card.polishLevel ?? 0, 'polishLevel', { min: 0 });
     if (polishLevel > balance.polishMax) throw new RangeError('polishLevel exceeds the v0.1 limit');
     const baseScore = safeInteger(card.baseScore ?? balance.baseCard, 'baseScore', { min: 0 });
+    if(wordPolishPolicy)wordBaseScore(card,wordPolishPolicy);
     if (card.specialEffectId != null) throw new TypeError('Special card effects are not implemented in v0.1');
     return { ...card, instanceId, cardInstanceId: instanceId, baseScore, polishLevel, specialEffectId: null };
   });
@@ -54,7 +55,7 @@ export function mainFrameHit(analysis) {
 export function scoreAttack(analysis, cards, { attackId = 'attack.sandbox', balance = scoreBalanceForVersion(analysis.grammarVersion), eligibleAnalysis = analysis, wordPolishPolicy } = {}) {
   if (!attackableAnalysis(analysis)) throw new TypeError('Only supported, structurally valid analyses can score');
   validateWordPolishId(wordPolishPolicy);
-  const scoringCards = validateCardScoringSnapshot(cards, balance);
+  const scoringCards = validateCardScoringSnapshot(cards, balance, wordPolishPolicy);
   const byId = new Map(scoringCards.map((card) => [card.instanceId, card]));
   const frameHit = (analysis.grammarHits??[]).find(h=>h.scope==='MAIN_CLAUSE')??mainFrameHit(analysis);
   const frameId = analysis.mainFrameId ?? frameHit?.frameId;
@@ -72,11 +73,11 @@ export function scoreAttack(analysis, cards, { attackId = 'attack.sandbox', bala
     const event = scoreEvent({ attackId, index: events.length, before: score, ...details });
     events.push(event); score = event.after;
   };
-  const contribution = (card) => wordCardScore(card.baseScore,card.polishLevel,wordPolishPolicy,balance.polishPerLevel);
+  const contribution = (card) => wordCardScore(card,card.polishLevel,wordPolishPolicy,balance.polishPerLevel);
   for (const card of scoringCards) emit({ phase: 'CARD_BASE', sourceType: 'CARD', sourceId: card.instanceId,
     labelKo: card.polishLevel ? `카드 점수 · 연마 +${card.polishLevel}` : '카드 점수', operation: 'ADD', operand: contribution(card),
     evidenceRefs: [card.instanceId], highlightCardIds: [card.instanceId],
-    ...(wordPolishPolicy?{baseScore:card.baseScore,polishLevel:card.polishLevel,polishBonus:wordPolishBonus(card.polishLevel,wordPolishPolicy),wordPolishPolicy}:{}) });
+    ...(wordPolishPolicy?{baseScore:wordBaseScore(card,wordPolishPolicy),polishLevel:card.polishLevel,polishBonus:wordPolishBonus(card.polishLevel,wordPolishPolicy),wordPolishPolicy}:{}) });
   for (const id of excluded) emit({ phase: 'ACCURACY', sourceType: 'GRAMMAR', sourceId: 'UNLICENSED_CARD',
     labelKo: '수식 역할을 확인하세요 · 카드 기여 제외', operation: 'ADD', operand: -contribution(byId.get(id)),
     evidenceRefs: (analysis.issues ?? []).filter((issue) => issue.cardIds?.includes(id)).map((issue) => issue.id), highlightCardIds: [id] });

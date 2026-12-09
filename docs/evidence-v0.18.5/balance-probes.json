@@ -1,0 +1,127 @@
+{
+  "scope": "Actual-card arithmetic/assigned states and generated starting decks, not natural win rates",
+  "rows": [
+    {
+      "text": "Dogs run.",
+      "words": 2,
+      "level": 0,
+      "stageId": "stage.01",
+      "round": 0,
+      "oldPower": 81,
+      "newPower": 81,
+      "hp": 77,
+      "oldLoss": 77,
+      "newLoss": 77
+    },
+    {
+      "text": "I make you happy.",
+      "words": 4,
+      "level": 0,
+      "stageId": "stage.01",
+      "round": 0,
+      "oldPower": 175,
+      "newPower": 212,
+      "hp": 77,
+      "oldLoss": 77,
+      "newLoss": 77
+    },
+    {
+      "text": "I have a book.",
+      "words": 4,
+      "level": 0,
+      "stageId": "stage.01",
+      "round": 0,
+      "oldPower": 157,
+      "newPower": 191,
+      "hp": 77,
+      "oldLoss": 77,
+      "newLoss": 77
+    },
+    {
+      "text": "I give you a book.",
+      "words": 5,
+      "level": "mixed +1/+2",
+      "stageId": "stage.05",
+      "round": 0,
+      "oldPower": 884,
+      "newPower": 964,
+      "hp": 640,
+      "oldLoss": 640,
+      "newLoss": 640
+    },
+    {
+      "text": "I give you a book and you give me a book and they give her a book and we give him a good book.",
+      "words": 24,
+      "level": 3,
+      "stageId": "stage.10",
+      "round": 0,
+      "oldPower": 8125,
+      "newPower": 8360,
+      "hp": 2500,
+      "oldLoss": 2500,
+      "newLoss": 2500
+    },
+    {
+      "text": "I give you a book.",
+      "words": 5,
+      "level": 3,
+      "stageId": "stage.final",
+      "round": 0,
+      "oldPower": 1650,
+      "newPower": 1729,
+      "hp": 5000,
+      "oldLoss": 1650,
+      "newLoss": 1729
+    },
+    {
+      "text": "I give you a book.",
+      "words": 5,
+      "level": 3,
+      "stageId": "stage.final",
+      "round": 1,
+      "oldPower": 1650,
+      "newPower": 1729,
+      "hp": 6000,
+      "oldLoss": 1650,
+      "newLoss": 1729
+    },
+    {
+      "text": "I give you a book.",
+      "words": 5,
+      "level": 3,
+      "stageId": "stage.final",
+      "round": 2,
+      "oldPower": 1650,
+      "newPower": 1729,
+      "hp": 10000,
+      "oldLoss": 1650,
+      "newLoss": 1729
+    }
+  ],
+  "seeds": [
+    {
+      "seed": "rarity.a",
+      "rarities": {
+        "COMMON": 21,
+        "UNCOMMON": 6,
+        "RARE": 1
+      }
+    },
+    {
+      "seed": "rarity.b",
+      "rarities": {
+        "COMMON": 21,
+        "UNCOMMON": 6,
+        "RARE": 1
+      }
+    },
+    {
+      "seed": "rarity.c",
+      "rarities": {
+        "COMMON": 21,
+        "UNCOMMON": 6,
+        "RARE": 1
+      }
+    }
+  ]
+}

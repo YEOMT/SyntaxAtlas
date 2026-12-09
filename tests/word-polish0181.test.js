@@ -18,7 +18,9 @@ import {learningRecord} from '../src/engine/learningRecords.js';
 
 const registry=registryForVersion('0.14.0');
 const profile={...newProfile('Polish policy QA'),guidedTutorialCompletedVersion:'0.2.1'};
-function start(){const c=new RunController({profile});checked(c,{type:'NEW_RUN',config:{seed:'polish0181'}});return c;}
+// Retain the historical 0.18.1 save contract after NEW_RUN moves to 0.18.5.
+// NEW_RUN selection itself is covered by rarity0185.test.js.
+function start(){const c=new RunController({profile});checked(c,{type:'NEW_RUN',config:{seed:'polish0181'}});const s=c.getState();s.wordPolishPolicy=POLICY;s.contentManifest.wordPolishPolicy=POLICY;c._state=s;return c;}
 /** Text selects forms only; parser/scoring consume separately identified physical copies. */
 function physical(text,level=0){
  const expected=snapshotFromText(text,{registry});
@@ -42,7 +44,7 @@ test('0.18.1 WORD policy has one cumulative table, additive base and bounded lev
  assert.throws(()=>wordCardScore(10,1,'future-policy'));assert.throws(()=>wordCardScore(Number.MAX_SAFE_INTEGER,3,POLICY));
 });
 
-test('0.18.1 NEW_RUN explicitly selects policy while loading old state preserves cards, RNG, versions and policy absence',()=>{
+test('0.18.1 saved policy loads while older state preserves cards, RNG, versions and policy absence',()=>{
  const c=start(),fresh=c.getState();
  assert.equal(fresh.wordPolishPolicy,POLICY);assert.equal(fresh.contentManifest.wordPolishPolicy,POLICY);assert.equal(fresh.version,'0.14.0');assert.equal(fresh.activeCardIds.length,28);
  const old=structuredClone(fresh);delete old.wordPolishPolicy;delete old.contentManifest.wordPolishPolicy;

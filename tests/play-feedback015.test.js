@@ -54,14 +54,16 @@ test('0.15 complete receipt replay survives history pruning and rejects altered 
 function start(guided=true){const c=new RunController({profile:{...newProfile('Play feedback QA'),...(guided?{}:{guidedTutorialCompletedVersion:'0.2.1'})}});checked(c,{type:'NEW_RUN',config:{seed:'play015'}});checked(c,{type:'START_BATTLE'});return c;}
 const action=(c,cmd)=>checked(c,tutorialCommand(c.getState(),cmd));
 function first(c){for(const cmd of [{type:'TUTORIAL_ACK'},{type:'ADD_CARD',cardId:id(0)},{type:'ADD_CARD',cardId:id(1)},{type:'RETURN_CARD',cardId:id(1)},{type:'ADD_CARD',cardId:id(1)},{type:'TUTORIAL_SELECT',cardId:id(2)},{type:'EXCHANGE',cardIds:[id(2)]},{type:'ADD_CARD',cardId:id(6)},{type:'REORDER_SENTENCE',cardId:id(6),index:0}])action(c,cmd);return action(c,{type:'SUBMIT'}).resolution;}
-test('0.15 combat-first tutorial completes both real scores without panels or score gates and restores parked deck/RNG',()=>{
+// The first sentence has UNCOMMON I/be; the second uses unchanged COMMON cards.
+for(const [policy,powers]of [['word-polish.0.18.1',[40,126]],['word-polish.0.18.5',[60,126]]])test(`0.15 combat-first tutorial (${policy}) completes both real scores without panels or score gates and restores parked deck/RNG`,()=>{
  const c=start(),initial=c.getState(),parked=initial.tutorialSession.parked;
+ initial.wordPolishPolicy=initial.contentManifest.wordPolishPolicy=policy;c._state=initial;
  assert.equal(validateRunState(initial,registry),true);assert.equal(c.dispatch(tutorialCommand(initial,{type:'TUTORIAL_PANEL_OPEN',kind:'deck'})).ok,false);
- const a=first(c);assert.equal(a.finalPower,40);action(c,{type:'FINISH_PRESENTATION',attackId:a.attackId});action(c,{type:'TUTORIAL_ACK'});
+ const a=first(c);assert.equal(a.finalPower,powers[0]);action(c,{type:'FINISH_PRESENTATION',attackId:a.attackId});action(c,{type:'TUTORIAL_ACK'});
  for(const i of [7,8,9])action(c,{type:'ADD_CARD',cardId:id(i)});
  const before=c.getState(),draw=action(c,{type:'PREPARE'});assert.deepEqual(c.getState().combat.sentenceSlots,before.combat.sentenceSlots);assert.ok(draw.cardMovement.events.every(e=>e.type!=='DISCARD'));
  action(c,{type:'ADD_CARD',cardId:id(10),index:1});action(c,{type:'TUTORIAL_FORM_OPEN',cardId:id(10)});action(c,{type:'SET_FORM',cardId:id(10),formId:'form.run.third'});
- const b=action(c,{type:'SUBMIT'}).resolution;assert.equal(b.finalPower,126);assert.equal(c.getState().tutorialSession.step,29);
+ const b=action(c,{type:'SUBMIT'}).resolution;assert.equal(b.finalPower,powers[1]);assert.equal(c.getState().tutorialSession.step,29);
  action(c,{type:'FINISH_PRESENTATION',attackId:b.attackId});assert.equal(c.getState().tutorialSession.step,31);
  assert.deepEqual(c.getState().tutorialSession.completedSteps,COMBAT_FIRST_STEPS.slice(0,-1));
  action(c,{type:'TUTORIAL_ACK'});const end=c.getState();assert.equal(end.status,'REWARD');assert.equal(end.economy.gold,5);
