@@ -1,3 +1,10 @@
+# 0.18.5 카드 표시와 희귀도 점수 경계
+
+- `wordBaseScore(definition/model/snapshot, policy)`와 `wordCardScore`가 UI·CARD_BASE·기여 제외·연마 거래의 동일 점수를 계산한다. 신규 정책은 명시적 rarity가 필요하고 운영/장애물은 WORD 점수로 취급하지 않는다.
+- NEW_RUN만 `word-polish.0.18.5`를 선택한다. 기존 0.18.1 상수와 정책 없는 분기를 유지한다. 제출 snapshot의 원래 baseScore를 보존하고 신규 정책에만 정의의 rarity를 추가한다. Fate 영수증은 실제 정의의 rarity도 대조한다.
+- `card-rarity-finish`/`card-engraving`은 입력·상태 없는 정적 레이어다. 폰트/카드 box/선택·형태 hit box는 기존 값이며 DROP/FX용 pseudo-element는 유지한다. `displayMode`로 희귀도 표시 여부를 정하고 읽기 전용 여부로 추정하지 않는다.
+- 공용 랭킹 ruleset은 여전히 이 점수 정책을 분리하지 않는다. 기존 기록/대기열/Rules를 수정하거나 연결하지 않았으며 활성화 전 승인된 점수 정책만 제출하는 별도 방침이 필요하다.
+
 ## v0.18.4 표시 계층
 
 `combat.js`는 PC/세로/가로에서 동일 행동 버튼·룬·안내 노드를 옮기며 Controller 명령을 추가하지 않는다. `viewport.js`의 손패 페이지는 유한한 실제 폭과 cardInstanceId anchor로 계산하며 게임 handLimit은 변경하지 않는다. `targetGrammarModel`은 기존 지역 문법/bonusHelp와 확정된 현재 보스 과제만 읽는다. 카드 renderer의 `data-rarity`/`data-polish`는 같은 cardModel의 표시 속성이다. Score Heat의 가로 표시 위치는 실제 HUD 사이 및 보드 위 공간에서 측정하며 엔진 이벤트 after는 그대로 사용한다.

@@ -1,4 +1,5 @@
 import {CRYSTAL_WORDS} from '../game/mirrorSnowfield.js';
+import {cardFinish,cardEngraving} from './cardRefinement0185.js';
 import {operationText,cardDisplayScore,polishPreview} from './models.js';
 import {visibleForms,formLabel} from './formView.js';
 import {isIngForm} from '../data/language/desertLanguage.js';
@@ -12,23 +13,25 @@ function polishMark(model){
   const level=model.polish??0;
   const operation=model.cardKind==='OPERATION';
   return el('span',{class:level?'polish-badge':'',text:level?(operation?`+${level}`:`✦ +${level}`):(operation?'':'◇'),
-    'aria-label':`연마 +${level}`,title:`기본 ${model.baseScore??10} + 연마 ${cardDisplayScore(model)-(model.baseScore??10)} = ${cardDisplayScore(model)}`});
+    'aria-label':`연마 +${level}`,title:operation?`연마 +${level}`:`기본 ${model.baseScore??10} + 연마 ${cardDisplayScore(model)-(model.baseScore??10)} = ${cardDisplayScore(model)}`});
 }
+function rarityLabel(model){return el('span',{class:'card-rarity-label',text:RARITY_LABELS[model.rarity]});}
 /** Display-only card model. No grammar inspection takes place while rendering. */
-export function wordCard(model, { zone, onActivate, onForm, onEdit, onSelect, selected = false, readonly = false, compact = false, onUse, useCount, useDisabled=false, sealed=false } = {}) {
+export function wordCard(model, { zone, displayMode=zone??'catalog', onActivate, onForm, onEdit, onSelect, selected = false, readonly = false, compact = false, onUse, useCount, useDisabled=false, sealed=false } = {}) {
   if(model.cardKind==='OBSTACLE')return obstacleCard(model,{zone,onSelect,selected,readonly,compact});
-  if(model.cardKind==='OPERATION')return operationCard(model,{zone,onSelect,selected,readonly,compact,onUse,useCount,useDisabled});
+  if(model.cardKind==='OPERATION')return operationCard(model,{zone,displayMode,onSelect,selected,readonly,compact,onUse,useCount,useDisabled});
   const node = el('article', { class: `word-card pos-${model.pos || 'NOUN'} rarity-${model.rarity} polish-${model.polish||0} ${selected ? 'selected' : ''} ${compact ? 'compact' : ''} ${sealed?'turn-sealed':''}`, dataset: { cardId: model.id, lexemeId: model.lexemeId, zone: zone || 'readonly',sealed:String(sealed),rarity:model.rarity,polish:model.polish??0 } });
   const body = el('div', { class: 'card-body', role: readonly ? 'group' : 'button', tabIndex: readonly ? -1 : 0, 'aria-disabled':sealed?'true':null, 'aria-label': `${model.surface}, ${POS_LABELS[model.pos] || model.pos}, ${RARITY_LABELS[model.rarity]}, 연마 +${model.polish??0}${sealed?', '+TURN_HAND_SEAL_LABEL+' · 교환 가능':readonly ? '' : ', Enter로 이동'}` },
     el('div', { class: 'card-topline' }, el('span', { class: 'pos-label', text: POS_LABELS[model.pos] || model.pos }), el('span', { class: 'card-value', text: `${cardDisplayScore(model)}` })),
     el('strong', { class: `card-word ${model.surface?.length > 10 ? 'long-word' : ''}`, text: model.surface, style: `--fit-factor:${Math.max(1,model.surface.length * .66)}` }),
-    el('div', { class: 'card-footline' }, el('span', {class:'card-type-badge',text:model.temporary?'빙정':''}),polishMark(model)));
+    el('div', { class: 'card-footline' },el('span',{class:'card-metadata'},displayMode!=='sentence'&&rarityLabel(model),el('span', {class:'card-type-badge',text:model.temporary?'빙정':''}),polishMark(model))));
+  body.prepend(cardEngraving());node.dataset.displayMode=displayMode;
   if (!readonly) {
     body.addEventListener('click', () => onActivate?.(model.id));
     body.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onActivate?.(model.id); } });
   }
   node.title=`${model.surface} · ${RARITY_LABELS[model.rarity]} · 연마 +${model.polish??0} · 기본 ${model.baseScore??10} + 연마 ${cardDisplayScore(model)-(model.baseScore??10)} = ${cardDisplayScore(model)}점`;
-  node.append(body);
+  node.append(cardFinish(),body);
   const dual=model.secondaryLexemes?.length>0;
   if(dual){node.classList.add('dual-usage-card');const label=body.querySelector('.pos-label');label.replaceChildren(el('span',{class:'dual-usage-badge',text:model.definition.dualUsage?.label??'동·명'}));}
   if((dual||model.temporary)&&['hand','sentence'].includes(zone)){
@@ -170,14 +173,15 @@ export function bindCardDrag(container, onDrop, { enabled = () => true, canDrop 
 }
 
 /** Hand operations share physical dimensions and discard controls with words. */
-function operationCard(model,{zone,onSelect,selected,readonly,compact,onUse,useCount,useDisabled}){
+function operationCard(model,{zone,displayMode,onSelect,selected,readonly,compact,onUse,useCount,useDisabled}){
  const copy=operationText(model);
  const node=el('article',{class:'word-card operation-card rarity-'+model.rarity+' polish-'+model.polish+' '+(selected?'selected ':'')+(compact?'compact ':'')+(model.temporary?'frost-card':''),dataset:{cardId:model.id,cardKind:'OPERATION',zone:zone??'readonly',temporary:String(!!model.temporary),rarity:model.rarity,polish:model.polish??0}});
  const body=el('div',{class:'card-body',role:'button',tabIndex:0,'aria-label':model.surface+' · 운영 · '+RARITY_LABELS[model.rarity]+' · 연마 +'+(model.polish??0)+' · '+copy.effect+' · '+copy.limit,title:copy.effect+' · '+copy.limit},
    el('div',{class:'card-topline'},el('span',{text:model.temporary?'빙정 · 운영':'운영'}),polishMark(model)),
-   el('strong',{class:'operation-name',text:model.surface}),el('small',{class:'operation-limit',text:model.temporary?'전투당 1회':model.operation.afterUseDestination==='DISCARD'?'다시 뽑아 재사용':'전투당 1회'}));
+   el('strong',{class:'operation-name',text:model.surface}),el('div',{class:'operation-bottom'},el('span',{class:'operation-rarity'},rarityLabel(model)),el('small',{class:'operation-limit',title:copy.limit},el('span',{class:'operation-limit-full',text:model.temporary?'전투당 1회':model.operation.afterUseDestination==='DISCARD'?'다시 뽑아 재사용':'전투당 1회'}),el('span',{class:'operation-limit-short',text:!model.temporary&&model.operation.afterUseDestination==='DISCARD'?'재사용':'1회'}))));
+ body.prepend(cardEngraving());node.dataset.displayMode=displayMode;
  const explain=()=>modal(model.surface+' · 운영',[el('p',{text:RARITY_LABELS[model.rarity]+' · 연마 +'+(model.polish??0)}),el('p',{text:copy.effect+' · '+copy.limit}),el('p',{text:model.temporary?'사용 후 사용 완료로 이동하며 전투 종료 시 사라집니다. 영구 소유와 빙결핵 파괴에 포함되지 않습니다.':model.operation.afterUseDestination==='DISCARD'?'효과를 해결한 뒤 버린 카드로 이동합니다. 나중에 같은 카드를 다시 뽑으면 사용할 수 있습니다.':'사용 후 사용 완료로 이동하고 다음 전투에 돌아옵니다.'}),el('p',{text:copy.polish+' · 턴과 교환을 소모하지 않습니다.'}),model.polish<model.operation.polishMax&&!model.temporary&&el('p',{text:polishPreview(model)})]);
- body.addEventListener('click',explain);body.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();explain();}});node.append(body);
+ body.addEventListener('click',explain);body.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();explain();}});node.append(cardFinish(),body);
  if(onSelect){node.classList.add('selectable-card');node.append(el('div',{class:'card-footline operation-footer'},button('사용',e=>{e.stopPropagation();onUse?.();},'operation-use',{disabled:readonly||useDisabled||!onUse,'aria-label':model.surface+' 사용',title:useDisabled?'현재 유효 대상이나 손패 빈자리가 없습니다.':copy.effect,onpointerdown:e=>e.stopPropagation()}),button(selected?'✓':'□',e=>{e.stopPropagation();onSelect(model.id);},'card-select',{disabled:readonly,'aria-label':model.surface+' 버리기 선택','aria-pressed':String(selected),onpointerdown:e=>e.stopPropagation()})));}
  return node;
 }

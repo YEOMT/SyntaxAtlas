@@ -1,0 +1,162 @@
+[
+  {
+    "command": [
+      "npm.cmd",
+      "test"
+    ],
+    "startedAt": "2026-12-09T03:21:03.182477+00:00",
+    "finishedAt": "2026-12-09T03:24:27.867339+00:00",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": ".local-validation/v0185/release-unit/command.log",
+    "logSha256": "454ab0037706eee1175360d193d7c99153b3350f5ccfb77e875bf8d1e54e22ee"
+  },
+  {
+    "command": [
+      "npm.cmd",
+      "run",
+      "validate:data"
+    ],
+    "startedAt": "2026-12-09T03:20:12.995707+00:00",
+    "finishedAt": "2026-12-09T03:20:14.281427+00:00",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": ".local-validation/v0185/data-final/command.log",
+    "logSha256": "b7df46e767432ca4b4275b99ed56220ebaf3697fd176c0007e16f4e9be41c3c6"
+  },
+  {
+    "command": [
+      "npm.cmd",
+      "run",
+      "build"
+    ],
+    "startedAt": "2026-12-09T03:20:14.400056+00:00",
+    "finishedAt": "2026-12-09T03:20:16.801588+00:00",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": ".local-validation/v0185/build-final/command.log",
+    "logSha256": "66d4a22e80636b3c533a685ea574008fd17046e6de21d12388602915d7972e9d"
+  },
+  {
+    "command": [
+      "node",
+      "tests/card-refinement0185-browser.mjs"
+    ],
+    "startedAt": "2026-12-09T03:19:59.819832+00:00",
+    "finishedAt": "2026-12-09T03:20:33.593278+00:00",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": ".local-validation/v0185/final-cards-run/command.log",
+    "logSha256": "68e51a68513fa1dd6f3ed267ed3c856949d9ad3b0a468588868b972a3223065e"
+  },
+  {
+    "command": [
+      "node",
+      "tests/card-polish0184-browser.mjs"
+    ],
+    "startedAt": "2026-12-09T03:15:41.701541+00:00",
+    "finishedAt": "2026-12-09T03:15:56.941692+00:00",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": ".local-validation/v0185/card-regression-run/command.log",
+    "logSha256": "f92bf39db06895c9a62ea897844c9d1286b173dcd297894cf37c3a3e54b5741b"
+  },
+  {
+    "command": [
+      "node",
+      "tests/ui-hotfix0184-browser.mjs"
+    ],
+    "startedAt": "2026-12-09T03:17:35.971269+00:00",
+    "finishedAt": "2026-12-09T03:17:47.871879+00:00",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": ".local-validation/v0185/hotfix-final-run/command.log",
+    "logSha256": "4b72a99a40f0809f9ace91992f6e8a728105dcc64f127c0cb51e93d95ba6f90d"
+  },
+  {
+    "command": [
+      "node",
+      "tests/cross-device-battle0184-browser.mjs"
+    ],
+    "startedAt": "2026-12-09T03:16:45.520006+00:00",
+    "finishedAt": "2026-12-09T03:17:10.858871+00:00",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": ".local-validation/v0185/layout-run/command.log",
+    "logSha256": "c0f2cb5f2e2ea22cbb81240076a0e76b242ef514eebedf9769a064aaec5b33b5"
+  },
+  {
+    "command": [
+      "node",
+      "tests/landscape-effects0184-browser.mjs"
+    ],
+    "startedAt": "2026-12-09T03:17:47.996603+00:00",
+    "finishedAt": "2026-12-09T03:18:00.137098+00:00",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": ".local-validation/v0185/effects-run/command.log",
+    "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": [
+      "node",
+      "tests/score-heat0181-browser.mjs"
+    ],
+    "startedAt": "2026-12-09T03:20:33.698861+00:00",
+    "finishedAt": "2026-12-09T03:21:02.141597+00:00",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": ".local-validation/v0185/heat-final-run/command.log",
+    "logSha256": "f868b4ec4d281c2daf3455893586b089b504218dd879af413c7cae417251a6ea"
+  },
+  {
+    "command": [
+      "node",
+      "tests/polish-feedback0181-browser.mjs"
+    ],
+    "startedAt": "2026-12-09T03:21:02.284169+00:00",
+    "finishedAt": "2026-12-09T03:21:16.427105+00:00",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": ".local-validation/v0185/polish-final-run/command.log",
+    "logSha256": "2991cc9fe0eb47b50b2ea31086f4ba79f4ad289656059bb942d2f4dc76a8d7d1"
+  },
+  {
+    "command": [
+      "node",
+      "tests/portrait-input0182-browser.mjs"
+    ],
+    "startedAt": "2026-12-09T03:18:30.193492+00:00",
+    "finishedAt": "2026-12-09T03:18:32.200455+00:00",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": ".local-validation/v0185/portrait-input-run/command.log",
+    "logSha256": "62062c3e1681ab9893ba216aafc000d9830f753cffadc1932e1caf4b540f4e94"
+  },
+  {
+    "command": [
+      "node",
+      "tests/interface-cohesion0151-browser.mjs",
+      "--section=A-dictionary-menu-piles",
+      "--no-captures"
+    ],
+    "startedAt": "2026-12-09T03:18:32.326740+00:00",
+    "finishedAt": "2026-12-09T03:18:34.093951+00:00",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": ".local-validation/v0185/dictionary-run/command.log",
+    "logSha256": "885bf92c698e33922d1d387b1d612dbf9ef58b4563eaaace70d44451bf96173b"
+  },
+  {
+    "command": [
+      "node",
+      "tests/card-refinement0185-gallery.mjs"
+    ],
+    "startedAt": "2026-12-09T03:14:21.621656+00:00",
+    "finishedAt": "2026-12-09T03:14:23.493366+00:00",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": ".local-validation/v0185/gallery-final/command.log",
+    "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

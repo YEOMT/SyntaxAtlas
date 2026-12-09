@@ -37,7 +37,6 @@ function zoneOf(state, id) {
 export function openDeck(state, kind = 'all') {
   if (!state) return openDictionary(state);
   const normalized = String(kind).toLowerCase();
-  if(normalized==='all')return openDictionary(state);
   const isExhausted=normalized==='exhausted';
   const isDraw = ['draw', 'drawids'].includes(normalized), isDiscard = ['discard', 'discardids'].includes(normalized);
   const ids = [...(isDraw ? state.combat?.drawIds ?? [] : isDiscard ? state.combat?.discardIds ?? [] : isExhausted ? state.combat?.exhaustedIds??[] : state.activeCardIds)];
@@ -53,7 +52,7 @@ export function openDeck(state, kind = 'all') {
   }
   const title = isDraw ? `뽑을 카드 ${models.length}장 · 순서는 공개하지 않음` : isDiscard ? `버린 카드 ${models.length}장` : isExhausted ? `사용 완료 ${models.length}장 · 다음 전투에 복귀` : `나의 덱 ${models.length}장`;
   const grid = el('div', { class: 'deck-grid' }, models.map((model, index) => el('div', { class: 'deck-entry' },
-    wordCard(model, { readonly: true }),
+    wordCard(model, { readonly: true,displayMode:normalized==='all'?'deck':'pile' }),
     el('small', { text: `${isDiscard && index === 0 ? '최근 버린 카드 · ' : ''}${zoneOf(state, model.id)} · ${model.cardKind==='OPERATION'?'운영 · '+operationText(model).limit:(model.temporary?'이번 전투 전용 · 영구 보유 ':'같은 단어 보유 ')+(countByLexeme.get(model.lexemeId)??0)+'장'}` }),
   )));
   return modal(title, [small(isDraw ? '단어 이름순으로 정렬한 목록입니다. 다음에 뽑을 카드는 알 수 없습니다.' : isDiscard ? '가장 최근에 버린 카드부터 표시합니다. 이 화면에서는 카드를 이동하지 않습니다.' : '현재 원정에 남아 있는 실제 카드와 영역입니다. 이 화면에서는 카드를 이동하지 않습니다.'),

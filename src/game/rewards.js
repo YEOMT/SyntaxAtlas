@@ -256,7 +256,7 @@ export function resolveReward(run, offerId, choiceId, { replaceRuneInstanceId = 
       if (!canPolish(card,run.version)) return fail('연마할 수 없는 카드입니다.');
       const beforeLevel=card.polishLevel;card.polishLevel += 1;
       markResolved(run, choiceId, { kind: 'POLISH', cardInstanceId: card.instanceId, polishLevel: card.polishLevel });
-      return { ok: true, message: `카드를 연마 +${card.polishLevel}로 강화했습니다.`,rewardEffect:{kind:'POLISH',cardInstanceId:card.instanceId,cardDefId:card.cardDefId,beforeLevel,afterLevel:card.polishLevel,...(isOperation(card,run.version)?{cardKind:'OPERATION',beforeOperation:operationSpec(card.cardDefId,beforeLevel,'PERMANENT',run.version),afterOperation:operationSpec(card.cardDefId,card.polishLevel,'PERMANENT',run.version)}:{beforeScore:wordCardScore(cardDefinition(card,run.version).baseScore,beforeLevel,run.wordPolishPolicy),afterScore:wordCardScore(cardDefinition(card,run.version).baseScore,card.polishLevel,run.wordPolishPolicy)})} };
+      return { ok: true, message: `카드를 연마 +${card.polishLevel}로 강화했습니다.`,rewardEffect:{kind:'POLISH',cardInstanceId:card.instanceId,cardDefId:card.cardDefId,beforeLevel,afterLevel:card.polishLevel,...(isOperation(card,run.version)?{cardKind:'OPERATION',beforeOperation:operationSpec(card.cardDefId,beforeLevel,'PERMANENT',run.version),afterOperation:operationSpec(card.cardDefId,card.polishLevel,'PERMANENT',run.version)}:{beforeScore:wordCardScore(cardDefinition(card,run.version),beforeLevel,run.wordPolishPolicy),afterScore:wordCardScore(cardDefinition(card,run.version),card.polishLevel,run.wordPolishPolicy)})} };
     }
     const warning = getRemovalWarning(run, targetId);
     if (warning && !confirmRemoval) return fail(warning, { needsConfirmation: true });

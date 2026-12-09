@@ -20,7 +20,8 @@ async function loadAssigned(completed){const info=await page.evaluate(async n=>{
 async function leaveShop(){await page.locator('#leave-shop').click();await page.locator('dialog[open]').getByRole('button',{name:'다음 지역으로',exact:true}).click();await page.locator('#enter-stage').waitFor();}
 try{
  await check('A-dictionary-menu-piles',async()=>{
-  await boot();await mount();await expect(page.getByRole('button',{name:'내 덱',exact:true})).toHaveCount(0);await shot('battle-menu');
+  // v0.18.5 restores the actual owned deck separately from the word dictionary.
+  await boot();await mount();await expect(page.getByRole('button',{name:'내 덱',exact:true})).toHaveCount(1);await shot('battle-menu');
   await page.evaluate(async()=>{const {registryForVersion}=await import('/src/data/language/index.js'),r=registryForVersion('0.14.0'),s=q.c.getState();s.vocabulary.encounteredLexemeIds=[...new Set([...s.vocabulary.encounteredLexemeIds,...r.lexemes.filter(w=>['change','work','plan','help','answer','watch','show','be','I','at'].includes(w.lemma)).map(w=>w.id)])];q.c._state=s;q.before=JSON.stringify(s);});
   await page.locator('.status-nav [data-overlay=dictionary]').click();await expect(page.locator('dialog[open]')).toHaveAttribute('data-size','dictionary');inside(await visibleDialog());await expect(page.locator('dialog[open] select')).toHaveCount(0);await expect(page.locator('dialog[open]')).not.toContainText(/희귀도:|연마 \+|보유 \d/);
   await shot('dictionary-pc');const search=page.getByLabel('원정 사전 검색');await search.fill('change');const word=page.locator('.dictionary-word').filter({has:page.locator('.word-heading',{hasText:/^change$/})}).filter({hasText:'변하다'});await expect(word).toContainText('변하다');await expect(word).toContainText('변화');
