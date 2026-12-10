@@ -11,16 +11,17 @@ import './hallOfFame.css';
 export function renderLobby(root,{profiles=[],activeProfile,onStart,onLoad,onProfile,onCreateProfile,onSandbox,onSettings,onRecords,onHallOfFame}={}){
   applyStageTheme(null);
   const nameInput=el('input',{id:'player-name',type:'text',maxLength:24,placeholder:'이름을 입력하세요',value:activeProfile?.displayName||'',readOnly:!!activeProfile?.displayName?.trim(),'aria-label':'플레이어 이름',autocomplete:'off'});
-  const modeSelect=el('select',{id:'vocabulary-mode','aria-label':'어휘 수준'},[['BEGINNER','초급'],['STANDARD','중급'],['ADVANCED','고급'],['FREE','자유']].map(([value,text])=>el('option',{value,text,selected:activeProfile?.settings?.vocabularyMode===value})));
+  const vocabularyModes=[['BEGINNER','초급'],['STANDARD','중급'],['ADVANCED','고급'],['FREE','자유']];
+  const initialMode=vocabularyModes.some(([value])=>value===activeProfile?.settings?.vocabularyMode)?activeProfile.settings.vocabularyMode:'BEGINNER';
+  const modeGroup=el('fieldset',{class:'vocabulary-field',id:'vocabulary-mode'},el('legend',{text:'어휘 수준'}),el('div',{class:'vocabulary-segments'},vocabularyModes.map(([value,text])=>el('label',{},el('input',{type:'radio',name:'vocabularyMode',value,checked:initialMode===value}),el('span',{text})))),el('small',{text:'어휘만 달라집니다. 점수와 전투 규칙은 같습니다.'}));
   const seedInput=el('input',{id:'run-seed',type:'text',maxLength:64,placeholder:'비워 두면 무작위', 'aria-label':'선택 시드'});
   const profileSelect=el('select',{'aria-label':'로컬 프로필 선택',onchange:e=>onProfile?.(e.target.value)},el('option',{value:'',text:'새 여행자'}),profiles.map(p=>el('option',{value:p.playerId,text:p.displayName,selected:p.playerId===activeProfile?.playerId})));
-  const setup=el('form',{class:`setup-card${onHallOfFame?' has-hall':''}`,onsubmit:async e=>{e.preventDefault();await onStart?.({displayName:activeProfile?.displayName?.trim()?activeProfile.displayName:(nameInput.value.trim()||'여행자'),profileId:activeProfile?.playerId,character:'traveler',difficulty:1,vocabularyMode:modeSelect.value,seed:seedInput.value.trim()||undefined});}},
+  const setup=el('form',{class:`setup-card lobby-compact${onHallOfFame?' has-hall':''}`,onsubmit:async e=>{e.preventDefault();await onStart?.({displayName:activeProfile?.displayName?.trim()?activeProfile.displayName:(nameInput.value.trim()||'여행자'),profileId:activeProfile?.playerId,character:'traveler',difficulty:1,vocabularyMode:modeGroup.querySelector('input:checked').value,seed:seedInput.value.trim()||undefined});}},
     el('div',{class:'setup-fields'},
-    el('div',{class:'setup-heading'},el('span',{class:'eyebrow',text:'YOUR EXPEDITION'}),el('h2',{text:'새로운 원정'})),
-    el('div',{class:'traveler-choice'},el('span',{class:'traveler-icon',text:'🧭'}),el('div',{},el('strong',{text:'여행자'})),el('span',{class:'pill',text:'난이도 1'})),
-    el('label',{class:'field'},el('span',{text:'여행자 이름'}),nameInput),
-    profiles.length?el('div',{class:'profile-row'},profileSelect,button('새 프로필',()=>{nameInput.value='';profileSelect.value='';onCreateProfile?.();root.querySelector('#player-name')?.focus();},'quiet')):null,
-    el('label',{class:'field'},el('span',{text:'어휘 수준'}),modeSelect,el('small',{text:'어휘만 달라집니다. 점수와 전투 규칙은 같습니다.'})),
+    el('div',{class:'setup-heading'},el('div',{class:'expedition-title'},el('span',{class:'traveler-icon','aria-hidden':'true',text:'🧭'}),el('h2',{text:'새로운 원정'})),el('small',{class:'traveler-summary',text:'여행자 · 난이도 1'})),
+    profiles.length?el('div',{class:'profile-row'},profileSelect,button('+',()=>{nameInput.value='';profileSelect.value='';onCreateProfile?.();root.querySelector('#player-name')?.focus();},'quiet new-profile',{'aria-label':'새 프로필',title:'새 프로필'})):null,
+    !activeProfile?.displayName?.trim()?el('label',{class:'field profile-name-field'},el('span',{text:'여행자 이름'}),nameInput):null,
+    modeGroup,
     el('details',{class:'seed-details'},el('summary',{text:'원정 시드 직접 입력'}),seedInput)),
     el('div',{class:'setup-actions'},
     el('button',{type:'submit',class:'primary start-button',id:'start-run',text:'원정 시작하기  →'}),

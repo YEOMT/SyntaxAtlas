@@ -1,0 +1,45 @@
+{
+  "scope": "Chromium mouse and emulated touch; assigned physical cards + real RunController",
+  "checks": [
+    {
+      "width": 1366,
+      "height": 768,
+      "status": "PASS",
+      "handheld": false,
+      "handRowY": 656
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "status": "PASS",
+      "handheld": false,
+      "handRowY": 664
+    },
+    {
+      "width": 360,
+      "height": 740,
+      "status": "PASS",
+      "handheld": true,
+      "handRowY": 610
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "status": "PASS",
+      "handheld": true,
+      "handRowY": 714
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "status": "PASS",
+      "handheld": true,
+      "handRowY": 306
+    }
+  ],
+  "notRun": [
+    "Physical iOS/Android touch",
+    "Natural 50-battle completion"
+  ],
+  "status": "PASS"
+}

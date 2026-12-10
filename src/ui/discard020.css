@@ -1,0 +1,40 @@
+/* One stable command row above the hand. It changes selection presentation,
+   never the hand's card geometry, frame, paging or the controller's exchange. */
+html[data-portable] body[data-stage-theme] .responsive-battle.discard-compact .exchange-row {
+  position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:center;
+  width:100%;max-width:none;height:30px;min-height:30px;margin:0;padding:0;
+  transform:none;z-index:4;pointer-events:none;
+}
+html[data-portable] body[data-stage-theme] .responsive-battle.discard-compact .exchange-actions {
+  display:grid;grid-template-columns:104px 44px;gap:5px;align-items:center;height:30px;
+  pointer-events:auto;
+}
+html[data-portable] body[data-stage-theme] .responsive-battle.discard-compact #discard-selected,
+html[data-portable] body[data-stage-theme] .responsive-battle.discard-compact .portrait-discard-cancel {
+  width:100%;min-width:0;max-width:none;height:30px;min-height:30px;padding:3px 6px;
+  margin:0;line-height:1.2;font-size:12px;white-space:nowrap;transform:none;
+}
+html[data-portable] body[data-stage-theme] .responsive-battle.discard-compact .portrait-discard-cancel:not([hidden]) {display:block;}
+html[data-portable] body[data-stage-theme] .responsive-battle.discard-compact .exchange-count {
+  position:absolute;right:2px;font-size:11px;line-height:1.2;color:var(--muted);
+}
+html[data-portable] body[data-stage-theme] .responsive-battle.discard-compact .card-pager {
+  margin-right:0;padding-right:0;width:max-content;max-width:calc(50% - 80px);
+  white-space:nowrap;
+}
+html[data-handheld=true]:not([data-portrait=true]) body[data-stage-theme] .responsive-battle.discard-compact .exchange-row {height:24px;min-height:24px;}
+html[data-handheld=true]:not([data-portrait=true]) body[data-stage-theme] .responsive-battle.discard-compact .exchange-actions {height:24px;grid-template-columns:84px 36px;gap:4px;}
+html[data-handheld=true]:not([data-portrait=true]) body[data-stage-theme] .responsive-battle.discard-compact :is(#discard-selected,.portrait-discard-cancel) {height:24px;min-height:24px;padding:2px 4px;font-size:10px;}
+html[data-handheld=true]:not([data-portrait=true]) body[data-stage-theme] .responsive-battle.discard-compact .exchange-count {font-size:10px;}
+/* Narrow portrait needs a real reserved row, not controls over a card or its
+   pager. The cancel column stays reserved even when its button is hidden. */
+html[data-handheld=true][data-portrait=true] body[data-stage-theme] .responsive-battle.discard-compact .hand-section {
+  height:calc(var(--hand-height) + 30px);min-height:calc(var(--hand-height) + 30px);max-height:calc(var(--hand-height) + 30px);
+}
+html[data-handheld=true][data-portrait=true] body[data-stage-theme] .responsive-battle.discard-compact .exchange-row {
+  inset:0 0 auto;width:100%;max-width:none;justify-content:center;
+}
+html[data-handheld=true][data-portrait=true] body[data-stage-theme] .responsive-battle.discard-compact .hand-center {padding-top:30px;}
+html[data-handheld=true][data-portrait=true] body[data-stage-theme] .responsive-battle.discard-compact .card-pager {width:100%;max-width:none;padding:0 2px;margin:0;}
+html[data-handheld=true][data-portrait=true] body[data-stage-theme] .responsive-battle.discard-compact.comma-enabled .card-pager {padding-left:32px;}
+html[data-handheld=true][data-portrait=true] body[data-stage-theme] .responsive-battle.discard-compact .exchange-count {font-size:10px;right:3px;}

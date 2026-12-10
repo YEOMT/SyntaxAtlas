@@ -1,3 +1,11 @@
+## 0.20.0 엔딩 표시와 정산 경계
+
+- `endingEligibility`는 실제 FINAL50_CLEAR/48~50 영수증/50승 settlement/기기 archive 완료 및 비QA 여부를 검사한다. main의 controller owner/presentation epoch와 세션 내 자동 재생 집합이 중복 진입을 막는다. 새 저장 필드는 없다.
+- `endingModel`은 완료 원정을 읽어 최종 영구 WORD/OPERATION 사본과 실제 registry/sceneAssets를 연결한다. 삭제·임시·장애물 제외, 동일 단어의 별개 사본은 보존한다. `endingSequence`의 단일 시계는 수동/가시성 정지와 행진만 배속을 분리한다.
+- `ending`은 수평 이동/부유/좌우반전 레이어를 분리하고 현재/곧 나올 이미지만 준비한다. 완료·취소·실패 시 observer/timer/image callback을 정리한다. 표시 오류는 저장된 결과로 복귀한다.
+- `musicContext`는 실제 최종전 적 ID로48/49/50을 선택하고 `beginEnding/endingTitle/endingResult`로 암전·음악 시작·결과의 수명을 분리한다. 같은 곡/owner에는 기존 source를 유지한다. 종료된 원정의 hall 하위창은 로비 routing 없이 캐시된 목록으로 돌아온다.
+- `discard020.css`는 기존 손패 위 예약행만 정돈한다. 선택모드의 본문/키보드는 선택만, 확정은 기존 EXCHANGE. 원본 카드/판정/거래/RNG 코드는 변경하지 않는다.
+
 ## 0.19.0 어휘·원정 정책 경계
 
 - `language/vocabulary019.js`는 동결된 `clause014Registry`를 복제해 어휘·어의·형태·희귀도·공급 목록을 파생합니다. 47개 물리 카드와 3개 보조 동사 어의를 추가하며 문장 정답표를 production에 넣지 않습니다. 기존 parser의 기능 버전과 문형을 계승합니다.

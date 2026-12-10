@@ -30,7 +30,7 @@ try{
   await page.locator('.setup-actions .secondary:not(.hall-open-button)').tap();await expect(page.locator('dialog[open]')).toBeVisible();await page.locator('dialog[open] .dialog-header button').click();
   await page.locator('#open-hall-of-fame').tap();await expect(page.locator('dialog[open] .hall-of-fame')).toBeVisible();await page.locator('dialog[open] .dialog-header button').click();
   if(width===844)await page.screenshot({path:`${out}/after-lobby-${width}-${visibleHeight}.png`,clip:{x:0,y:0,width,height:visibleHeight}});
-  assert.equal(await page.locator('#player-name').inputValue(),'Entry UI QA');await page.locator('#start-run').tap();await expect(page.locator('#start-battle')).toBeVisible();
+  await expect(page.getByLabel('로컬 프로필 선택').locator('option:checked')).toHaveText('Entry UI QA');await expect(page.locator('#player-name')).toHaveCount(0);await page.locator('#start-run').tap();await expect(page.locator('#start-battle')).toBeVisible();
   report.lobby.push({width,height:visibleHeight,boxes,fit,startLoadHall:true});await ctx.close();
  }
  report.preparation=await checkPreparationReadability(browser,out,true,{base});

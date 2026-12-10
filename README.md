@@ -1,3 +1,5 @@
+> 앱 **0.20.0 — The Last Sentence**: [엔딩·에셋·UI 패치와 실제 검증](docs/THE_LAST_SENTENCE_0.20.0_REPORT.md). 원정·언어·저장 정책은 유지합니다.
+
 ## 0.19.0 · 어휘 확장과 카드 풀 정비
 
 새 원정에 독립 단어 카드 47종을 추가하고 기존 11종의 어휘 난이도를 조정합니다. clean·dream·picture의 보조 동사 용법을 연결하며, 다품사 13종은 고급 이상으로 공급합니다. information·technology·environment·interesting과 기존 look·room은 새 원정의 공급에서 제외하지만 구원정의 카드·보상·상점·기록은 보존합니다. like는 동사 전용입니다.

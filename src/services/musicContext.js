@@ -1,19 +1,55 @@
 import {resolvePresentationRegion} from './presentationRegion.js';
 import {SCENE_ASSETS} from './sceneAssets.js';
-/** Derive the visible region even on a direct saved-shop load, not from the last song. */
+const finalTracks=Object.freeze({'boss.final.surface':'stage.final.48','boss.final.deep':'stage.final.49','boss.final.universal':'stage.final.50'});
+const finalEnemies=Object.keys(finalTracks);
+const completed=run=>run?.status==='CONTENT_COMPLETE'&&run.clearKind==='FINAL_CLEAR'&&run.progress?.contentBoundary==='FINAL50_CLEAR'&&run.progress.stageId==='stage.final'&&run.progress.battleNumber===50;
+/** Music keys are presentation-only; actual enemy identity takes precedence. */
 export function resolveMusicContext(route,run){
   if(route!=='#game'||!run)return route==='#sandbox'?null:'lobby';
-  return resolvePresentationRegion(run);
+  if(completed(run))return 'ending';
+  const region=resolvePresentationRegion(run);
+  if(region!=='stage.final')return region;
+  if(run.status==='BATTLE'){
+    const enemyId=run.combat?.enemyState?.id;
+    if(finalTracks[enemyId])return finalTracks[enemyId];
+    const index=run.progress?.roundIndex;
+    if(!enemyId&&Number.isInteger(index)&&index>=0&&index<3&&run.progress?.battleNumber===48+index)return finalTracks[finalEnemies[index]];
+  }
+  return 'stage.final'; // Entry and inter-phase preparation fade to silence.
 }
-export const musicManifest=Object.fromEntries(Object.entries(SCENE_ASSETS).filter(([,v])=>v.bgm).map(([id,v])=>[id,v.bgm]));
+export const musicManifest=Object.freeze({
+  ...Object.fromEntries(Object.entries(SCENE_ASSETS).filter(([,v])=>v.bgm).map(([id,v])=>[id,v.bgm])),
+  ...Object.fromEntries(Object.entries(finalTracks).map(([enemy,key])=>[key,SCENE_ASSETS['stage.final'].bgmByEnemy[enemy]])),
+});
 
 /** Region requests are immediate; AudioManager owns the playback-clock sequence. */
 export function createMusicDirector(audio){
- let key=null,target=null,owner=null;
- return {sync(route,run,session=null){
-   const next=resolveMusicContext(route,run),nextKey=`${route==='#game'?run?.runId??'':route}:${next}`;
+ let key=null,target=null,owner=null,endingFade=null;
+ const request=(route,run,session,next,forceSequence=false)=>{
+   const nextKey=`${route==='#game'?run?.runId??'':route}:${next}`;
    if(nextKey===key&&owner===session)return;
    const prior=target,changedSession=owner!==session;key=nextKey;target=next;owner=session;
-   audio.setBgmAsset(next,musicManifest,{sequential:!changedSession&&prior?.startsWith('stage.')&&next?.startsWith('stage.')&&prior!==next});
- },cancel(){audio.cancelBgmTransition?.();key=null;target=null;owner=null;},get pending(){return !!audio.bgmTransition;}};
+   const regional=!changedSession&&prior?.startsWith('stage.')&&next?.startsWith('stage.');
+   const finale=forceSequence||prior==='ending'||next==='ending';
+   audio.setBgmAsset(next,musicManifest,{sequential:prior!==next&&!!(regional||finale)});
+ };
+ const result=(run,session)=>{endingFade=null;request('#game',run,session,'ending',true);};
+ return {
+   sync(route,run,session=null){
+     if(endingFade&&route==='#game'&&endingFade.runId===run?.runId&&endingFade.owner===session)return;
+     endingFade=null;request(route,run,session,resolveMusicContext(route,run));
+   },
+   beginEnding(run,session=null){
+     if(endingFade?.runId===run?.runId&&endingFade?.owner===session)return;
+     endingFade={runId:run?.runId,owner:session};request('#game',run,session,null,true);
+   },
+   endingTitle(run,session=null){
+     // Abandoned ending callbacks must not replace lobby/new-run music.
+     if(!endingFade||endingFade.runId!==run?.runId||endingFade.owner!==session)return;
+     result(run,session);
+   },
+   endingResult(run,session=null){result(run,session);},
+   cancel(){audio.cancelBgmTransition?.();key=null;target=null;owner=null;endingFade=null;},
+   get pending(){return !!audio.bgmTransition;},
+ };
 }

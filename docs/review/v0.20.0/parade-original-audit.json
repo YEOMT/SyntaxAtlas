@@ -1,0 +1,952 @@
+[
+  {
+    "battleNumber": 1,
+    "enemyId": "enemy.stage1.01",
+    "path": "public/assets/stages/stage-01/monsters/01_idle.png",
+    "expectedHash": "df80b5ad7e390d8336275c6ad15e48082a34afd3",
+    "actualHash": "df80b5ad7e390d8336275c6ad15e48082a34afd3",
+    "hashMatch": true,
+    "flipX": false,
+    "canvas": [
+      1254,
+      1254
+    ],
+    "idleAlphaBounds": [
+      0,
+      19,
+      1240,
+      1254
+    ]
+  },
+  {
+    "battleNumber": 2,
+    "enemyId": "enemy.stage1.02",
+    "path": "public/assets/stages/stage-01/monsters/02_idle.png",
+    "expectedHash": "efd7fb65231d4bc9804ad88ad693a66164ef8691",
+    "actualHash": "efd7fb65231d4bc9804ad88ad693a66164ef8691",
+    "hashMatch": true,
+    "flipX": false,
+    "canvas": [
+      1254,
+      1254
+    ],
+    "idleAlphaBounds": [
+      0,
+      126,
+      1184,
+      1182
+    ]
+  },
+  {
+    "battleNumber": 3,
+    "enemyId": "boss.stage1",
+    "path": "public/assets/stages/stage-01/monsters/03_idle.png",
+    "expectedHash": "151b083d755f7858ad5816f4f44337b9d75f0605",
+    "actualHash": "151b083d755f7858ad5816f4f44337b9d75f0605",
+    "hashMatch": true,
+    "flipX": true,
+    "canvas": [
+      1254,
+      1254
+    ],
+    "idleAlphaBounds": [
+      0,
+      9,
+      1253,
+      1254
+    ]
+  },
+  {
+    "battleNumber": 4,
+    "enemyId": "enemy.stage2.01",
+    "path": "public/assets/stages/stage-02/monsters/04_idle.png",
+    "expectedHash": "359e70bae5042981b9dac1ac58bd976eb7ba5d9e",
+    "actualHash": "359e70bae5042981b9dac1ac58bd976eb7ba5d9e",
+    "hashMatch": true,
+    "flipX": true,
+    "canvas": [
+      1254,
+      1254
+    ],
+    "idleAlphaBounds": [
+      45,
+      39,
+      1234,
+      1236
+    ]
+  },
+  {
+    "battleNumber": 5,
+    "enemyId": "enemy.stage2.02",
+    "path": "public/assets/stages/stage-02/monsters/05_idle.png",
+    "expectedHash": "009f944c5c2a3c8dc055491d2669067bdf518062",
+    "actualHash": "009f944c5c2a3c8dc055491d2669067bdf518062",
+    "hashMatch": true,
+    "flipX": false,
+    "canvas": [
+      1536,
+      1024
+    ],
+    "idleAlphaBounds": [
+      49,
+      31,
+      1472,
+      1008
+    ]
+  },
+  {
+    "battleNumber": 6,
+    "enemyId": "enemy.stage2.03",
+    "path": "public/assets/stages/stage-02/monsters/06_idle.png",
+    "expectedHash": "633845df5312a799a221d10b2f3ae9f2f1143b27",
+    "actualHash": "633845df5312a799a221d10b2f3ae9f2f1143b27",
+    "hashMatch": true,
+    "flipX": false,
+    "canvas": [
+      1254,
+      1254
+    ],
+    "idleAlphaBounds": [
+      0,
+      37,
+      1232,
+      1254
+    ]
+  },
+  {
+    "battleNumber": 7,
+    "enemyId": "boss.stage2",
+    "path": "public/assets/stages/stage-02/monsters/07_idle.png",
+    "expectedHash": "36be55c6f76749d29116ddd1f797c1ac86a3d704",
+    "actualHash": "36be55c6f76749d29116ddd1f797c1ac86a3d704",
+    "hashMatch": true,
+    "flipX": true,
+    "canvas": [
+      1254,
+      1254
+    ],
+    "idleAlphaBounds": [
+      0,
+      23,
+      1238,
+      1206
+    ]
+  },
+  {
+    "battleNumber": 8,
+    "enemyId": "enemy.stage3.01",
+    "path": "public/assets/stages/stage-03/monsters/08_idle.png",
+    "expectedHash": "b604ab1ad55eda35af7c54c89d2365a4e8e0c3cf",
+    "actualHash": "b604ab1ad55eda35af7c54c89d2365a4e8e0c3cf",
+    "hashMatch": true,
+    "flipX": false,
+    "canvas": [
+      1402,
+      1122
+    ],
+    "idleAlphaBounds": [
+      0,
+      49,
+      1354,
+      1122
+    ]
+  },
+  {
+    "battleNumber": 9,
+    "enemyId": "enemy.stage3.02",
+    "path": "public/assets/stages/stage-03/monsters/09_idle.png",
+    "expectedHash": "d1109625c2c104e28fb59f10037ce3a64cfc9233",
+    "actualHash": "d1109625c2c104e28fb59f10037ce3a64cfc9233",
+    "hashMatch": true,
+    "flipX": true,
+    "canvas": [
+      1254,
+      1254
+    ],
+    "idleAlphaBounds": [
+      0,
+      23,
+      1214,
+      1254
+    ]
+  },
+  {
+    "battleNumber": 10,
+    "enemyId": "enemy.stage3.03",
+    "path": "public/assets/stages/stage-03/monsters/10__idle.png",
+    "expectedHash": "b48e9f10a6b904e23080e674e48b46bf09960ccb",
+    "actualHash": "b48e9f10a6b904e23080e674e48b46bf09960ccb",
+    "hashMatch": true,
+    "flipX": false,
+    "canvas": [
+      1402,
+      1122
+    ],
+    "idleAlphaBounds": [
+      0,
+      47,
+      1370,
+      1072
+    ]
+  },
+  {
+    "battleNumber": 11,
+    "enemyId": "enemy.stage3.04",
+    "path": "public/assets/stages/stage-03/monsters/11__idle.png",
+    "expectedHash": "28e869ea40938b1fb96f3643e4c40b264a624e42",
+    "actualHash": "28e869ea40938b1fb96f3643e4c40b264a624e42",
+    "hashMatch": true,
+    "flipX": false,
+    "canvas": [
+      1536,
+      1024
+    ],
+    "idleAlphaBounds": [
+      16,
+      21,
+      1518,
+      1024
+    ]
+  },
+  {
+    "battleNumber": 12,
+    "enemyId": "boss.stage3",
+    "path": "public/assets/stages/stage-03/monsters/12_3_idle.png",
+    "expectedHash": "65eda77d860d870e319ee44c362cf1d1e4734985",
+    "actualHash": "65eda77d860d870e319ee44c362cf1d1e4734985",
+    "hashMatch": true,
+    "flipX": false,
+    "canvas": [
+      1312,
+      1199
+    ],
+    "idleAlphaBounds": [
+      0,
+      15,
+      1304,
+      1184
+    ]
+  },
+  {
+    "battleNumber": 13,
+    "enemyId": "enemy.stage4.01",
+    "path": "public/assets/stages/stage-04/monsters/13_idle.png",
+    "expectedHash": "76d820c16994546c91d01cb1be1fa0e10719a044",
+    "actualHash": "76d820c16994546c91d01cb1be1fa0e10719a044",
+    "hashMatch": true,
+    "flipX": false,
+    "canvas": [
+      1312,
+      1199
+    ],
+    "idleAlphaBounds": [
+      0,
+      17,
+      1311,
+      1189
+    ]
+  },
+  {
+    "battleNumber": 14,
+    "enemyId": "enemy.stage4.02",
+    "path": "public/assets/stages/stage-04/monsters/14_idle.png",
+    "expectedHash": "d81e8d1af0a91304c0cdee09c20403a3aebd49c2",
+    "actualHash": "d81e8d1af0a91304c0cdee09c20403a3aebd49c2",
+    "hashMatch": true,
+    "flipX": false,
+    "canvas": [
+      1312,
+      1199
+    ],
+    "idleAlphaBounds": [
+      0,
+      0,
+      1276,
+      1173
+    ]
+  },
+  {
+    "battleNumber": 15,
+    "enemyId": "enemy.stage4.03",
+    "path": "public/assets/stages/stage-04/monsters/15_idle.png",
+    "expectedHash": "cdaf171d5ee003ec609824f23b51d3439cddd3e5",
+    "actualHash": "cdaf171d5ee003ec609824f23b51d3439cddd3e5",
+    "hashMatch": true,
+    "flipX": false,
+    "canvas": [
+      1312,
+      1199
+    ],
+    "idleAlphaBounds": [
+      131,
+      38,
+      1268,
+      986
+    ]
+  },
+  {
+    "battleNumber": 16,
+    "enemyId": "enemy.stage4.04",
+    "path": "public/assets/stages/stage-04/monsters/16_idle.png",
+    "expectedHash": "cf5aa88e84d4b2a85e16e1cc8f9065ddd2c09092",
+    "actualHash": "cf5aa88e84d4b2a85e16e1cc8f9065ddd2c09092",
+    "hashMatch": true,
+    "flipX": true,
+    "canvas": [
+      1254,
+      1254
+    ],
+    "idleAlphaBounds": [
+      0,
+      23,
+      1246,
+      1254
+    ]
+  },
+  {
+    "battleNumber": 17,
+    "enemyId": "boss.stage4",
+    "path": "public/assets/stages/stage-04/monsters/17_idle.png",
+    "expectedHash": "63e632f0b7e96e610e30c2ef667bb636c121b443",
+    "actualHash": "63e632f0b7e96e610e30c2ef667bb636c121b443",
+    "hashMatch": true,
+    "flipX": false,
+    "canvas": [
+      1312,
+      1199
+    ],
+    "idleAlphaBounds": [
+      21,
+      9,
+      1260,
+      1199
+    ]
+  },
+  {
+    "battleNumber": 18,
+    "enemyId": "enemy.stage5.01",
+    "path": "public/assets/stages/stage-05/monsters/18_idle.png",
+    "expectedHash": "3c552ee3d741f624a472e053fc60270730b2c53d",
+    "actualHash": "3c552ee3d741f624a472e053fc60270730b2c53d",
+    "hashMatch": true,
+    "flipX": true,
+    "canvas": [
+      1254,
+      1254
+    ],
+    "idleAlphaBounds": [
+      0,
+      69,
+      1202,
+      1228
+    ]
+  },
+  {
+    "battleNumber": 19,
+    "enemyId": "enemy.stage5.02",
+    "path": "public/assets/stages/stage-05/monsters/19_idle.png",
+    "expectedHash": "fc15842a2ed3251a33d4a3907ba53fe219adbda9",
+    "actualHash": "fc15842a2ed3251a33d4a3907ba53fe219adbda9",
+    "hashMatch": true,
+    "flipX": false,
+    "canvas": [
+      1312,
+      1199
+    ],
+    "idleAlphaBounds": [
+      57,
+      20,
+      1280,
+      1108
+    ]
+  },
+  {
+    "battleNumber": 20,
+    "enemyId": "enemy.stage5.03",
+    "path": "public/assets/stages/stage-05/monsters/20_idle.png",
+    "expectedHash": "97fbc316d71022c484b00699235bdc5aa245e6f1",
+    "actualHash": "97fbc316d71022c484b00699235bdc5aa245e6f1",
+    "hashMatch": true,
+    "flipX": false,
+    "canvas": [
+      1312,
+      1199
+    ],
+    "idleAlphaBounds": [
+      0,
+      21,
+      1300,
+      1199
+    ]
+  },
+  {
+    "battleNumber": 21,
+    "enemyId": "enemy.stage5.04",
+    "path": "public/assets/stages/stage-05/monsters/21_idle.png",
+    "expectedHash": "4c7aa85c6c2474730192bcdfdfca1929bb2b890f",
+    "actualHash": "4c7aa85c6c2474730192bcdfdfca1929bb2b890f",
+    "hashMatch": true,
+    "flipX": true,
+    "canvas": [
+      1312,
+      1199
+    ],
+    "idleAlphaBounds": [
+      0,
+      9,
+      1292,
+      1199
+    ]
+  },
+  {
+    "battleNumber": 22,
+    "enemyId": "boss.stage5",
+    "path": "public/assets/stages/stage-05/monsters/22_idle.png",
+    "expectedHash": "a91d33934bfc00c305a0911118dec56627e69caf",
+    "actualHash": "a91d33934bfc00c305a0911118dec56627e69caf",
+    "hashMatch": true,
+    "flipX": true,
+    "canvas": [
+      1254,
+      1254
+    ],
+    "idleAlphaBounds": [
+      0,
+      2,
+      1240,
+      1254
+    ]
+  },
+  {
+    "battleNumber": 23,
+    "enemyId": "enemy.stage6.01",
+    "path": "public/assets/stages/stage-06/monsters/23_idle.png",
+    "expectedHash": "ece72199b7514e6fc67efb2fb980412270983465",
+    "actualHash": "ece72199b7514e6fc67efb2fb980412270983465",
+    "hashMatch": true,
+    "flipX": true,
+    "canvas": [
+      1254,
+      1254
+    ],
+    "idleAlphaBounds": [
+      0,
+      25,
+      1254,
+      1254
+    ]
+  },
+  {
+    "battleNumber": 24,
+    "enemyId": "enemy.stage6.02",
+    "path": "public/assets/stages/stage-06/monsters/24_idle.png",
+    "expectedHash": "decf650004bfe49319d45c8e4877fca7fa0ff33a",
+    "actualHash": "decf650004bfe49319d45c8e4877fca7fa0ff33a",
+    "hashMatch": true,
+    "flipX": false,
+    "canvas": [
+      1254,
+      1254
+    ],
+    "idleAlphaBounds": [
+      0,
+      51,
+      1226,
+      1254
+    ]
+  },
+  {
+    "battleNumber": 25,
+    "enemyId": "enemy.stage6.03",
+    "path": "public/assets/stages/stage-06/monsters/25_idle.png",
+    "expectedHash": "326228e2ab17852854e9f07dfdc7e60f008724e4",
+    "actualHash": "326228e2ab17852854e9f07dfdc7e60f008724e4",
+    "hashMatch": true,
+    "flipX": false,
+    "canvas": [
+      1254,
+      1254
+    ],
+    "idleAlphaBounds": [
+      0,
+      9,
+      1253,
+      1254
+    ]
+  },
+  {
+    "battleNumber": 26,
+    "enemyId": "enemy.stage6.04",
+    "path": "public/assets/stages/stage-06/monsters/26_idle.png",
+    "expectedHash": "c67114b2af6e3531a0d6d1bbb3e4a2f252b3cf3b",
+    "actualHash": "c67114b2af6e3531a0d6d1bbb3e4a2f252b3cf3b",
+    "hashMatch": true,
+    "flipX": false,
+    "canvas": [
+      1312,
+      1199
+    ],
+    "idleAlphaBounds": [
+      0,
+      41,
+      1216,
+      1175
+    ]
+  },
+  {
+    "battleNumber": 27,
+    "enemyId": "boss.stage6",
+    "path": "public/assets/stages/stage-06/monsters/27_idle.png",
+    "expectedHash": "de5df6c5ba7f8f8afb42166e7854a4f1b7058102",
+    "actualHash": "de5df6c5ba7f8f8afb42166e7854a4f1b7058102",
+    "hashMatch": true,
+    "flipX": true,
+    "canvas": [
+      1254,
+      1254
+    ],
+    "idleAlphaBounds": [
+      0,
+      0,
+      1254,
+      1254
+    ]
+  },
+  {
+    "battleNumber": 28,
+    "enemyId": "enemy.stage7.01",
+    "path": "public/assets/stages/stage-07/monsters/28_idle.png",
+    "expectedHash": "284a040cd7d50bd7a79a6543f29f9a09f347641b",
+    "actualHash": "284a040cd7d50bd7a79a6543f29f9a09f347641b",
+    "hashMatch": true,
+    "flipX": false,
+    "canvas": [
+      1312,
+      1199
+    ],
+    "idleAlphaBounds": [
+      49,
+      56,
+      1258,
+      1142
+    ]
+  },
+  {
+    "battleNumber": 29,
+    "enemyId": "enemy.stage7.02",
+    "path": "public/assets/stages/stage-07/monsters/29_idle.png",
+    "expectedHash": "78c60252eddee04caec9602b7bd8fc2e58a2e225",
+    "actualHash": "78c60252eddee04caec9602b7bd8fc2e58a2e225",
+    "hashMatch": true,
+    "flipX": false,
+    "canvas": [
+      1312,
+      1199
+    ],
+    "idleAlphaBounds": [
+      33,
+      41,
+      1294,
+      1199
+    ]
+  },
+  {
+    "battleNumber": 30,
+    "enemyId": "enemy.stage7.03",
+    "path": "public/assets/stages/stage-07/monsters/30_idle.png",
+    "expectedHash": "6c5bb823ed8d3eb3335999f7383f20db73fa0d37",
+    "actualHash": "6c5bb823ed8d3eb3335999f7383f20db73fa0d37",
+    "hashMatch": true,
+    "flipX": false,
+    "canvas": [
+      1536,
+      1024
+    ],
+    "idleAlphaBounds": [
+      53,
+      25,
+      1498,
+      984
+    ]
+  },
+  {
+    "battleNumber": 31,
+    "enemyId": "enemy.stage7.04",
+    "path": "public/assets/stages/stage-07/monsters/31_idle.png",
+    "expectedHash": "7256dabaf89492ec36819100ac92e882940f1b88",
+    "actualHash": "7256dabaf89492ec36819100ac92e882940f1b88",
+    "hashMatch": true,
+    "flipX": true,
+    "canvas": [
+      1312,
+      1199
+    ],
+    "idleAlphaBounds": [
+      71,
+      19,
+      1274,
+      1169
+    ]
+  },
+  {
+    "battleNumber": 32,
+    "enemyId": "boss.stage7",
+    "path": "public/assets/stages/stage-07/monsters/32_idle.png",
+    "expectedHash": "5bb057916d507be2db91d74b945a0aff6b8e601d",
+    "actualHash": "5bb057916d507be2db91d74b945a0aff6b8e601d",
+    "hashMatch": true,
+    "flipX": false,
+    "canvas": [
+      1254,
+      1254
+    ],
+    "idleAlphaBounds": [
+      0,
+      9,
+      1250,
+      1254
+    ]
+  },
+  {
+    "battleNumber": 33,
+    "enemyId": "enemy.stage8.01",
+    "path": "public/assets/stages/stage-08/monsters/33_idle.png",
+    "expectedHash": "c8c3ab02bfd8e65e74d93ba4175d09d6bd84f7fe",
+    "actualHash": "c8c3ab02bfd8e65e74d93ba4175d09d6bd84f7fe",
+    "hashMatch": true,
+    "flipX": false,
+    "canvas": [
+      1254,
+      1254
+    ],
+    "idleAlphaBounds": [
+      0,
+      43,
+      1218,
+      1254
+    ]
+  },
+  {
+    "battleNumber": 34,
+    "enemyId": "enemy.stage8.02",
+    "path": "public/assets/stages/stage-08/monsters/34_idle.png",
+    "expectedHash": "a8ffba8e20331af78c8fd3e11a3fe8e3c0d35199",
+    "actualHash": "a8ffba8e20331af78c8fd3e11a3fe8e3c0d35199",
+    "hashMatch": true,
+    "flipX": true,
+    "canvas": [
+      1254,
+      1254
+    ],
+    "idleAlphaBounds": [
+      21,
+      23,
+      1210,
+      1254
+    ]
+  },
+  {
+    "battleNumber": 35,
+    "enemyId": "enemy.stage8.03",
+    "path": "public/assets/stages/stage-08/monsters/35_idle.png",
+    "expectedHash": "6cd5fca01d02ec3d0beb2d16aa77c65e497f46fd",
+    "actualHash": "6cd5fca01d02ec3d0beb2d16aa77c65e497f46fd",
+    "hashMatch": true,
+    "flipX": true,
+    "canvas": [
+      1254,
+      1254
+    ],
+    "idleAlphaBounds": [
+      0,
+      17,
+      1242,
+      1254
+    ]
+  },
+  {
+    "battleNumber": 36,
+    "enemyId": "enemy.stage8.04",
+    "path": "public/assets/stages/stage-08/monsters/36_idle.png",
+    "expectedHash": "b1b28f32210ffd52e766139a60d89bc6c70e6dd7",
+    "actualHash": "b1b28f32210ffd52e766139a60d89bc6c70e6dd7",
+    "hashMatch": true,
+    "flipX": false,
+    "canvas": [
+      1254,
+      1254
+    ],
+    "idleAlphaBounds": [
+      0,
+      29,
+      1253,
+      1254
+    ]
+  },
+  {
+    "battleNumber": 37,
+    "enemyId": "boss.stage8",
+    "path": "public/assets/stages/stage-08/monsters/37_idle.png",
+    "expectedHash": "f08d951d91529077f0b87db48b6a9b9a442b17fe",
+    "actualHash": "f08d951d91529077f0b87db48b6a9b9a442b17fe",
+    "hashMatch": true,
+    "flipX": true,
+    "canvas": [
+      1254,
+      1254
+    ],
+    "idleAlphaBounds": [
+      0,
+      0,
+      1235,
+      1254
+    ]
+  },
+  {
+    "battleNumber": 38,
+    "enemyId": "enemy.stage9.01",
+    "path": "public/assets/stages/stage-09/monsters/38_idle.png",
+    "expectedHash": "166613ed4cd4e1cc0faf311563f548f09a56033b",
+    "actualHash": "166613ed4cd4e1cc0faf311563f548f09a56033b",
+    "hashMatch": true,
+    "flipX": false,
+    "canvas": [
+      1254,
+      1254
+    ],
+    "idleAlphaBounds": [
+      0,
+      22,
+      1253,
+      1254
+    ]
+  },
+  {
+    "battleNumber": 39,
+    "enemyId": "enemy.stage9.02",
+    "path": "public/assets/stages/stage-09/monsters/39_idle.png",
+    "expectedHash": "b819006e526b723aa832b70980853dbb19816b33",
+    "actualHash": "b819006e526b723aa832b70980853dbb19816b33",
+    "hashMatch": true,
+    "flipX": true,
+    "canvas": [
+      1254,
+      1254
+    ],
+    "idleAlphaBounds": [
+      0,
+      19,
+      1236,
+      1230
+    ]
+  },
+  {
+    "battleNumber": 40,
+    "enemyId": "enemy.stage9.03",
+    "path": "public/assets/stages/stage-09/monsters/40_idle.png",
+    "expectedHash": "5f38bf603e20a1c5e762f5d2e63f6794962993f5",
+    "actualHash": "5f38bf603e20a1c5e762f5d2e63f6794962993f5",
+    "hashMatch": true,
+    "flipX": true,
+    "canvas": [
+      1254,
+      1254
+    ],
+    "idleAlphaBounds": [
+      0,
+      0,
+      1254,
+      1254
+    ]
+  },
+  {
+    "battleNumber": 41,
+    "enemyId": "enemy.stage9.04",
+    "path": "public/assets/stages/stage-09/monsters/41_idle.png",
+    "expectedHash": "6819247cdf51ef20ac11da7b08f1623853bdb0de",
+    "actualHash": "6819247cdf51ef20ac11da7b08f1623853bdb0de",
+    "hashMatch": true,
+    "flipX": true,
+    "canvas": [
+      1254,
+      1254
+    ],
+    "idleAlphaBounds": [
+      33,
+      10,
+      1236,
+      1254
+    ]
+  },
+  {
+    "battleNumber": 42,
+    "enemyId": "boss.stage9",
+    "path": "public/assets/stages/stage-09/monsters/42_idle.png",
+    "expectedHash": "b9dbf158187cd56b0ce41a41427be825eed0e7c4",
+    "actualHash": "b9dbf158187cd56b0ce41a41427be825eed0e7c4",
+    "hashMatch": true,
+    "flipX": true,
+    "canvas": [
+      1254,
+      1254
+    ],
+    "idleAlphaBounds": [
+      0,
+      0,
+      1246,
+      1243
+    ]
+  },
+  {
+    "battleNumber": 43,
+    "enemyId": "enemy.stage10.01",
+    "path": "public/assets/stages/stage-10/monsters/43_idle.png",
+    "expectedHash": "47c1660b765766f042461f8206034ed1e4625901",
+    "actualHash": "47c1660b765766f042461f8206034ed1e4625901",
+    "hashMatch": true,
+    "flipX": true,
+    "canvas": [
+      1254,
+      1254
+    ],
+    "idleAlphaBounds": [
+      31,
+      16,
+      1208,
+      1240
+    ]
+  },
+  {
+    "battleNumber": 44,
+    "enemyId": "enemy.stage10.02",
+    "path": "public/assets/stages/stage-10/monsters/44_idle.png",
+    "expectedHash": "1aeb70b50ba849f0118d78f295e3fb034975e2b6",
+    "actualHash": "1aeb70b50ba849f0118d78f295e3fb034975e2b6",
+    "hashMatch": true,
+    "flipX": false,
+    "canvas": [
+      1254,
+      1254
+    ],
+    "idleAlphaBounds": [
+      0,
+      21,
+      1248,
+      1254
+    ]
+  },
+  {
+    "battleNumber": 45,
+    "enemyId": "enemy.stage10.03",
+    "path": "public/assets/stages/stage-10/monsters/45_idle.png",
+    "expectedHash": "24ed1c104595d8eb21a7425640fd4b11d3a4c498",
+    "actualHash": "24ed1c104595d8eb21a7425640fd4b11d3a4c498",
+    "hashMatch": true,
+    "flipX": true,
+    "canvas": [
+      1254,
+      1254
+    ],
+    "idleAlphaBounds": [
+      47,
+      7,
+      1206,
+      1238
+    ]
+  },
+  {
+    "battleNumber": 46,
+    "enemyId": "enemy.stage10.04",
+    "path": "public/assets/stages/stage-10/monsters/46_idle.png",
+    "expectedHash": "22a072427f98fa3fde65ed9ffe5f7a52e3727f09",
+    "actualHash": "22a072427f98fa3fde65ed9ffe5f7a52e3727f09",
+    "hashMatch": true,
+    "flipX": true,
+    "canvas": [
+      1199,
+      1312
+    ],
+    "idleAlphaBounds": [
+      0,
+      0,
+      1193,
+      1312
+    ]
+  },
+  {
+    "battleNumber": 47,
+    "enemyId": "boss.stage10",
+    "path": "public/assets/stages/stage-10/monsters/47_idle.png",
+    "expectedHash": "04642876bb16909a6d7ef8e6f4b87bef3360ffbc",
+    "actualHash": "04642876bb16909a6d7ef8e6f4b87bef3360ffbc",
+    "hashMatch": true,
+    "flipX": false,
+    "canvas": [
+      1254,
+      1254
+    ],
+    "idleAlphaBounds": [
+      0,
+      0,
+      1254,
+      1254
+    ]
+  },
+  {
+    "battleNumber": 48,
+    "enemyId": "boss.final.surface",
+    "path": "public/assets/stages/stage-11/monsters/48_idle.png",
+    "expectedHash": "f1716e5cc144814b00892fe1cd7b1042355d80f5",
+    "actualHash": "f1716e5cc144814b00892fe1cd7b1042355d80f5",
+    "hashMatch": true,
+    "flipX": false,
+    "canvas": [
+      1254,
+      1254
+    ],
+    "idleAlphaBounds": [
+      0,
+      0,
+      1254,
+      1254
+    ]
+  },
+  {
+    "battleNumber": 49,
+    "enemyId": "boss.final.deep",
+    "path": "public/assets/stages/stage-11/monsters/49_idle.png",
+    "expectedHash": "9045195f5ceb6e2f53ab3dfb9948ae98d48ec4bc",
+    "actualHash": "9045195f5ceb6e2f53ab3dfb9948ae98d48ec4bc",
+    "hashMatch": true,
+    "flipX": false,
+    "canvas": [
+      1254,
+      1254
+    ],
+    "idleAlphaBounds": [
+      0,
+      9,
+      1251,
+      1254
+    ]
+  },
+  {
+    "battleNumber": 50,
+    "enemyId": "boss.final.universal",
+    "path": "public/assets/stages/stage-11/monsters/50_idle.png",
+    "expectedHash": "53269a7103ada8eb653dde5c0091d47e8a86972e",
+    "actualHash": "53269a7103ada8eb653dde5c0091d47e8a86972e",
+    "hashMatch": true,
+    "flipX": false,
+    "canvas": [
+      1254,
+      1254
+    ],
+    "idleAlphaBounds": [
+      0,
+      0,
+      1254,
+      1254
+    ]
+  }
+]

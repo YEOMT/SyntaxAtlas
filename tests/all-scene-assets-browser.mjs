@@ -32,7 +32,7 @@ try{
    clean(){this.view?.cleanup();this.view=null;this.cleanup?.();this.cleanup=null;},
    setup(stage,index=0){this.clean();this.lastAttack=null;this.attackError=null;this.presenting=false;this.c=new RunController({profile:{...newProfile('Scene assets QA'),guidedTutorialCompletedVersion:GUIDED_VERSION}});f.checked(this.c,{type:'NEW_RUN',config:{seed:'scene.restore.qa'}});f.checked(this.c,{type:'START_BATTLE'});f.assignSentence(this.c,'I run.');const s=this.c.getState(),sentence=s.combat.sentenceSlots,enemy=getEncounter(stage,index,s.version);cleanupTemporaryCards(s);s.combat=null;s.progress={...s.progress,stageId:stage,roundIndex:index,battleNumber:enemy.battleNumber};this.c._beginBattle(s);this.c._state=s;f.assignPiles(this.c,{sentence,hand:s.combat.handIds.filter(id=>!sentence.some(slot=>slot.cardInstanceId===id))});},
    sync(state=this.c.getState()){this.director.sync('#game',state,this.owner);},
-   show(kind){const s=this.c.getState();this.clean();if(kind==='entry')this.cleanup=renderIntro(this.root,{...s,status:'STAGE_INTRO'},{onStart:()=>this.show('prep')});else if(kind==='prep')this.cleanup=renderBetween(this.root,s,{first:true,encounterIndex:s.progress.roundIndex,onNext:()=>this.show('battle')});else this.view=renderCombat(this.root,s,{command:cmd=>this.command(cmd),openOverlay:()=>{}});this.sync();},
+   show(kind){const s=this.c.getState(),visible=kind==='entry'?{...s,status:'STAGE_INTRO'}:kind==='prep'?{...s,status:'BETWEEN_BATTLES'}:s;this.clean();if(kind==='entry')this.cleanup=renderIntro(this.root,visible,{onStart:()=>this.show('prep')});else if(kind==='prep')this.cleanup=renderBetween(this.root,visible,{first:true,encounterIndex:s.progress.roundIndex,onNext:()=>this.show('battle')});else this.view=renderCombat(this.root,s,{command:cmd=>this.command(cmd),openOverlay:()=>{}});this.sync(visible);},
    async command(cmd){this.presenting=true;this.attackError=null;try{const before=this.c.getState(),r=f.checked(this.c,cmd);if(r.resolution){this.view=renderCombat(this.root,before,{locked:true,previous:this.view,command:()=>{},openOverlay:()=>{}});this.view.beginPresentation();this.sync();await p.playAttack(r.resolution,p.createDOMPresentation(this.view.element,{audio}),{speed:2,reducedMotion:true});f.checked(this.c,{type:'FINISH_PRESENTATION',attackId:r.resolution.attackId});this.lastAttack={accepted:r.resolution.accepted,damage:r.resolution.actualHpLoss,attacks:this.c.getState().stats.attacks};}this.show('battle');}catch(e){this.attackError=e.message;}finally{this.presenting=false;}},
    async shop(next){this.clean();const s=this.c.getState(),{createShop}=await import('/src/game/shop.js');s.combat=null;s.progress.stageId=next;s.status='SHOP';s.shop=null;s.entryGrants[next]={applied:true,cardDefIds:[],cardInstanceIds:[]};createShop(s);this.shopState=s;this.cleanup=renderShop(this.root,s,{command:()=>{}});this.sync(s);return {target:s.shop.stageId,place:document.body.dataset.stage};}
   };
@@ -40,13 +40,14 @@ try{
  });
  // Every registered file is fetched in the browser; every PNG is actually decoded.
  report.files=await page.evaluate(async()=>{
-  const paths=[...new Set([...Object.values(q.SCENE_ASSETS).flatMap(v=>[v.background,v.entry,v.combat,v.bgm,...Object.values(v.combatByEnemy??{})]),...Object.values(q.MONSTER_ASSETS).flatMap(v=>[v.idle,v.hit,...Object.values(v.states??{}).flatMap(s=>[s.idle,s.hit])])].filter(Boolean))],rows=[];
+  const paths=[...new Set([...Object.values(q.SCENE_ASSETS).flatMap(v=>[v.background,v.entry,v.combat,v.bgm,...Object.values(v.combatByEnemy??{}),...Object.values(v.bgmByEnemy??{})]),...Object.values(q.MONSTER_ASSETS).flatMap(v=>[v.idle,v.hit,...Object.values(v.states??{}).flatMap(s=>[s.idle,s.hit])])].filter(Boolean))],rows=[];
   for(const path of paths){const r=await fetch('/'+path).catch(e=>{throw Error(path+' after '+rows.length+' files: '+e.message);});if(!r.ok)throw Error(path+': '+r.status);const bytes=await r.arrayBuffer(),sha256=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(n=>n.toString(16).padStart(2,'0')).join('');let size;
    if(path.endsWith('.png')){const url=URL.createObjectURL(new Blob([bytes],{type:'image/png'})),image=new Image();try{image.src=url;await image.decode();size=[image.naturalWidth,image.naturalHeight];}finally{URL.revokeObjectURL(url);}}
    rows.push({path,status:r.status,bytes:bytes.byteLength,sha256,size});
   }return rows;
  });
- assert.equal(report.files.length,139);console.log('PASS 139 registered file HTTP/decode checks');
+ // v0.20 adds three supplied backgrounds and four supplied music files.
+ assert.equal(report.files.length,146);console.log('PASS 146 registered file HTTP / PNG decode checks');
  const originals=JSON.parse(await fs.readFile(new URL('./fixtures/stage-scene-assets.json',import.meta.url),'utf8'));
  for(const original of originals){const actual=report.files.find(f=>f.path===original.path);assert.equal(actual.sha256,original.sha256);}
  report.lobby=await snapshot();assert.equal(report.lobby.sources[0].assetId,'lobby');
@@ -68,16 +69,19 @@ try{
   // A real decoded buffer, running playback clock and nonzero PCM; this is not a claim of device listening.
   const pcm=await page.evaluate(()=>{const data=q.audio.currentBgm.source.buffer.getChannelData(0);let peak=0;for(let i=0;i<data.length;i+=128)peak=Math.max(peak,Math.abs(data[i]));return peak;});assert.ok(pcm>0);
   if(n===6||n===10)await page.screenshot({path:out+`/stage${String(n).padStart(2,'0')}-combat.png`});
-  if(shopTargets[n]){const target=shopTargets[n];await page.evaluate(target=>q.shop(target),target);await ready('.scene-backdrop-full');assert.match(await background('.scene-backdrop-full'),new RegExp(folder+'/entry.png'));sameSource(entry,await snapshot());report.shops.push({target,visibleRegion:stage,music:await snapshot()});}
+  if(shopTargets[n]){const target=shopTargets[n];await page.evaluate(target=>q.shop(target),target);await ready('.scene-backdrop-full');assert.match(await background('.scene-backdrop-full'),/assets\/shop\/background.png/);sameSource(entry,await snapshot());report.shops.push({target,visibleRegion:stage,music:await snapshot()});}
   report.regions.push({stage,entry,attack,after:await snapshot(),pcmPeak:pcm,transition});console.log('PASS',stage,'entry/prep/battle/attack/BGM');
  }
- // Existing final entry and all three phase backgrounds remain distinct; no invented final music.
+ // The supplied phase music starts only in BATTLE; entry/preparation stays silent.
  for(let index=0;index<3;index++){
   await page.evaluate(index=>{q.setup('stage.final',index);q.show(index===0?'entry':'prep');},index);
   if(index===0){await ready('.scene-backdrop-full');assert.match(await background('.scene-backdrop-full'),/stage-11\/entry.png/);await page.locator('#enter-stage').click();}
   await ready('.preparation-scene');assert.match(await background('.preparation-scene'),new RegExp(`${48+index}_combat.png`));
+  await page.waitForFunction(()=>q.audio.bgmSources.size===0&&!q.audio.bgmTransition);assert.equal((await snapshot()).requested,null);
   await page.locator('#first-battle-start').click();await ready('.combat-backdrop');assert.match(await background('.combat-backdrop'),new RegExp(`${48+index}_combat.png`));
-  await page.waitForFunction(()=>q.audio.bgmSources.size===0);assert.equal((await snapshot()).requested,null);report.final.push({battle:48+index,background:await background('.combat-backdrop'),music:await snapshot()});
+  const musicKey='stage.final.'+(48+index);await musicReady(musicKey);const music=await snapshot();assert.equal(music.requested,musicKey);assert.equal(music.sources.length,1);assert.equal(music.sources[0].assetId,musicKey);assert.equal(music.sources[0].loop,true);assert.equal(music.gain,Math.fround(.8));assert.ok(music.sources[0].duration>1);
+  const pcm=await page.evaluate(()=>{const data=q.audio.currentBgm.source.buffer.getChannelData(0);let peak=0;for(let i=0;i<data.length;i+=128)peak=Math.max(peak,Math.abs(data[i]));return peak;});assert.ok(pcm>0);
+  report.final.push({battle:48+index,background:await background('.combat-backdrop'),music,pcmPeak:pcm});
  }
  assert.deepEqual(report.errors,[]);report.status='PASS';
 }catch(e){report.status='FAIL';report.failure=e.stack;throw e;}finally{await fs.writeFile(out+'/report.json',JSON.stringify(report,null,2));await browser.close();}

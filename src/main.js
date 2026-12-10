@@ -7,6 +7,7 @@ import {HallOfFameService,HALL_CURRENT_RULESET,isEndedHallRun,shouldCaptureHallR
 import {createFirestoreHallTransport} from './services/firestoreHallTransport.js';
 import {openHallOfFame,hallStatusText} from './ui/hallOfFame.js';
 import {renderEnding} from './ui/ending.js';
+import {canAutoPlayEnding} from './ui/endingEligibility.js';
 import {installOrientationGate} from './ui/orientation.js';
 import {installViewport,syncFullscreenButtons} from './ui/viewport.js';
 import {presentOperation} from './ui/operationPresentation.js';
@@ -46,6 +47,7 @@ import './ui/handPager0184.css';
 import './ui/cardPolish0184.css';
 import './ui/cardRefinement0185.css';
 import './ui/combatImpact.css';
+import './ui/lastSentenceResult.css';
 import {resourceRuneCues} from './ui/resourceRuneCues.js';
 import {playResourceRune} from './ui/runeFX.js';
 import {createFirstPreparationGate,firstPreparationContext} from './ui/firstPreparation.js';
@@ -79,6 +81,7 @@ let profiles=[],profile=null,controller=null,cleanup=()=>{},combatView=null,pres
 const defaultSettings={speed:1,sfxVolume:45,bgmVolume:100,muted:false,effectsOff:false};
 let presentationAbort=null,presentationEpoch=0,combatOwner=null,cleanupGuide=()=>{};
 let endingOwner=null,persistedEndingRunId=null;
+const automaticEndingRunIds=new Set();
 let hallNetworkEpoch=0;
 let sessionSettings={...defaultSettings};
 const settings=()=>profile?.settings||sessionSettings;
@@ -95,28 +98,34 @@ function persistFinalClear(next,record){
  const frozen=structuredClone(next),snapshot=structuredClone(record);
  saveQueue=saveQueue.catch(()=>{}).then(()=>leaderboard().upsertClear(snapshot,{profile:frozen})).catch(async error=>{rankingSessionFallback=true;await sessionLeaderboard.upsertClear(snapshot);toast(`클리어는 완료했습니다. 기록은 이번 세션에 보존합니다: ${error.message}`);});return saveQueue;
 }
-function newController(){hallNetworkEpoch++;firstPreparation.clear();controller=new RunController({profile,onProfileEvent:(event,next)=>{if(event.type==='FINAL50_CLEAR')void persistFinalClear(next,event.clearRecord);else void persistProfile(next);}});}
-function showClearLeaderboard(){void saveQueue.finally(()=>openClearLeaderboard(leaderboard(),{profile,version:controller?.getState()?.playFeedbackPolicy?'0.15.0':controller?.getState()?.version??'0.15.0',memory:!store.available||rankingSessionFallback}));}
+function newController(){hallNetworkEpoch++;persistedEndingRunId=null;firstPreparation.clear();controller=new RunController({profile,onProfileEvent:(event,next)=>{if(event.type==='FINAL50_CLEAR')void persistFinalClear(next,event.clearRecord);else void persistProfile(next);}});}
+function showClearLeaderboard(options={}){
+ const owner=controller,playerId=profile?.playerId,route=location.hash,epoch=hallNetworkEpoch;
+ return saveQueue.catch(()=>{}).then(()=>{if(owner!==controller||playerId!==profile?.playerId||route!==location.hash||epoch!==hallNetworkEpoch){options.onClose?.();return;}return openClearLeaderboard(leaderboard(),{profile,version:controller?.getState()?.playFeedbackPolicy?'0.15.0':controller?.getState()?.version??'0.15.0',memory:!store.available||rankingSessionFallback,...options});});
+}
 function hallRequestGuard({lobbyOnly=false}={}){
  const epoch=hallNetworkEpoch,owner=controller,playerId=profile?.playerId;
  return()=>epoch===hallNetworkEpoch&&owner===controller&&playerId===profile?.playerId&&!starting&&location.hash!=='#sandbox'&&(location.hash!=='#game'||!lobbyOnly&&isEndedHallRun(controller?.getState()));
 }
-function showHallOfFame(){
+async function showHallOfFame(){
  if(starting||presenting)return;
- if(location.hash==='#game'){if(!isEndedHallRun(controller?.getState()))return;changeRoute('lobby');}
- const shouldContinue=hallRequestGuard({lobbyOnly:true});
- void saveQueue.finally(()=>{if(shouldContinue())openHallOfFame(hall,{profile,rulesetId:HALL_CURRENT_RULESET,shouldContinue,onLocalLeaderboard:showClearLeaderboard,onRetrySubmission:()=>hall.flush({shouldContinue})});});
+ const fromEnding=location.hash==='#game'&&finalClear(controller?.getState());
+ if(location.hash==='#game'&&!fromEnding){if(!isEndedHallRun(controller?.getState()))return;await new Promise(resolve=>{window.addEventListener('hashchange',resolve,{once:true});changeRoute('lobby');});}
+ const route=location.hash,contextCurrent=hallRequestGuard({lobbyOnly:!fromEnding});
+ const shouldContinue=()=>location.hash===route&&contextCurrent();
+ await saveQueue.catch(()=>{});if(!shouldContinue())return;
+ openHallOfFame(hall,{profile,rulesetId:HALL_CURRENT_RULESET,shouldContinue,onLocalLeaderboard:showClearLeaderboard,onRetrySubmission:()=>hall.flush({shouldContinue}),onClose:()=>{if(fromEnding&&shouldContinue())changeRoute('lobby');}});
 }
 const finalClear=state=>state?.status==='CONTENT_COMPLETE'&&state.clearKind==='FINAL_CLEAR'&&state.progress?.contentBoundary==='FINAL50_CLEAR';
 const flushHall=()=>{const shouldContinue=hallRequestGuard();if(shouldContinue())void hall.flush({shouldContinue}).catch(error=>console.warn('Hall transmission pending',error));};
 function clearCompletionReturn(){if(!store.available)return;saveQueue=saveQueue.catch(()=>{}).then(()=>store.clearCompletedReturn()).catch(error=>console.warn('Completion return pointer',error));return saveQueue;}
 function persistRunResult(before,after,{restored=false}={}){
  if(!profile||!shouldCaptureHallResult(before,after,{restored}))return Promise.resolve();
- const frozen=structuredClone(after),owner=structuredClone(profile);
+ const frozen=structuredClone(after),owner=structuredClone(profile),session=controller;
  saveQueue=saveQueue.catch(()=>{}).then(()=>hall.capture(frozen,owner,{debug:debugSession})).then(()=>{
   if(finalClear(frozen)){
    if(!hall.persistent)throw Error('현재 기록은 이 탭에만 보관됩니다.');
-   persistedEndingRunId=frozen.runId;
+   if(controller===session)persistedEndingRunId=frozen.runId;
   }
   flushHall();return true;
  }).catch(error=>{toast(`원정 결과의 기기 저장을 완료하지 못했습니다. 현재 결과를 수동 저장해 주세요. ${error.message}`);return false;});
@@ -127,16 +136,29 @@ function refreshHallStatus(){
  const run=owner?.getState();if(debugSession||run?.config?.debug||run?.config?.qaFixture||run?.config?.practice||run?.config?.sandbox){node.textContent='QA·디버그·연습 기록은 공용 랭킹에 등록하지 않습니다.';return;}
  void hall.getStatus({playerId:p.playerId,rulesetId:rulesetForRun(run)}).then(status=>{if(node.isConnected&&controller===owner)node.textContent=hallStatusText(status);}).catch(()=>{if(node.isConnected)node.textContent='등록 상태를 읽지 못했습니다. 명예의 전당에서 다시 확인하세요.';});
 }
-function showEnding(state){
- if(!finalClear(state)||endingOwner||persistedEndingRunId!==state.runId)return false;
+function showEnding(state,{replay=false}={}){
+ if(location.hash!=='#game'||controller?.getState()?.runId!==state?.runId||!finalClear(state)||endingOwner||persistedEndingRunId!==state.runId)return false;
+ if(!replay&&(!canAutoPlayEnding(state,{persistedRunId:persistedEndingRunId,debug:debugSession})||automaticEndingRunIds.has(state.runId)))return false;
+ if(!replay)automaticEndingRunIds.add(state.runId);
  const owner=controller,prior=cleanup;endingOwner=owner;
- const dispose=renderEnding(root,{effectsOff:settings().effectsOff,onDone:()=>{if(controller!==owner)return;endingOwner=null;render();}});
- cleanup=()=>{dispose();prior();if(endingOwner===owner)endingOwner=null;};return true;
+ musicDirector.beginEnding(state,owner);
+ try{
+  const dispose=renderEnding(root,{state,playerName:state.finale?.clearRecord?.displayName||profile?.displayName,effectsOff:settings().effectsOff,onTitle:()=>{if(controller===owner&&endingOwner===owner)musicDirector.endingTitle(state,owner);},onDone:()=>{if(controller!==owner)return;endingOwner=null;musicDirector.endingResult(state,owner);render();}});
+  cleanup=()=>{dispose();prior();if(endingOwner===owner)endingOwner=null;};return true;
+ }catch(error){endingOwner=null;console.warn('Ending presentation unavailable',error);toast('엔딩 화면을 열지 못했습니다. 저장된 결과에서 다시 볼 수 있습니다.');musicDirector.endingResult(state,owner);render();return true;}
 }
 async function replayEnding(state){
- const owner=controller;
+ const owner=controller,runId=state?.runId,route=location.hash,epoch=hallNetworkEpoch;
+ const current=()=>route==='#game'&&location.hash===route&&controller===owner&&controller?.getState()?.runId===runId&&hallNetworkEpoch===epoch;
+ if(!current())return;
  if(persistedEndingRunId!==state.runId)await persistRunResult(null,state,{restored:true});
- if(controller===owner)showEnding(state);
+ if(current())showEnding(state,{replay:true});
+}
+async function retryEndingSave(state){
+ const owner=controller,runId=state?.runId,route=location.hash,epoch=hallNetworkEpoch;
+ const current=()=>route==='#game'&&location.hash===route&&controller===owner&&controller?.getState()?.runId===runId&&hallNetworkEpoch===epoch;
+ if(!current())return;
+ await persistRunResult(null,state,{restored:true});if(current())render();
 }
 hall.subscribe(refreshHallStatus);
 window.addEventListener('online',flushHall);
@@ -279,7 +301,7 @@ function render(){
     if(state.status==='BATTLE'){showCombat(state);return;}
     if(state.status==='REWARD'){cleanup=renderReward(root,state,{command:runCommand,onSaves:()=>openOverlay('saves'),onDictionary:()=>openOverlay('dictionary'),onLobby:leaveToLobby});return;}
     if(state.status==='BETWEEN_BATTLES'){cleanup=renderBetween(root,state,{onNext:()=>runCommand({type:'NEXT_BATTLE'}),onSaves:()=>openOverlay('saves'),onDictionary:()=>openOverlay('dictionary'),onLobby:leaveToLobby});return;}
-    if(state.clearKind==='FINAL_CLEAR'&&state.status==='CONTENT_COMPLETE'){renderFinalClear(root,state,{onLobby:leaveToLobby,onSaves:()=>openOverlay('saves'),onLeaderboard:showClearLeaderboard,onHallOfFame:showHallOfFame,onReplayEnding:()=>replayEnding(state),registrationStatus:'등록 상태 확인 중…'});refreshHallStatus();return;}
+    if(state.clearKind==='FINAL_CLEAR'&&state.status==='CONTENT_COMPLETE'){musicDirector.endingResult(state,controller);cleanup=renderFinalClear(root,state,{playerName:state.finale?.clearRecord?.displayName||profile?.displayName,localSaved:store.available&&persistedEndingRunId===state.runId,onRetryLocal:()=>retryEndingSave(state),onLobby:leaveToLobby,onSaves:()=>openOverlay('saves'),onLeaderboard:showClearLeaderboard,onHallOfFame:showHallOfFame,onReplayEnding:()=>replayEnding(state),registrationStatus:'등록 상태 확인 중…'});refreshHallStatus();return;}
     if(state.status==='CONTENT_COMPLETE'||state.status==='DEFEAT'){renderResult(root,state,{onNew:()=>startRun({displayName:profile.displayName,profileId:profile.playerId,vocabularyMode:state.config.vocabularyMode}),onRetrySeed:()=>startRun({displayName:profile.displayName,profileId:profile.playerId,...state.config}),onLoad:()=>openOverlay('saves'),onSaves:()=>openOverlay('saves'),onLobby:leaveToLobby,onRecords:()=>openOverlay('records')});return;}
   }
   renderLobby(root,{profiles,activeProfile:profile,onStart:startRun,onLoad:()=>openOverlay('saves'),onHallOfFame:showHallOfFame,onSettings:()=>openOverlay('settings'),onRecords:()=>openOverlay('records'),onSandbox:import.meta.env.DEV?()=>changeRoute('sandbox'):null,onProfile:id=>{profile=profiles.find(p=>p.playerId===id)||null;controller=null;render();},onCreateProfile:()=>{profile=null;controller=null;render();}});
