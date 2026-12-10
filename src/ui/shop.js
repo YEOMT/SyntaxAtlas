@@ -59,13 +59,13 @@ export function renderShop(root,state,{command,onDictionary,onRecords,onSaves,on
     }
   }
   function targets(kind){
-    const polish=kind==='POLISH',ids=state.activeCardIds.filter(id=>!polish||canPolish(state.cardInstances[id],state.version));
+    const polish=kind==='POLISH',ids=state.activeCardIds.filter(id=>!polish||canPolish(state.cardInstances[id],state));
     const price=shop.services[kind].price;
     let view;
     view=modal(polish?'카드 연마':'카드 제거',[
       el('p',{text:polish?(['0.6.1','0.7.0','0.8.0','0.8.1','0.9.0','0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(state.version)?'단어 최대 +3 · 영구 운영 최대 +1 · 상점당 1회':'카드 최대 +3 · 상점당 1회'):'선택한 실제 카드 한 장을 제거합니다. 확정 전에는 골드와 서비스 횟수를 사용하지 않습니다.'}),
       el('div',{class:'reward-target-grid'},ids.map(id=>{
-        const instance=state.cardInstances[id],model=cardModel(polish?{...instance,polishLevel:(instance.polishLevel??0)+1}:instance,null,state.version,state.wordPolishPolicy);
+        const instance=state.cardInstances[id],model=cardModel(polish?{...instance,polishLevel:(instance.polishLevel??0)+1}:instance,null,state,state.wordPolishPolicy);
         return el('section',{class:'reward-target',dataset:{targetId:id,polishPreview:polish?'after':undefined}},wordCard(model,{readonly:true,compact:true}),
           polish&&el('small',{class:'polish-preview-label',text:'연마 후 미리보기'}),
           polish&&model.cardKind==='OPERATION'&&el('p',{class:'operation-polish-preview',text:operationText(model).effect+' · '+operationText(model).limit}),
@@ -82,12 +82,12 @@ export function renderShop(root,state,{command,onDictionary,onRecords,onSaves,on
         el('strong',{text:item.purchased?`구매한 룬 · Lv.${item.offeredLevel}`:level?`강화 후 Lv.${nextLevel}`:'새 룬 · Lv.1'}),
         !item.purchased&&level>0&&el('small',{text:`현재: ${runeDescription(def,level)}`}),el('p',{text:`${item.purchased?'구매 효과':'획득 후'}: ${runeDescription(def,item.purchased?item.offeredLevel:nextLevel)}`}),el('small',{text:runeReadiness(item.runeId,state)})];
     }else{
-      const model=cardModel({instanceId:`shop.preview.${item.itemId}`,cardDefId:item.cardDefId,polishLevel:0},null,state.version,state.wordPolishPolicy);
+      const model=cardModel({instanceId:`shop.preview.${item.itemId}`,cardDefId:item.cardDefId,polishLevel:0},null,state,state.wordPolishPolicy);
       detail=[wordCard(model,{readonly:true}),el('p',{text:item.role==='LOCAL_SYNTAX_RELEVANT'?(snow?'비교·정도에 사용할 단어 카드 한 장':sky?'절 연결에 사용할 단어 카드 한 장':'항구 문장에 사용할 단어 카드 한 장'):(model.cardKind==='OPERATION'?'손패에서 사용하는 운영 카드':'덱에 추가할 단어 카드')}),el('small',{text:model.descriptionKo??model.glossKo})];
     }
     return el('article',{class:'shop-item panel',dataset:{itemId:item.itemId,itemKind:item.kind,purchased:String(item.purchased)}},...detail,
       gold<item.price&&!item.purchased&&el('strong',{class:'shop-price',text:`가격 ${item.price} 골드`}),
-      button(item.purchased?'구매 완료':gold<item.price?'골드 부족':`구매 · ${item.price} 골드`,()=>buy(item),'primary',{disabled:item.purchased||gold<item.price,'aria-label':`${item.kind==='RUNE'?runeForVersion(item.runeId,state.version).nameKo:cardModel({instanceId:'preview',cardDefId:item.cardDefId},null,state.version,state.wordPolishPolicy).surface} 구매`}));
+      button(item.purchased?'구매 완료':gold<item.price?'골드 부족':`구매 · ${item.price} 골드`,()=>buy(item),'primary',{disabled:item.purchased||gold<item.price,'aria-label':`${item.kind==='RUNE'?runeForVersion(item.runeId,state.version).nameKo:cardModel({instanceId:'preview',cardDefId:item.cardDefId},null,state,state.wordPolishPolicy).surface} 구매`}));
   });
   const services=Object.entries(shop.services).map(([kind,entry])=>el('article',{class:'shop-service panel',dataset:{serviceKind:kind}},
     el('div',{},el('h2',{text:kind==='POLISH'?'카드 연마':'카드 제거'}),el('p',{text:kind==='POLISH'?(['0.6.1','0.7.0','0.8.0','0.8.1','0.9.0','0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(state.version)?'단어 최대 +3 · 영구 운영 최대 +1':'카드 최대 +3'):'실제 카드 한 장을 덱에서 제거'}),
@@ -106,7 +106,7 @@ export function renderShop(root,state,{command,onDictionary,onRecords,onSaves,on
       grant&&!finale&&el('section',{class:`entry-grant ${animateGrant?'entry-grant-arriving':''}`,dataset:{entryGrantId:grant.entryGrantId}},
         el('div',{},el('strong',{text:waterways&&grant.choice==='NONE'?'입장 선택 완료 · 받지 않기':snow?'전투 한정 빙정 공급 준비 완료':grant.cardInstanceIds.length?`입장 준비 완료 · ${grant.cardInstanceIds.length}장이 덱에 들어갔습니다`:'입장 준비 완료 · 필요한 동사와 연결 카드가 이미 있습니다'}),
           el('p',{text:snow?'빙정은 매 전투에 잠시 제공되며 영구 덱은 늘어나지 않습니다.':postBoss?'입장 지급은 이번 원정에서 한 번입니다. 지역 입장 후 첫 전투에서 덱을 섞습니다.':'입장 지급은 이번 원정에서 한 번입니다. 상점을 나올 때 전체 덱을 섞습니다.'}),grant.warningKo&&el('p',{class:'entry-warning',text:grant.warningKo})),
-        el('div',{class:'entry-grant-cards'},grant.cardInstanceIds.filter(id=>state.cardInstances[id]).map(id=>wordCard(cardModel(state.cardInstances[id],null,state.version,state.wordPolishPolicy),{readonly:true,compact:true})))),
+        el('div',{class:'entry-grant-cards'},grant.cardInstanceIds.filter(id=>state.cardInstances[id]).map(id=>wordCard(cardModel(state.cardInstances[id],null,state,state.wordPolishPolicy),{readonly:true,compact:true})))),
       el('section',{class:'shop-inventory','aria-label':'고정된 상점 상품'},inventory),
       el('section',{class:'shop-services','aria-label':'상점 서비스'},services),
       el('footer',{class:'shop-footer flow-actions'},onSaves&&button('저장',onSaves,'secondary',{id:'save-shop'}),el('p',{class:'helper',text:'상점을 나가면 이번 방문은 끝납니다.'}),

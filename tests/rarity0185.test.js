@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {WORD_RARITY_POLICY as POLICY,WORD_POLISH_POLICY as PREVIOUS,wordBaseScore,wordCardScore,validateWordPolishPolicy} from '../src/data/wordPolishPolicy.js';
-import {RunController} from '../src/game/runController.js';
+import {RunController} from './helpers/legacy-0186-controller.js';
 import {newProfile,validateRunState} from '../src/services/localStore.js';
 import {registryForVersion,createSentenceSnapshot} from '../src/data/language/index.js';
 import {snapshotFromText,analyzeSentence} from '../src/engine/grammar/index.js';

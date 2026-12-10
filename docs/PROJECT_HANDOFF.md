@@ -1,3 +1,11 @@
+# 0.19.0 어휘 확장 인계
+
+기준 main은 `ddb0162c861df91339582bb041295378f873369f`(v0.18.6 / PR #55 병합), 작업 브랜치는 `codex/v0.19.0-vocabulary-pools`입니다. 앱 0.19.0의 새 원정만 `vocabulary.0.19.0`과 language/generator 0.19.0을 선택합니다. game/save/campaign 0.14.0과 기존 점수·플레이 피드백 정책은 그대로입니다. 과거 어휘 레지스트리를 수정하거나 진행 중인 저장을 자동 승격하지 않습니다.
+
+새 독립 카드 47종, 주품사 난이도 이동 11종, 다품사 13종의 고급 이상 희귀도 정책을 연결했습니다. clean·dream·picture는 같은 물리 카드 안에서 문맥으로 품사를 판정하며 picture의 기존 명사 ID는 유지합니다. 신규 공급 제외 4종(information·technology·environment·interesting)과 기존 제외 2종(look·room)은 새 원정 공급에만 적용합니다. like의 동사 용법과 기존 튜토리얼 전용 덱, 시작 28장·고정 동사 슬롯은 보존합니다.
+
+구현 명세는 [원본 요청서](../spec/v0.19.0/SyntaxAtlas_v0.19.0_Codex.md), 실제 검수와 한계는 [v0.19.0 보고서](VOCABULARY_0.19.0_REPORT.md)를 따릅니다. 기대 사례와 실행 결과를 구분하며 main 병합·Pages 설정 변경·공개 배포는 수행하지 않습니다.
+
 # 0.18.6 전투 타격감 인계
 
 기준 main `20c82c4be50f1f64426ebd322d1249916feed965`(PR #54), 브랜치 `codex/v0.18.6-combat-impact`. `impactProfile`은 확정 AttackResolution의 표시 전용 데이터다. `createCombatImpact`는 무대와 HUD 제외 clip 안에서만 그린다. `monsterArt`의 기존 fitting 아래 별도 반동 wrapper가 IMPACT 자세를 멈추고 RECOIL 때 해방한다. 같은 기존 AudioManager에서 발사/충돌 음향과 BGM 임시 duck을 처리한다.

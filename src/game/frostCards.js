@@ -6,7 +6,7 @@ const fail=message=>{throw Error(`Frost state: ${message}`);};
 /** Controller-owned proposal only. Supply never adds permanent ownership or consumes RNG. */
 export function createFrostSupply(run){
  if(!hasSnowCampaign(run)||run.progress.stageId!=='stage.06')return null;
- const language=registryForVersion(run.version),words=[...FROST_SUPPLIES[run.progress.roundIndex]];
+ const language=registryForVersion(run),words=[...FROST_SUPPLIES[run.progress.roundIndex]];
  const usable=run.activeCardIds.some(id=>{const l=language.lexemeById[language.cardById[run.cardInstances[id].cardDefId]?.lexemeId];return l?.comparisonPolicy?.gradable===true;});
  if(!usable)words.push('good');
  const temporaryCardIds=[],temporaryCardMeta={},battleId=`battle.06.0${run.progress.roundIndex+1}`;

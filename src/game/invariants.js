@@ -1,3 +1,4 @@
+import {validateVocabularyPolicy} from '../data/vocabularyPolicy.js';
 import {validateWordPolishPolicy} from '../data/wordPolishPolicy.js';
 import {validateClauseThreadsRun} from './clauseThreadsState.js';
 import {validateCommaTool} from './commaTool.js';
@@ -63,14 +64,14 @@ export function assertRunInvariants(run, registry) {
   assert(run.cardInstances && typeof run.cardInstances === 'object', 'missing card instances');
   for (const id of run.activeCardIds) {
     const card = run.cardInstances[id];
-    assert(cardKind(card,run.version)!=='OBSTACLE','obstacle permanently owned');
+    assert(cardKind(card,run)!=='OBSTACLE','obstacle permanently owned');
     assert(card?.instanceId === id, `missing card ${id}`);
     assert(typeof card.cardDefId === 'string', 'missing card definition');
-    assert(nonnegative(card.polishLevel) && card.polishLevel <= maxPolish(card,run.version), 'invalid polish level');
+    assert(nonnegative(card.polishLevel) && card.polishLevel <= maxPolish(card,run), 'invalid polish level');
     assert(card.specialEffectId === null || card.specialEffectId === undefined, 'unsupported special card effect');
-    if (registry) assert(Boolean(cardDefinition(card,run.version)), 'unknown card definition');
+    if (registry) assert(Boolean(cardDefinition(card,run)), 'unknown card definition');
   }
-  validateWordPolishPolicy(run);
+  validateVocabularyPolicy(run);validateWordPolishPolicy(run);
   validateFinaleRun(run,{verifyWitnesses:false});
   validateClauseThreadsRun(run);validateCommaTool(run);validateTemporaryCards(run);validateLibraryTurnEnds(run);validateForesightRun(run);
   if (run.combat) {assertCombatInvariants(run.activeCardIds, run.combat, run.cardInstances);assertCardTypes(run);validateOperationHistory(run);validateTurnHandSeal(run);}
@@ -89,8 +90,8 @@ export function validateRunState(run, registry) {
 export function assertCardTypes(run){
  const c=run.combat;if(!c)return true;
  assert((c.exhaustedIds??[]).length===0||hasSkyCampaign(run),'legacy exhausted cards');
- for(const slot of c.sentenceSlots)assert(cardKind(run.cardInstances[slot.cardInstanceId],run.version)==='WORD','operation on sentence board');
- for(const id of c.exhaustedIds??[])assert(cardKind(run.cardInstances[id],run.version)==='OPERATION','word in exhausted pile');
- for(const card of Object.values(run.cardInstances))if(cardKind(card,run.version)==='OPERATION')assert(card.polishLevel>=0&&card.polishLevel<=maxPolish(card,run.version)&&card.specialEffectId===null,'enhanced operation');
+ for(const slot of c.sentenceSlots)assert(cardKind(run.cardInstances[slot.cardInstanceId],run)==='WORD','operation on sentence board');
+ for(const id of c.exhaustedIds??[])assert(cardKind(run.cardInstances[id],run)==='OPERATION','word in exhausted pile');
+ for(const card of Object.values(run.cardInstances))if(cardKind(card,run)==='OPERATION')assert(card.polishLevel>=0&&card.polishLevel<=maxPolish(card,run)&&card.specialEffectId===null,'enhanced operation');
  return true;
 }

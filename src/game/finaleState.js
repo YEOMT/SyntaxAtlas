@@ -18,7 +18,7 @@ export function prepareFinaleBattle(run,enemy){
  f.phaseIndex=run.progress.roundIndex;f.battleNumber=run.progress.battleNumber;
  const m=enemy.bossMechanic;
  if(m.id==='FINALE_UNIVERSAL')return null;
- const pool=buildFinaleTaskPool(run.activeCardIds,run.cardInstances,{registry:registryForVersion(run.version),comboEligibility:comboEligibility(run)});
+ const pool=buildFinaleTaskPool(run.activeCardIds,run.cardInstances,{registry:registryForVersion(run),comboEligibility:comboEligibility(run)});
  if(m.id==='FINALE_SURFACE'){
   const plan=createSurfacePlan(pool,run.rng.encounter);
   Object.assign(m,{taskPlan:plan.tasks,taskCursor:0,activeTask:plan.tasks[0],layersRemaining:2,appliedAttackIds:[],layerReceipts:[],turnEndReceipts:[]});
@@ -67,7 +67,7 @@ function validateTask(run,task){
  const available=new Map();for(const id of run.activeCardIds){const def=run.cardInstances[id].cardDefId;available.set(def,(available.get(def)??0)+1);}
  const deficits=[];for(const def of task.witnessCardDefIds){const n=available.get(def)??0;if(n)available.set(def,n-1);else deficits.push(def);}
  if(!same(deficits,task.supportCardDefId?[task.supportCardDefId]:[]))fail('witness permanent deficit');
- const registry=registryForVersion(run.version),snapshot=createSentenceSnapshot(task.witnessSlots,cards,{languageVersion:registry.languagePolicyVersion??registry.version,punctuation:task.witnessPunctuation??[]}),analysis=analyzeSentence(snapshot,registry);
+ const registry=registryForVersion(run),snapshot=createSentenceSnapshot(task.witnessSlots,cards,{languageVersion:registry.languagePolicyVersion??registry.version,punctuation:task.witnessPunctuation??[]}),analysis=analyzeSentence(snapshot,registry);
  if(analysis.status!=='VALID'||!matchFinaleTask(task,analysis,{comboEligibility:comboEligibility(run),submittedCards:snapshot.orderedTokens}))fail('unsupported task');
 }
 

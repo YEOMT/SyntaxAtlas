@@ -1,3 +1,4 @@
+import {vocabularySupplyAllowed} from '../data/vocabularyPolicy.js';
 import {wordCardScore} from '../data/wordPolishPolicy.js';
 import {hasFinaleCampaign} from '../data/campaignFeatures.js';
 import {runeDropContext} from '../data/polish0101Runes.js';
@@ -43,8 +44,8 @@ function rememberCardDefinitions(run, definitions) {
 export function grantStage2Entry(run) {
   requireEntryContext(run);
   if (run.entryGrants?.['stage.02']?.applied) return run.entryGrants['stage.02'];
-  const registry = registryForVersion(run.version);
-  const ownedDefinitions = run.activeCardIds.filter(id=>!isOperation(run.cardInstances[id],run.version)).map(id => registry.cardById[run.cardInstances[id]?.cardDefId]);
+  const registry = registryForVersion(run);
+  const ownedDefinitions = run.activeCardIds.filter(id=>!isOperation(run.cardInstances[id],run)).map(id => registry.cardById[run.cardInstances[id]?.cardDefId]);
   if (ownedDefinitions.some(def => !def)) throw new TypeError('Unknown active entry card');
   const bindingFor = card => registry.lexemeById[card.lexemeId].senseIds.flatMap(id => registry.senseById[id].frameBindings)
     .find(binding => binding.runtimeReady && binding.frameId === 'frame.svoo');
@@ -123,7 +124,7 @@ export function createShop(run) {
   const removalPrice = addSafe(SHOP_BALANCE.firstRemovalPrice, paidRemovalCount * SHOP_BALANCE.removalIncrement);
   run.shop = { shopId, stageId, shopVersion: hasPolishCampaign(run)?'0.6.1':hasSkyCampaign(run)?'0.4.0':SHOP_VERSION,...(hasSkyCampaign(run)?{paidRemovalCountAtEntry:paidRemovalCount}:{}), closed: false, inventory,
     services: { POLISH: { price: SHOP_BALANCE.polishPrice, used: false }, REMOVE: { price: removalPrice, used: false } }, trace };
-  rememberCardDefinitions(run, inventory.filter(item => item.kind === 'CARD').map(item => cardDefinition(item.cardDefId,run.version)));
+  rememberCardDefinitions(run, inventory.filter(item => item.kind === 'CARD').map(item => cardDefinition(item.cardDefId,run)));
   return run.shop;
 }
 
@@ -146,10 +147,10 @@ export function buyShopItem(run, shopId, itemId, { replaceRuneInstanceId = null 
   if (!item || item.purchased) return fail('이미 구매했거나 현재 상점에 없는 상품입니다.');
   if (!canAfford(run, item.price)) return fail('골드가 부족합니다.');
   if (item.kind === 'CARD') {
-    const definition = hasSkyCampaign(run)?cardDefinition(item.cardDefId,run.version):eligibleRewardCards(run).find(card=>card.id===item.cardDefId&&card.rarity===item.rarity);
+    const definition = hasSkyCampaign(run)?cardDefinition(item.cardDefId,run):eligibleRewardCards(run).find(card=>card.id===item.cardDefId&&card.rarity===item.rarity);
     if(hasSkyCampaign(run)&&(!run.contentManifest.cardDefIds.includes(item.cardDefId)||definition?.rarity!==item.rarity))return fail('원정 범위 밖의 상품입니다.');
     const instanceId = `${itemId}.owned`;
-    if (!definition || run.cardInstances[instanceId]) return fail('구매할 수 없는 카드 상품입니다.');
+    if (!vocabularySupplyAllowed(item.cardDefId,run) || !definition || run.cardInstances[instanceId]) return fail('구매할 수 없는 카드 상품입니다.');
     run.cardInstances[instanceId] = { instanceId, cardDefId: definition.id, polishLevel: 0, specialEffectId: null };
     run.activeCardIds.push(instanceId);
     rememberCardDefinitions(run, [definition]);
@@ -190,7 +191,7 @@ export function useShopService(run, shopId, serviceKind, { targetCardInstanceId 
   if (!targetCardInstanceId) return fail('보유 카드 한 장을 선택하세요.', { needsTarget: true, serviceKind });
   const card = run.cardInstances[targetCardInstanceId];
   if (!card || !run.activeCardIds.includes(targetCardInstanceId)) return fail('현재 덱에 없는 카드입니다.');
-  if (serviceKind === 'POLISH' && !canPolish(card,run.version)) return fail('이미 최대 연마이거나 연마할 수 없는 카드입니다.');
+  if (serviceKind === 'POLISH' && !canPolish(card,run)) return fail('이미 최대 연마이거나 연마할 수 없는 카드입니다.');
   const nextRemovalCount = serviceKind === 'REMOVE' ? addSafe(run.economy.paidRemovalCount ?? 0, 1) : null;
   if (serviceKind === 'REMOVE') {
     const warning = getRemovalWarning(run, targetCardInstanceId);
@@ -209,7 +210,7 @@ export function useShopService(run, shopId, serviceKind, { targetCardInstanceId 
   if(hasPolishCampaign(run)&&serviceKind==='POLISH')Object.assign(service,{cardDefId:card.cardDefId,beforeLevel,afterLevel:card.polishLevel});
   return { ok: true, message: serviceKind === 'POLISH' ? `카드를 연마 +${card.polishLevel}로 강화했습니다.` : '선택한 카드 한 장을 제거했습니다.',
     ...(serviceKind === 'POLISH' ? { rewardEffect: { kind: 'POLISH', cardInstanceId: card.instanceId, cardDefId: card.cardDefId,
-      beforeLevel, afterLevel: card.polishLevel,...(isOperation(card,run.version)?{cardKind:'OPERATION',beforeOperation:operationSpec(card.cardDefId,beforeLevel,'PERMANENT',run.version),afterOperation:operationSpec(card.cardDefId,card.polishLevel,'PERMANENT',run.version)}:{beforeScore:wordCardScore(cardDefinition(card,run.version),beforeLevel,run.wordPolishPolicy),afterScore:wordCardScore(cardDefinition(card,run.version),card.polishLevel,run.wordPolishPolicy)}) } } : {}) };
+      beforeLevel, afterLevel: card.polishLevel,...(isOperation(card,run)?{cardKind:'OPERATION',beforeOperation:operationSpec(card.cardDefId,beforeLevel,'PERMANENT',run.version),afterOperation:operationSpec(card.cardDefId,card.polishLevel,'PERMANENT',run.version)}:{beforeScore:wordCardScore(cardDefinition(card,run),beforeLevel,run.wordPolishPolicy),afterScore:wordCardScore(cardDefinition(card,run),card.polishLevel,run.wordPolishPolicy)}) } } : {}) };
 }
 
 export function closeShop(run, shopId) {

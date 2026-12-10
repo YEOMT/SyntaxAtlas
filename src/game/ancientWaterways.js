@@ -10,7 +10,7 @@ export function grantWaterwaysEntry(run,choice){
  const offer=waterwaysEntryOffer(run);if(!offer||!WATERWAYS_CHOICES.includes(choice))throw Error('Invalid waterways entry choice');
  const cardDefIds=choice==='NONE'?[]:[`card.${choice.toLowerCase()}`],cardInstanceIds=cardDefIds.map(()=>`entry.${run.runId}.stage.08.card.0`);
  if(cardInstanceIds.some(id=>run.cardInstances[id]))throw Error('Repeated waterways grant');
- const registry=registryForVersion(run.version);
+ const registry=registryForVersion(run);
  cardDefIds.forEach((cardDefId,i)=>{const instanceId=cardInstanceIds[i];run.cardInstances[instanceId]={instanceId,cardDefId,polishLevel:0,specialEffectId:null};run.activeCardIds.push(instanceId);});
  run.vocabulary.encounteredLexemeIds=[...new Set([...run.vocabulary.encounteredLexemeIds,...cardDefIds.map(id=>registry.cardById[id].lexemeId)])];
  run.entryGrants['stage.08']={entryVersion:'0.8.0',entryGrantId:offer.offerId,applied:true,choice,cardDefIds,cardInstanceIds};

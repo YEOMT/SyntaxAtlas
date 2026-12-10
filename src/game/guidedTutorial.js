@@ -1,6 +1,7 @@
+import {validateStarterDeck} from './deck.js';
 import {hasPlayFeedback,COMBAT_FIRST_TUTORIAL} from '../data/playFeedbackPolicy.js';
 import {clone} from '../contracts.js';
-import {registry} from '../data/language/index.js';
+import {registry,registryForVersion} from '../data/language/index.js';
 import {assertRng} from './rng.js';
 import {createStream} from './rng.js';
 
@@ -75,9 +76,11 @@ export function validateTutorial(run){
  if(run.progress.battleNumber!==1||run.progress.stageId!=='stage.01'||!Number.isInteger(t.step)||t.step<1||t.step>31||run.runes.orderedInstanceIds.length||!t.parked)fail();
  if(run.activeCardIds.join('|')!==TUTORIAL_CARDS.map((_,i)=>id(i)).join('|'))fail();
  for(const [i,def]of TUTORIAL_CARDS.entries()){const card=run.cardInstances[id(i)];if(card?.cardDefId!==def||card.polishLevel!==0)fail();}
+ const parkedRegistry=run.vocabularyPolicy?registryForVersion(run):registry;
  const p=t.parked;if(p.activeCardIds.length!==28||new Set(p.activeCardIds).size!==28||p.activeCardIds.some(x=>!p.cardInstances[x]||TUTORIAL_CARDS.map((_,i)=>id(i)).includes(x)))fail();
  assertRng(p.rng);
- if(Object.keys(p.cardInstances).length!==28||p.activeCardIds.some(x=>{const c=p.cardInstances[x];return c.instanceId!==x||!registry.cardById[c.cardDefId]?.starterEligible||c.polishLevel!==0||c.specialEffectId!==null;}))fail();
+ if(run.vocabularyPolicy&&!validateStarterDeck(p,{version:run.contentVersions.generator,mode:run.config.vocabularyMode}).valid)fail();
+ if(Object.keys(p.cardInstances).length!==28||p.activeCardIds.some(x=>{const c=p.cardInstances[x];return c.instanceId!==x||!(run.vocabularyPolicy?parkedRegistry.cardById[c.cardDefId]?.runtimeReady:parkedRegistry.cardById[c.cardDefId]?.starterEligible)||c.polishLevel!==0||c.specialEffectId!==null;}))fail();
  if(p.openingFrames.length||p.stats.attacks!==0||!Array.isArray(p.vocabulary.encounteredLexemeIds))fail();
  if(JSON.stringify(run.rng)!==JSON.stringify(p.rng))fail();
  const expected=isCombatFirst(run)?COMBAT_FIRST_STEPS.slice(0,COMBAT_FIRST_STEPS.indexOf(t.step)):Array.from({length:t.step-1},(_,i)=>i+1);

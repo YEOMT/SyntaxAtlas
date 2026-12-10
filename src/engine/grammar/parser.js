@@ -36,7 +36,7 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
  const issue=(code,indices)=>({code,cardIds:indices.map(i=>tok(i).cardInstanceId),causeId:`${code}:${indices.map(i=>tok(i).cardInstanceId).join('|')}`,messageKo:LABELS[code]});
  const phrase=(kind,start,end,head,more={})=>({kind,start,end,head,features:{},issues:[],hits:[],roles:[],children:[],...more});
  const isDegree=(i)=>tok(i)?.lex.pos==='ADVERB'&&tok(i)?.sense.adverbPolicy?.degree;
- const advAllowed=(i,position)=>{const l=usageFor(i,'ADVERB');return l?registry.senseById[l.senseIds[0]].adverbPolicy?.positions?.includes(position):['0.12.1','0.14.0'].includes(registry.languagePolicyVersion)&&tok(i)?.sense.adverbPolicy?.additive&&position==='END';};
+ const advAllowed=(i,position)=>{const l=usageFor(i,'ADVERB');return l?registry.senseById[l.senseIds[0]].adverbPolicy?.positions?.includes(position):['0.12.1','0.14.0','0.19.0'].includes(registry.languagePolicyVersion)&&tok(i)?.sense.adverbPolicy?.additive&&position==='END';};
  const ppStart=(i)=>hasRole(i,'PREPOSITION');
  const merge=(a,b,extra={})=>({...a,...extra,issues:[...a.issues,...b.issues],hits:[...a.hits,...b.hits],roles:[...a.roles,...b.roles],children:[...a.children,b],...(desert?{interpretationPriority:(a.interpretationPriority??0)+(b.interpretationPriority??0)}:{})});
 
@@ -166,8 +166,8 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
    else if(singularDet&&features.number==='PLURAL')issues.push(issue('DETERMINER_NUMBER_AGREEMENT',[determinant,p]));
    else if(indefinite&&features.countability==='MASS')issues.push(issue('ARTICLE_COUNTABILITY_MISMATCH',[determinant,p]));
    else if(indefinite){
-    // Curated word inventory includes useful /ju:/; all other vowel starts here are vowel sounds.
-    const next=word(determinant+1);const needsAn=/^[aeiou]/.test(next)&&!['useful','usually'].includes(next);
+    // Inspect the immediately following surface, preserving historical pronunciation policy.
+    const next=word(determinant+1);const needsAn=(registry.vocabularyPolicy==='vocabulary.0.19.0'&&next==='honest')||/^[aeiou]/.test(next)&&!['useful','usually'].includes(next);
     if((word(determinant)==='an')!==needsAn)issues.push(issue('ARTICLE_FORM',[determinant,determinant+1]));
    }
    if(snow&&determinant!==null&&['more','most','enough'].includes(word(determinant))&&features.number==='SINGULAR'&&features.countability==='COUNT')issues.push(issue('DETERMINER_NUMBER_AGREEMENT',[determinant,p]));
@@ -247,11 +247,11 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
  }
  function advPhrase(i){return phrase('AdvP',i,i+1,i,{hits:[hit('MODIFIER.ADVERB',i,i+1)],roles:[role(i,'ADVERB')]});}
  function parseAdvPAtom(start,position) {
-  if(['0.12.1','0.14.0'].includes(registry.languagePolicyVersion)&&tok(start)?.sense.adverbPolicy?.additive&&position==='END'&&!hasRole(start+1,'ADJECTIVE')&&!hasRole(start+1,'ADVERB'))return advPhrase(start);
+  if(['0.12.1','0.14.0','0.19.0'].includes(registry.languagePolicyVersion)&&tok(start)?.sense.adverbPolicy?.additive&&position==='END'&&!hasRole(start+1,'ADJECTIVE')&&!hasRole(start+1,'ADVERB'))return advPhrase(start);
   const compared=comparisonPhrase(start,{kind:'AdvP',position,depth:1});if(compared!==null)return compared.sort((a,b)=>b.end-a.end)[0]??null;
   tick();let p=start;
   while(isDegree(p))p++;
-  if(p>start&&advAllowed(p,position)&&(['quickly','slowly','carefully','clearly','well','often','fast'].includes(word(p))||['0.12.1','0.14.0'].includes(registry.languagePolicyVersion)&&word(p)==='hard'))return phrase('AdvP',start,p+1,p,{
+  if(p>start&&advAllowed(p,position)&&(['quickly','slowly','carefully','clearly','well','often','fast'].includes(word(p))||['0.12.1','0.14.0','0.19.0'].includes(registry.languagePolicyVersion)&&word(p)==='hard'))return phrase('AdvP',start,p+1,p,{
    hits:Array.from({length:p-start+1},(_,n)=>hit('MODIFIER.ADVERB',start+n,start+n+1)),
    roles:Array.from({length:p-start+1},(_,n)=>role(start+n,'ADVERB')),
   });

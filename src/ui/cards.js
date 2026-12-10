@@ -46,7 +46,7 @@ export function wordCard(model, { zone, displayMode=zone??'catalog', onActivate,
     node.classList.add('selectable-card');
     const foot=body.querySelector('.card-footline');node.append(foot);
     const info=body.querySelector('.card-info');
-    if(info&&document.documentElement.dataset.portable==='true'){
+    if(info){
       // Keep the separate detail action outside the move-card body. Touch target
       // adjustment must not turn an ordinary word tap into a detail dialog.
       info.classList.add('card-footer-detail');

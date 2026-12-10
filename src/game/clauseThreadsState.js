@@ -20,9 +20,9 @@ export function validateClauseThreadsRun(run){
  if(!expected){if(['FATE_CLAUSE_THREADS','FATE_FORESIGHT_THREADS'].includes(c.enemyState.bossMechanic?.id)||c.clauseThreadReceipts!==undefined||c.clauseThreadRuneBaseline!==undefined||c.clauseThreadCardBaseline!==undefined)fail();return true;}
  if(c.enemyState.maxHp!==5000||!Array.isArray(c.clauseThreadReceipts)||c.clauseThreadReceipts.length>c.rulesSnapshot.turnLimit||!c.clauseThreadRuneBaseline||!c.clauseThreadCardBaseline)fail();
  if(!c.settled&&Object.entries(c.clauseThreadRuneBaseline).some(([id,r])=>!same(r,run.runes?.instances?.[id])))fail();
- let boss=hasPlayFeedback(run)?initialFateThreads():initialClauseThreads(),hp=5000;const seen=new Set(),registry=registryForVersion(run.version),eligibility=comboEligibility(run);
+ let boss=hasPlayFeedback(run)?initialFateThreads():initialClauseThreads(),hp=5000;const seen=new Set(),registry=registryForVersion(run),eligibility=comboEligibility(run);
  for(const r of c.clauseThreadReceipts){
-  if(r.wordPolishPolicy!==run.wordPolishPolicy||!r.attackId||seen.has(r.attackId)||r.runId!==run.runId||r.battleId!==c.enemyState.id||r.enemyHpBefore!==hp||r.sentenceSnapshot?.languageVersion!=='0.14.0'||!same(r.comboEligibility,eligibility))fail();seen.add(r.attackId);
+  if(r.wordPolishPolicy!==run.wordPolishPolicy||!r.attackId||seen.has(r.attackId)||r.runId!==run.runId||r.battleId!==c.enemyState.id||r.enemyHpBefore!==hp||r.sentenceSnapshot?.languageVersion!==(registry.languagePolicyVersion??registry.version)||!same(r.comboEligibility,eligibility))fail();seen.add(r.attackId);
   const tokens=r.sentenceSnapshot.orderedTokens;
   if(!Array.isArray(r.cardScoringSnapshot)||r.cardScoringSnapshot.length!==tokens?.length||r.cardScoringSnapshot.some((card,i)=>{
    // A settled reward may legitimately polish/remove a card; replay its battle-start copy.

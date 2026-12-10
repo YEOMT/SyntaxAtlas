@@ -1,4 +1,4 @@
-import {RunController as Current} from '../../src/game/runController.js';
+import {RunController as Current} from './legacy-0186-controller.js';
 import {POLISH0121_VERSIONS} from '../../src/contracts.js';
 import {campaignCards} from '../../src/data/cardCatalog.js';
 /** Freeze pre-comma campaign fixtures; generator/RNG remain their actual 0.12.1 values. */

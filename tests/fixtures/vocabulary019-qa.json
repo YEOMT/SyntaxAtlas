@@ -1,0 +1,1402 @@
+{
+  "title": "Syntax Atlas v0.19.0 · 어휘 개편 검수 자료",
+  "baseline": "ddb0162c861df91339582bb041295378f873369f",
+  "note": "Codex 명세 부속 검수용. 게임에 직접 import하지 않는다. 대표 뜻·형태·문형·위치와 희귀도 세부값은 명세의 구현 기본안이다.",
+  "newCards": [
+    {
+      "lemma": "family",
+      "band": "BEGINNER",
+      "pos": "NOUN",
+      "ko": "가족",
+      "countability": "COUNT",
+      "plural": "families"
+    },
+    {
+      "lemma": "money",
+      "band": "BEGINNER",
+      "pos": "NOUN",
+      "ko": "돈",
+      "countability": "MASS",
+      "plural": null
+    },
+    {
+      "lemma": "habit",
+      "band": "STANDARD",
+      "pos": "NOUN",
+      "ko": "습관",
+      "countability": "COUNT",
+      "plural": "habits"
+    },
+    {
+      "lemma": "dream",
+      "band": "STANDARD",
+      "pos": "NOUN",
+      "ko": "꿈",
+      "countability": "COUNT",
+      "plural": "dreams"
+    },
+    {
+      "lemma": "goal",
+      "band": "STANDARD",
+      "pos": "NOUN",
+      "ko": "목표",
+      "countability": "COUNT",
+      "plural": "goals"
+    },
+    {
+      "lemma": "chance",
+      "band": "STANDARD",
+      "pos": "NOUN",
+      "ko": "기회",
+      "countability": "COUNT",
+      "plural": "chances"
+    },
+    {
+      "lemma": "effort",
+      "band": "STANDARD",
+      "pos": "NOUN",
+      "ko": "노력·시도",
+      "countability": "COUNT",
+      "plural": "efforts"
+    },
+    {
+      "lemma": "skill",
+      "band": "STANDARD",
+      "pos": "NOUN",
+      "ko": "기술·기능",
+      "countability": "COUNT",
+      "plural": "skills"
+    },
+    {
+      "lemma": "courage",
+      "band": "ADVANCED",
+      "pos": "NOUN",
+      "ko": "용기",
+      "countability": "MASS",
+      "plural": null
+    },
+    {
+      "lemma": "freedom",
+      "band": "ADVANCED",
+      "pos": "NOUN",
+      "ko": "자유",
+      "countability": "MASS",
+      "plural": null
+    },
+    {
+      "lemma": "attitude",
+      "band": "ADVANCED",
+      "pos": "NOUN",
+      "ko": "태도",
+      "countability": "COUNT",
+      "plural": "attitudes"
+    },
+    {
+      "lemma": "duty",
+      "band": "ADVANCED",
+      "pos": "NOUN",
+      "ko": "의무·근무",
+      "countability": "COUNT",
+      "plural": "duties",
+      "barePP": [
+        "on"
+      ]
+    },
+    {
+      "lemma": "purpose",
+      "band": "ADVANCED",
+      "pos": "NOUN",
+      "ko": "목적",
+      "countability": "COUNT",
+      "plural": "purposes",
+      "barePP": [
+        "on"
+      ]
+    },
+    {
+      "lemma": "justice",
+      "band": "ADVANCED",
+      "pos": "NOUN",
+      "ko": "정의",
+      "countability": "MASS",
+      "plural": null
+    },
+    {
+      "lemma": "solution",
+      "band": "ADVANCED",
+      "pos": "NOUN",
+      "ko": "해결책",
+      "countability": "COUNT",
+      "plural": "solutions"
+    },
+    {
+      "lemma": "patience",
+      "band": "ADVANCED",
+      "pos": "NOUN",
+      "ko": "인내심",
+      "countability": "MASS",
+      "plural": null
+    },
+    {
+      "lemma": "buy",
+      "band": "BEGINNER",
+      "pos": "VERB",
+      "ko": "사다",
+      "third": "buys",
+      "past": "bought",
+      "pp": "bought",
+      "ing": "buying",
+      "frames": [
+        "frame.svo",
+        "frame.svoo"
+      ],
+      "dativePreposition": "for"
+    },
+    {
+      "lemma": "meet",
+      "band": "BEGINNER",
+      "pos": "VERB",
+      "ko": "만나다",
+      "third": "meets",
+      "past": "met",
+      "pp": "met",
+      "ing": "meeting",
+      "frames": [
+        "frame.sv",
+        "frame.svo"
+      ]
+    },
+    {
+      "lemma": "teach",
+      "band": "BEGINNER",
+      "pos": "VERB",
+      "ko": "가르치다",
+      "third": "teaches",
+      "past": "taught",
+      "pp": "taught",
+      "ing": "teaching",
+      "frames": [
+        "frame.sv",
+        "frame.svo",
+        "frame.svoo",
+        "frame.svoc.to"
+      ],
+      "dativePreposition": "to"
+    },
+    {
+      "lemma": "bring",
+      "band": "STANDARD",
+      "pos": "VERB",
+      "ko": "가져오다",
+      "third": "brings",
+      "past": "brought",
+      "pp": "brought",
+      "ing": "bringing",
+      "frames": [
+        "frame.svo",
+        "frame.svoo"
+      ],
+      "dativePreposition": "to"
+    },
+    {
+      "lemma": "lend",
+      "band": "STANDARD",
+      "pos": "VERB",
+      "ko": "빌려주다",
+      "third": "lends",
+      "past": "lent",
+      "pp": "lent",
+      "ing": "lending",
+      "frames": [
+        "frame.svo",
+        "frame.svoo"
+      ],
+      "dativePreposition": "to"
+    },
+    {
+      "lemma": "invite",
+      "band": "STANDARD",
+      "pos": "VERB",
+      "ko": "초대하다",
+      "third": "invites",
+      "past": "invited",
+      "pp": "invited",
+      "ing": "inviting",
+      "frames": [
+        "frame.svo",
+        "frame.svoc.to"
+      ]
+    },
+    {
+      "lemma": "accept",
+      "band": "STANDARD",
+      "pos": "VERB",
+      "ko": "받아들이다",
+      "third": "accepts",
+      "past": "accepted",
+      "pp": "accepted",
+      "ing": "accepting",
+      "frames": [
+        "frame.svo"
+      ]
+    },
+    {
+      "lemma": "admire",
+      "band": "ADVANCED",
+      "pos": "VERB",
+      "ko": "존경하다",
+      "third": "admires",
+      "past": "admired",
+      "pp": "admired",
+      "ing": "admiring",
+      "frames": [
+        "frame.svo"
+      ]
+    },
+    {
+      "lemma": "reject",
+      "band": "ADVANCED",
+      "pos": "VERB",
+      "ko": "거절하다",
+      "third": "rejects",
+      "past": "rejected",
+      "pp": "rejected",
+      "ing": "rejecting",
+      "frames": [
+        "frame.svo"
+      ]
+    },
+    {
+      "lemma": "reduce",
+      "band": "ADVANCED",
+      "pos": "VERB",
+      "ko": "줄이다",
+      "third": "reduces",
+      "past": "reduced",
+      "pp": "reduced",
+      "ing": "reducing",
+      "frames": [
+        "frame.svo"
+      ]
+    },
+    {
+      "lemma": "achieve",
+      "band": "ADVANCED",
+      "pos": "VERB",
+      "ko": "이루다",
+      "third": "achieves",
+      "past": "achieved",
+      "pp": "achieved",
+      "ing": "achieving",
+      "frames": [
+        "frame.svo"
+      ]
+    },
+    {
+      "lemma": "expect",
+      "band": "ADVANCED",
+      "pos": "VERB",
+      "ko": "예상하다·기대하다",
+      "third": "expects",
+      "past": "expected",
+      "pp": "expected",
+      "ing": "expecting",
+      "frames": [
+        "frame.svo",
+        "frame.svo.to",
+        "frame.svo.content",
+        "frame.svoc.to"
+      ]
+    },
+    {
+      "lemma": "nice",
+      "band": "BEGINNER",
+      "pos": "ADJECTIVE",
+      "ko": "좋은·친절한",
+      "comparison": [
+        "nicer",
+        "nicest"
+      ]
+    },
+    {
+      "lemma": "clean",
+      "band": "BEGINNER",
+      "pos": "ADJECTIVE",
+      "ko": "깨끗한",
+      "comparison": [
+        "cleaner",
+        "cleanest"
+      ]
+    },
+    {
+      "lemma": "bright",
+      "band": "BEGINNER",
+      "pos": "ADJECTIVE",
+      "ko": "밝은·영리한",
+      "comparison": [
+        "brighter",
+        "brightest"
+      ]
+    },
+    {
+      "lemma": "honest",
+      "band": "STANDARD",
+      "pos": "ADJECTIVE",
+      "ko": "정직한",
+      "comparison": "more_most"
+    },
+    {
+      "lemma": "brave",
+      "band": "STANDARD",
+      "pos": "ADJECTIVE",
+      "ko": "용감한",
+      "comparison": [
+        "braver",
+        "bravest"
+      ]
+    },
+    {
+      "lemma": "healthy",
+      "band": "STANDARD",
+      "pos": "ADJECTIVE",
+      "ko": "건강한",
+      "comparison": [
+        "healthier",
+        "healthiest"
+      ]
+    },
+    {
+      "lemma": "careful",
+      "band": "STANDARD",
+      "pos": "ADJECTIVE",
+      "ko": "조심스러운",
+      "comparison": "more_most"
+    },
+    {
+      "lemma": "simple",
+      "band": "STANDARD",
+      "pos": "ADJECTIVE",
+      "ko": "간단한",
+      "comparison": [
+        "simpler",
+        "simplest"
+      ]
+    },
+    {
+      "lemma": "valid",
+      "band": "ADVANCED",
+      "pos": "ADJECTIVE",
+      "ko": "타당한·유효한",
+      "comparison": "positive_only"
+    },
+    {
+      "lemma": "stable",
+      "band": "ADVANCED",
+      "pos": "ADJECTIVE",
+      "ko": "안정적인",
+      "comparison": "more_most"
+    },
+    {
+      "lemma": "equal",
+      "band": "ADVANCED",
+      "pos": "ADJECTIVE",
+      "ko": "동등한",
+      "comparison": "positive_only"
+    },
+    {
+      "lemma": "logical",
+      "band": "ADVANCED",
+      "pos": "ADJECTIVE",
+      "ko": "논리적인",
+      "comparison": "more_most"
+    },
+    {
+      "lemma": "sincere",
+      "band": "ADVANCED",
+      "pos": "ADJECTIVE",
+      "ko": "진심 어린",
+      "comparison": "more_most"
+    },
+    {
+      "lemma": "again",
+      "band": "BEGINNER",
+      "pos": "ADVERB",
+      "ko": "다시",
+      "positions": [
+        "END"
+      ]
+    },
+    {
+      "lemma": "soon",
+      "band": "STANDARD",
+      "pos": "ADVERB",
+      "ko": "곧",
+      "positions": [
+        "FRONT",
+        "PRE_VERB",
+        "END",
+        "AFTER_AUXILIARY"
+      ]
+    },
+    {
+      "lemma": "easily",
+      "band": "STANDARD",
+      "pos": "ADVERB",
+      "ko": "쉽게",
+      "positions": [
+        "PRE_VERB",
+        "END",
+        "AFTER_AUXILIARY"
+      ]
+    },
+    {
+      "lemma": "deeply",
+      "band": "ADVANCED",
+      "pos": "ADVERB",
+      "ko": "깊이",
+      "positions": [
+        "PRE_VERB",
+        "END",
+        "AFTER_AUXILIARY"
+      ]
+    },
+    {
+      "lemma": "firmly",
+      "band": "ADVANCED",
+      "pos": "ADVERB",
+      "ko": "단호하게·굳게",
+      "positions": [
+        "PRE_VERB",
+        "END",
+        "AFTER_AUXILIARY"
+      ]
+    },
+    {
+      "lemma": "widely",
+      "band": "ADVANCED",
+      "pos": "ADVERB",
+      "ko": "널리",
+      "positions": [
+        "PRE_VERB",
+        "END",
+        "AFTER_AUXILIARY"
+      ]
+    }
+  ],
+  "addedSecondaryVerbs": [
+    {
+      "lemma": "clean",
+      "band": "BEGINNER",
+      "pos": "VERB",
+      "ko": "청소하다",
+      "third": "cleans",
+      "past": "cleaned",
+      "pp": "cleaned",
+      "ing": "cleaning",
+      "frames": [
+        "frame.svo"
+      ]
+    },
+    {
+      "lemma": "dream",
+      "band": "STANDARD",
+      "pos": "VERB",
+      "ko": "꿈꾸다",
+      "third": "dreams",
+      "past": "dreamed",
+      "pp": "dreamed",
+      "ing": "dreaming",
+      "frames": [
+        "frame.sv"
+      ]
+    },
+    {
+      "lemma": "picture",
+      "band": "BEGINNER",
+      "pos": "VERB",
+      "ko": "상상하다",
+      "third": "pictures",
+      "past": "pictured",
+      "pp": "pictured",
+      "ing": "picturing",
+      "frames": [
+        "frame.svo"
+      ]
+    }
+  ],
+  "movePrimaryBand": {
+    "BEGINNER": [
+      "story",
+      "gift"
+    ],
+    "STANDARD": [
+      "create",
+      "improve",
+      "develop",
+      "change",
+      "protect",
+      "culture",
+      "decision",
+      "result",
+      "method"
+    ]
+  },
+  "noSupplyInNewRuns": [
+    "information",
+    "technology",
+    "environment",
+    "interesting"
+  ],
+  "doNotAdd": [
+    "get",
+    "reason",
+    "gently",
+    "quietly",
+    "fully",
+    "value",
+    "busy",
+    "belief",
+    "love"
+  ],
+  "keepVerbOnly": [
+    "like"
+  ],
+  "multiPosAtLeastUncommon": [
+    "help",
+    "work",
+    "change",
+    "plan",
+    "answer",
+    "watch",
+    "show",
+    "hard",
+    "fast",
+    "well",
+    "clean",
+    "dream",
+    "picture"
+  ],
+  "suggestedOtherNewUncommon": [
+    "buy",
+    "teach",
+    "bring",
+    "lend",
+    "invite",
+    "expect"
+  ],
+  "starterLearningFixed": {
+    "COMMON": [
+      "be",
+      "be",
+      "have",
+      "make"
+    ],
+    "oneOf": [
+      "go",
+      "run"
+    ],
+    "BEGINNER": [
+      "see",
+      "need",
+      "like"
+    ],
+    "STANDARD": [
+      "watch",
+      "want",
+      "try"
+    ],
+    "ADVANCED": [
+      "notice",
+      "allow",
+      "remember"
+    ]
+  },
+  "formatNotes": {
+    "band": "어휘 난이도. 희귀도와 분리한다.",
+    "secondary": "addedSecondaryVerbs는 기존 주품사 카드에 연결한다. 같은 이름의 독립 카드를 만들지 않는다.",
+    "comparison": "배열은 비교급, 최상급 순이다. more_most는 별도 표지 카드와 조합한다. positive_only는 기본형만 제공한다.",
+    "positions": "AFTER_AUXILIARY는 adverbPolicy.auxiliaryPositions에 넣고 나머지는 positions로 처리한다.",
+    "frames": "동사마다 허용할 능동 문형이다. 수동태 대응, 점수 및 추가 제한은 명세 참조.",
+    "cases": "status와 지정된 frame을 비교한다. hit와 issue는 배열 포함 여부를 검사한다. pos는 해당 다품사 카드의 selectedPos를 검사한다. 생략 필드는 미지정이다. 문자열은 테스트 입력 전용이다."
+  },
+  "cases": [
+    {
+      "id": "SA19-001",
+      "sentence": "I have a family.",
+      "status": "VALID",
+      "frame": "frame.svo"
+    },
+    {
+      "id": "SA19-002",
+      "sentence": "They need money.",
+      "status": "VALID",
+      "frame": "frame.svo"
+    },
+    {
+      "id": "SA19-003",
+      "sentence": "I have a good habit.",
+      "status": "VALID",
+      "frame": "frame.svo"
+    },
+    {
+      "id": "SA19-004",
+      "sentence": "I have a dream.",
+      "status": "VALID",
+      "frame": "frame.svo",
+      "pos": "NOUN"
+    },
+    {
+      "id": "SA19-005",
+      "sentence": "She dreams.",
+      "status": "VALID",
+      "frame": "frame.sv",
+      "pos": "VERB"
+    },
+    {
+      "id": "SA19-006",
+      "sentence": "I like my dreams.",
+      "status": "VALID",
+      "frame": "frame.svo",
+      "pos": "NOUN"
+    },
+    {
+      "id": "SA19-007",
+      "sentence": "I dreamed.",
+      "status": "VALID",
+      "frame": "frame.sv",
+      "pos": "VERB",
+      "hit": "TIME.PAST"
+    },
+    {
+      "id": "SA19-008",
+      "sentence": "I have dreamed.",
+      "status": "VALID",
+      "frame": "frame.sv",
+      "pos": "VERB",
+      "hit": "TIME.PERFECT"
+    },
+    {
+      "id": "SA19-009",
+      "sentence": "We have a goal.",
+      "status": "VALID",
+      "frame": "frame.svo"
+    },
+    {
+      "id": "SA19-010",
+      "sentence": "He gave me a chance.",
+      "status": "VALID",
+      "frame": "frame.svoo"
+    },
+    {
+      "id": "SA19-011",
+      "sentence": "She made an effort.",
+      "status": "VALID",
+      "frame": "frame.svo"
+    },
+    {
+      "id": "SA19-012",
+      "sentence": "She taught me a new skill.",
+      "status": "VALID",
+      "frame": "frame.svoo"
+    },
+    {
+      "id": "SA19-013",
+      "sentence": "I need courage.",
+      "status": "VALID",
+      "frame": "frame.svo"
+    },
+    {
+      "id": "SA19-014",
+      "sentence": "We want freedom.",
+      "status": "VALID",
+      "frame": "frame.svo"
+    },
+    {
+      "id": "SA19-015",
+      "sentence": "I like her attitude.",
+      "status": "VALID",
+      "frame": "frame.svo"
+    },
+    {
+      "id": "SA19-016",
+      "sentence": "It is my duty.",
+      "status": "VALID",
+      "frame": "frame.svc.np"
+    },
+    {
+      "id": "SA19-017",
+      "sentence": "The teacher is on duty.",
+      "status": "VALID",
+      "frame": "frame.sv",
+      "hit": "PHRASE.PP"
+    },
+    {
+      "id": "SA19-018",
+      "sentence": "The purpose is clear.",
+      "status": "VALID",
+      "frame": "frame.svc.adj"
+    },
+    {
+      "id": "SA19-019",
+      "sentence": "She did it on purpose.",
+      "status": "VALID",
+      "frame": "frame.svo",
+      "hit": "PHRASE.PP"
+    },
+    {
+      "id": "SA19-020",
+      "sentence": "They want justice.",
+      "status": "VALID",
+      "frame": "frame.svo"
+    },
+    {
+      "id": "SA19-021",
+      "sentence": "We found a simple solution.",
+      "status": "VALID",
+      "frame": "frame.svo"
+    },
+    {
+      "id": "SA19-022",
+      "sentence": "I need patience.",
+      "status": "VALID",
+      "frame": "frame.svo"
+    },
+    {
+      "id": "SA19-023",
+      "sentence": "I bought you a gift.",
+      "status": "VALID",
+      "frame": "frame.svoo"
+    },
+    {
+      "id": "SA19-024",
+      "sentence": "I bought a gift for you.",
+      "status": "VALID",
+      "frame": "frame.svo",
+      "hit": "PHRASE.PP"
+    },
+    {
+      "id": "SA19-025",
+      "sentence": "We met.",
+      "status": "VALID",
+      "frame": "frame.sv"
+    },
+    {
+      "id": "SA19-026",
+      "sentence": "I met my friend.",
+      "status": "VALID",
+      "frame": "frame.svo"
+    },
+    {
+      "id": "SA19-027",
+      "sentence": "She teaches.",
+      "status": "VALID",
+      "frame": "frame.sv"
+    },
+    {
+      "id": "SA19-028",
+      "sentence": "She teaches music.",
+      "status": "VALID",
+      "frame": "frame.svo"
+    },
+    {
+      "id": "SA19-029",
+      "sentence": "She teaches us music.",
+      "status": "VALID",
+      "frame": "frame.svoo"
+    },
+    {
+      "id": "SA19-030",
+      "sentence": "She teaches music to us.",
+      "status": "VALID",
+      "frame": "frame.svo",
+      "hit": "PHRASE.PP"
+    },
+    {
+      "id": "SA19-031",
+      "sentence": "She taught me to read.",
+      "status": "VALID",
+      "frame": "frame.svoc",
+      "hit": "CLAUSE.INFINITIVE"
+    },
+    {
+      "id": "SA19-032",
+      "sentence": "She was taught to read.",
+      "status": "VALID",
+      "frame": "frame.svc.adj",
+      "hit": "VOICE.PASSIVE"
+    },
+    {
+      "id": "SA19-033",
+      "sentence": "He brought me a book.",
+      "status": "VALID",
+      "frame": "frame.svoo"
+    },
+    {
+      "id": "SA19-034",
+      "sentence": "He brings a book to me.",
+      "status": "VALID",
+      "frame": "frame.svo",
+      "hit": "PHRASE.PP"
+    },
+    {
+      "id": "SA19-035",
+      "sentence": "He lent me a book.",
+      "status": "VALID",
+      "frame": "frame.svoo"
+    },
+    {
+      "id": "SA19-036",
+      "sentence": "He lent a book to me.",
+      "status": "VALID",
+      "frame": "frame.svo",
+      "hit": "PHRASE.PP"
+    },
+    {
+      "id": "SA19-037",
+      "sentence": "We invited her.",
+      "status": "VALID",
+      "frame": "frame.svo"
+    },
+    {
+      "id": "SA19-038",
+      "sentence": "I invited her to play.",
+      "status": "VALID",
+      "frame": "frame.svoc",
+      "hit": "CLAUSE.INFINITIVE"
+    },
+    {
+      "id": "SA19-039",
+      "sentence": "I accept the gift.",
+      "status": "VALID",
+      "frame": "frame.svo"
+    },
+    {
+      "id": "SA19-040",
+      "sentence": "We admire our teacher.",
+      "status": "VALID",
+      "frame": "frame.svo"
+    },
+    {
+      "id": "SA19-041",
+      "sentence": "I reject the plan.",
+      "status": "VALID",
+      "frame": "frame.svo"
+    },
+    {
+      "id": "SA19-042",
+      "sentence": "We reduced the time.",
+      "status": "VALID",
+      "frame": "frame.svo"
+    },
+    {
+      "id": "SA19-043",
+      "sentence": "She achieved her goal.",
+      "status": "VALID",
+      "frame": "frame.svo"
+    },
+    {
+      "id": "SA19-044",
+      "sentence": "I expect a gift.",
+      "status": "VALID",
+      "frame": "frame.svo"
+    },
+    {
+      "id": "SA19-045",
+      "sentence": "I expect to see you.",
+      "status": "VALID",
+      "frame": "frame.svo",
+      "hit": "CLAUSE.INFINITIVE"
+    },
+    {
+      "id": "SA19-046",
+      "sentence": "I expect him to come.",
+      "status": "VALID",
+      "frame": "frame.svoc",
+      "hit": "CLAUSE.INFINITIVE"
+    },
+    {
+      "id": "SA19-047",
+      "sentence": "I expect that he will come.",
+      "status": "VALID",
+      "frame": "frame.svo",
+      "hit": "LINK.CLAUSE"
+    },
+    {
+      "id": "SA19-048",
+      "sentence": "She is nice.",
+      "status": "VALID",
+      "frame": "frame.svc.adj"
+    },
+    {
+      "id": "SA19-049",
+      "sentence": "The school is clean.",
+      "status": "VALID",
+      "frame": "frame.svc.adj",
+      "pos": "ADJECTIVE"
+    },
+    {
+      "id": "SA19-050",
+      "sentence": "I clean the school.",
+      "status": "VALID",
+      "frame": "frame.svo",
+      "pos": "VERB"
+    },
+    {
+      "id": "SA19-051",
+      "sentence": "She cleans the school.",
+      "status": "VALID",
+      "frame": "frame.svo",
+      "pos": "VERB"
+    },
+    {
+      "id": "SA19-052",
+      "sentence": "The school is cleaner.",
+      "status": "VALID",
+      "frame": "frame.svc.adj",
+      "pos": "ADJECTIVE",
+      "hit": "COMPARISON.COMPARATIVE"
+    },
+    {
+      "id": "SA19-053",
+      "sentence": "I have a bright idea.",
+      "status": "VALID",
+      "frame": "frame.svo"
+    },
+    {
+      "id": "SA19-054",
+      "sentence": "It makes my day brighter.",
+      "status": "VALID",
+      "frame": "frame.svoc",
+      "hit": "COMPARISON.COMPARATIVE"
+    },
+    {
+      "id": "SA19-055",
+      "sentence": "She is an honest student.",
+      "status": "VALID",
+      "frame": "frame.svc.np"
+    },
+    {
+      "id": "SA19-056",
+      "sentence": "I want an honest answer.",
+      "status": "VALID",
+      "frame": "frame.svo"
+    },
+    {
+      "id": "SA19-057",
+      "sentence": "He is a very honest person.",
+      "status": "VALID",
+      "frame": "frame.svc.np"
+    },
+    {
+      "id": "SA19-058",
+      "sentence": "It is a useful skill.",
+      "status": "VALID",
+      "frame": "frame.svc.np"
+    },
+    {
+      "id": "SA19-059",
+      "sentence": "I have an idea.",
+      "status": "VALID",
+      "frame": "frame.svo"
+    },
+    {
+      "id": "SA19-060",
+      "sentence": "She is brave.",
+      "status": "VALID",
+      "frame": "frame.svc.adj"
+    },
+    {
+      "id": "SA19-061",
+      "sentence": "He is healthy.",
+      "status": "VALID",
+      "frame": "frame.svc.adj"
+    },
+    {
+      "id": "SA19-062",
+      "sentence": "I am careful.",
+      "status": "VALID",
+      "frame": "frame.svc.adj"
+    },
+    {
+      "id": "SA19-063",
+      "sentence": "She is more careful.",
+      "status": "VALID",
+      "frame": "frame.svc.adj",
+      "hit": "COMPARISON.COMPARATIVE"
+    },
+    {
+      "id": "SA19-064",
+      "sentence": "The problem is simpler.",
+      "status": "VALID",
+      "frame": "frame.svc.adj",
+      "hit": "COMPARISON.COMPARATIVE"
+    },
+    {
+      "id": "SA19-065",
+      "sentence": "The answer is valid.",
+      "status": "VALID",
+      "frame": "frame.svc.adj"
+    },
+    {
+      "id": "SA19-066",
+      "sentence": "The school is stable.",
+      "status": "VALID",
+      "frame": "frame.svc.adj"
+    },
+    {
+      "id": "SA19-067",
+      "sentence": "We are equal.",
+      "status": "VALID",
+      "frame": "frame.svc.adj"
+    },
+    {
+      "id": "SA19-068",
+      "sentence": "The idea is logical.",
+      "status": "VALID",
+      "frame": "frame.svc.adj"
+    },
+    {
+      "id": "SA19-069",
+      "sentence": "He is sincere.",
+      "status": "VALID",
+      "frame": "frame.svc.adj"
+    },
+    {
+      "id": "SA19-070",
+      "sentence": "We meet again.",
+      "status": "VALID",
+      "frame": "frame.sv",
+      "hit": "MODIFIER.ADVERB"
+    },
+    {
+      "id": "SA19-071",
+      "sentence": "I will go soon.",
+      "status": "VALID",
+      "frame": "frame.sv",
+      "hit": "MODIFIER.ADVERB"
+    },
+    {
+      "id": "SA19-072",
+      "sentence": "I solved the problem easily.",
+      "status": "VALID",
+      "frame": "frame.svo",
+      "hit": "MODIFIER.ADVERB"
+    },
+    {
+      "id": "SA19-073",
+      "sentence": "I deeply admire her.",
+      "status": "VALID",
+      "frame": "frame.svo",
+      "hit": "MODIFIER.ADVERB"
+    },
+    {
+      "id": "SA19-074",
+      "sentence": "She firmly rejected the idea.",
+      "status": "VALID",
+      "frame": "frame.svo",
+      "hit": "MODIFIER.ADVERB"
+    },
+    {
+      "id": "SA19-075",
+      "sentence": "The book is widely read.",
+      "status": "VALID",
+      "frame": "frame.sv",
+      "hit": "VOICE.PASSIVE"
+    },
+    {
+      "id": "SA19-076",
+      "sentence": "I have a picture.",
+      "status": "VALID",
+      "frame": "frame.svo",
+      "pos": "NOUN"
+    },
+    {
+      "id": "SA19-077",
+      "sentence": "I picture my school.",
+      "status": "VALID",
+      "frame": "frame.svo",
+      "pos": "VERB"
+    },
+    {
+      "id": "SA19-078",
+      "sentence": "I like pictures.",
+      "status": "VALID",
+      "frame": "frame.svo",
+      "pos": "NOUN"
+    },
+    {
+      "id": "SA19-079",
+      "sentence": "She pictures her family.",
+      "status": "VALID",
+      "frame": "frame.svo",
+      "pos": "VERB"
+    },
+    {
+      "id": "SA19-080",
+      "sentence": "I like music.",
+      "status": "VALID",
+      "frame": "frame.svo"
+    },
+    {
+      "id": "SA19-081",
+      "sentence": "I like reading.",
+      "status": "VALID",
+      "frame": "frame.svo",
+      "hit": "CLAUSE.GERUND"
+    },
+    {
+      "id": "SA19-082",
+      "sentence": "She likes to read.",
+      "status": "VALID",
+      "frame": "frame.svo",
+      "hit": "CLAUSE.INFINITIVE"
+    },
+    {
+      "id": "SA19-083",
+      "sentence": "I like you to read.",
+      "status": "VALID",
+      "frame": "frame.svoc",
+      "hit": "CLAUSE.INFINITIVE"
+    },
+    {
+      "id": "SA19-084",
+      "sentence": "I like my work done.",
+      "status": "VALID",
+      "frame": "frame.svoc",
+      "hit": "PARTICIPLE.PAST"
+    },
+    {
+      "id": "SA19-085",
+      "sentence": "The book is liked by him.",
+      "status": "VALID",
+      "frame": "frame.sv",
+      "hit": "VOICE.PASSIVE"
+    },
+    {
+      "id": "SA19-086",
+      "sentence": "I am at school.",
+      "status": "VALID",
+      "frame": "frame.sv",
+      "hit": "PHRASE.PP"
+    },
+    {
+      "id": "SA19-087",
+      "sentence": "I work very hard.",
+      "status": "VALID",
+      "frame": "frame.sv",
+      "hit": "MODIFIER.ADVERB"
+    },
+    {
+      "id": "SA19-088",
+      "sentence": "I work too.",
+      "status": "VALID",
+      "frame": "frame.sv",
+      "hit": "MODIFIER.ADVERB"
+    },
+    {
+      "id": "SA19-089",
+      "sentence": "I give you a book.",
+      "status": "VALID",
+      "frame": "frame.svoo"
+    },
+    {
+      "id": "SA19-090",
+      "sentence": "I make you happy.",
+      "status": "VALID",
+      "frame": "frame.svoc"
+    },
+    {
+      "id": "SA19-091",
+      "sentence": "She is a honest student.",
+      "status": "VALID_WITH_ISSUES",
+      "issue": "ARTICLE_FORM"
+    },
+    {
+      "id": "SA19-092",
+      "sentence": "I want a honest answer.",
+      "status": "VALID_WITH_ISSUES",
+      "issue": "ARTICLE_FORM"
+    },
+    {
+      "id": "SA19-093",
+      "sentence": "He is an very honest person.",
+      "status": "VALID_WITH_ISSUES",
+      "issue": "ARTICLE_FORM"
+    },
+    {
+      "id": "SA19-094",
+      "sentence": "It is an useful skill.",
+      "status": "VALID_WITH_ISSUES",
+      "issue": "ARTICLE_FORM"
+    },
+    {
+      "id": "SA19-095",
+      "sentence": "I need a patience.",
+      "status": "VALID_WITH_ISSUES",
+      "issue": "ARTICLE_COUNTABILITY_MISMATCH"
+    },
+    {
+      "id": "SA19-096",
+      "sentence": "I found solution.",
+      "status": "VALID_WITH_ISSUES",
+      "issue": "DETERMINER_REQUIRED"
+    },
+    {
+      "id": "SA19-097",
+      "sentence": "I have skill.",
+      "status": "VALID_WITH_ISSUES",
+      "issue": "DETERMINER_REQUIRED"
+    },
+    {
+      "id": "SA19-098",
+      "sentence": "I have habit.",
+      "status": "VALID_WITH_ISSUES",
+      "issue": "DETERMINER_REQUIRED"
+    },
+    {
+      "id": "SA19-099",
+      "sentence": "She teaches he music.",
+      "status": "VALID_WITH_ISSUES",
+      "issue": "PRONOUN_CASE"
+    },
+    {
+      "id": "SA19-100",
+      "sentence": "She teaches us read.",
+      "status": "INVALID_CORE"
+    },
+    {
+      "id": "SA19-101",
+      "sentence": "I expect him come.",
+      "status": "INVALID_CORE"
+    },
+    {
+      "id": "SA19-102",
+      "sentence": "I invite him play.",
+      "status": "INVALID_CORE"
+    },
+    {
+      "id": "SA19-103",
+      "sentence": "I am dreaming.",
+      "status": "VALID",
+      "frame": "frame.sv",
+      "pos": "VERB"
+    },
+    {
+      "id": "SA19-104",
+      "sentence": "I cleaned the school.",
+      "status": "VALID",
+      "frame": "frame.svo",
+      "pos": "VERB",
+      "hit": "TIME.PAST"
+    },
+    {
+      "id": "SA19-105",
+      "sentence": "I have cleaned the school.",
+      "status": "VALID",
+      "frame": "frame.svo",
+      "pos": "VERB",
+      "hit": "TIME.PERFECT"
+    },
+    {
+      "id": "SA19-106",
+      "sentence": "She pictured a cat.",
+      "status": "VALID",
+      "frame": "frame.svo",
+      "pos": "VERB"
+    },
+    {
+      "id": "SA19-107",
+      "sentence": "I want to clean the school.",
+      "status": "VALID",
+      "frame": "frame.svo",
+      "pos": "VERB",
+      "hit": "CLAUSE.INFINITIVE"
+    },
+    {
+      "id": "SA19-108",
+      "sentence": "I like cleaning the school.",
+      "status": "VALID",
+      "frame": "frame.svo",
+      "pos": "VERB",
+      "hit": "CLAUSE.GERUND"
+    },
+    {
+      "id": "SA19-109",
+      "sentence": "Show me the solution.",
+      "status": "VALID",
+      "frame": "frame.svoo"
+    },
+    {
+      "id": "SA19-110",
+      "sentence": "She teaches me to solve problems.",
+      "status": "VALID",
+      "frame": "frame.svoc",
+      "hit": "CLAUSE.INFINITIVE"
+    },
+    {
+      "id": "SA19-111",
+      "sentence": "I dream of freedom.",
+      "status": "VALID",
+      "frame": "frame.sv",
+      "pos": "VERB",
+      "hit": "PHRASE.PP"
+    },
+    {
+      "id": "SA19-112",
+      "sentence": "I will soon come.",
+      "status": "VALID",
+      "frame": "frame.sv",
+      "hit": "MODIFIER.ADVERB"
+    },
+    {
+      "id": "SA19-113",
+      "sentence": "I have a gift.",
+      "status": "VALID",
+      "frame": "frame.svo"
+    },
+    {
+      "id": "SA19-114",
+      "sentence": "She made a decision.",
+      "status": "VALID",
+      "frame": "frame.svo"
+    },
+    {
+      "id": "SA19-115",
+      "sentence": "They protect the school.",
+      "status": "VALID",
+      "frame": "frame.svo"
+    },
+    {
+      "id": "SA19-116",
+      "sentence": "We read a story.",
+      "status": "VALID",
+      "frame": "frame.svo"
+    },
+    {
+      "id": "SA19-117",
+      "sentence": "They allow me to play.",
+      "status": "VALID",
+      "frame": "frame.svoc",
+      "hit": "CLAUSE.INFINITIVE"
+    },
+    {
+      "id": "SA19-118",
+      "sentence": "I know the answer.",
+      "status": "VALID",
+      "frame": "frame.svo"
+    },
+    {
+      "id": "SA19-119",
+      "sentence": "I know the teacher who teaches music.",
+      "status": "VALID",
+      "frame": "frame.svo"
+    },
+    {
+      "id": "SA19-120",
+      "sentence": "He is in the park.",
+      "status": "VALID",
+      "frame": "frame.sv",
+      "hit": "PHRASE.PP"
+    }
+  ]
+}

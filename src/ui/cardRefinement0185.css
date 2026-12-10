@@ -71,5 +71,18 @@ html[data-portrait=true][data-handheld=true] .responsive-battle .hand-cards .car
 html[data-handheld=true] .responsive-battle .card-engraving { inset:1px; }
 html[data-handheld=true] .responsive-battle .engraving-corner { max-width:8px; max-height:7px; border-top-width:1px; border-left-width:1px; }
 html[data-handheld=true] .responsive-battle .engraving-line { opacity:.25; }
+
+/* Keep the existing detail action off long dual-use words on desktop too.
+   Card/body/word dimensions and the portable controls remain unchanged. */
+html[data-portable=false] .responsive-battle .hand-cards .card-footer-detail {
+ position:static; display:flex; align-items:center; justify-content:space-between;
+ width:calc(100% - 22px); min-width:0; height:22px; min-height:22px;
+ margin:0; padding:0; font:inherit; line-height:inherit;
+}
+html[data-portable=false] .responsive-battle .hand-cards .card-detail-metadata { min-width:0; }
+html[data-portable=false] .responsive-battle .hand-cards .card-footer-detail > span[aria-hidden] { font-size:10px; }
+html[data-portable=false] .responsive-battle .combat-sentence .card-info {
+ top:auto; bottom:0; right:0; width:22px; height:20px; min-height:20px; line-height:20px;
+}
 html[data-handheld=true] .responsive-battle .card-rarity-finish::before { padding:1px; }
 html[data-handheld=true] .responsive-battle .card-rarity-finish::after { inset:1px; opacity:.75; }

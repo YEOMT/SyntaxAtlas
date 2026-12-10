@@ -18,7 +18,7 @@ export function applyTurnHandSeal(run){
  if(m.lastAppliedTurnKey===turnKey(run))return m;
  if(run.progress.stageId!=='stage.05'||run.progress.battleNumber!==22||c.enemyState.hp<=0||c.turnsRemaining<=0)throw Error('Seal outside a live Sphinx turn');
  const previousSealedCardId=m.sealedCardId??null;
- let candidateIds=run.activeCardIds.filter(id=>c.handIds.includes(id)&&cardKind(run.cardInstances[id],run.version)==='WORD');
+ let candidateIds=run.activeCardIds.filter(id=>c.handIds.includes(id)&&cardKind(run.cardInstances[id],run)==='WORD');
  if(candidateIds.length>1)candidateIds=candidateIds.filter(id=>id!==previousSealedCardId);
  const encounterCursorBefore=run.rng.encounter.cursor,sealedCardId=candidateIds.length?pick(run.rng.encounter,candidateIds):null;
  const history=[...(m.history??[]),{turnIndex:c.turnIndex,selectedCardId:sealedCardId,candidateIds,encounterCursorBefore,encounterCursorAfter:run.rng.encounter.cursor}];
@@ -36,7 +36,7 @@ export function validateTurnHandSeal(run){
  if(m?.id!=='TURN_HAND_SEAL'||!Array.isArray(m.history)||m.history.length!==c.turnIndex||m.sealSequence!==c.turnIndex||m.sealedForTurnIndex!==c.turnIndex||m.lastAppliedTurnKey!==turnKey(run)||m.history.length>c.rulesSnapshot.turnLimit)fail();
  // A resolved post-battle removal may retire a formerly sealed/candidate WORD; it is no longer active.
  const removedId=c.settled&&run.reward?.resolved&&run.reward.resolution?.kind==='REMOVE'?run.reward.resolution.cardInstanceId:null;
- const ownedWord=id=>id===removedId||typeof id==='string'&&run.activeCardIds.includes(id)&&run.cardInstances[id]&&cardKind(run.cardInstances[id],run.version)==='WORD';
+ const ownedWord=id=>id===removedId||typeof id==='string'&&run.activeCardIds.includes(id)&&run.cardInstances[id]&&cardKind(run.cardInstances[id],run)==='WORD';
  let previous=null,cursor=null;
  for(const [i,e]of m.history.entries()){
   if(e.turnIndex!==i+1||!Array.isArray(e.candidateIds)||new Set(e.candidateIds).size!==e.candidateIds.length||e.candidateIds.some(id=>!ownedWord(id)))fail();

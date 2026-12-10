@@ -12,7 +12,7 @@ export function validateOperationHistory(run){
  if(!Array.isArray(c.exhaustedIds)||!Array.isArray(c.operationHistory)||!Number.isSafeInteger(c.operationSequence)||c.operationSequence!==c.operationHistory.length)fail();
  const sources=new Set();
  for(const [i,e]of c.operationHistory.entries()){
-  const def=cardDefinition(e.cardDefId,run.version);
+  const def=cardDefinition(e.cardDefId,run);
   if(e.effectId!==`${run.runId}:battle.${run.progress.battleNumber}:operation.${i+1}`||e.operationSequence!==i+1||e.runId!==run.runId||e.battleId!==c.enemyState.id||def?.cardKind!=='OPERATION'||e.operationType!==def.operationType||sources.has(e.sourceCardId))fail();
   if(!Number.isSafeInteger(e.expectedRevision)||e.expectedRevision<0||e.expectedRevision>=run.revision||e.versions?.game!==run.version||e.versions?.operation!=='0.4.0')fail();
   if(!Array.isArray(e.drawnCardIds)||![1,2].includes(e.actualDrawCount)||e.actualDrawCount!==e.drawnCardIds.length||new Set(e.drawnCardIds).size!==e.drawnCardIds.length||e.drawnCardIds.includes(e.sourceCardId))fail();
@@ -38,7 +38,7 @@ function validatePolishedHistory(run){
  const finaleDefinitions=new Map(hasFinaleCampaign(run)?[...(c.finaleDustTrace?.cardIds??[]).map(id=>[id,{cardDefId:'card.obstacle.blackDust',source:'FINALE_SURFACE_DUST'}]),...(c.finaleFrostTrace??[]).map(r=>[r.cardInstanceId,{cardDefId:r.cardDefId,source:'FINALE_SURFACE_FROST'}])]:[]);
  const frostDefinitions=new Map((c.frostSupplyTrace?.[0]?.cardDefIds??[]).map((def,i)=>[`frost.${run.runId}.battle.${run.progress.battleNumber}.${String(i).padStart(2,'0')}`,def]));
  for(const [i,e]of c.operationHistory.entries()){
-  const def=cardDefinition(e.cardDefId,run.version),ss=e.sourceSnapshot;
+  const def=cardDefinition(e.cardDefId,run),ss=e.sourceSnapshot;
   if(e.operationVersion!==(hasEmberCampaign(run)?'0.7.0':'0.6.1')||e.versions?.operation!==e.operationVersion||e.versions?.game!==run.version||e.effectId!==`${run.runId}:battle.${run.progress.battleNumber}:operation.${i+1}`||e.operationSequence!==i+1||e.runId!==run.runId||e.battleId!==c.enemyState.id||def?.cardKind!=='OPERATION'||!ss)fail();
   if(typeof e.commandId!=='string'||!e.commandId||commands.has(e.commandId)||!run.appliedCommandIds.includes(e.commandId)||!Number.isSafeInteger(e.expectedRevision)||e.expectedRevision<0||e.expectedRevision>=run.revision)fail();
   commands.add(e.commandId);
@@ -54,8 +54,8 @@ function validatePolishedHistory(run){
   const beforeIds=keys.flatMap(k=>e.before[k]);
   if(!e.cardSnapshots||!equal(Object.keys(e.cardSnapshots).sort(),[...beforeIds].sort()))fail();
   for(const [id,card]of Object.entries(e.cardSnapshots)){
-   if(card?.instanceId!==id||!cardDefinition(card,run.version)||run.cardInstances[id]&&run.cardInstances[id].cardDefId!==card.cardDefId)fail();
-   if(!Number.isSafeInteger(card.polishLevel)||card.polishLevel<0||card.polishLevel>maxPolish(card,run.version)||card.specialEffectId!==null)fail();
+   if(card?.instanceId!==id||!cardDefinition(card,run)||run.cardInstances[id]&&run.cardInstances[id].cardDefId!==card.cardDefId)fail();
+   if(!Number.isSafeInteger(card.polishLevel)||card.polishLevel<0||card.polishLevel>maxPolish(card,run)||card.specialEffectId!==null)fail();
    const current=run.cardInstances[id];
    const removedByReward=run.reward?.resolved&&run.reward.resolution?.kind==='REMOVE'&&run.reward.resolution.cardInstanceId===id;
    if(!current&&(run.status==='BATTLE'||!frostDefinitions.has(id)&&!dustDefinitions.has(id)&&!cityDefinitions.has(id)&&!laterFrostDefinitions.has(id)&&!finaleDefinitions.has(id)&&!removedByReward))fail();
@@ -71,7 +71,7 @@ function validatePolishedHistory(run){
   }
   const source=e.cardSnapshots[e.sourceCardId];if(!source||source.cardDefId!==e.cardDefId||source.polishLevel!==ss.polishLevel||operationLifetime(source)!==ss.lifetime)fail();
   const proposed=structuredClone(e.before),stream=structuredClone(e.before.rng);
-  const drawn=resolveOperationMovement(proposed,e.cardSnapshots,run.version,spec,e.sourceCardId,e.targetCardId,c.rulesSnapshot.handLimit,stream);
+  const drawn=resolveOperationMovement(proposed,e.cardSnapshots,run,spec,e.sourceCardId,e.targetCardId,c.rulesSnapshot.handLimit,stream);
   if(!equal(drawn,e.drawnCardIds)||!equal(operationPileSnapshot(proposed,stream),e.after))fail();
   if(spec.selectionMode!=='DIRECT'&&e.targetCardId!==null)fail();
   if(spec.afterUseDestination==='EXHAUSTED')exhausted.push(e.sourceCardId);

@@ -10,7 +10,7 @@ export function createLibraryFrost(run){
  if(!eligible(run))return null;
  const battleId=`battle.09.0${run.progress.roundIndex+1}`,owned=[...new Set(run.activeCardIds.map(id=>run.cardInstances[id].cardDefId))],defs=definitions(run.progress.roundIndex,owned),ids=defs.map((_,i)=>idFor(run,i)),meta={};
  ids.forEach((instanceId,i)=>{if(run.cardInstances[instanceId])fail('duplicate supply');const cardDefId=defs[i];meta[instanceId]={source:SOURCE,stageId:'stage.09',battleId,cardDefId,cardKind:'WORD',lifetime:'BATTLE',crystalBearing:false,supportOnly:true,supplyIndex:i};run.cardInstances[instanceId]={instanceId,cardDefId,polishLevel:0,specialEffectId:null,temporary:{source:SOURCE,battleId}};});
- const registry=registryForVersion(run.version);run.vocabulary.encounteredLexemeIds=[...new Set([...run.vocabulary.encounteredLexemeIds,...defs.map(id=>registry.cardById[id].lexemeId)])];
+ const registry=registryForVersion(run);run.vocabulary.encounteredLexemeIds=[...new Set([...run.vocabulary.encounteredLexemeIds,...defs.map(id=>registry.cardById[id].lexemeId)])];
  return {temporaryCardIds:ids,temporaryCardMeta:meta,shatteredTemporaryIds:[],libraryFrostTrace:[{kind:'LIBRARY_FROST_SUPPLY',battleId,cardDefIds:defs,permanentCardDefIds:owned}]};
 }
 /** No new draw, RNG call or replacement of the existing valid opening witness. Never called for 9-5. */
@@ -27,7 +27,7 @@ export function validateLibraryFrost(run){
  if(!eligible(run)||!c){if(c?.libraryFrostTrace!==undefined||Object.values(run.cardInstances).some(x=>x.temporary?.source===SOURCE))fail('outside library normal battle');return true;}
  const {temporaryCardIds:ids,shatteredTemporaryIds:broken,temporaryCardMeta:meta,libraryFrostTrace:trace}=c;
  if(c.frostSupplyTrace!==undefined||c.dustSupplyTrace!==undefined||c.waterwaysFrostTrace!==undefined)fail('mixed source');
- const supply=trace?.[0];if(supply?.kind!=='LIBRARY_FROST_SUPPLY'||supply.battleId!==c.enemyState.id||!Array.isArray(supply.permanentCardDefIds)||new Set(supply.permanentCardDefIds).size!==supply.permanentCardDefIds.length||supply.permanentCardDefIds.some(id=>!cardDefinition(id,run.version)))fail('manifest');
+ const supply=trace?.[0];if(supply?.kind!=='LIBRARY_FROST_SUPPLY'||supply.battleId!==c.enemyState.id||!Array.isArray(supply.permanentCardDefIds)||new Set(supply.permanentCardDefIds).size!==supply.permanentCardDefIds.length||supply.permanentCardDefIds.some(id=>!cardDefinition(id,run)))fail('manifest');
  const defs=definitions(run.progress.roundIndex,supply.permanentCardDefIds);
  if(JSON.stringify(defs)!==JSON.stringify(supply.cardDefIds)||!Array.isArray(ids)||!Array.isArray(broken)||new Set(ids).size!==ids.length||new Set(broken).size!==broken.length||broken.some(id=>!ids.includes(id))||!meta||Object.keys(meta).length!==ids.length||ids.some(id=>run.activeCardIds.includes(id)))fail('partition');
  const ended=['REWARD','BETWEEN_BATTLES','STAGE_CLEAR','CONTENT_COMPLETE','DEFEAT'].includes(run.status);
