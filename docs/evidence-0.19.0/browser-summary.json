@@ -1,0 +1,270 @@
+{
+  "scope": "Assigned registered physical cards + actual editing/attacks; Chromium desktop/touch emulation",
+  "status": "PASS",
+  "checks": [
+    "1440x900: 24 real copies, long-word bounds, final-row access",
+    "Real IndexedDB edited-form save/load preserves physical copy, explicit p.p. and RNG",
+    "1440x900: actual add, distinct past/p.p. choices, return same physical copy",
+    "47 registered new words + 3 secondary Korean-meaning dictionary searches",
+    "Real IndexedDB post-attack save/load preserves receipt, score, cards and RNG",
+    "1440x900: actual teach SVOO attack, positive damage, one turn and physical-card consumption",
+    "1024x768: 24 real copies, long-word bounds, final-row access",
+    "1024x768: actual add, distinct past/p.p. choices, return same physical copy",
+    "1024x768: actual teach SVOO attack, positive damage, one turn and physical-card consumption",
+    "844x390: 24 real copies, long-word bounds, final-row access",
+    "844x390: actual add, distinct past/p.p. choices, return same physical copy",
+    "844x390: actual teach SVOO attack, positive damage, one turn and physical-card consumption",
+    "390x690: 24 real copies, long-word bounds, final-row access",
+    "390x690: actual add, distinct past/p.p. choices, return same physical copy",
+    "390x690: actual teach SVOO attack, positive damage, one turn and physical-card consumption"
+  ],
+  "errors": [],
+  "notRun": [
+    "Physical iOS/Android touch and audio listening",
+    "Natural 50-battle campaign"
+  ],
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 900,
+      "columns": "12",
+      "handGeometry": [
+        {
+          "bottom": 890,
+          "selectionBottom": 890,
+          "gap": 10,
+          "width": 91.109375,
+          "height": 102
+        },
+        {
+          "bottom": 890,
+          "selectionBottom": 890,
+          "gap": 10,
+          "width": 91.109375,
+          "height": 102
+        },
+        {
+          "bottom": 890,
+          "selectionBottom": 890,
+          "gap": 10,
+          "width": 91.109375,
+          "height": 102
+        },
+        {
+          "bottom": 890,
+          "selectionBottom": 890,
+          "gap": 10,
+          "width": 91.109375,
+          "height": 102
+        },
+        {
+          "bottom": 890,
+          "selectionBottom": 890,
+          "gap": 10,
+          "width": 91.109375,
+          "height": 102
+        }
+      ],
+      "wordBoundsAndInfoOverlap": "PASS",
+      "lastPhysicalWordReachable": "PASS"
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "columns": "12",
+      "handGeometry": [
+        {
+          "bottom": 760,
+          "selectionBottom": 760,
+          "gap": 8,
+          "width": 77.5,
+          "height": 96
+        },
+        {
+          "bottom": 760,
+          "selectionBottom": 760,
+          "gap": 8,
+          "width": 77.5,
+          "height": 96
+        },
+        {
+          "bottom": 760,
+          "selectionBottom": 760,
+          "gap": 8,
+          "width": 77.5,
+          "height": 96
+        },
+        {
+          "bottom": 760,
+          "selectionBottom": 760,
+          "gap": 8,
+          "width": 77.5,
+          "height": 96
+        },
+        {
+          "bottom": 760,
+          "selectionBottom": 760,
+          "gap": 8,
+          "width": 77.5,
+          "height": 96
+        }
+      ],
+      "wordBoundsAndInfoOverlap": "PASS",
+      "lastPhysicalWordReachable": "PASS"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "columns": "10",
+      "handGeometry": [
+        {
+          "bottom": 382,
+          "selectionBottom": 382,
+          "gap": 8,
+          "width": 69.1875,
+          "height": 76
+        },
+        {
+          "bottom": 382,
+          "selectionBottom": 382,
+          "gap": 8,
+          "width": 69.1875,
+          "height": 76
+        },
+        {
+          "bottom": 382,
+          "selectionBottom": 382,
+          "gap": 8,
+          "width": 69.1875,
+          "height": 76
+        },
+        {
+          "bottom": 382,
+          "selectionBottom": 382,
+          "gap": 8,
+          "width": 69.1875,
+          "height": 76
+        },
+        {
+          "bottom": 382,
+          "selectionBottom": 382,
+          "gap": 8,
+          "width": 69.1875,
+          "height": 76
+        }
+      ],
+      "wordBoundsAndInfoOverlap": "PASS",
+      "lastPhysicalWordReachable": "PASS"
+    },
+    {
+      "width": 390,
+      "height": 690,
+      "columns": "5",
+      "handGeometry": [
+        {
+          "bottom": 634,
+          "selectionBottom": 634,
+          "gap": 56,
+          "width": 60,
+          "height": 74
+        },
+        {
+          "bottom": 634,
+          "selectionBottom": 634,
+          "gap": 56,
+          "width": 60,
+          "height": 74
+        },
+        {
+          "bottom": 634,
+          "selectionBottom": 634,
+          "gap": 56,
+          "width": 60,
+          "height": 74
+        },
+        {
+          "bottom": 634,
+          "selectionBottom": 634,
+          "gap": 56,
+          "width": 60,
+          "height": 74
+        },
+        {
+          "bottom": 634,
+          "selectionBottom": 634,
+          "gap": 56,
+          "width": 60,
+          "height": 74
+        }
+      ],
+      "wordBoundsAndInfoOverlap": "PASS",
+      "lastPhysicalWordReachable": "PASS"
+    }
+  ],
+  "attacks": [
+    {
+      "width": 1440,
+      "height": 900,
+      "status": "VALID",
+      "frame": "frame.svoo",
+      "language": "0.19.0",
+      "power": 75,
+      "loss": 75,
+      "turnBefore": 6,
+      "turnAfter": 5
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "status": "VALID",
+      "frame": "frame.svoo",
+      "language": "0.19.0",
+      "power": 75,
+      "loss": 75,
+      "turnBefore": 6,
+      "turnAfter": 5
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "status": "VALID",
+      "frame": "frame.svoo",
+      "language": "0.19.0",
+      "power": 75,
+      "loss": 75,
+      "turnBefore": 6,
+      "turnAfter": 5
+    },
+    {
+      "width": 390,
+      "height": 690,
+      "status": "VALID",
+      "frame": "frame.svoo",
+      "language": "0.19.0",
+      "power": 75,
+      "loss": 75,
+      "turnBefore": 6,
+      "turnAfter": 5
+    }
+  ],
+  "tutorial": {
+    "scope": "Actual compulsory tutorial UI; Chromium mouse/touch emulation",
+    "viewports": [
+      [
+        844,
+        390
+      ],
+      [
+        844,
+        310
+      ],
+      [
+        1280,
+        720
+      ]
+    ],
+    "checks": 54,
+    "status": "PASS",
+    "physicalDevices": "NOT RUN"
+  }
+}

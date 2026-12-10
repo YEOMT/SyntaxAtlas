@@ -6,7 +6,7 @@ export function createWaterwaysFrost(run){
  if(!['0.8.0','0.8.1','0.9.0','0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(run.version)||run.progress.stageId!=='stage.08'||run.progress.roundIndex!==2)return null;
  const ids=DEFS.map((_,i)=>idFor(run,i)),meta={};if(ids.some(id=>run.cardInstances[id]))fail('duplicate supply');
  ids.forEach((instanceId,i)=>{const cardDefId=DEFS[i];meta[instanceId]={source:SOURCE,stageId:'stage.08',battleId:BATTLE,cardDefId,cardKind:'WORD',lifetime:'BATTLE',crystalBearing:false,supportOnly:true,supplyIndex:i};run.cardInstances[instanceId]={instanceId,cardDefId,polishLevel:0,specialEffectId:null,temporary:{source:SOURCE,battleId:BATTLE}};});
- const language=registryForVersion(run.version);run.vocabulary.encounteredLexemeIds=[...new Set([...run.vocabulary.encounteredLexemeIds,...DEFS.map(id=>language.cardById[id].lexemeId)])];
+ const language=registryForVersion(run);run.vocabulary.encounteredLexemeIds=[...new Set([...run.vocabulary.encounteredLexemeIds,...DEFS.map(id=>language.cardById[id].lexemeId)])];
  return {temporaryCardIds:ids,temporaryCardMeta:meta,shatteredTemporaryIds:[],waterwaysFrostTrace:[{kind:'WATERWAYS_FROST_SUPPLY',battleId:BATTLE,cardDefIds:[...DEFS]}]};
 }
 /** Exchange one real draw card with a non-witness opening card, with zero RNG calls. */

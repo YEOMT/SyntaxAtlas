@@ -43,11 +43,11 @@ export function validateRelativeSealReceipt(run){
  if(b?.id!=='DUAL_RELATIVE_SEAL'){if(r!==undefined)fail();return true;}
  validateDualRelativeSeal(c.enemyState);
  if(!b.unlocked){if(r!==undefined)fail();return true;}
- if(!r||r.runId!==run.runId||r.battleId!==c.enemyState.id||r.attackId!==b.unlockedByAttackId||r.sentenceSnapshot?.languageVersion!==(['0.9.0','0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(run.version)?(registryForVersion(run.version).languagePolicyVersion??registryForVersion(run.version).version):'0.8.0')||r.preBossScore<=0||r.bossStateBefore?.unlocked!==false||r.bossStateAfter?.unlocked!==true)fail();
+ if(!r||r.runId!==run.runId||r.battleId!==c.enemyState.id||r.attackId!==b.unlockedByAttackId||r.sentenceSnapshot?.languageVersion!==(['0.9.0','0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(run.version)?(registryForVersion(run).languagePolicyVersion??registryForVersion(run).version):'0.8.0')||r.preBossScore<=0||r.bossStateBefore?.unlocked!==false||r.bossStateAfter?.unlocked!==true)fail();
  const tokens=r.sentenceSnapshot.orderedTokens;
  if(!Array.isArray(r.cardScoringSnapshot)||r.cardScoringSnapshot.length!==tokens.length||r.cardScoringSnapshot.some((x,i)=>x.instanceId!==tokens[i].cardInstanceId||x.cardDefId!==tokens[i].cardDefId))fail();
- if(['0.9.0','0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(run.version)?r.grammarPatchVersion!==registryForVersion(run.version).version:run.version==='0.8.1'&&r.grammarPatchVersion!=='0.8.1'||r.grammarPatchVersion!==undefined&&r.grammarPatchVersion!=='0.8.1')fail();
- const analysis=analyzeSentence(r.sentenceSnapshot,registryForReceipt(['0.9.0','0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(run.version)?run.version:'0.8.0',r),{historicalReceipt:r.grammarPatchVersion===undefined});
+ if(['0.9.0','0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(run.version)?r.grammarPatchVersion!==registryForVersion(run).version:run.version==='0.8.1'&&r.grammarPatchVersion!=='0.8.1'||r.grammarPatchVersion!==undefined&&r.grammarPatchVersion!=='0.8.1')fail();
+ const analysis=analyzeSentence(r.sentenceSnapshot,registryForReceipt(['0.9.0','0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(run.version)?run:'0.8.0',r),{historicalReceipt:r.grammarPatchVersion===undefined});
  const result=resolveDualRelativeSeal(analysis,r.preBossScore,{id:r.battleId,hp:r.enemyHpBefore,bossMechanic:r.bossStateBefore},{attackId:r.attackId,submittedCards:r.cardScoringSnapshot});
  if(!result.unlockedNow||result.enemyHpAfter!==r.enemyHpAfter||JSON.stringify(result.bossStateAfter)!==JSON.stringify(r.bossStateAfter)||JSON.stringify(result.bossStateAfter.unlockWitness)!==JSON.stringify(b.unlockWitness))fail();
  return true;

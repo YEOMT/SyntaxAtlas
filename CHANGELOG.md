@@ -1,3 +1,11 @@
+## 0.19.0 — 2026-12-10
+
+- 새 독립 단어 카드 47종, 기존 어휘 난이도 이동 11종, clean·dream·picture 다품사 연결과 다품사 13종의 고급 이상 희귀도.
+- buy·teach·bring·lend의 4형식, teach·invite·expect의 to부정사 5형식 및 검토된 활용형을 기존 등록 경로에 연결. honest의 부정관사 발음 예외 보완. like는 동사 전용 유지.
+- 새 원정에서 information·technology·environment·interesting 공급 제외. 기존 look·room 제외 유지. 구원정의 카드·보상·상품·난수·기록은 보존.
+- 앱 및 새 language/generator 0.19.0, 명시적 `vocabulary.0.19.0` 정책. game/save/campaign 0.14.0과 28장 시작 덱·50전투·UI·점수 계수 유지.
+- [전체 변경·실제 검사·미검증 및 후속 검토](docs/VOCABULARY_0.19.0_REPORT.md). main 병합·공개 배포는 별도 승인 사항.
+
 ## 0.18.6 — 2026-12-09
 
 - 확정 위력 기반의 무대 전용 응축·발사·실제 hit-stop·반동·충격파. HUD/카드/기본 몸체 fitting 보존.

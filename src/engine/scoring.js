@@ -105,7 +105,7 @@ export function scoreAttack(analysis, cards, { attackId = 'attack.sandbox', bala
     emit({phase:'CONSTRUCTIONS',sourceType:'GRAMMAR',sourceId:tag,labelKo:({'TIME.PAST':'과거','TIME.PROGRESSIVE':'진행','TIME.PERFECT':'완료','TIME.FUTURE_WILL':'will 미래'})[tag],operation:'MULTIPLY',operand,evidenceRefs:evidence.map(h=>h.id),highlightCardIds:[...new Set(evidence.flatMap(h=>h.cardIds))]});
   }
   for(const [tag,operand]of Object.entries(balance.corridorMultipliers??{})){const evidence=hits.filter(h=>h.tag===tag);if(evidence.length)emit({phase:'CONSTRUCTIONS',sourceType:'GRAMMAR',sourceId:tag,labelKo:CORRIDOR_LABELS[tag],operation:'MULTIPLY',operand,evidenceRefs:evidence.map(h=>h.id),highlightCardIds:[...new Set(evidence.flatMap(h=>h.cardIds))]});}
-  if(analysis.languagePolicyVersion==='0.14.0')for(const [tag,label]of Object.entries(PARTICIPIAL_LABELS)){
+  if(['0.14.0','0.19.0'].includes(analysis.languagePolicyVersion))for(const [tag,label]of Object.entries(PARTICIPIAL_LABELS)){
     const evidence=hits.filter(h=>h.tag===tag&&h.validity==='VALID'&&h.bonusEligible!==false);if(!evidence.length)continue;
     emit({phase:'CONSTRUCTIONS',sourceType:'GRAMMAR',sourceId:tag,labelKo:`${label} ×1.6`,operation:'MULTIPLY',operand:CLAUSE_INITIAL.participialMultiplier,evidenceRefs:evidence.map(h=>h.id),highlightCardIds:[...new Set(evidence.flatMap(h=>h.cardIds))],punctuation:analysis.punctuation});
   }

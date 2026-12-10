@@ -1,4 +1,4 @@
-import {RunController as Current} from '../../src/game/runController.js';
+import {RunController as Current} from './legacy-0186-controller.js';
 import {LEARNING012_VERSIONS} from '../../src/contracts.js';
 import {generateStarterDeck} from '../../src/game/deck.js';
 import {campaignCards} from '../../src/data/cardCatalog.js';

@@ -29,7 +29,7 @@ export function bossTaskDescription(task){
 function sealedWord(run,id){
  const card=run?.cardInstances?.[id];
  if(!card)return '단어 카드';
- return cardModel(card,null,run.version,run.wordPolishPolicy).surface;
+ return cardModel(card,null,run,run.wordPolishPolicy).surface;
 }
 function sealedRune(run,m){
  const rune=run?.runes?.instances?.[m.sealedRuneInstanceId]??m.orderedSealTargets?.find(r=>r.instanceId===m.sealedRuneInstanceId);

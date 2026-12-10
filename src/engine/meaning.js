@@ -1,4 +1,4 @@
-import {registry} from '../data/language/index.js';
+import {registryForVersion} from '../data/language/index.js';
 import {KoreanSenseTemplates} from '../data/koreanSenseTemplates.js';
 export const MEANING_VERSION='0.2.0';
 export const MEANING_NOTE='게임은 문장 구조를 중심으로 점수를 계산합니다. 뜻과 자연스러움은 문맥에 따라 달라질 수 있어요.';
@@ -7,7 +7,7 @@ const particle=(word,withFinal,withoutFinal)=>{const code=word.charCodeAt(word.l
 export function meaningPreview(analysis,snapshot,templates=KoreanSenseTemplates){
  const unavailable={status:'UNAVAILABLE',textKo:'이전 기록: 해석 정보 없음',segments:[],noteKo:MEANING_NOTE,meaningVersion:MEANING_VERSION};
  try{if(!analysis||!Array.isArray(snapshot?.orderedTokens))return unavailable;
- const tokens=snapshot.orderedTokens,byId=new Map(tokens.map(t=>[t.cardInstanceId,t])),lex=t=>registry.lexemeById[t?.lexemeId],lemma=t=>lex(t)?.lemma,gloss=t=>`${t?.surface??'?'}: ${lex(t)?.glossKo??'등록된 뜻 없음'}`;
+ const registry=registryForVersion(snapshot.languageVersion),tokens=snapshot.orderedTokens,byId=new Map(tokens.map(t=>[t.cardInstanceId,t])),lex=t=>registry.lexemeById[analysis.resolvedTokenRoles?.find(r=>r.cardInstanceId===t?.cardInstanceId)?.selectedLexemeId??t?.lexemeId],lemma=t=>lex(t)?.lemma,gloss=t=>`${t?.surface??'?'}: ${lex(t)?.glossKo??'등록된 뜻 없음'}`;
  const roles=analysis.resolvedTokenRoles??[],nodes=analysis.nodes??[],roleId=role=>roles.find(r=>r.role===role)?.cardInstanceId;
  const phrase=(id)=>{const node=nodes.find(n=>['NP','AP'].includes(n.type)&&n.headCardId===id);return (node?.cardIds??[id]).map(id=>byId.get(id)).filter(Boolean);};
  const subject=phrase(roleId('SUBJECT')),object=phrase(roleId('OBJECT')||roleId('COMPLEMENT')),indirect=phrase(roleId('INDIRECT_OBJECT')),direct=phrase(roleId('DIRECT_OBJECT')),verb=byId.get(analysis.clauses?.[0]?.verbCardId);

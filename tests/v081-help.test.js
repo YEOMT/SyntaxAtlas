@@ -3,7 +3,7 @@ import {registryForVersion,formsForCard} from '../src/data/language/index.js';
 import {snapshotFromText,analyzeSentence} from '../src/engine/grammar/index.js';
 import {scoreAttack} from '../src/engine/scoring.js';
 import {generateStarterDeck,findPlayableSentences} from '../src/game/deck.js';
-import {RunController} from '../src/game/runController.js';
+import {RunController} from './helpers/legacy-0186-controller.js';
 import {newProfile,validateRunState} from '../src/services/localStore.js';
 import {createRewardOffer,eligibleRewardCards,resolveReward} from '../src/game/rewards.js';
 import {createShop} from '../src/game/shop.js';

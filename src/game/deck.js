@@ -143,12 +143,12 @@ export function findPlayableSentences(availableIds, cardInstances, options = {})
   return results;
 }
 
-const starterRegistry=version=>version==='0.12.1'?polish0121Registry:campaign021Registry;
-const allStarterCards = version => stableSort(starterRegistry(version).cards.filter(card => (card.availability?.starterEligible ?? card.starterEligible) && (card.availability?.runtimeReady ?? card.runtimeReady) && (!['0.8.1','0.12.1'].includes(version)||card.id!=='card.help')
+export const starterRegistry=version=>version==='0.19.0'?registryForVersion(version):version==='0.12.1'?polish0121Registry:campaign021Registry;
+export const allStarterCards = version => stableSort(starterRegistry(version).cards.filter(card => (card.availability?.starterEligible ?? card.starterEligible) && (card.availability?.runtimeReady ?? card.runtimeReady) && (!['0.8.1','0.12.1','0.19.0'].includes(version)||card.id!=='card.help')
   // FREE retains its historical random verb pool. Other modes assign their eight verbs below.
-  && (version!=='0.12.1'||polish0121Registry.lexemeById[card.lexemeId].pos!=='VERB'||campaign021Registry.cardById[card.id])));
+  && (!['0.12.1','0.19.0'].includes(version)||starterRegistry(version).lexemeById[card.lexemeId].pos!=='VERB'||campaign021Registry.cardById[card.id])));
 
-function selectCard(pool, counts, mode, stream, trace, role, distinct = false) {
+function selectCard(pool, counts, mode, stream, trace, role, distinct = false, language = polish0121Registry) {
   const candidates = pool.filter(card => (counts[card.lexemeId] || 0) < (distinct ? 1 : 2));
   if (!candidates.length) throw new Error(`No starter candidates for ${role}`);
   const requestedBand = weightedPick(stream, WEIGHTS[mode]);
@@ -157,7 +157,7 @@ function selectCard(pool, counts, mode, stream, trace, role, distinct = false) {
   let selectedPool = [];
   let usedBand;
   for (const band of lowerBands) {
-    selectedPool = candidates.filter(card => (polish0121Registry.lexemeById[card.lexemeId]??campaign04Registry.lexemeById[card.lexemeId]).vocabBand === band);
+    selectedPool = candidates.filter(card => (language.lexemeById[card.lexemeId]??campaign04Registry.lexemeById[card.lexemeId]).vocabBand === band);
     if (selectedPool.length) { usedBand = band; break; }
   }
   if (!selectedPool.length) throw new Error(`No same-role/common/lower band candidates for ${role}:${requestedBand}`);
@@ -178,15 +178,15 @@ function buildSlotPlan(mode, stream, trace, version) {
     planned.push({ card, role });
   };
   const choose = (role, filter, distinct = false) => {
-    const card = selectCard(pool.filter(card => filter(language.lexemeById[card.lexemeId])), counts, mode, stream, trace, role, distinct);
+    const card = selectCard(pool.filter(card => filter(language.lexemeById[card.lexemeId])), counts, mode, stream, trace, role, distinct, version==='0.19.0'?language:polish0121Registry);
     planned.push({ card, role });
   };
   for (let i = 0; i < STARTER_SLOT_COUNTS.NOUN; i += 1) choose('NOUN', lex => lex.pos === 'NOUN', i < 4);
   for (const lemma of [...BALANCE.starter.pronouns,pick(stream,BALANCE.starter.thirdPersonPronounChoices)]) addFixed(lemma, 'PRONOUN', 'PRONOUN');
   addFixed('be', 'VERB', 'BE'); addFixed('be', 'VERB', 'BE');
   for (let i = 0; i < 2; i += 1) choose('SV', lex => lex.pos === 'VERB' && lex.lemma !== 'be' && lex.frameIds.includes('frame.sv') && ['go','come','run','live'].includes(lex.lemma),true);
-  if(['0.4.0','0.8.1','0.9.0','0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1'].includes(version))addFixed('have','VERB','HAVE');
-  for (let i = 0; i < (['0.4.0','0.8.1','0.9.0','0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1'].includes(version)?2:3); i += 1) choose('SVO', lex => lex.pos === 'VERB' && lex.lemma !== 'be' && lex.frameIds.includes('frame.svo'));
+  if(['0.4.0','0.8.1','0.9.0','0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.19.0'].includes(version))addFixed('have','VERB','HAVE');
+  for (let i = 0; i < (['0.4.0','0.8.1','0.9.0','0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.19.0'].includes(version)?2:3); i += 1) choose('SVO', lex => lex.pos === 'VERB' && lex.lemma !== 'be' && lex.frameIds.includes('frame.svo'));
   choose('MULTI', lex => lex.pos === 'VERB' && lex.lemma !== 'be' && lex.frameIds.filter(frame => BASIC_FRAMES.includes(frame)).length > 1);
   for (let i = 0; i < STARTER_SLOT_COUNTS.ADJECTIVE; i += 1) choose('ADJECTIVE', lex => lex.pos === 'ADJECTIVE', i < 3);
   choose('DEGREE_ADVERB', lex => lex.pos === 'ADVERB' && ['very', 'really'].includes(lex.lemma));
@@ -208,10 +208,15 @@ function instantiatePlan(plan) {
 
 /** Check physical slots and actual parser-backed paths; coverage tags alone never suffice. */
 export function validateStarterDeck(deck,{version=deck.generationTrace?.generatorVersion,mode=deck.generationTrace?.vocabularyMode}={}) {
-  const learning=['0.12.0','0.12.1'].includes(version)&&mode!=='FREE',language=version==='0.12.1'?polish0121Registry:learning?learning012Registry:campaign021Registry;
+  const learning=['0.12.0','0.12.1','0.19.0'].includes(version)&&mode!=='FREE',language=version==='0.19.0'?registryForVersion(version):version==='0.12.1'?polish0121Registry:learning?learning012Registry:campaign021Registry;
   const rows = cardRows(deck.activeCardIds, deck.cardInstances,language);
   const counts = Object.fromEntries(Object.keys(STARTER_SLOT_COUNTS).map(key => [key, rows.filter(r => r.lexeme.pos === key).length]));
   const errors = [];
+  if(version==='0.19.0'){
+    const allowed=new Set(allStarterCards(version).map(c=>c.id));
+    if(learning)for(const lemma of ['be','have','make','go','run',...LEARNING_VERBS[mode]])allowed.add('card.'+lemma);
+    if(rows.some(row=>!allowed.has(row.card.cardDefId)))errors.push('STARTER_SUPPLY_POLICY');
+  }
   if (rows.length !== BALANCE.combat.startingDeckSize || new Set(deck.activeCardIds).size !== BALANCE.combat.startingDeckSize) errors.push('PHYSICAL_CARD_COUNT');
   for (const [pos, expected] of Object.entries(STARTER_SLOT_COUNTS)) if (counts[pos] !== expected) errors.push(`SLOT_${pos}`);
   const copies = new Map(); rows.forEach(row => copies.set(row.lexeme.id, (copies.get(row.lexeme.id) || 0) + 1));
@@ -243,7 +248,7 @@ export function validateStarterDeck(deck,{version=deck.generationTrace?.generato
 const LEARNING_VERBS={BEGINNER:['see','need','like'],STANDARD:['watch','want','try'],ADVANCED:['notice','allow','remember']};
 function learningSlotPlan(mode,stream,trace,version){
   // Reuse the historical nonverb pools and FREE distribution, including random draw order.
-  const plan=buildSlotPlan(mode,stream,trace,version==='0.12.1'?version:'0.8.1'),language=registryForVersion(version);
+  const plan=buildSlotPlan(mode,stream,trace,['0.12.1','0.19.0'].includes(version)?version:'0.8.1'),language=registryForVersion(version);
   if(mode==='FREE')return plan;
   const verbs=['be','be','have','make',...LEARNING_VERBS[mode],pick(stream,['go','run'])];let n=0;
   return plan.map(entry=>{
@@ -258,7 +263,7 @@ export function generateStarterDeck({ seed = 'sentence', vocabularyMode = 'BEGIN
   if (!VOCABULARY_MODES.includes(vocabularyMode)) throw new RangeError('Unknown vocabulary mode');
   const nextRng = rng ? structuredClone(rng) : createRng(seed);
   const trace = { generatorVersion:version, policy: 'ROLE_SLOTS_THEN_BAND_V2', vocabularyMode, bandFallbacks: [], repairs: [], fallbackUsed: false, attemptLimit: 32, startCursor: nextRng.deck.cursor };
-  const makePlan=stream=>['0.12.0','0.12.1'].includes(version)?learningSlotPlan(vocabularyMode,stream,trace,version):buildSlotPlan(vocabularyMode,stream,trace,version);
+  const makePlan=stream=>['0.12.0','0.12.1','0.19.0'].includes(version)?learningSlotPlan(vocabularyMode,stream,trace,version):buildSlotPlan(vocabularyMode,stream,trace,version);
   let plan = makePlan(nextRng.deck);
   let deck = instantiatePlan(plan);
   let validation = validateStarterDeck(deck,{version,mode:vocabularyMode});
@@ -277,7 +282,7 @@ export function generateStarterDeck({ seed = 'sentence', vocabularyMode = 'BEGIN
       return ['ADJECTIVE', 'NOUN'].includes(targetRole) ? lex.pos === targetRole : lex.pos === 'VERB' && lex.frameIds.includes(frame);
     });
     const old = plan[target].card.id;
-    plan[target] = { card: selectCard(candidates, counts, vocabularyMode, nextRng.deck, trace, targetRole, ['ADJECTIVE', 'NOUN'].includes(targetRole)), role: targetRole };
+    plan[target] = { card: selectCard(candidates, counts, vocabularyMode, nextRng.deck, trace, targetRole, ['ADJECTIVE', 'NOUN'].includes(targetRole), version==='0.19.0'?starterRegistry(version):polish0121Registry), role: targetRole };
     trace.repairs.push({ attempt: attempt + 1, slotIndex: target, from: old, to: plan[target].card.id, reason: failed });
     deck = instantiatePlan(plan); validation = validateStarterDeck(deck,{version,mode:vocabularyMode});
   }
@@ -305,7 +310,7 @@ export function createBattlePiles({ activeCardIds, cardInstances, stream, initia
   assertStream(stream);
   const startCursor = stream.cursor;
   const randomizedIds = shuffle(stream, activeCardIds);
-  const searchIds = focusFrame || tutorial ? [...randomizedIds.filter(id=>cardKind(cardInstances[id],language.version)==='WORD'&&lexemeForCard(cardInstances[id],language).pos==='PRONOUN'),...randomizedIds.filter(id=>cardKind(cardInstances[id],language.version)!=='WORD'||lexemeForCard(cardInstances[id],language).pos!=='PRONOUN')] : randomizedIds;
+  const searchIds = focusFrame || tutorial ? [...randomizedIds.filter(id=>cardKind(cardInstances[id],language.languagePolicyVersion??language.version)==='WORD'&&lexemeForCard(cardInstances[id],language).pos==='PRONOUN'),...randomizedIds.filter(id=>cardKind(cardInstances[id],language.languagePolicyVersion??language.version)!=='WORD'||lexemeForCard(cardInstances[id],language).pos!=='PRONOUN')] : randomizedIds;
   const witnesses = findPlayableSentences(searchIds, cardInstances, { perFrame: 4, maxCards: initialHand, maxChecks: 768, registry: language });
   const availableFrames = BASIC_FRAMES.filter(frame => witnesses.some(w => w.frameId === frame));
   let candidates = availableFrames.filter(frame => !previousOpeningFrames.includes(frame));

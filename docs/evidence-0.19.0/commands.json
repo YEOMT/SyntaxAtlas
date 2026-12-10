@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-10",
+  "commands": [
+    {
+      "command": [
+        "npm.cmd",
+        "test"
+      ],
+      "startedAt": "2026-12-10T10:47:28.409997+00:00",
+      "finishedAt": "2026-12-10T10:49:25.729020+00:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0190/regression-final/command.log",
+      "logSha256": "6531eb98cbd24e096b54c8afb98220225f48b39856f1f9ac349323bfb5dbe465",
+      "localExecutionId": "regression-final"
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "run",
+        "validate:data"
+      ],
+      "startedAt": "2026-12-10T10:49:34.008517+00:00",
+      "finishedAt": "2026-12-10T10:49:36.020439+00:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0190/data-final/command.log",
+      "logSha256": "be73c4eb411aebad634b9c701110708582b59bd459a4e752c89c131d75195a6e",
+      "localExecutionId": "data-final"
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "run",
+        "build"
+      ],
+      "startedAt": "2026-12-10T10:49:37.313820+00:00",
+      "finishedAt": "2026-12-10T10:49:41.620516+00:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0190/build-final/command.log",
+      "logSha256": "4b48afe228f4ae2d63664cb56377442eed8f4e4aa1ad505d9925a96247264e21",
+      "localExecutionId": "build-final"
+    },
+    {
+      "command": [
+        "node",
+        "tests/vocabulary019-browser.mjs"
+      ],
+      "startedAt": "2026-12-10T10:46:59.072298+00:00",
+      "finishedAt": "2026-12-10T10:47:15.851212+00:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0190/browser-storage-final/command.log",
+      "logSha256": "f8c0edfa7c3fb85fcfd8667a11c437f7955a84b28b81cfe8a982f208aa048022",
+      "localExecutionId": "browser-storage-final"
+    },
+    {
+      "command": [
+        "node",
+        "tests/immersive-tutorial017-browser.mjs"
+      ],
+      "startedAt": "2026-12-10T10:45:06.611730+00:00",
+      "finishedAt": "2026-12-10T10:45:55.855539+00:00",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": ".local-validation/v0190/tutorial/command.log",
+      "logSha256": "86a1a62b997dc5bdb5ea69c4e10cdbcd652f0ea4258f0f9985beb1e99c038e2f",
+      "localExecutionId": "tutorial"
+    }
+  ],
+  "unitTests": {
+    "pass": 2327,
+    "fail": 0,
+    "skipped": 0
+  },
+  "dataChecks": 4705,
+  "browserChecks": 15,
+  "tutorialChecks": 54
+}

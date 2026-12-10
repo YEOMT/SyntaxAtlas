@@ -24,7 +24,7 @@ export function validateSkyShops(run){
   if(!Array.isArray(shop.inventory)||shop.inventory.length!==runes+cards||new Set(shop.inventory.map(x=>x.itemId)).size!==shop.inventory.length)fail();
   let operationCount=0;const content=new Set();
   for(const [i,item]of shop.inventory.entries()){
-   const kind=i<runes?'RUNE':'CARD',slot=i<runes?i:i-runes,def=kind==='CARD'?cardDefinition(item.cardDefId,run.version):runeForVersion(item.runeId,run.version),id=item.cardDefId??item.runeId;
+   const kind=i<runes?'RUNE':'CARD',slot=i<runes?i:i-runes,def=kind==='CARD'?cardDefinition(item.cardDefId,run):runeForVersion(item.runeId,run.version),id=item.cardDefId??item.runeId;
    if(item.kind!==kind||item.itemId!==`${shop.shopId}.${kind.toLowerCase()}.${slot}`||!def?.runtimeReady||def.rarity!==item.rarity||typeof item.purchased!=='boolean'||content.has(id))fail();content.add(id);
    if(!run.contentManifest[kind==='CARD'?'cardDefIds':'runeIds'].includes(id))fail();
    if(item.price!==(kind==='CARD'?{COMMON:6,UNCOMMON:10,RARE:14}:{COMMON:18,UNCOMMON:24,RARE:32})[item.rarity])fail();
@@ -39,10 +39,10 @@ export function validateSkyShops(run){
   if(polish.used){
    if(!polish.targetCardInstanceId)fail();
    if(hasPolishCampaign(run)){
-    const def=cardDefinition(polish.cardDefId,run.version);
-    if(!def||!run.contentManifest.cardDefIds.includes(def.id)||!integer(polish.beforeLevel)||polish.afterLevel!==polish.beforeLevel+1||polish.afterLevel>maxPolish({cardDefId:def.id},run.version))fail();
+    const def=cardDefinition(polish.cardDefId,run);
+    if(!def||!run.contentManifest.cardDefIds.includes(def.id)||!integer(polish.beforeLevel)||polish.afterLevel!==polish.beforeLevel+1||polish.afterLevel>maxPolish({cardDefId:def.id},run))fail();
     const live=run.cardInstances[polish.targetCardInstanceId];if(live&&(live.cardDefId!==def.id||live.polishLevel<polish.afterLevel))fail();
-   }else if(cardDefinition(run.cardInstances[polish.targetCardInstanceId],run.version)?.cardKind==='OPERATION')fail();
+   }else if(cardDefinition(run.cardInstances[polish.targetCardInstanceId],run)?.cardKind==='OPERATION')fail();
   }
   if(remove.used){if(!remove.targetCardInstanceId)fail();paid++;}
  }

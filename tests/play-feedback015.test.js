@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {fateDecision,resolveFateThreads,initialFateThreads} from '../src/engine/fateThreads.js';
 import {PLAY_FEEDBACK_POLICY,PLAY_FEEDBACK_RULESET} from '../src/data/playFeedbackPolicy.js';
-import {RunController} from '../src/game/runController.js';
+// Freeze the pre-0.19 vocabulary/rarity fixture; current tutorial policy is covered in vocabulary019-policy.test.js.
+import {RunController} from './helpers/legacy-0186-controller.js';
 import {newProfile,validateRunState} from '../src/services/localStore.js';
 import {registryForVersion,createSentenceSnapshot} from '../src/data/language/index.js';
 import {snapshotFromText,analyzeSentence} from '../src/engine/grammar/index.js';

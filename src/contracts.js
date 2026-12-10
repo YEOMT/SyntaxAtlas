@@ -24,7 +24,8 @@ export const LEARNING012_VERSIONS=Object.freeze({...FINALE_VERSIONS,game:'0.12.0
 export const POLISH0121_VERSIONS=Object.freeze({...LEARNING012_VERSIONS,game:'0.12.1',save:'0.12.1',language:'0.12.1',generator:'0.12.1',presentation:'0.12.1'});
 // A new submission/campaign contract. Existing generators and economy stay frozen.
 export const CLAUSE014_VERSIONS=Object.freeze({...POLISH0121_VERSIONS,game:'0.14.0',save:'0.14.0',language:'0.14.0',comboEligibility:'0.14.0',learningRecord:'0.14.0',campaign:'0.14.0',ruleset:'syntax-atlas.0.14.0'});
-export const VERSIONS = CLAUSE014_VERSIONS;
+export const VOCABULARY019_VERSIONS=Object.freeze({...CLAUSE014_VERSIONS,language:'0.19.0',generator:'0.19.0'});
+export const VERSIONS = VOCABULARY019_VERSIONS;
 export const clone = value => structuredClone(value);
 export function deepFreeze(value) {if(value&&typeof value==='object'&&!Object.isFrozen(value)){Object.freeze(value);Object.values(value).forEach(deepFreeze);}return value;}
 export function requireInteger(value,name,min=0,max=Number.MAX_SAFE_INTEGER) {if(!Number.isSafeInteger(value)||value<min||value>max)throw new TypeError(`${name}: invalid integer`);return value;}

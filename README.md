@@ -1,3 +1,9 @@
+## 0.19.0 · 어휘 확장과 카드 풀 정비
+
+새 원정에 독립 단어 카드 47종을 추가하고 기존 11종의 어휘 난이도를 조정합니다. clean·dream·picture의 보조 동사 용법을 연결하며, 다품사 13종은 고급 이상으로 공급합니다. information·technology·environment·interesting과 기존 look·room은 새 원정의 공급에서 제외하지만 구원정의 카드·보상·상점·기록은 보존합니다. like는 동사 전용입니다.
+
+앱 0.19.0, 새 어휘·생성기 0.19.0을 별도 정책으로 고정합니다. 기존 game/save/campaign 0.14.0, 시작 28장과 고정 동사 구조, 50전투·UI·점수 계수는 유지합니다. [변경 목록·실제 검사·남은 제한](docs/VOCABULARY_0.19.0_REPORT.md). main 병합과 공개 배포는 별도 승인 사항입니다.
+
 ## 0.18.6 · Combat Impact & Game Feel
 
 확정된 공격 위력을 전용 타격 프로필로 읽어 기존 카드 집결·돌진과 무대 안 응축·충돌 정지·반동을 연결합니다. 카드 디자인·희귀도 점수·전투 규칙은 유지합니다. [실제 검사와 실기기 한계](docs/COMBAT_IMPACT_GAME_FEEL_0.18.6_REPORT.md).

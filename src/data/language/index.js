@@ -1,4 +1,5 @@
 import {addClause014} from './clause014.js';
+import {addVocabulary019} from './vocabulary019.js';
 import {punctuationFromEditor,validatePunctuation} from '../../punctuation.js';
 import {addPolish0121} from './polish0121.js';
 import {addLearning012} from './learning012.js';
@@ -149,6 +150,7 @@ export const currentSubmissionRegistry=freeze({...recoveryRegistry,adjectiveModi
 export const learning012Registry=freeze(addLearning012(currentSubmissionRegistry));
 export const polish0121Registry=freeze(addPolish0121(learning012Registry));
 export const clause014Registry=freeze(addClause014(polish0121Registry));
+export const vocabulary019Registry=freeze(addVocabulary019(clause014Registry));
 export const registry = recoveryRegistry;
 export const languageRegistry = registry;
 
@@ -168,7 +170,13 @@ const campaign02Lexemes=lexemes.filter(l=>l.introducedVersion!=='0.2.1');
 const campaign02Ids=new Set(campaign02Lexemes.map(l=>l.id));
 const campaign02Rows={lexemes:campaign02Lexemes,forms:forms.filter(x=>campaign02Ids.has(x.lexemeId)),senses:senses.filter(x=>campaign02Ids.has(x.lexemeId)),morphologies:morphologies.filter(x=>campaign02Ids.has(x.lexemeId)),cards:cardDefinitions.filter(x=>campaign02Ids.has(x.lexemeId))};
 export const campaign02Registry=freeze({...campaign021Registry,...campaign02Rows,version:'0.2.0',cardDefinitions:campaign02Rows.cards,lexemeById:index(campaign02Rows.lexemes),formById:index(campaign02Rows.forms),senseById:index(campaign02Rows.senses),morphologyById:index(campaign02Rows.morphologies),cardById:index(campaign02Rows.cards)});
-export function registryForVersion(version) { return version==='0.14.0'?clause014Registry:version==='0.12.1'?polish0121Registry:version==='0.12.0'?learning012Registry:version==='0.11.0'?currentSubmissionRegistry:version==='0.10.2'?recoveryRegistry:['0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1'].includes(version)?campaign010Registry:version==='0.9.0'?campaign09Registry:['0.1.0','0.1.1'].includes(version)?legacyRegistry:version==='0.2.0'?campaign02Registry:version==='0.2.1'?campaign021Registry:version==='0.2.2'?campaign022Registry:version==='0.3.0'?campaign03Registry:version==='0.4.0'?campaign04Registry:['0.5.0','0.5.1'].includes(version)?campaign05Registry:version==='0.6.0'?campaign06Registry:version==='0.6.1'?campaign061Registry:version==='0.7.0'?campaign07Registry:['0.8.0','0.8.1'].includes(version)?campaign08Registry:version===undefined?registry:(()=>{throw new TypeError('Unsupported language version: '+version);})(); }
+/** Vocabulary is fixed at run creation; campaign/save policies are independent. */
+export function languageVersionFor(value) {
+ if(!value||typeof value==='string')return value;
+ if(value.vocabularyPolicy!==undefined&&value.vocabularyPolicy!=='vocabulary.0.19.0')throw new TypeError('Unsupported vocabulary policy');
+ return value.vocabularyPolicy==='vocabulary.0.19.0'?'0.19.0':value.version;
+}
+export function registryForVersion(value) { const version=languageVersionFor(value);return version==='0.19.0'?vocabulary019Registry:version==='0.14.0'?clause014Registry:version==='0.12.1'?polish0121Registry:version==='0.12.0'?learning012Registry:version==='0.11.0'?currentSubmissionRegistry:version==='0.10.2'?recoveryRegistry:['0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1'].includes(version)?campaign010Registry:version==='0.9.0'?campaign09Registry:['0.1.0','0.1.1'].includes(version)?legacyRegistry:version==='0.2.0'?campaign02Registry:version==='0.2.1'?campaign021Registry:version==='0.2.2'?campaign022Registry:version==='0.3.0'?campaign03Registry:version==='0.4.0'?campaign04Registry:['0.5.0','0.5.1'].includes(version)?campaign05Registry:version==='0.6.0'?campaign06Registry:version==='0.6.1'?campaign061Registry:version==='0.7.0'?campaign07Registry:['0.8.0','0.8.1'].includes(version)?campaign08Registry:version===undefined?registry:(()=>{throw new TypeError('Unsupported language version: '+version);})(); }
 
 /** Resolve a definition, instance, or definition ID to its registered Lexeme. */
 export function lexemeForCard(card, registry=languageRegistry) {
@@ -193,7 +201,7 @@ export function makeToken(cardInstanceId,cardDefId,formId,position=0,registry=la
 export function createSentenceSnapshot(slots,cardInstances,{sentenceId='sentence',languageVersion=LANGUAGE_VERSION,punctuation}={}) {
  if(!Array.isArray(slots))throw new TypeError('Sentence slots must be an array');
  const instances=Array.isArray(cardInstances)?Object.fromEntries(cardInstances.map(c=>[c.instanceId,c])):cardInstances;
- const current=languageVersion==='0.14.0';
+ const current=registryForVersion(languageVersion).participialAdjunctPolicy===true;
  const marks=current?(Array.isArray(punctuation)?validatePunctuation(punctuation,slots.length):punctuationFromEditor(slots,punctuation)):[];
  if(!current&&punctuation&&(Array.isArray(punctuation)?punctuation.length:punctuation.comma))throw new TypeError('This language policy has no punctuation tool');
  return {schemaVersion:current?2:1,sentenceId,languageVersion,...(current?{punctuation:structuredClone(marks)}:{}),orderedTokens:slots.map((slot,position)=>{
@@ -204,4 +212,4 @@ export function createSentenceSnapshot(slots,cardInstances,{sentenceId='sentence
 }
 
 /** Replay validation must use the policy that authored this receipt, without rewriting it. */
-export function registryForReceipt(version,receipt){return version==='0.11.0'&&!(receipt?.analysis??receipt)?.adjectiveModifierPolicy?recoveryRegistry:registryForVersion(version);}
+export function registryForReceipt(version,receipt){return languageVersionFor(version)==='0.11.0'&&!(receipt?.analysis??receipt)?.adjectiveModifierPolicy?recoveryRegistry:registryForVersion(version);}

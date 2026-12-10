@@ -16,7 +16,7 @@ export function createCorridorFrost(run){
  const battleId=`battle.10.0${run.progress.roundIndex+1}`,owned=permanent(run),defs=corridorFrostDefinitions(run.progress.roundIndex,owned,run.version),ids=defs.map((_,i)=>corridorFrostId(run,i)),meta={};
  if(run.combat?.enemyState?.id===battleId||ids.some(id=>run.cardInstances[id]))fail('duplicate supply');
  ids.forEach((id,i)=>{const cardDefId=defs[i];meta[id]={source:SOURCE,stageId:'stage.10',battleId,cardDefId,cardKind:'WORD',lifetime:'BATTLE',crystalBearing:false,supportOnly:true,supplyIndex:i};run.cardInstances[id]={instanceId:id,cardDefId,polishLevel:0,specialEffectId:null,temporary:{source:SOURCE,battleId}};});
- const registry=registryForVersion(run.version);run.vocabulary.encounteredLexemeIds=[...new Set([...run.vocabulary.encounteredLexemeIds,...defs.map(id=>registry.cardById[id].lexemeId)])];
+ const registry=registryForVersion(run);run.vocabulary.encounteredLexemeIds=[...new Set([...run.vocabulary.encounteredLexemeIds,...defs.map(id=>registry.cardById[id].lexemeId)])];
  return {temporaryCardIds:ids,temporaryCardMeta:meta,shatteredTemporaryIds:[],corridorFrostTrace:[{kind:'CORRIDOR_FROST_SUPPLY',battleId,cardDefIds:defs,permanentCardDefIds:owned}]};
 }
 export function ensureCorridorFrostVisibility(piles,supply){
@@ -31,7 +31,7 @@ export function validateCorridorFrost(run){
  const c=run.combat;
  if(!eligible(run)||!c){if(c?.corridorFrostTrace!==undefined||Object.values(run.cardInstances).some(x=>x.temporary?.source===SOURCE))fail('outside normal corridor battle');return true;}
  const {temporaryCardIds:ids,shatteredTemporaryIds:broken,temporaryCardMeta:meta,corridorFrostTrace:trace}=c,supply=trace?.[0];
- if(supply?.kind!=='CORRIDOR_FROST_SUPPLY'||supply.battleId!==c.enemyState.id||!Array.isArray(supply.permanentCardDefIds)||supply.permanentCardDefIds.some(id=>!cardDefinition(id,run.version)))fail('manifest');
+ if(supply?.kind!=='CORRIDOR_FROST_SUPPLY'||supply.battleId!==c.enemyState.id||!Array.isArray(supply.permanentCardDefIds)||supply.permanentCardDefIds.some(id=>!cardDefinition(id,run)))fail('manifest');
  const defs=corridorFrostDefinitions(run.progress.roundIndex,supply.permanentCardDefIds,run.version),equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  if(!equal(defs,supply.cardDefIds)||!Array.isArray(ids)||!Array.isArray(broken)||new Set(ids).size!==ids.length||new Set(broken).size!==broken.length||broken.some(id=>!ids.includes(id))||!meta||Object.keys(meta).length!==ids.length||ids.some(id=>run.activeCardIds.includes(id)))fail('partition');
  if(['REWARD','BETWEEN_BATTLES','STAGE_CLEAR','CONTENT_COMPLETE','DEFEAT'].includes(run.status)){

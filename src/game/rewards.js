@@ -1,3 +1,4 @@
+import {vocabularySupplyAllowed} from '../data/vocabularyPolicy.js';
 import {wordCardScore} from '../data/wordPolishPolicy.js';
 import {filterRuneDropPool,runeDropContext} from '../data/polish0101Runes.js';
 import {campaignBattleCount,hasSkyCampaign,hasSnowCampaign,hasDesertCampaign,hasPolishCampaign} from '../data/campaignFeatures.js';
@@ -25,7 +26,7 @@ function equipped(run) {
 }
 
 function rememberCards(run, choices) {
-  const registry = registryForVersion(run.version);
+  const registry = registryForVersion(run);
   const seen = new Set(run.vocabulary?.encounteredLexemeIds ?? []);
   for (const choice of choices) {
     const definition = registry.cardById[choice.cardDefId ?? run.cardInstances[choice.cardInstanceId]?.cardDefId];
@@ -35,14 +36,14 @@ function rememberCards(run, choices) {
 }
 
 export function eligibleRewardCards(run) {
-  return registryForVersion(run.version).cards.filter(card => (card.availability?.runtimeReady ?? card.runtimeReady)
+  return registryForVersion(run).cards.filter(card => vocabularySupplyAllowed(card.id,run) && (card.availability?.runtimeReady ?? card.runtimeReady)
     && (card.availability?.rewardWeight ?? card.rewardWeight ?? 0) > 0
     && (!(card.requiredUnlockId??card.availability?.requiredUnlockId)||[...(run.eligibility?.runStartUnlockBaseline??[]),...(run.eligibility?.runOwnUnlocks??[])].includes(card.requiredUnlockId??card.availability?.requiredUnlockId))
     && (!run.contentManifest?.cardDefIds || run.contentManifest.cardDefIds.includes(card.id)));
 }
 
 export function isStageRelevantCard(run, card) {
-  const registry = registryForVersion(run.version), lexeme = registry.lexemeById[card.lexemeId];
+  const registry = registryForVersion(run), lexeme = registry.lexemeById[card.lexemeId];
   if(['0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(run.version)&&run.progress.stageId==='stage.10')return ['if','will','can','have','be'].includes(lexeme.lemma)||lexeme.pos==='VERB';
   if(['0.9.0','0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(run.version)&&run.progress.stageId==='stage.09')return ['what','whether','where','when','that','it','to','good','important','easy','hard','difficult'].includes(lexeme.lemma)||lexeme.frameIds?.some(id=>['frame.svo.content','frame.svo.wh','frame.svoo.wh'].includes(id));
   if(['0.8.0','0.8.1','0.9.0','0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(run.version)&&run.progress.stageId==='stage.08')return ['who','which','where','when','that'].includes(lexeme.lemma)||['NOUN','PRONOUN','DETERMINER'].includes(lexeme.pos);
@@ -56,7 +57,7 @@ export function isStageRelevantCard(run, card) {
 }
 
 function selectCardCandidates(run, type, offerId, trace, {selected=new Set(),roles=REWARD_BALANCE.roleSlots,allowOperation=true}={}) {
-  const registry = registryForVersion(run.version);
+  const registry = registryForVersion(run);
   const rarity = type.replace('CARD_', '');
   const pool = orderById(eligibleRewardCards(run).filter(card => card.rarity === rarity));
   const choices = [];
@@ -168,7 +169,7 @@ export function createRewardOffer(run,profile){
     const boss = encounter ? encounter.kind==='REGIONAL_BOSS' : battleNumber===3;
     const baseWeights=intro?{CARD_COMMON:100}:boss?REWARD_BALANCE.regionalBoss:REWARD_BALANCE.normal;
     for(let index=0;index<3;index++){
-      const polishTargets=run.activeCardIds.filter(id=>canPolish(run.cardInstances[id],run.version));
+      const polishTargets=run.activeCardIds.filter(id=>canPolish(run.cardInstances[id],run));
       const removeTargets=[...run.activeCardIds];
       const runePool=eligibleRunes(run).filter(r=>!selectedRunes.has(r.id));
       const validType=type=>CARD_TYPES.has(type)?eligibleRewardCards(run).some(c=>c.rarity===type.slice(5)&&!selectedCards.has(c.id)):
@@ -204,7 +205,7 @@ export function getRemovalWarning(run, cardInstanceId) {
   if (!run.activeCardIds.includes(cardInstanceId)) return '';
   if (run.activeCardIds.length === 1) return '덱의 마지막 카드입니다. 제거하면 다음 전투에서 문장을 만들 수 없습니다. 그래도 제거할까요?';
   const classify = (frameId) => frameId === 'frame.sv' || frameId === 'frame.beLocative' ? '1형식' : frameId.startsWith('frame.svc') ? '2형식' : frameId==='frame.svoo'?'4형식':'3형식';
-  const options = { perFrame: 1, registry: registryForVersion(run.version), includeSvoo: ['0.2.0','0.2.1','0.2.2','0.3.0','0.4.0','0.5.0','0.5.1','0.6.0','0.6.1','0.7.0','0.8.0','0.8.1','0.9.0','0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(run.version) };
+  const options = { perFrame: 1, registry: registryForVersion(run), includeSvoo: ['0.2.0','0.2.1','0.2.2','0.3.0','0.4.0','0.5.0','0.5.1','0.6.0','0.6.1','0.7.0','0.8.0','0.8.1','0.9.0','0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(run.version) };
   const before = new Set(findPlayableSentences(run.activeCardIds, run.cardInstances, options).map((entry) => classify(entry.frameId)));
   const after = new Set(findPlayableSentences(run.activeCardIds.filter((id) => id !== cardInstanceId), run.cardInstances, options).map((entry) => classify(entry.frameId)));
   const lost = [...before].filter((frame) => !after.has(frame));
@@ -220,7 +221,7 @@ function markResolved(run, choiceId, resolution) {
  * repeated, replacement-cancelled, and confirmation-pending choices leave all state untouched.
  */
 export function resolveReward(run, offerId, choiceId, { replaceRuneInstanceId = null, confirmRemoval = false, targetCardInstanceId = null } = {}) {
-  const registry = registryForVersion(run?.version);
+  const registry = registryForVersion(run);
   const offer = run?.reward;
   if (!offer || offer.offerId !== offerId) return fail('현재 보상과 다른 선택입니다.');
   if (offer.resolved) return fail('이미 정산한 보상입니다.', { alreadyResolved: true });
@@ -239,8 +240,8 @@ export function resolveReward(run, offerId, choiceId, { replaceRuneInstanceId = 
     if(!choice.targetCardIds?.includes(targetId))return fail('공개된 서비스 대상이 아닙니다.');
   }
   if (CARD_TYPES.has(type)) {
-    const definition = cardDefinition(choice.cardDefId,run.version);
-    if (!definition?.runtimeReady || definition.rarity !== type.replace('CARD_', '')) return fail('지원되지 않는 카드 보상입니다.');
+    const definition = cardDefinition(choice.cardDefId,run);
+    if (!vocabularySupplyAllowed(choice.cardDefId,run) || !definition?.runtimeReady || definition.rarity !== type.replace('CARD_', '')) return fail('지원되지 않는 카드 보상입니다.');
     const instanceId = `reward.${offerId}.card`;
     if (run.cardInstances[instanceId]) return fail('이미 존재하는 보상 카드입니다.');
     run.cardInstances[instanceId] = { instanceId, cardDefId: definition.id, polishLevel: 0, specialEffectId: null };
@@ -253,10 +254,10 @@ export function resolveReward(run, offerId, choiceId, { replaceRuneInstanceId = 
     const card = run.cardInstances[targetId];
     if (!card || !run.activeCardIds.includes(targetId)) return fail('현재 덱에 없는 카드입니다.');
     if (type === 'CARD_ENHANCE') {
-      if (!canPolish(card,run.version)) return fail('연마할 수 없는 카드입니다.');
+      if (!canPolish(card,run)) return fail('연마할 수 없는 카드입니다.');
       const beforeLevel=card.polishLevel;card.polishLevel += 1;
       markResolved(run, choiceId, { kind: 'POLISH', cardInstanceId: card.instanceId, polishLevel: card.polishLevel });
-      return { ok: true, message: `카드를 연마 +${card.polishLevel}로 강화했습니다.`,rewardEffect:{kind:'POLISH',cardInstanceId:card.instanceId,cardDefId:card.cardDefId,beforeLevel,afterLevel:card.polishLevel,...(isOperation(card,run.version)?{cardKind:'OPERATION',beforeOperation:operationSpec(card.cardDefId,beforeLevel,'PERMANENT',run.version),afterOperation:operationSpec(card.cardDefId,card.polishLevel,'PERMANENT',run.version)}:{beforeScore:wordCardScore(cardDefinition(card,run.version),beforeLevel,run.wordPolishPolicy),afterScore:wordCardScore(cardDefinition(card,run.version),card.polishLevel,run.wordPolishPolicy)})} };
+      return { ok: true, message: `카드를 연마 +${card.polishLevel}로 강화했습니다.`,rewardEffect:{kind:'POLISH',cardInstanceId:card.instanceId,cardDefId:card.cardDefId,beforeLevel,afterLevel:card.polishLevel,...(isOperation(card,run)?{cardKind:'OPERATION',beforeOperation:operationSpec(card.cardDefId,beforeLevel,'PERMANENT',run.version),afterOperation:operationSpec(card.cardDefId,card.polishLevel,'PERMANENT',run.version)}:{beforeScore:wordCardScore(cardDefinition(card,run),beforeLevel,run.wordPolishPolicy),afterScore:wordCardScore(cardDefinition(card,run),card.polishLevel,run.wordPolishPolicy)})} };
     }
     const warning = getRemovalWarning(run, targetId);
     if (warning && !confirmRemoval) return fail(warning, { needsConfirmation: true });

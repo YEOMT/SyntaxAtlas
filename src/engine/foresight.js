@@ -34,8 +34,8 @@ export function validateForesightRun(run){
  if(c.enemyState.maxHp!==5000||c.enemyState.bossMechanic?.id!=='FATE_FORESIGHT')fail();
  let boss={id:'FATE_FORESIGHT',rememberedFrame:null,lastAttackId:null},hp=5000;const seen=new Set();
  for(const r of [...run.stats.history].reverse().filter(r=>r.battleId===c.enemyState.id)){
-  if(seen.has(r.attackId)||r.enemyHpBefore!==hp||r.sentenceSnapshot.languageVersion!==(registryForVersion(run.version).languagePolicyVersion??registryForVersion(run.version).version))fail();seen.add(r.attackId);
-  const a=analyzeSentence(r.sentenceSnapshot,registryForReceipt(run.version,r));
+  if(seen.has(r.attackId)||r.enemyHpBefore!==hp||r.sentenceSnapshot.languageVersion!==(registryForVersion(run).languagePolicyVersion??registryForVersion(run).version))fail();seen.add(r.attackId);
+  const a=analyzeSentence(r.sentenceSnapshot,registryForReceipt(run,r));
   if(a.status==='INVALID_CORE'){if(r.finalPower!==0||r.foresightResult)fail();continue;}
   const proposal=resolveForesight(a,r.preBossScore,{hp,bossMechanic:boss},{attackId:r.attackId,eligibleAnalysis:scoreableAnalysis(a,comboEligibility(run))});
   if(JSON.stringify(proposal)!==JSON.stringify(r.foresightResult)||r.finalPower!==proposal.finalPower||r.enemyHpAfter!==proposal.enemyHpAfter||r.actualHpLoss!==proposal.actualHpLoss)fail();

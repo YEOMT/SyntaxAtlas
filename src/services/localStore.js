@@ -1,9 +1,10 @@
+import {validateVocabularyPolicy,hasVocabulary019} from '../data/vocabularyPolicy.js';
 import {validateWordPolishPolicy} from '../data/wordPolishPolicy.js';
 import {validatePlayFeedbackPolicy,hasPlayFeedback,PLAY_FEEDBACK_RULESET} from '../data/playFeedbackPolicy.js';
 import {validateClauseThreadsRun} from '../game/clauseThreadsState.js';
 import {validateCommaTool} from '../game/commaTool.js';
 import {formatSentence} from '../punctuation.js';
-import {CLAUSE014_VERSIONS,POLISH0121_VERSIONS} from '../contracts.js';
+import {CLAUSE014_VERSIONS,VOCABULARY019_VERSIONS,POLISH0121_VERSIONS} from '../contracts.js';
 import {isPreparedShopIntro} from '../game/shopFlow.js';
 import {validateFinaleRun} from '../game/finaleState.js';
 import {hasFinaleCampaign} from '../data/campaignFeatures.js';
@@ -62,7 +63,7 @@ export function applyProfileEvent(profile,event) {
   if(['GUIDE_COMPLETED','GUIDE_SKIPPED'].includes(event.type)){p.guideSeen=true;p.tutorial={tutorialVersion:event.tutorialVersion,completed:event.type==='GUIDE_COMPLETED',skipped:event.type==='GUIDE_SKIPPED',actions:event.actions,reason:event.reason};}
   if(event.type==='ATTACK'&&!p.appliedAttackIds.includes(event.resolution.attackId)){
     const r=event.resolution;p.appliedAttackIds.push(r.attackId);
-    const target=r.sentenceSnapshot.languageVersion==='0.14.0'?((p.rulesetRecords??={})[r.rulesetId===PLAY_FEEDBACK_RULESET?PLAY_FEEDBACK_RULESET:CLAUSE_RULESET_ID]??={rulesetId:r.rulesetId===PLAY_FEEDBACK_RULESET?PLAY_FEEDBACK_RULESET:CLAUSE_RULESET_ID,grammarRecords:{},bestAttack:0,totalActualDamage:0}):p;target.bestAttack=Math.max(target.bestAttack,r.finalPower);target.totalActualDamage+=r.actualHpLoss;
+    const target=['0.14.0','0.19.0'].includes(r.sentenceSnapshot.languageVersion)?((p.rulesetRecords??={})[r.rulesetId===PLAY_FEEDBACK_RULESET?PLAY_FEEDBACK_RULESET:CLAUSE_RULESET_ID]??={rulesetId:r.rulesetId===PLAY_FEEDBACK_RULESET?PLAY_FEEDBACK_RULESET:CLAUSE_RULESET_ID,grammarRecords:{},bestAttack:0,totalActualDamage:0}):p;target.bestAttack=Math.max(target.bestAttack,r.finalPower);target.totalActualDamage+=r.actualHpLoss;
     const sentence=formatSentence(r.sentenceSnapshot)+'.';
     target.recentSubmissions=[learningRecord(r),...(target.recentSubmissions??[])].slice(0,12);
     // Educational uses are independent of combo unlocks and never add scoring tags.
@@ -123,7 +124,7 @@ export function validateRunState(run,registry) {
   record(run,'저장');
   if(!registry?.cardById||!registry?.formById)fail('단어 데이터가 준비되지 않았습니다.');
   if(!supportedVersion(run.version))fail('지원하지 않는 저장 버전입니다.');
-  validateWordPolishPolicy(run);validatePlayFeedbackPolicy(run);registry=registryForVersion(run.version);validateTutorial(run);validateCommaTool(run);
+  validateVocabularyPolicy(run);validateWordPolishPolicy(run);validatePlayFeedbackPolicy(run);registry=registryForVersion(run);validateTutorial(run);validateCommaTool(run);
   const finale=hasFinaleCampaign(run),corridor=hasCorridorCampaign(run),library=hasLibraryCampaign(run),waterways=hasWaterwaysCampaign(run),ember=hasEmberCampaign(run),snow=hasSnowCampaign(run),desert=hasDesertCampaign(run),sky=hasSkyCampaign(run),currentCampaign=isCurrentCampaign(run),time=hasTimeCampaign(run);
   const runeInScope=id=>Boolean(runeForVersion(id,run.version)?.runtimeReady)&&(!currentCampaign||run.contentManifest?.runeIds?.includes(id))&&(['0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(run.version)||id!=='rune.svoo'||currentCampaign&&[...(run.eligibility?.runStartUnlockBaseline??[]),...(run.eligibility?.runOwnUnlocks??[])].includes(id));
   if(typeof run.runId!=='string'||!run.runId||run.runId.length>200)fail('원정 ID가 없습니다.');
@@ -152,11 +153,11 @@ export function validateRunState(run,registry) {
     ids(manifest.cardDefIds,'콘텐츠 카드');ids(manifest.runeIds,'콘텐츠 룬');ids(manifest.stageIds,'콘텐츠 지역');
     if(hasPolishCampaign(run)){
       const sameIds=(a,b)=>JSON.stringify([...a].sort())===JSON.stringify([...b].sort());
-      if(!sameIds(manifest.cardDefIds,campaignCards(run.version).filter(c=>c.runtimeReady).map(c=>c.id))||!sameIds(manifest.runeIds,runesForVersion(run.version).filter(r=>r.runtimeReady).map(r=>r.id)))fail('0.6.1 콘텐츠 목록이 불완전합니다.');
+      if(!sameIds(manifest.cardDefIds,campaignCards(run).filter(c=>c.runtimeReady).map(c=>c.id))||!sameIds(manifest.runeIds,runesForVersion(run.version).filter(r=>r.runtimeReady).map(r=>r.id)))fail('0.6.1 콘텐츠 목록이 불완전합니다.');
       const versions=record(run.contentVersions,'정책 버전');
-      if(Object.entries(run.version==='0.14.0'?CLAUSE014_VERSIONS:run.version==='0.12.1'?POLISH0121_VERSIONS:run.version==='0.12.0'?LEARNING012_VERSIONS:finale?FINALE_VERSIONS:run.version==='0.10.2'?RECOVERY_VERSIONS:run.version==='0.10.1'?PATCH0101_VERSIONS:corridor?CORRIDOR_VERSIONS:library?LIBRARY_VERSIONS:run.version==='0.8.1'?PATCH081_VERSIONS:waterways?WATERWAYS_VERSIONS:ember?EMBER_VERSIONS:POLISH_VERSIONS).some(([key,value])=>versions[key]!==value))fail('0.6.1 정책 버전이 일치하지 않습니다.');
+      if(Object.entries(hasVocabulary019(run)?VOCABULARY019_VERSIONS:run.version==='0.14.0'?CLAUSE014_VERSIONS:run.version==='0.12.1'?POLISH0121_VERSIONS:run.version==='0.12.0'?LEARNING012_VERSIONS:finale?FINALE_VERSIONS:run.version==='0.10.2'?RECOVERY_VERSIONS:run.version==='0.10.1'?PATCH0101_VERSIONS:corridor?CORRIDOR_VERSIONS:library?LIBRARY_VERSIONS:run.version==='0.8.1'?PATCH081_VERSIONS:waterways?WATERWAYS_VERSIONS:ember?EMBER_VERSIONS:POLISH_VERSIONS).some(([key,value])=>versions[key]!==value))fail('0.6.1 정책 버전이 일치하지 않습니다.');
     }
-    if(manifest.stageIds.join('|')!==(finale?'stage.01|stage.02|stage.03|stage.04|stage.05|stage.06|stage.07|stage.08|stage.09|stage.10|stage.final':corridor?'stage.01|stage.02|stage.03|stage.04|stage.05|stage.06|stage.07|stage.08|stage.09|stage.10':library?'stage.01|stage.02|stage.03|stage.04|stage.05|stage.06|stage.07|stage.08|stage.09':waterways?'stage.01|stage.02|stage.03|stage.04|stage.05|stage.06|stage.07|stage.08':ember?'stage.01|stage.02|stage.03|stage.04|stage.05|stage.06|stage.07':snow?'stage.01|stage.02|stage.03|stage.04|stage.05|stage.06':desert?'stage.01|stage.02|stage.03|stage.04|stage.05':sky?'stage.01|stage.02|stage.03|stage.04':time?'stage.01|stage.02|stage.03':'stage.01|stage.02')||manifest.cardDefIds.some(id=>!cardDefinition(id,run.version)?.runtimeReady)||manifest.runeIds.some(id=>!runeForVersion(id,run.version)?.runtimeReady))fail('없는 콘텐츠가 포함되어 있습니다.');
+    if(manifest.stageIds.join('|')!==(finale?'stage.01|stage.02|stage.03|stage.04|stage.05|stage.06|stage.07|stage.08|stage.09|stage.10|stage.final':corridor?'stage.01|stage.02|stage.03|stage.04|stage.05|stage.06|stage.07|stage.08|stage.09|stage.10':library?'stage.01|stage.02|stage.03|stage.04|stage.05|stage.06|stage.07|stage.08|stage.09':waterways?'stage.01|stage.02|stage.03|stage.04|stage.05|stage.06|stage.07|stage.08':ember?'stage.01|stage.02|stage.03|stage.04|stage.05|stage.06|stage.07':snow?'stage.01|stage.02|stage.03|stage.04|stage.05|stage.06':desert?'stage.01|stage.02|stage.03|stage.04|stage.05':sky?'stage.01|stage.02|stage.03|stage.04':time?'stage.01|stage.02|stage.03':'stage.01|stage.02')||manifest.cardDefIds.some(id=>!cardDefinition(id,run)?.runtimeReady)||manifest.runeIds.some(id=>!runeForVersion(id,run.version)?.runtimeReady))fail('없는 콘텐츠가 포함되어 있습니다.');
     requireInteger(run.economy.paidRemovalCount,'paidRemovalCount');
     ids(run.milestoneIds,'지역 사건');
     if(run.milestoneIds.some(id=>!['STAGE1_CLEAR',...(time?['STAGE2_CLEAR','STAGE3_CLEAR']:[]),...(desert?['STAGE4_CLEAR','STAGE5_CLEAR']:[]),...(snow?['STAGE6_CLEAR']:[]),...(ember?['STAGE7_CLEAR']:[]),...(waterways?['STAGE8_CLEAR']:[]),...(library?['STAGE9_CLEAR']:[]),...(corridor?['STAGE10_CLEAR']:[])].includes(id)))fail('지원하지 않는 지역 사건입니다.');
@@ -182,9 +183,9 @@ export function validateRunState(run,registry) {
   validateTemporaryCards(run);
   ids(run.activeCardIds,'카드');record(run.cardInstances,'카드');
   for(const [id,c] of Object.entries(run.cardInstances)){
-    if(!c||c.instanceId!==id||!cardDefinition(c,run.version)?.runtimeReady)fail('없는 카드가 포함되어 있습니다.');
+    if(!c||c.instanceId!==id||!cardDefinition(c,run)?.runtimeReady)fail('없는 카드가 포함되어 있습니다.');
     if(currentCampaign&&!run.contentManifest.cardDefIds.includes(c.cardDefId)&&!(ember&&c.cardDefId==='card.obstacle.blackDust'&&['EMBER_CAVE',...(finale?['FINALE_SURFACE_DUST']:[])].includes(c.temporary?.source)))fail('원정 콘텐츠 범위 밖의 카드입니다.');
-    requireInteger(c.polishLevel,'polishLevel',0,maxPolish(c,run.version));if(c.specialEffectId!==null)fail('미지원 카드 효과입니다.');
+    requireInteger(c.polishLevel,'polishLevel',0,maxPolish(c,run));if(c.specialEffectId!==null)fail('미지원 카드 효과입니다.');
   }
   for(const id of run.activeCardIds)if(!run.cardInstances[id])fail('없는 카드가 포함되어 있습니다.');
   assertRng(run.rng);
@@ -303,7 +304,7 @@ export function validateRunState(run,registry) {
       ids(shop.inventory.map(item=>item.itemId),'상점 상품');
       if(shop.inventory.filter(item=>item.kind==='CARD').length!==2||shop.inventory.filter(item=>item.kind==='RUNE').length!==1)fail('상점 상품 종류가 잘못되었습니다.');
       for(const [index,item] of shop.inventory.entries()){
-        const def=item.kind==='CARD'?cardDefinition(item.cardDefId,run.version):runeForVersion(item.runeId,run.version);
+        const def=item.kind==='CARD'?cardDefinition(item.cardDefId,run):runeForVersion(item.runeId,run.version);
         const prices=item.kind==='CARD'?{COMMON:6,UNCOMMON:10,RARE:14}:{COMMON:18,UNCOMMON:24,RARE:32};
         if(!def?.runtimeReady||def.rarity!==item.rarity||item.price!==prices[item.rarity]||typeof item.purchased!=='boolean')fail('상점 상품이나 가격이 잘못되었습니다.');
         if(item.itemId!==`${shop.shopId}.${index===0?'rune.0':`card.${index-1}`}`||(index===0)!==(item.kind==='RUNE'))fail('상점 상품 ID가 잘못되었습니다.');
@@ -326,16 +327,16 @@ export function validateRunState(run,registry) {
     const cardOffer=['CARD_COMMON','CARD_UNCOMMON','CARD_RARE'].includes(offer.type);
     if((cardOffer||offer.type==='RUNE')&&offer.choices.length>3)fail('보상 후보 한도를 초과했습니다.');
     if(mixed&&(!['0.1.1',...(currentCampaign?['0.2.0']:[]),...(sky?['0.4.0']:[]),...(snow?['0.6.0']:[]),...(hasPolishCampaign(run)?['0.6.1']:[])].includes(offer.rewardVersion)||(offer.choices.length!==3&&!(['0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(run.version)&&offer.type==='RUNE_INTRO'&&offer.choices.length<3&&offer.trace?.some(t=>t.kind==='INTRO_POOL_EXHAUSTED')))))fail('혼합 보상은 고정된 후보 세 칸이어야 합니다.');
-    if(sky&&offer.choices.filter(x=>x.kind==='CARD'&&cardDefinition(x.cardDefId,run.version)?.cardKind==='OPERATION').length>1)fail('운영 카드 후보가 너무 많습니다.');
+    if(sky&&offer.choices.filter(x=>x.kind==='CARD'&&cardDefinition(x.cardDefId,run)?.cardKind==='OPERATION').length>1)fail('운영 카드 후보가 너무 많습니다.');
     if(offer.type==='RUNE_INTRO'&&(offer.battleNumber!==2||offer.choices.some(x=>x.kind!=='RUNE')))fail('첫 룬 보상이 잘못되었습니다.');
     if(offer.skipGold!==((cardOffer||(mixed&&offer.choices.some(x=>x.kind==='CARD')))?3:2))fail('보상 건너뛰기 골드가 잘못되었습니다.');
     const seenContent=new Set();
     for(const choice of offer.choices){
       let content;
       if(mixed){
-        if(choice.kind==='CARD'){const def=cardDefinition(choice.cardDefId,run.version);if(!def?.runtimeReady||def.rarity!==choice.rarity)fail('미지원 카드 보상입니다.');content=choice.cardDefId;}
+        if(choice.kind==='CARD'){const def=cardDefinition(choice.cardDefId,run);if(!def?.runtimeReady||def.rarity!==choice.rarity)fail('미지원 카드 보상입니다.');content=choice.cardDefId;}
         else if(choice.kind==='RUNE'){const def=runeForVersion(choice.runeId,run.version);if(!runeInScope(choice.runeId)||def.rarity!==choice.rarity)fail('미지원 룬 보상입니다.');requireInteger(choice.ownedLevel,'ownedLevel',0,2);if(choice.offeredLevel!==choice.ownedLevel+1)fail('룬 보상 레벨이 잘못되었습니다.');content=choice.runeId;}
-        else if(choice.kind==='SERVICE'){if(!['POLISH','REMOVE'].includes(choice.serviceKind))fail('미지원 서비스입니다.');ids(choice.targetCardIds,'서비스 대상');if(!choice.targetCardIds.length)fail('서비스 대상이 없습니다.');if(!offer.resolved&&choice.targetCardIds.some(id=>!run.activeCardIds.includes(id)||(choice.serviceKind==='POLISH'&&!canPolish(run.cardInstances[id],run.version))))fail('서비스 대상이 잘못되었습니다.');content=choice.serviceKind;}
+        else if(choice.kind==='SERVICE'){if(!['POLISH','REMOVE'].includes(choice.serviceKind))fail('미지원 서비스입니다.');ids(choice.targetCardIds,'서비스 대상');if(!choice.targetCardIds.length)fail('서비스 대상이 없습니다.');if(!offer.resolved&&choice.targetCardIds.some(id=>!run.activeCardIds.includes(id)||(choice.serviceKind==='POLISH'&&!canPolish(run.cardInstances[id],run))))fail('서비스 대상이 잘못되었습니다.');content=choice.serviceKind;}
         else fail('미지원 보상 종류입니다.');
       }
       else if(cardOffer){const def=registry.cardById[choice.cardDefId];if(!def?.runtimeReady||def.rarity!==offer.type.slice(5))fail('미지원 카드 보상입니다.');content=choice.cardDefId;}

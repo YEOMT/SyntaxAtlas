@@ -9,7 +9,7 @@ export function polishFeedbackReceipt(before,after,result){
  if(e?.kind!=='POLISH'||before?.runId!==after?.runId||!(after.revision>before.revision))return null;
  const a=before.cardInstances?.[e.cardInstanceId],b=after.cardInstances?.[e.cardInstanceId];
  if(!a||!b||a.cardDefId!==b.cardDefId||a.cardDefId!==e.cardDefId||a.polishLevel!==e.beforeLevel||b.polishLevel!==e.afterLevel||e.afterLevel!==e.beforeLevel+1)return null;
- const old=cardModel(a,null,before.version,before.wordPolishPolicy),next=cardModel(b,null,after.version,after.wordPolishPolicy);
+ const old=cardModel(a,null,before,before.wordPolishPolicy),next=cardModel(b,null,after,after.wordPolishPolicy);
  if(next.cardKind==='WORD'&&(cardDisplayScore(old)!==e.beforeScore||cardDisplayScore(next)!==e.afterScore))return null;
  return {before:old,after:next,effect:e};
 }

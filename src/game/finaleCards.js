@@ -1,3 +1,4 @@
+import {vocabularySupplyAllowed} from '../data/vocabularyPolicy.js';
 import {hasFinaleCampaign} from '../data/campaignFeatures.js';
 import {FINALE_CONFIRMED,FINALE_INITIAL} from '../data/finalePolicy.js';
 import {BLACK_DUST} from '../data/obstacles.js';
@@ -50,7 +51,7 @@ export function issueFinaleFrost(run,{layerIndex,cardDefId}){
  if(!isSurface(run)||c?.enemyState?.id!==BATTLE)fail('frost outside Surface');
  if(!Number.isInteger(layerIndex)||layerIndex<0||layerIndex>=FINALE_CONFIRMED.surface.layers)fail('invalid layer');
  if(!cardDefId)return null;
- if(!cardDefinition(cardDefId,run.version)||cardKind(cardDefId,run.version)!=='WORD')fail('frost must be a registered WORD');
+ if(!vocabularySupplyAllowed(cardDefId,run)||!cardDefinition(cardDefId,run)||cardKind(cardDefId,run)!=='WORD')fail('frost must be a registered WORD');
  const existing=c.finaleFrostTrace?.find(x=>x.layerIndex===layerIndex);
  if(existing){if(existing.cardDefId!==cardDefId)fail('changed published support');return existing;}
  supportMatchesPlan(run,layerIndex,cardDefId);
@@ -61,7 +62,7 @@ export function issueFinaleFrost(run,{layerIndex,cardDefId}){
  const destination=c.handIds.length<c.rulesSnapshot.handLimit?'HAND':'DRAW_TOP';
  if(destination==='HAND')c.handIds.push(id);else c.drawIds.unshift(id);
  const receipt={kind:'FINALE_FROST_SUPPLY',battleId:BATTLE,layerIndex,cardDefId,cardInstanceId:id,destination};c.finaleFrostTrace.push(receipt);
- const lexemeId=registryForVersion(run.version).cardById[cardDefId].lexemeId;
+ const lexemeId=registryForVersion(run).cardById[cardDefId].lexemeId;
  run.vocabulary.encounteredLexemeIds=[...new Set([...run.vocabulary.encounteredLexemeIds,lexemeId])];
  return receipt;
 }
@@ -96,7 +97,7 @@ export function validateFinaleCards(run){
  }
  if(!Array.isArray(frost)||frost.length>2||new Set(frost.map(x=>x.layerIndex)).size!==frost.length)fail('frost manifest');
  for(const r of frost){
-  if(r.kind!=='FINALE_FROST_SUPPLY'||r.battleId!==BATTLE||![0,1].includes(r.layerIndex)||r.cardInstanceId!==frostId(run,r.layerIndex)||!['HAND','DRAW_TOP'].includes(r.destination)||!cardDefinition(r.cardDefId,run.version)||cardKind(r.cardDefId,run.version)!=='WORD')fail('frost receipt');
+  if(r.kind!=='FINALE_FROST_SUPPLY'||r.battleId!==BATTLE||![0,1].includes(r.layerIndex)||r.cardInstanceId!==frostId(run,r.layerIndex)||!['HAND','DRAW_TOP'].includes(r.destination)||!cardDefinition(r.cardDefId,run)||cardKind(r.cardDefId,run)!=='WORD')fail('frost receipt');
   supportMatchesPlan(run,r.layerIndex,r.cardDefId);
  }
  const expected=[...trace.cardIds,...frost.map(x=>x.cardInstanceId)],ids=c.temporaryCardIds,broken=c.shatteredTemporaryIds,meta=c.temporaryCardMeta;
@@ -127,7 +128,7 @@ export function applyFinaleHandSeal(run){
  const c=run.combat,m=c.enemyState.bossMechanic,key=`${c.enemyState.id}:${c.turnIndex}`;
  if(m.lastHandSealTurnKey===key)return m;
  if(c.enemyState.hp<=0||c.turnsRemaining<=0)fail('seal outside live turn');
- const candidateIds=c.handIds.filter(id=>cardKind(run.cardInstances[id],run.version)==='WORD'),remaining=[...candidateIds],selectedCardIds=[],rngBefore=structuredClone(run.rng.encounter);
+ const candidateIds=c.handIds.filter(id=>cardKind(run.cardInstances[id],run)==='WORD'),remaining=[...candidateIds],selectedCardIds=[],rngBefore=structuredClone(run.rng.encounter);
  for(let i=0;i<Math.min(FINALE_CONFIRMED.deep.handWordSealsPerTurn,candidateIds.length);i++){
   const id=pick(run.rng.encounter,remaining);selectedCardIds.push(id);remaining.splice(remaining.indexOf(id),1);
  }
@@ -141,7 +142,7 @@ export function validateFinaleHandSeal(run){
  const history=m.cardSealHistory;
  if(!Array.isArray(history)||history.length!==c.turnIndex||history.length>c.rulesSnapshot.turnLimit||m.lastHandSealTurnKey!==`${c.enemyState.id}:${c.turnIndex}`)fail('hand seal history');
  for(const [i,r] of history.entries()){
-  if(r.turnIndex!==i+1||!Array.isArray(r.candidateIds)||new Set(r.candidateIds).size!==r.candidateIds.length||r.candidateIds.some(id=>!run.activeCardIds.includes(id)||cardKind(run.cardInstances[id],run.version)!=='WORD'))fail('hand seal candidates');
+  if(r.turnIndex!==i+1||!Array.isArray(r.candidateIds)||new Set(r.candidateIds).size!==r.candidateIds.length||r.candidateIds.some(id=>!run.activeCardIds.includes(id)||cardKind(run.cardInstances[id],run)!=='WORD'))fail('hand seal candidates');
   const rng=structuredClone(r.rngBefore),remaining=[...r.candidateIds],expected=[];
   for(let j=0;j<Math.min(2,r.candidateIds.length);j++){const id=pick(rng,remaining);expected.push(id);remaining.splice(remaining.indexOf(id),1);}
   if(!same(expected,r.selectedCardIds)||!same(rng,r.rngAfter)||run.rng.encounter.cursor<rng.cursor)fail('hand seal draw');

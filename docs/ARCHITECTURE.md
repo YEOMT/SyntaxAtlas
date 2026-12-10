@@ -1,3 +1,12 @@
+## 0.19.0 어휘·원정 정책 경계
+
+- `language/vocabulary019.js`는 동결된 `clause014Registry`를 복제해 어휘·어의·형태·희귀도·공급 목록을 파생합니다. 47개 물리 카드와 3개 보조 동사 어의를 추가하며 문장 정답표를 production에 넣지 않습니다. 기존 parser의 기능 버전과 문형을 계승합니다.
+- NEW_RUN만 `vocabularyPolicy: vocabulary.0.19.0`과 language/generator 0.19.0을 고정합니다. game/save/campaign은 0.14.0입니다. `registryForVersion(run)`은 해당 원정의 어휘 정책을 선택하고 제출 snapshot/영수증은 languageVersion을 보존합니다. 정책 없는 구원정은 원래 레지스트리·공급·희귀도를 사용합니다.
+- 시작 덱 생성·보정·대체·검증은 같은 생성기 정책을 사용합니다. 보상·상점·입장 지급·임시 카드·사전·형태 선택·공격 및 저장 검증에도 원정의 어휘 문맥을 전달합니다. 기존 manifest 전체 ID 검증과 정책 불일치 거부는 유지합니다.
+- 공급 제외는 획득 경로에 적용하고 구저장 복구에는 적용하지 않습니다. 다품사도 하나의 cardInstanceId와 단일 기본 점수·연마·소모를 유지하며, 최종 문법 역할만 기존 문형·룬 근거에 사용합니다. `word-polish.0.18.5`의 계수와 경제 가격표는 변경하지 않습니다.
+
+[어휘 목록·실제 검사·제한](VOCABULARY_0.19.0_REPORT.md). 아래 이전 정책의 구조와 실행 이력은 보존합니다.
+
 ## 0.18.6 표시 계층
 
 `AttackResolution → impactProfile → presentation(IMPACT hold / RECOIL release)`는 상태를 쓰지 않는다. `combatImpact`의 임시 SVG clip은 실제 무대에서 HP·이름·지역 안내·점수의 사각형을 차감한다. 배경 진동은 원본 DOM을 유지한 전투 영역의 일시적 복사본이며 기존 overscan 안에서만 움직인다. `monsterArt`는 공통 캔버스/발 fitting과 반동 transform을 분리한다. 완료·취소·가시 영역 변경 시 반동·FX·공격 음향을 정리한다.

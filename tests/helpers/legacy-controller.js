@@ -1,7 +1,7 @@
 import {removeFinaleFromHistoricalFixture} from './legacy-finale-boundary.js';
 import {restoreLegacyStarter} from './legacy-starter.js';
 /** Explicit pre-0.2.1 campaign fixture. Assertions still execute the current controller/engines. */
-import {RunController as CurrentController} from '../../src/game/runController.js';
+import {RunController as CurrentController} from './legacy-0186-controller.js';
 import {registryForVersion} from '../../src/data/language/index.js';
 import {createTutorial} from '../../src/game/tutorial.js';
 import {LEGACY_RUNES} from '../../src/data/runes.js';
