@@ -1,5 +1,6 @@
 import {el,button,modal} from './dom.js';
 import {PLAY_FEEDBACK_RULESET} from '../data/playFeedbackPolicy.js';
+import {sceneBackdrop} from '../services/sceneAssets.js';
 import './hallOfFame.css';
 
 const labels={UNCONFIGURED:'공용 명예의 전당 미연결',INELIGIBLE_RULESET:'이 규칙의 공용 랭킹은 지원하지 않습니다.',LOCAL_ONLY:'이전 기록 · 기기에 보관',PENDING:'온라인 전송 대기',REGISTERED:'등록 완료',OUTSIDE_TOP50:'이번 기록은 등록 기준 밖',KEPT:'기존 등록 기록 유지',REJECTED:'기록을 등록하지 못했습니다'};
@@ -7,19 +8,27 @@ export function hallRegistrationLabel(status){return labels[typeof status==='str
 export const hallStatusText=hallRegistrationLabel;
 function progress(record){return `${record.clearedBattles}/50${record.clearedBattles===50?' CLEAR':''}`;}
 function entryRow(record,rank,own){
-  return el('div',{class:`hall-entry${own?' hall-own':''}`,dataset:{uid:record.uid},...(own?{'aria-label':'내 기록'}:{})},
+  return el('div',{class:`hall-entry${own?' hall-own':''}`,dataset:{uid:record.uid,rank},...(own?{'aria-label':'내 기록'}:{})},
     el('div',{class:'hall-row'},el('span',{text:rank}),el('strong',{class:'hall-name',text:record.displayName}),el('span',{text:progress(record)}),el('strong',{class:'hall-damage',text:record.bestDamage.toLocaleString()})));
 }
 function ownRecord(record){
   return record&&el('section',{class:'hall-local-best'},el('h3',{text:'이 기기의 개인 최고 원정'}),el('p',{text:`${progress(record)} · 최고 데미지 ${record.bestDamage.toLocaleString()}`}),el('p',{class:'hall-sentence',text:record.bestSentence||'아직 확정된 공격 문장이 없습니다.'}));
 }
 /** One public read per lobby opening. Retry updates only local submission status. */
-export function openHallOfFame(service,{profile,rulesetId=PLAY_FEEDBACK_RULESET,onLocalLeaderboard,onRetrySubmission,shouldContinue=()=>true}={}){
-  let disposed=false,generation=0;
-  const content=el('section',{class:'hall-of-fame','aria-live':'polite'}),view=modal('명예의 전당',content,{wide:true,onClose:()=>{disposed=true;generation++;}});
-  view.dialog.classList.add('hall-dialog');
+export function openHallOfFame(service,{profile,rulesetId=PLAY_FEEDBACK_RULESET,onLocalLeaderboard,onRetrySubmission,shouldContinue=()=>true,onClose}={}){
+  let disposed=false,generation=0,view;
+  const internalClosures=new WeakSet(),content=el('section',{class:'hall-of-fame','aria-live':'polite'});
+  const display=()=>{
+    const next=modal('명예의 전당',content,{wide:true,onClose:()=>{backdrop?.cleanup?.();if(internalClosures.has(next.dialog))return;if(!disposed){disposed=true;generation++;onClose?.();}}});
+    next.dialog.classList.add('hall-dialog');const backdrop=sceneBackdrop(next.dialog,'hall','background');view=next;
+  };
+  display();
   const current=id=>!disposed&&id===generation&&view.dialog.isConnected&&view.dialog.open;
-  const footer=()=>el('div',{class:'hall-actions'},onLocalLeaderboard&&button('기기 내 클리어 기록',()=>{view.close();onLocalLeaderboard();},'quiet'));
+  const footer=()=>el('div',{class:'hall-actions'},onLocalLeaderboard&&button('기기 내 클리어 기록',()=>{
+    internalClosures.add(view.dialog);view.close();let returned=false;
+    const restore=()=>{if(returned||disposed)return;returned=true;if(!shouldContinue()){disposed=true;generation++;return;}display();};
+    Promise.resolve(onLocalLeaderboard({onClose:restore})).catch(error=>{console.warn('Local clear view unavailable',error);restore();});
+  },'quiet'));
   async function load(){
     const id=++generation;content.replaceChildren(el('p',{role:'status',text:'명예의 전당을 읽는 중입니다.'}));
     let own=null,status;
@@ -52,5 +61,5 @@ export function openHallOfFame(service,{profile,rulesetId=PLAY_FEEDBACK_RULESET,
       content.replaceChildren(...[el('p',{role:'alert',class:'hall-connection',text:offline?'오프라인 · 명예의 전당을 불러오지 못했습니다':'랭킹을 불러오지 못했습니다'}),ownRecord(own),footer()].filter(Boolean));
     }
   }
-  void load();return view;
+  void load();return {get dialog(){return view.dialog;},get content(){return view.content;},close:()=>view.close()};
 }

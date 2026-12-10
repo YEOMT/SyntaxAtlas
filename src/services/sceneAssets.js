@@ -5,6 +5,9 @@ import {LATER_MONSTER_ASSETS} from './monsterAssetsLater.js';
 // Original user files. Presentation metadata never enters a RunState or RNG stream.
 export const SCENE_ASSETS = Object.freeze({
   lobby:{background:'assets/lobby/background.png',bgm:'assets/lobby/bgm.mp3',position:'50% 50%'},
+  shop:{background:'assets/shop/background.png',position:'50% 50%'},
+  ending:{background:'assets/ending/background.png',bgm:'assets/ending/bgm.mp3',position:'65% 50%'},
+  hall:{background:'assets/hall/background.png',position:'50% 50%'},
   'stage.01':{entry:'assets/stages/stage-01/entry.png',combat:'assets/stages/stage-01/combat.png',bgm:'assets/stages/stage-01/bgm.mp3',position:'50% 60%'},
   'stage.02':{entry:'assets/stages/stage-02/entry.png',combat:'assets/stages/stage-02/combat.png',bgm:'assets/stages/stage-02/bgm.mp3',position:'50% 60%'},
   'stage.03':{entry:'assets/stages/stage-03/entry.png',combat:'assets/stages/stage-03/combat.png',bgm:'assets/stages/stage-03/bgm.mp3',position:'50% 60%'},
@@ -15,7 +18,11 @@ export const SCENE_ASSETS = Object.freeze({
   'stage.08':{entry:'assets/stages/stage-08/entry.png',combat:'assets/stages/stage-08/combat.png',bgm:'assets/stages/stage-08/bgm.mp3',position:'50% 60%'},
   'stage.09':{entry:'assets/stages/stage-09/entry.png',combat:'assets/stages/stage-09/combat.png',bgm:'assets/stages/stage-09/bgm.mp3',position:'50% 60%'},
   'stage.10':{entry:'assets/stages/stage-10/entry.png',combat:'assets/stages/stage-10/combat.png',bgm:'assets/stages/stage-10/bgm.mp3',position:'50% 60%'},
-  'stage.final':{entry:'assets/stages/stage-11/entry.png',position:'50% 60%',combatByEnemy:Object.freeze({
+  'stage.final':{entry:'assets/stages/stage-11/entry.png',position:'50% 60%',bgmByEnemy:Object.freeze({
+    'boss.final.surface':'assets/stages/stage-11/48_bgm.mp3',
+    'boss.final.deep':'assets/stages/stage-11/49_bgm.mp3',
+    'boss.final.universal':'assets/stages/stage-11/50_bgm.mp3',
+  }),combatByEnemy:Object.freeze({
     'boss.final.surface':'assets/stages/stage-11/48_combat.png',
     'boss.final.deep':'assets/stages/stage-11/49_combat.png',
     'boss.final.universal':'assets/stages/stage-11/50_combat.png',

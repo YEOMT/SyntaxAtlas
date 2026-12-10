@@ -48,7 +48,7 @@ try{
  await context.route(oldUrl,route=>route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>Old-path LocalStore fixture</title><p>Isolated save setup; no historical UI claim.</p>'}));
  await page.goto(oldUrl);await page.addScriptTag({content:helper});
  const seeded=await page.evaluate(({profile,fixtures})=>window.__PATH_STORAGE_QA__.seed(profile,fixtures),{profile,fixtures});assert.equal(seeded.db,STORE_NAME);assert.equal(seeded.slots,2);report.oldPathSetup={url:oldUrl,method:'real LocalStore.saveProfile/saveRun; existing pre-0.15 controller fixture and current NEW_RUN; no raw IDB writes',...seeded};
- await page.goto(base+'#lobby');await page.locator('#start-run').waitFor();await expect(page.locator('#player-name')).toHaveValue(profile.displayName);
+ await page.goto(base+'#lobby');await page.locator('#start-run').waitFor();await expect(page.getByLabel('로컬 프로필 선택').locator('option:checked')).toHaveText(profile.displayName);await expect(page.locator('#player-name')).toHaveCount(0);
  const manifestURL=new URL(await page.locator('link[rel=manifest]').getAttribute('href'),base).href;
  const manifestResponse=await page.request.get(manifestURL);assert.equal(manifestResponse.status(),200);const manifest=await manifestResponse.json();assert.equal(manifest.id,PUBLIC_BASE_PATH);assert.equal(manifest.scope,PUBLIC_BASE_PATH);assert.equal(manifest.start_url,PUBLIC_BASE_PATH+'#lobby');assert.equal(manifest.display,'standalone');assert.equal(manifest.orientation,'any');
  assert.equal(new URL(manifest.start_url,base).pathname,PUBLIC_BASE_PATH);assert.equal((await page.request.get(new URL(manifest.start_url,base).href)).status(),200);

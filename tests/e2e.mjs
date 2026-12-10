@@ -55,7 +55,7 @@ async function compose(candidate){
 }
 try{
  await fs.mkdir(evidence,{recursive:true});await page.goto(base);await page.locator('#start-run').waitFor();assert.equal(await page.evaluate(()=>Boolean(window.__SB_DEV__)),false);
- await capture('lobby');await page.locator('#player-name').fill('검증 여행자');await page.locator('#vocabulary-mode').selectOption(vocabularyMode);await page.locator('.seed-details summary').click();await page.locator('#run-seed').fill(seed);await page.locator('#start-run').click();
+ await capture('lobby');await page.locator('#player-name').fill('검증 여행자');await page.locator('#vocabulary-mode input[value="'+vocabularyMode+'"]').check();await page.locator('.seed-details summary').click();await page.locator('#run-seed').fill(seed);await page.locator('#start-run').click();
  if(!corridor||process.env.SB_E2E_CAMPAIGN==='0.10.0'){
   // Compatibility path: create an explicitly version-pinned 0.6.1 save, then load it
   // through the production UI. Subsequent battles use actual UI and unchanged assertions.

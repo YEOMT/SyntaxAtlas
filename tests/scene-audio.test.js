@@ -8,8 +8,9 @@ import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 
 test('scene assets: fifty monsters, all ten regions and separate final backgrounds',()=>{
-  const files=[...new Set([...Object.values(SCENE_ASSETS).flatMap(v=>[v.background,v.entry,v.combat,v.bgm,...Object.values(v.combatByEnemy??{})].filter(Boolean)),...Object.values(MONSTER_ASSETS).flatMap(v=>[v.idle,v.hit,...Object.values(v.states??{}).flatMap(p=>[p.idle,p.hit])].filter(Boolean))])];
-  assert.equal(Object.keys(MONSTER_ASSETS).length,50);assert.equal(files.length,139);for(const path of files)assert.ok(fs.statSync('public/'+path).size>0);
+  const files=[...new Set([...Object.values(SCENE_ASSETS).flatMap(v=>[v.background,v.entry,v.combat,v.bgm,...Object.values(v.combatByEnemy??{}),...Object.values(v.bgmByEnemy??{})].filter(Boolean)),...Object.values(MONSTER_ASSETS).flatMap(v=>[v.idle,v.hit,...Object.values(v.states??{}).flatMap(p=>[p.idle,p.hit])].filter(Boolean))])];
+  // v0.20 adds three supplied backdrops and four supplied music files.
+  assert.equal(Object.keys(MONSTER_ASSETS).length,50);assert.equal(files.length,146);for(const path of files)assert.ok(fs.statSync('public/'+path).size>0);
   for(let n=1;n<=10;n++){const number=String(n).padStart(2,'0'),scene=SCENE_ASSETS['stage.'+number];for(const [kind,ext]of [['entry','png'],['combat','png'],['bgm','mp3']])assert.equal(scene[kind],`assets/stages/stage-${number}/${kind}.${ext}`);}
   assert.equal(sceneAssetUrl(undefined),null);assert.equal(SCENE_ASSETS['stage.final'].bgm,undefined);
   assert.ok(MONSTER_ASSETS['enemy.stage2.03'].idle.endsWith('06_idle.png'));
@@ -32,7 +33,7 @@ test('music context: boss reward/shop/choices retain source region, actual intro
     run.progress.stageId=stage;run.shop=null;run[field]={pending:true};assert.equal(resolveMusicContext('#game',run),previous);
   }
   run.config={};run.status='SHOP';run.progress.stageId='stage.02';assert.equal(resolveMusicContext('#game',run),'stage.02');
-  assert.equal(Object.keys(musicManifest).length,11);assert.equal(musicManifest['stage.03'],'assets/stages/stage-03/bgm.mp3');
+  assert.equal(Object.keys(musicManifest).length,15);assert.equal(musicManifest['stage.03'],'assets/stages/stage-03/bgm.mp3');
 });
 const flush=()=>new Promise(r=>setImmediate(r));
 function context(){const parameter=()=>({value:0,setValueAtTime(v){this.value=v;},linearRampToValueAtTime(v){this.target=v;},cancelScheduledValues(){}});return {state:'running',currentTime:0,destination:{},createGain(){return{gain:parameter(),connect(target){this.target=target;},disconnect(){}};},async decodeAudioData(){return{duration:90};},createBufferSource(){return{connect(){},disconnect(){},start(){this.starts=(this.starts??0)+1;},stop(){}};}};}

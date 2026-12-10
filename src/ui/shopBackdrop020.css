@@ -1,0 +1,7 @@
+/* Keep the supplied counter visible and shade content panels rather than art. */
+#app:has(>.last-sentence-shop)>.scene-backdrop-full::after{background:none;}
+.last-sentence-shop :is(.shop-heading,.shop-boss-hint,.shop-footer,.entry-grant,.shop-equipped,.shop-pager){
+  background:rgb(10 24 29 / .88);border-radius:8px;
+  box-shadow:0 0 0 1px rgb(225 205 150 / .22),0 3px 12px #0002;
+}
+.last-sentence-shop :is(.shop-heading,.shop-footer){padding-inline:8px;}

@@ -3,6 +3,11 @@ import {applyStageTheme} from './theme.js';
 import {finaleTaskLabel} from '../game/finaleTasks.js';
 import {runeForVersion} from '../data/runes.js';
 import {rulesetForVersion,LOCAL_LEADERBOARD_LABEL,LOCAL_LEADERBOARD_NOTICE,MEMORY_LEADERBOARD_NOTICE} from '../services/clearLeaderboard.js';
+import {sceneBackdrop} from '../services/sceneAssets.js';
+import {endingPermanentDeck} from './endingModel.js';
+import {stageDisplayName} from './displayText.js';
+import {STAGE_BY_ID} from '../data/stages.js';
+import {isFinalEndingResult} from './endingEligibility.js';
 
 /** Displays committed mechanics only; never evaluates the player's edited sentence. */
 export function finaleStatusText(bossState,run){
@@ -25,18 +30,19 @@ function recordRow(record,rank){
     el('summary',{},el('strong',{text:`${rank}  ${record.displayName}`}),el('span',{class:'finale-ranking-line',text:`${best.finalPower.toLocaleString()}점 · ${best.sentenceText}`})),
     el('p',{class:'finale-full-sentence',text:best.sentenceText}),el('small',{text:`달성 전투 ${best.battleNumber} · 실제 제출 문장`}));
 }
-export async function openClearLeaderboard(repository,{profile,memory=false,version='0.15.0'}={}){
+export async function openClearLeaderboard(repository,{profile,memory=false,version='0.15.0',onClose}={}){
   const rulesetId=rulesetForVersion(version);
   const local=repository.mode==='LOCAL',sessionOnly=memory||repository.persistence==='MEMORY';
   const content=el('section',{class:'finale-leaderboard','aria-live':'polite'},el('p',{text:'클리어 기록을 읽는 중입니다.'}));
-  const view=modal(local?LOCAL_LEADERBOARD_LABEL:'공용 클리어 랭킹',content,{wide:true});
+  let switching=false;
+  const view=modal(local?LOCAL_LEADERBOARD_LABEL:'공용 클리어 랭킹',content,{wide:true,onClose:()=>{if(!switching)onClose?.();},actions:onClose?[button('명예의 전당으로 돌아가기',()=>view.close(),'secondary')]:undefined});
   if(!local&&repository.connected===false){content.replaceChildren(el('p',{text:'공용 랭킹 미연결'}));return view;}
   try{
     const [entries,own]=await Promise.all([repository.listTop({rulesetId,limit:20}),profile?.playerId?repository.getOwnBest({playerKey:profile.playerId,rulesetId}):null]);
     const position=own?entries.findIndex(entry=>entry.playerId===own.playerId):-1;
     content.replaceChildren(...[
       el('p',{class:'helper',text:version==='0.15.0'?'0.15 예견·두 실 규칙':version==='0.14.0'?'0.14 쉼표·분사구문 규칙':'이전 규칙 · 당시 점수 보존'}),
-      button('다른 규칙 랭킹',()=>{view.close();openClearLeaderboard(repository,{profile,memory,version:version==='0.15.0'?'0.14.0':version==='0.14.0'?'0.12.1':'0.15.0'});},'quiet'),
+      button('다른 규칙 랭킹',()=>{switching=true;view.close();openClearLeaderboard(repository,{profile,memory,onClose,version:version==='0.15.0'?'0.14.0':version==='0.14.0'?'0.12.1':'0.15.0'});},'quiet'),
       el('p',{class:'helper',text:local?LOCAL_LEADERBOARD_NOTICE:'공용 서비스에서 제공하는 클리어 기록입니다.'}),
       sessionOnly&&el('p',{class:'helper finale-memory-notice',text:MEMORY_LEADERBOARD_NOTICE}),
       own&&el('p',{class:'finale-own-rank',text:position>=0?`클리어 완료 · 현재 ${position+1}위 · 개인 최고 ${own.bestAttackSnapshot.finalPower.toLocaleString()}점`:'클리어 완료 · 현재 Top20 밖'}),
@@ -47,17 +53,23 @@ export async function openClearLeaderboard(repository,{profile,memory=false,vers
   return view;
 }
 
-export function renderFinalClear(root,state,{onLobby,onSaves,onLeaderboard,onHallOfFame,onReplayEnding,registrationStatus}={}){
+export function renderFinalClear(root,state,{onLobby,onSaves,onLeaderboard,onHallOfFame,onReplayEnding,registrationStatus,playerName,localSaved=false,onRetryLocal}={}){
   applyStageTheme(state);
   const qa=state.config?.qaFixture===true,best=qa?state.finale?.qaBestAttackSnapshot:state.finale?.bestAttackSnapshot;
   const nav=el('header',{class:'topbar'},el('span',{class:'brand-small',text:'SYNTAX ATLAS'}),el('nav',{},onSaves&&button('저장',onSaves,'quiet'),onLobby&&button('로비',onLobby,'quiet')));
-  root.replaceChildren(nav,el('main',{class:'result-page finale-clear'},
-    el('span',{class:'eyebrow',text:'UNIVERSAL GRAMMAR DEFEATED'}),el('h1',{text:'원정 클리어 · 50/50'}),
-    el('p',{text:'서피스 스트럭처 · 딥 스트럭처 · 유니버셜 그래머를 모두 넘어섰습니다.'}),
+  const panel=el('section',{class:'finale-result-panel'},
+    el('span',{class:'eyebrow',text:isFinalEndingResult(state)?qa?'지정 상태 · 최종전 완료':'50 / 50 CLEAR':'원정 결과'}),el('h1',{text:'여정의 끝'}),
+    el('p',{class:'finale-player',text:state.finale?.clearRecord?.displayName?.trim()||playerName?.trim()||'여행자'}),
     qa&&el('p',{class:'finale-qa-notice',text:'지정 덱 QA · 랭킹 제외'}),
-    el('section',{class:'panel finale-best-attack'},el('h2',{text:'이번 원정 최고 단일 공격 데미지'}),
-      best?el('div',{},el('strong',{class:'finale-best-power',text:best.finalPower.toLocaleString()}),el('p',{class:'finale-full-sentence',text:best.sentenceText}),el('small',{text:`달성 전투 ${best.battleNumber} · 실제 제출 문장과 최종 위력 기준`})):el('p',{text:'보존된 실제 최고 문장 기록이 없습니다.'})),
-    el('p',{class:'helper',text:qa?'이 지정 상태의 결과는 개인 클리어 랭킹에 등록하지 않습니다.':'실제 최고 문장과 원정 완료 기록을 이 기기의 클리어 랭킹에서 확인할 수 있습니다.'}),
+    el('div',{class:'finale-run-summary'},el('span',{text:`공격 횟수 ${state.stats?.attacks??0}`}),el('span',{text:`최종 덱 ${endingPermanentDeck(state).length}장`})),
+    el('section',{class:'finale-best-attack'},el('h2',{text:'YOUR BEST SENTENCE'}),
+      best?el('div',{},el('p',{class:'finale-full-sentence',text:best.sentenceText}),el('strong',{class:'finale-best-power',text:best.finalPower.toLocaleString()}),el('small',{text:`${stageDisplayName(STAGE_BY_ID[best.stageId]??{id:best.stageId})||best.stageId} · 전투 ${best.battleNumber} · 최종 위력`})):el('p',{text:'보존된 실제 최고 문장 기록이 없습니다.'})),
+    el('p',{class:'helper finale-local-status',text:localSaved?'이 기기에 완료 기록이 보관되었습니다.':'기기 저장이 확인되지 않았습니다. 현재 결과를 수동 저장하거나 다시 시도하세요.'}),
+    !localSaved&&onRetryLocal&&button('기기 기록 저장 다시 시도',onRetryLocal,'secondary',{id:'retry-ending-save'}),
     el('p',{class:'helper finale-registration finale-registration-status',id:'finale-registration',text:qa?'QA 기록은 공용 랭킹에 등록하지 않습니다.':registrationStatus||'공용 명예의 전당 미연결'}),
-    el('div',{class:'reward-footer flow-actions'},onSaves&&button('완료 상태 저장',onSaves,'secondary',{id:'save-final-clear'}),onReplayEnding&&button('엔딩 다시보기',onReplayEnding,'secondary',{id:'replay-ending'}),onLobby&&button('로비로',onLobby,'secondary',{id:'finale-lobby'}),onHallOfFame?button('명예의 전당',onHallOfFame,'primary',{id:'finale-hall-of-fame'}):onLeaderboard&&button(LOCAL_LEADERBOARD_LABEL,onLeaderboard,'primary',{id:'finale-leaderboard'}))));
+    el('div',{class:'reward-footer flow-actions'},onSaves&&button('완료 상태 저장',onSaves,'secondary',{id:'save-final-clear'}),onReplayEnding&&button('엔딩 다시보기',onReplayEnding,'secondary',{id:'replay-ending'}),onLobby&&button('메인 화면으로',onLobby,'secondary',{id:'finale-lobby'}),onHallOfFame?button('명예의 전당으로 →',onHallOfFame,'primary',{id:'finale-hall-of-fame'}):onLeaderboard&&button(LOCAL_LEADERBOARD_LABEL,onLeaderboard,'primary',{id:'finale-leaderboard'})));
+  const actions=panel.querySelector('.reward-footer'),body=el('div',{class:'finale-result-body'},[...panel.children].filter(node=>node!==actions));
+  panel.replaceChildren(body,actions);
+  root.replaceChildren(nav,el('main',{class:'result-page finale-clear'},panel));
+  const backdrop=sceneBackdrop(root,'ending','background',{full:true});return()=>backdrop?.cleanup?.();
 }

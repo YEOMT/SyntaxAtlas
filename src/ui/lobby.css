@@ -77,3 +77,49 @@ html[data-handheld=true] body .lobby .region-name-list{font-size:11px;gap:5px 10
    form scrolling as the escape route rather than overlaying or hiding controls. */
 html[data-portable=true][data-keyboard=true] body .lobby .setup-card{overflow:auto;display:block}
 html[data-portable=true][data-keyboard=true] body .lobby .setup-fields{overflow:visible}
+
+/* v0.20: only the expedition controls become compact. The hero, artwork and
+   card preview retain their existing composition. */
+body .lobby .setup-card.lobby-compact{padding:26px;gap:20px;align-self:center}
+body .lobby .lobby-compact .setup-fields{display:grid;gap:18px;min-width:0}
+body .lobby .lobby-compact .setup-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+body .lobby .lobby-compact .expedition-title{display:flex;align-items:center;gap:9px}
+body .lobby .lobby-compact .setup-heading h2{margin:0;font-size:24px;white-space:nowrap}
+body .lobby .lobby-compact .traveler-icon{font-size:25px}
+body .lobby .lobby-compact .traveler-summary{font-size:11px;line-height:1.4;color:#d0dbd8;white-space:nowrap}
+body .lobby .lobby-compact .field{gap:6px}
+body .lobby .lobby-compact .profile-row{display:flex;gap:8px;grid-column:auto;grid-row:auto}
+body .lobby .lobby-compact .profile-row select{flex:1;min-width:0}
+body .lobby .lobby-compact .new-profile{flex:none;min-width:40px;width:40px;height:40px;min-height:40px;padding:0;font-size:24px;line-height:1}
+body .lobby .lobby-compact .vocabulary-field{display:grid;gap:8px;min-width:0;margin:0;padding:0;border:0}
+body .lobby .lobby-compact .vocabulary-field legend{padding:0 0 8px;font-size:12px;font-weight:600;color:#d0dbd8}
+body .lobby .lobby-compact .vocabulary-field small{font-size:11px;color:#d0dbd8}
+body .lobby .lobby-compact .vocabulary-segments{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #a5b9b680;border-radius:8px;overflow:hidden;background:#07141ec7}
+body .lobby .lobby-compact .vocabulary-segments label{position:relative;display:block;min-width:0;cursor:pointer}
+body .lobby .lobby-compact .vocabulary-segments label+label{border-left:1px solid #a5b9b64d}
+body .lobby .lobby-compact .vocabulary-segments input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+body .lobby .lobby-compact .vocabulary-segments span{display:flex;min-height:42px;align-items:center;justify-content:center;font-size:13px;color:#e0e7df;pointer-events:none}
+body .lobby .lobby-compact .vocabulary-segments input:checked+span{background:linear-gradient(#e6ce91,#c6aa6a);color:#172b2a;font-weight:800;box-shadow:inset 0 1px 0 #fff4ce}
+body .lobby .lobby-compact .vocabulary-segments input:focus-visible+span{outline:3px solid #fff0b3;outline-offset:-4px}
+body .lobby .lobby-compact .setup-actions{display:grid;gap:10px;border-top:1px solid #dac48d44;padding-top:16px}
+body .lobby .lobby-compact .setup-actions button{margin:0}
+body .lobby .lobby-compact .local-note{margin:0}
+html[data-portable=true] body .lobby .setup-card.lobby-compact{align-self:stretch;padding:14px;gap:10px}
+html[data-portable=true] body .lobby .lobby-compact .setup-fields{gap:10px;align-content:start}
+html[data-portable=true] body .lobby .lobby-compact .setup-heading h2{font-size:21px}
+html[data-portable=true] body .lobby .lobby-compact .setup-actions{gap:6px;padding-top:8px}
+html[data-handheld=true]:not([data-portrait=true]) body .lobby .setup-card.lobby-compact{padding:8px 10px;gap:6px}
+html[data-handheld=true]:not([data-portrait=true]) body .lobby .lobby-compact .setup-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px 8px}
+html[data-handheld=true]:not([data-portrait=true]) body .lobby .lobby-compact .setup-heading{grid-column:1/-1}
+html[data-handheld=true]:not([data-portrait=true]) body .lobby .lobby-compact .setup-heading h2{font-size:18px}
+html[data-handheld=true]:not([data-portrait=true]) body .lobby .lobby-compact .traveler-icon{font-size:20px}
+html[data-handheld=true]:not([data-portrait=true]) body .lobby .lobby-compact .profile-row{grid-column:1/-1}
+html[data-handheld=true]:not([data-portrait=true]) body .lobby .lobby-compact .vocabulary-field{gap:3px}
+html[data-handheld=true]:not([data-portrait=true]) body .lobby .lobby-compact .vocabulary-field legend{padding-bottom:3px;font-size:10px}
+html[data-handheld=true]:not([data-portrait=true]) body .lobby .lobby-compact .vocabulary-field small{font-size:9px}
+html[data-handheld=true]:not([data-portrait=true]) body .lobby .lobby-compact .vocabulary-segments span{min-height:32px;font-size:11px}
+html[data-handheld=true]:not([data-portrait=true]) body .lobby .lobby-compact .seed-details{grid-column:1/-1}
+html[data-portrait=true][data-handheld=true] body .lobby .setup-card.lobby-compact{display:flex;max-width:520px;padding:16px;gap:14px}
+html[data-portrait=true][data-handheld=true] body .lobby .lobby-compact .setup-fields{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;overflow:visible}
+html[data-portrait=true][data-handheld=true] body .lobby .lobby-compact .vocabulary-segments span{min-height:44px}
+html[data-portrait=true][data-handheld=true] body .lobby .lobby-compact .setup-actions{gap:8px;padding-top:12px}

@@ -1,3 +1,13 @@
+# 0.20.0 The Last Sentence 인계
+
+기준 main `1d18c15720aa10b362f8f89c2871f1ba098862bd`(PR #56), 브랜치 `codex/v0.20.0-the-last-sentence`. 앱만 0.20.0이며 원정/저장 0.14.0, language/generator 및 어휘 0.19.0, 기존 연마/랭킹 정책은 유지한다.
+
+`FINISH_PRESENTATION → 기존 개인/완료 기록 저장 → endingEligibility → 읽기 전용 endingModel/endingSequence/ending view` 순서다. 지정 덱 QA는 자동 엔딩 대상에서 제외하고 결과의 수동 다시보기로 표시를 검수한다. 이미 저장된 다시보기는 상태·RNG·기록을 재정산하지 않는다. 결과 화면에서 명예의 전당/기기 기록을 왕복할 때 완료 원정과 엔딩 곡을 유지한다. 최종 닫기만 로비로 이동한다.
+
+신규 원본 7개만 적용했다. 기존 50종 몬스터와 배경 원본은 미변경이며 21개 좌우반전은 엔딩 전용 표시 메타데이터다. 오디오 전환은 기존 manager의 fade-out → 1초 무음 → fade-in을 사용한다. 로비의 4분할 어휘 선택은 기존 enum이며 모바일 버리기 모드도 기존 EXCHANGE 명령만 한 번 보낸다.
+
+[명세](../spec/v0.20.0/SyntaxAtlas_v0.20.0_Codex.md) · [실행 결과/증거/미검증](THE_LAST_SENTENCE_0.20.0_REPORT.md). 공개 Firebase 연결·main 병합·배포는 이번에 하지 않는다.
+
 # 0.19.0 어휘 확장 인계
 
 기준 main은 `ddb0162c861df91339582bb041295378f873369f`(v0.18.6 / PR #55 병합), 작업 브랜치는 `codex/v0.19.0-vocabulary-pools`입니다. 앱 0.19.0의 새 원정만 `vocabulary.0.19.0`과 language/generator 0.19.0을 선택합니다. game/save/campaign 0.14.0과 기존 점수·플레이 피드백 정책은 그대로입니다. 과거 어휘 레지스트리를 수정하거나 진행 중인 저장을 자동 승격하지 않습니다.

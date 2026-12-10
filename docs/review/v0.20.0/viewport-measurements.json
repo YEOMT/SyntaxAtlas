@@ -1,0 +1,74 @@
+[
+  {
+    "viewport": "1366x768",
+    "setupBefore": 709.5,
+    "setupAfter": 556.5,
+    "reductionPercent": 21.6,
+    "handMinGap": 10,
+    "handCard": {
+      "width": 87.484375,
+      "height": 102
+    },
+    "status": "PASS"
+  },
+  {
+    "viewport": "1920x1080",
+    "setupBefore": 725.5,
+    "setupAfter": 556.5,
+    "reductionPercent": 23.3,
+    "handMinGap": 10,
+    "handCard": {
+      "width": 114.640625,
+      "height": 102
+    },
+    "status": "PASS"
+  },
+  {
+    "viewport": "1024x768",
+    "setupBefore": 636,
+    "setupAfter": 636,
+    "reductionPercent": 0.0,
+    "handMinGap": 8,
+    "handCard": {
+      "width": 77.5,
+      "height": 96
+    },
+    "status": "PASS"
+  },
+  {
+    "viewport": "360x740",
+    "setupBefore": 526.796875,
+    "setupAfter": 496.796875,
+    "reductionPercent": 5.7,
+    "handMinGap": 56,
+    "handCard": {
+      "width": 55,
+      "height": 74
+    },
+    "status": "PASS"
+  },
+  {
+    "viewport": "390x844",
+    "setupBefore": 526.796875,
+    "setupAfter": 496.796875,
+    "reductionPercent": 5.7,
+    "handMinGap": 56,
+    "handCard": {
+      "width": 60,
+      "height": 74
+    },
+    "status": "PASS"
+  },
+  {
+    "viewport": "844x390",
+    "setupBefore": 320,
+    "setupAfter": 320,
+    "reductionPercent": 0.0,
+    "handMinGap": 8,
+    "handCard": {
+      "width": 69.1875,
+      "height": 76
+    },
+    "status": "PASS"
+  }
+]

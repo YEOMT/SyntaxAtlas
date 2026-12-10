@@ -148,7 +148,7 @@ try {
       const original=await state();
       const first=await page.locator('.hand-cards>.word-card:not([hidden])').first().getAttribute('data-card-id');
       await page.locator('.hand-cards>.word-card:not([hidden]) .card-select').first().click();
-      await expect(page.locator('#discard-selected')).toContainText('버리기 (1)');
+      await expect(page.locator('#discard-selected')).toHaveText('1장 버리기');
       await page.getByRole('button',{name:'다음 손패 페이지',exact:true}).click();
       await page.getByRole('button',{name:'이전 손패 페이지',exact:true}).click();
       await expect(page.locator(`[data-card-id="${first}"]`)).toHaveClass(/selected/);

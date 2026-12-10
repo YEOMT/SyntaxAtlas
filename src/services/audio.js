@@ -243,10 +243,15 @@ export class AudioManager {
     const url=assetId?assetUrl(assetId,manifest):null;
     if((this.bgm?.url??null)===url&&(!url||this.bgm?.assetId===assetId))return this.bgm;
     this.bgm=url?{assetId,url}:null;this.bgmEpoch++;this.bgmLoad?.abort();this.bgmLoad=null;
-    const hadTransition=!!this.bgmTransition;this.cancelBgmTransition();
     this.bgmStatus=url?'REQUESTED':'SILENT';
-    if(sequential&&this.currentBgm&&!hadTransition)this.beginBgmTransition(this.bgmEpoch);
-    else for(const voice of [...this.bgmSources])this.releaseBgm(voice);
+    if(sequential&&this.bgmTransition){
+      // Retarget a fast scene change without shortening its fade or silent gap.
+      this.bgmTransition.epoch=this.bgmEpoch;this.bgmStatus=this.bgmTransition.phase;
+    }else{
+      this.cancelBgmTransition();
+      if(sequential&&this.currentBgm)this.beginBgmTransition(this.bgmEpoch);
+      else for(const voice of [...this.bgmSources])this.releaseBgm(voice);
+    }
     if(url&&this.context?.state==='running')void this.loadBgm(this.bgmEpoch);
     this.notify();return this.bgm;
   }
@@ -292,7 +297,7 @@ export class AudioManager {
     voice.source.onended=()=>{this.releaseBgm(voice);if(this.bgmTransition!==t)return;t.phase='SILENT_GAP';t.last=this.context.currentTime;this.bgmStatus=t.phase;this.notify();pump();};
     voice.source.stop(now+this.fadeSeconds);
     const pump=()=>{
-      if(this.bgmTransition!==t||epoch!==this.bgmEpoch)return;
+      if(this.bgmTransition!==t||t.epoch!==this.bgmEpoch)return;
       const time=this.context.currentTime,delta=Math.max(0,time-t.last);t.last=time;
       if(this.context.state==='running'&&!this.muted)t.remaining-=delta;
       if(t.remaining<=0){this.bgmTransition=null;t.resolve(true);this.bgmStatus=this.bgm?'LOADING':'SILENT';this.notify();return;}

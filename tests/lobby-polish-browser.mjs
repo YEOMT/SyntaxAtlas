@@ -13,7 +13,7 @@ try{
  const page=await browser.newPage({viewport:{width:1366,height:768}});page.on('pageerror',e=>report.errors.push(e.message));
  await page.goto(process.env.SB_POLISH_URL??'http://127.0.0.1:5173/');await page.locator('#start-run').waitFor();await page.locator('.scene-backdrop[data-ready=true]').waitFor();
  if(!focused){
- await page.locator('#player-name').fill('UI QA');await page.locator('#vocabulary-mode').selectOption('STANDARD');await page.locator('.seed-details summary').click();await page.locator('#run-seed').fill('lobby.polish');
+ await page.locator('#player-name').fill('UI QA');await page.getByRole('radio',{name:'중급',exact:true}).check();await page.locator('.seed-details summary').click();await page.locator('#run-seed').fill('lobby.polish');
  await page.getByRole('button',{name:'설정',exact:true}).click();await page.keyboard.press('Escape');
  await page.getByRole('button',{name:'기록',exact:true}).click();await page.keyboard.press('Escape');
  await page.getByRole('button',{name:'수동 저장 불러오기',exact:true}).click();await page.keyboard.press('Escape');

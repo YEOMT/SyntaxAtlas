@@ -1,0 +1,20 @@
+{
+  "scope": "Assigned completed state in production. Actual IDB write failure/deferred completion and real UI navigation; not natural50 or a final attack replay.",
+  "checks": [
+    {
+      "name": "loaded-complete-slot-write-failure-not-marked-saved",
+      "status": "PASS"
+    },
+    {
+      "name": "late-replay-save-completion-keeps-lobby",
+      "status": "PASS",
+      "evidence": "Actual IDB archive commit, deferred oncomplete delivery, user lobby navigation, released callback; no new settlement"
+    },
+    {
+      "name": "browser-back-from-local-record-does-not-reopen-hall",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "status": "PASS"
+}

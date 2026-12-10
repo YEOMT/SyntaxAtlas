@@ -1,0 +1,174 @@
+[
+  {
+    "command": [
+      "npm.cmd",
+      "test"
+    ],
+    "startedAt": "2026-12-10T13:11:52.698573+00:00",
+    "finishedAt": "2026-12-10T13:21:46.498667+00:00",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": ".local-validation/v020/unit-release/command.log",
+    "logSha256": "fcffec639b5743c9b85d7fa35427c83accb83be88a4443e509914c53bb34a108",
+    "runId": "unit-release"
+  },
+  {
+    "command": [
+      "npm.cmd",
+      "run",
+      "validate:data"
+    ],
+    "startedAt": "2026-12-10T13:04:43.894231+00:00",
+    "finishedAt": "2026-12-10T13:04:46.571260+00:00",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": ".local-validation/v020/data-final/command.log",
+    "logSha256": "9678614b7ce9a066d82bdc65e56bddfa48d26c2d6894744cfac75b770ed4ea26",
+    "runId": "data-final"
+  },
+  {
+    "command": [
+      "npm.cmd",
+      "run",
+      "build"
+    ],
+    "startedAt": "2026-12-10T13:17:46.190279+00:00",
+    "finishedAt": "2026-12-10T13:18:02.749117+00:00",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": ".local-validation/v020/build-guard-final/command.log",
+    "logSha256": "23ddac8252fb6d0999fed6e0f70eea54658b8b1d849e8b06411e8a51e3c93b69",
+    "runId": "build-guard-final"
+  },
+  {
+    "command": [
+      "node",
+      "tests/last-sentence-media-browser.mjs"
+    ],
+    "startedAt": "2026-12-10T12:50:51.370619+00:00",
+    "finishedAt": "2026-12-10T12:51:23.344957+00:00",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": ".local-validation/v020/media-01/command.log",
+    "logSha256": "894f539e0e5ec5426c0c7ba41ae90af3f1acab0ada62d9cc41d7171f859c708e",
+    "runId": "media-01"
+  },
+  {
+    "command": [
+      "node",
+      "tests/ending-hall-ui-browser.mjs"
+    ],
+    "startedAt": "2026-12-10T12:55:51.182262+00:00",
+    "finishedAt": "2026-12-10T12:56:23.317715+00:00",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": ".local-validation/v020/ending-ui-final-run/command.log",
+    "logSha256": "f66658ed91dfe71e42ded10cc9d5ed9db4b43f1130a2e8a820df305f11fa04f1",
+    "runId": "ending-ui-final-run"
+  },
+  {
+    "command": [
+      "node",
+      "tests/ending-hall-ui-browser.mjs",
+      "--section=A"
+    ],
+    "startedAt": "2026-12-10T13:10:58.592942+00:00",
+    "finishedAt": "2026-12-10T13:11:21.139300+00:00",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": ".local-validation/v020/ending-ui-release-run/command.log",
+    "logSha256": "186961594424ac8d10f755c510ac7692f8d842c6b7969a8c5d999e5b7d1c4ffb",
+    "runId": "ending-ui-release-run"
+  },
+  {
+    "command": [
+      "node",
+      "tests/last-sentence-hand-browser.mjs"
+    ],
+    "startedAt": "2026-12-10T12:55:21.660325+00:00",
+    "finishedAt": "2026-12-10T12:55:50.830475+00:00",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": ".local-validation/v020/hand-final/command.log",
+    "logSha256": "ad49636204badf38477cfa0f577015c1be925d02478f8dee0404a14b413c87e1",
+    "runId": "hand-final"
+  },
+  {
+    "command": [
+      "node",
+      "tests/last-sentence-views-browser.mjs"
+    ],
+    "startedAt": "2026-12-10T13:11:21.492056+00:00",
+    "finishedAt": "2026-12-10T13:12:54.162332+00:00",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": ".local-validation/v020/views-release/command.log",
+    "logSha256": "9b541edfccf5963429c19aaa553b58d402e4448a1856aca6b5f21e674377c29c",
+    "runId": "views-release"
+  },
+  {
+    "command": [
+      "node",
+      "tests/portrait-input0182-browser.mjs"
+    ],
+    "startedAt": "2026-12-10T13:05:36.331445+00:00",
+    "finishedAt": "2026-12-10T13:05:44.983070+00:00",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": ".local-validation/v020/portrait-regression/command.log",
+    "logSha256": "62062c3e1681ab9893ba216aafc000d9830f753cffadc1932e1caf4b540f4e94",
+    "runId": "portrait-regression"
+  },
+  {
+    "command": [
+      "node",
+      "tests/ending-production-browser.mjs"
+    ],
+    "startedAt": "2026-12-10T13:04:56.318268+00:00",
+    "finishedAt": "2026-12-10T13:05:35.946112+00:00",
+    "exitCode": 1,
+    "status": "FAIL",
+    "log": ".local-validation/v020/production-01/command.log",
+    "logSha256": "fa130448239e76248d54fbc2a08aaa48b3c40dc7df7dfb5fff06004c16b3ffa2",
+    "runId": "production-01"
+  },
+  {
+    "command": [
+      "node",
+      "tests/ending-production-browser.mjs"
+    ],
+    "startedAt": "2026-12-10T13:24:47.088003+00:00",
+    "finishedAt": "2026-12-10T13:26:58.008274+00:00",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": ".local-validation/v020/production-final-run/command.log",
+    "logSha256": "c26de83abdc9496cd1301470918ec39ecca1cf389ef0ae1c6504da1800d1c431",
+    "runId": "production-final-run"
+  },
+  {
+    "command": [
+      "node",
+      "tests/lobby-polish-browser.mjs"
+    ],
+    "startedAt": "2026-12-10T13:05:45.402601+00:00",
+    "finishedAt": "2026-12-10T13:05:53.612778+00:00",
+    "exitCode": 1,
+    "status": "FAIL",
+    "log": ".local-validation/v020/lobby-regression/command.log",
+    "logSha256": "ded634f2dd3576692b1aa93c72f8fc32501779a98b8fe23ec178c0d1da4c1b51",
+    "runId": "lobby-regression"
+  },
+  {
+    "command": [
+      "node",
+      ".local-validation/v020/shop-preview.mjs"
+    ],
+    "startedAt": "2026-12-10T13:12:54.857772+00:00",
+    "finishedAt": "2026-12-10T13:13:27.035660+00:00",
+    "exitCode": 0,
+    "status": "PASS",
+    "log": ".local-validation/v020/shop-review/command.log",
+    "logSha256": "d67c19012269d92ef4436a21feae98c03270f23b417cd18ae697c294fd70c3cb",
+    "runId": "shop-review"
+  }
+]

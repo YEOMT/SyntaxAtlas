@@ -1,0 +1,27 @@
+/* The original return illustration leaves its left side for readable results. */
+#app:has(>.finale-clear){height:var(--visual-height,100dvh);min-height:0;display:flex;flex-direction:column;overflow:hidden}
+#app:has(>.finale-clear)>.topbar{flex:none;background:#102731aa;padding:10px 20px;min-height:48px}
+#app:has(>.finale-clear)>.scene-backdrop-full{background-position:65% 50%}
+#app:has(>.finale-clear)>.scene-backdrop-full::after{background:linear-gradient(90deg,#06152266,transparent 80%)}
+#app>.result-page.finale-clear{flex:1;min-height:0;width:100%;max-width:none;display:flex;align-items:center;justify-content:flex-start;padding:clamp(12px,3vw,44px);margin:0;text-align:left;background:none}
+.finale-result-panel{width:min(540px,52vw);max-height:100%;min-height:0;display:flex;flex-direction:column;overflow:hidden;padding:clamp(16px,2.4vw,30px);background:#102631ed;border:1px solid #d2bb7677;border-radius:16px;box-shadow:0 15px 45px #0005;animation:finale-result-in .45s ease both}
+.finale-result-body{min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+#app .finale-result-panel h1{margin:5px 0 10px}
+#app .finale-result-panel p{margin:8px 0}
+#app .finale-result-panel .finale-full-sentence{margin:8px 0 15px}
+.finale-result-panel h1{font-size:clamp(27px,3vw,42px);margin:5px 0 10px;color:#efdfaf}
+.finale-player{font-size:18px;overflow-wrap:anywhere;margin:0 0 15px}
+.finale-run-summary{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:#c5d1cb;margin:12px 0}
+.finale-result-panel .finale-best-attack{background:#0a1c2480;padding:16px 0;border-block:1px solid #b7b58d44;margin:12px 0}
+.finale-result-panel .finale-best-attack h2{font-size:11px;letter-spacing:2px;margin:0 0 12px;color:#ccb97b}
+.finale-result-panel .finale-full-sentence{font-family:Georgia,serif;font-size:clamp(21px,2.4vw,30px);line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 15px}
+.finale-result-panel .finale-best-power{display:block;font-size:clamp(26px,3vw,38px);color:#f4dca2;margin:8px 0}
+.finale-result-panel .helper,.finale-result-panel small{font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.finale-result-panel .reward-footer{display:flex;flex-shrink:0;gap:8px;margin-top:12px;padding-top:8px;border-top:1px solid #b7b58d44;flex-wrap:wrap;justify-content:flex-start}
+.finale-result-panel .reward-footer button{min-height:40px;font-size:13px}
+.finale-result-panel #finale-hall-of-fame{width:100%;order:-1}
+@keyframes finale-result-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(max-width:700px){#app>.result-page.finale-clear{padding:10px;align-items:flex-end}.finale-result-panel{width:100%;max-height:82%;padding:17px}.finale-result-panel .reward-footer{display:flex!important}.finale-result-panel .reward-footer button{flex:1 1 42%}.finale-result-panel #finale-hall-of-fame{flex-basis:100%}}
+@media(max-height:480px) and (orientation:landscape){#app:has(>.finale-clear)>.topbar{min-height:30px;padding:4px 12px}#app>.result-page.finale-clear{padding:8px 16px}.finale-result-panel{width:58%;padding:12px 16px}.finale-result-panel h1{font-size:24px}.finale-player{margin-bottom:6px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){.finale-result-panel{animation:none}}
+.effects-off .finale-result-panel{animation:none}

@@ -1,0 +1,21 @@
+{
+  "status": "BASELINE_FAILURE_UNCHANGED",
+  "base": "1d18c15720aa10b362f8f89c2871f1ba098862bd",
+  "viewport": [
+    1366,
+    768
+  ],
+  "stageIds": [
+    "stage.01",
+    "stage.02"
+  ],
+  "actualInsets": [
+    13,
+    13
+  ],
+  "oldAssertionMinimum": 15,
+  "fullGeometryIdentical": true,
+  "cause": "Unchanged combatPolish0181.css PC padding 8px 12px plus 1px border. Legacy lobby-polish-browser requires 15px inset.",
+  "productionChange": false,
+  "assertionChange": false
+}
