@@ -10,7 +10,8 @@
   "theme_color": "#092623",
   "background_color": "#092623",
   "icons": [
-    {"src": "icons/atlas-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "icons/atlas-512.png", "sizes": "512x512", "type": "image/png"}
+    {"src": "icons/atlas-cards-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/atlas-cards-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/atlas-cards-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
 }

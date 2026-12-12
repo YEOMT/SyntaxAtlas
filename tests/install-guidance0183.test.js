@@ -32,3 +32,23 @@ test('new public manifest resolves the approved identity and retains existing ap
  assert.equal(manifest.start_url,PUBLIC_BASE_PATH+'#lobby');assert.equal(manifest.display,'standalone');assert.equal(manifest.orientation,'any');
  for(const icon of manifest.icons){assert.equal(new URL(icon.src,new URL('manifest.webmanifest',OFFICIAL_GAME_URL)).pathname,PUBLIC_BASE_PATH+icon.src);assert.ok(fs.existsSync(new URL('../public/'+icon.src,import.meta.url)));}
 });
+
+test('card icons cover tabs, Apple touch, normal and masked installs on Pages',()=>{
+ const manifest=JSON.parse(fs.readFileSync(new URL('../public/manifest.webmanifest',import.meta.url)));
+ const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ const png=(src,size)=>{
+  const bytes=fs.readFileSync(new URL('../public/'+src,import.meta.url));
+  assert.equal(bytes.toString('hex',0,8),'89504e470d0a1a0a');
+  assert.deepEqual([bytes.readUInt32BE(16),bytes.readUInt32BE(20)],[size,size]);
+ };
+ for(const size of [16,32,180]){
+  const src=`icons/atlas-cards-${size}.png`;
+  assert.ok(html.includes(`sizes="${size}x${size}" href="%BASE_URL%${src}"`));
+  png(src,size);
+ }
+ for(const [size,purpose] of [[192,'any'],[512,'any'],[512,'maskable']]){
+  const icon=manifest.icons.find(i=>i.purpose===purpose && i.sizes===`${size}x${size}`);
+  assert.equal(icon.type,'image/png');
+  png(icon.src,size);
+ }
+});
