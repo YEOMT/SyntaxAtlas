@@ -38,6 +38,9 @@ export function renderLobby(root,{profiles=[],activeProfile,onStart,onLoad,onPro
   root.replaceChildren(header,
     el('main',{class:'lobby'},el('section',{class:'hero'},el('div',{class:'eyebrow hero-eyebrow'},el('span',{class:'tiny-diamond'}),'SENTENCE BECOMES POWER'),el('h1',{},'Syntax',el('br'),el('span',{text:'Atlas'})),el('p',{class:'hero-description',text:'영단어 문장 조합 덱빌딩'}),preview,
     regions),setup),
-    el('footer',{class:'lobby-footer'},el('span',{text:'The more complete your sentence, the more powerful it becomes.'}),onSandbox&&button('문장 샌드박스 ↗',onSandbox,'quiet')));
+    el('footer',{class:'lobby-footer',lang:'en'},
+      el('span',{class:'lobby-slogan',text:'Every world begins with a word.'}),
+      onSandbox&&button('문장 샌드박스 ↗',onSandbox,'quiet',{lang:'ko'}),
+      el('small',{class:'lobby-signature'},'Developed by ',el('span',{text:'YeomT'}))));
   sceneBackdrop(root,'lobby','background',{full:true});
 }

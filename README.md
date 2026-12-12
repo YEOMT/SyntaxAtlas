@@ -1,4 +1,6 @@
-앱 **0.20.1 · UI Polish & Refinement** — [패치와 검증 결과](docs/UI_POLISH_0.20.1_REPORT.md) · [가시 영역 8종 전후 비교](docs/review/v0.20.1/README.md)
+앱 **0.20.2 · Branding Polish** — *Every world begins with a word.* · [변경 내역](CHANGELOG.md)
+
+> 앱 **0.20.1 · UI Polish & Refinement** — [패치와 검증 결과](docs/UI_POLISH_0.20.1_REPORT.md) · [가시 영역 8종 전후 비교](docs/review/v0.20.1/README.md)
 
 > 앱 **0.20.0 — The Last Sentence**: [엔딩·에셋·UI 패치와 실제 검증](docs/THE_LAST_SENTENCE_0.20.0_REPORT.md). 원정·언어·저장 정책은 유지합니다.
 

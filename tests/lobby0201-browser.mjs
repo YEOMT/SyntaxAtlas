@@ -25,6 +25,13 @@ try {
   await expect(page.locator('.hero h1')).toBeVisible();
   await expect(page.locator('.hero-description')).toHaveText('영단어 문장 조합 덱빌딩');
   await expect(page.locator('.hero-eyebrow')).toHaveText('SENTENCE BECOMES POWER');
+  await expect(page.locator('.lobby-slogan')).toHaveText('Every world begins with a word.');
+  await expect(page.locator('.lobby-signature')).toHaveText('Developed by YeomT');
+  const slogan=await page.locator('.lobby-slogan').boundingBox(),byline=await page.locator('.lobby-signature').boundingBox();
+  assert.ok(slogan && byline && slogan.x>=0 && byline.x+byline.width<=width+1);
+  assert.ok(slogan.x+slogan.width<=byline.x || slogan.y+slogan.height<=byline.y);
+  const setupBounds=await card.boundingBox();
+  assert.ok(byline.y>=setupBounds.y+setupBounds.height);
   await expect(page.getByRole('img',{name:'11개 지역, 50번의 전투'})).toHaveCount(1);
   assert.equal(await page.locator('.region-summary').textContent(),'11 REGIONS　✦　50 BATTLES');
   await expect(page.locator('.region-name-list')).toHaveCount(0);
