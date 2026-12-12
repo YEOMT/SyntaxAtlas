@@ -1,38 +1,30 @@
-# YeomGames (dsgames-fecef) — Syntax Atlas 명예의 전당 공개 연결 체크리스트
+# YeomGames 공용 명예의 전당 연결 순서
 
-2026-12-12 기준 [PR #59](https://github.com/YEOMT/SyntaxAtlas/pull/59)에서 공개 연결값 준비가 main에 병합됐다. DS Soccer가 같은 Firestore를 사용한다. **공유 프로젝트에 `firebase/firestore.rules`를 단독 게시하면 DS Soccer가 차단된다.** 테스트용 규칙과 이전 브랜치의 임시 초안도 운영용으로 게시하지 않는다.
+2026-12-12 · Firebase 프로젝트 `dsgames-fecef` · Cloud Firestore `(default)`
 
-[두 게임의 에뮬레이터 검증 결과와 미확인 범위](YEOMGAMES_SOCCER_EMULATOR.md)를 먼저 확인한다. 이 검증에서는 운영 데이터, 인증 설정, GitHub 변수와 사이트를 변경하지 않았다.
+[최종 규칙 파일](../firebase/firestore.rules) 한 개에 Syntax Atlas의 명예의 전당과 DS Soccer v2.5.42의 방 규칙이 모두 들어 있다. [PR #59](https://github.com/YEOMT/SyntaxAtlas/pull/59)는 웹 설정을 준비했고 [PR #60](https://github.com/YEOMT/SyntaxAtlas/pull/60)은 에뮬레이터에서 두 게임을 함께 검사했다. 두 PR 당시의 규칙 파일에는 축구 권한이 빠져 있다. 병합과 Firebase 규칙 게시는 별도 작업이다.
 
-## 확인한 연결값
+## 적용 범위
 
-- Firebase 프로젝트: `dsgames-fecef`
-- 기존 웹 앱 닉네임: `YeomGames`
-- 앱 ID: `1:723943517090:web:3e8596971cedf46cc460fb`
-- Auth 도메인: `dsgames-fecef.firebaseapp.com`
-- Web SDK API Key: `AIzaSyBtK7NAfw4wDsS4LRacWF78PHT3zls50IQ`
-- GitHub Pages: `https://yeomt.github.io/SyntaxAtlas/`
-- `.github/workflows/deploy-pages.yml`은 위 공개 Web SDK 값 4개를 빌드에 주입한다. `firebase` 패키지는 이미 설치되어 있다.
-- 배포 플래그 `VITE_HALL_FIRESTORE_ENABLED`는 **명시적으로 true로 지정하기 전까지 false**이다. 현재는 설정만 준비했으므로 공용 랭킹을 켜지 않는다.
-- Analytics의 `measurementId`, RTDB의 `databaseURL`은 이 Firestore 명예의 전당에서 필요하지 않다. Admin SDK 서비스 계정 키 또는 비공개 키를 넣지 않는다.
+| 대상 | 클라이언트 권한 |
+| --- | --- |
+| `syntaxAtlasHall/board`, `syntaxAtlasHall/cut` | 익명 로그인 후 개별 조회. 두 문서가 함께 일치하는 Top 50 갱신만 허용한다. |
+| `artifacts/default-app-id/public/data/dssoccer_rooms_v1/{code}` | 로그인한 사용자의 4자리 방 조회와 방 생성. 기존 방 관리와 삭제는 해당 호스트에게만 허용한다. |
+| 위 방의 `participants/{uid}` | 호스트가 팀·채점·경기 상태를 관리한다. 학생은 자기 입력을 저장한다. 입장 가능한 로비에서 참가 중인 학생 목록을 조회할 수 있다. |
+| 그 밖의 모든 경로 | 클라이언트 읽기·쓰기·삭제를 거부한다. 예전 게임의 `jump_king_ranking`, `leaderboard`, `dsgames-ranking-v1` 기록은 그대로 둔다. |
 
-## 공유 데이터베이스 게시 전 점검
+DS Soccer는 로그인한 사용자가 방 번호를 알면 방 문서를 읽을 수 있고, 열린 로비에서는 참가자 문서도 조회할 수 있다. 두 게임 모두 실명이나 학번 대신 별칭을 사용한다. 명예의 전당은 제출 형식과 순서만 검사한다. 익명 UID는 한 사람을 보증하지 않으며 전투 결과를 서버에서 재계산하지 않는다. 기존 공용 순위 정책과 저장 기록을 유지하므로 버전이 다른 원정의 점수가 함께 표시될 수 있다.
 
-사용자가 공유한 당시 콘솔 설정에는 전역 읽기·쓰기를 허용하는 규칙이 있었다. [Firebase의 중복 규칙 처리](https://firebase.google.com/docs/firestore/security/rules-structure#overlapping_match_statements)에 따라 이 조건이 남아 있으면 명예의 전당 제한이 적용되지 않는다. 현재 게시본은 다시 확인해야 한다.
+## 게시와 확인
 
-1. `dsgames-fecef`의 Firestore `(default)`에서 게시 중인 규칙을 백업한다. `jump_king_ranking`, `leaderboard`, `dsgames-ranking-v1`의 정확한 문서 경로와 클라이언트의 로그인·조회·쓰기 방식을 확인한다. 학생 이름이나 실제 기록은 테스트에 사용하지 않는다.
-2. 확인한 경로별 최소 권한을 통합하고 전역 허용과 추정 경로의 공개 쓰기를 제외한다. 명예의 전당과 DS Soccer 외의 사용처까지 포함한 최종본을 에뮬레이터에 올려 각 게임의 정상 동작과 권한 거부를 재검증한다. RTDB 규칙은 별개다.
-3. 검증한 규칙을 승인 후 게시하고 비인증 접근, 명예의 전당 두 문서의 원자적 변경, DS Soccer 방 생성·참가·정리, 기존 랭킹 조회·등록을 확인한다. 점검 중 문제가 생기면 활성화를 보류한다. 다른 게임 권한을 없애는 명예의 전당 단독 규칙으로 되돌리지 않는다.
-4. Authentication → Sign-in method에서 익명 로그인의 활성 상태를 확인한다. 기존 익명 계정과 앱별 로그인 상태를 보존한다.
-5. 서버 Rules 게시·검증 완료 후에만 GitHub 저장소 `Settings → Secrets and variables → Actions → Variables`에서 Repository variable **`VITE_HALL_FIRESTORE_ENABLED` = `true`**로 변경한다. 다른 4개 Firebase 공개 값은 이 브랜치의 워크플로에 이미 명시돼 있으므로 다시 등록할 필요 없다.
-6. 공개 배포 승인 후 main에서 GitHub Pages의 `Test, build and deploy Pages`를 실행한다. 활성화와 중단 모두 변수 변경 후 재빌드와 배포가 필요하다.
-7. 실기기와 브라우저 2개로 접속→공용 명예의 전당 읽기→실제 종료 원정에서 후보 전송→동점·재접속·오프라인·중복 제출 확인. Firestore Data 탭의 `syntaxAtlasHall/board`, `syntaxAtlasHall/cut`를 함께 확인한다. 처음에는 두 문서가 없어도 정상이다.
-8. Permission denied, quota, UID 변경, 기타 실패 시 게임을 막거나 기록을 지우지 않는다. 기존 IndexedDB 영속 후보가 남도록 한다.
+1. [규칙 검사 결과와 재현 방법](YEOMGAMES_SOCCER_EMULATOR.md)을 확인한다. 이 버전에서 검사한 파일의 SHA-256은 `703827ae49f423b39a07fa1315a03f5243496e568a3517fe6e1ca8decdfc610b`다. 내용이 달라졌다면 다시 검사한다.
+2. [Firebase의 로그인 방법](https://console.firebase.google.com/project/dsgames-fecef/authentication/providers)에서 익명 로그인을 확인한다. 기존 계정과 다른 로그인 방법은 유지한다. Realtime Database 설정이나 서비스 계정 키는 필요 없다.
+3. [Firestore 규칙](https://console.firebase.google.com/project/dsgames-fecef/firestore/rules)에서 프로젝트와 데이터베이스를 확인하고 현재 게시본을 보관한다. 추가로 사용 중인 경로가 있거나 경기가 진행 중이면 적용 전에 영향을 확인한다. 기존 전역 허용을 남기면 [다른 허용 조건으로 접근할 수 있다](https://firebase.google.com/docs/firestore/security/rules-structure#overlapping_match_statements). 검증한 파일 전체로 교체하고 게시한다.
+4. 게시본을 다시 확인한다. 로그인하지 않은 요청과 다른 경로가 거부되는지, 익명 로그인으로 순위표를 조회할 수 있는지 점검한다. 첫 기록이 올라오기 전에는 문서가 없어도 정상이다. 별도 시험 방에서 호스트 생성, 학생 참가, 퀴즈 저장, 채점과 방 정리를 확인한다. 실제 학생 방을 사용하거나 공용 순위표에 가짜 기록을 넣지 않는다.
+5. 위 확인이 끝나면 [GitHub Actions 저장소 변수](https://github.com/YEOMT/SyntaxAtlas/settings/variables/actions)에 `VITE_HALL_FIRESTORE_ENABLED`를 문자열 `true`로 설정한다. 나머지 웹 설정은 [워크플로](../.github/workflows/deploy-pages.yml)에 들어 있다.
+6. [Test, build and deploy Pages](https://github.com/YEOMT/SyntaxAtlas/actions/workflows/deploy-pages.yml)를 최신 `main`에서 실행한다. 배포 후 [공식 사이트](https://yeomt.github.io/SyntaxAtlas/)에서 공용 목록을 열고 정상 종료한 원정의 기록이 다른 브라우저에도 보이는지 확인한다. 로그인 상태 유지, 중복 제출, 오프라인 복귀도 점검한다.
 
-## 운영 주의 및 미완료
+## 문제가 생겼을 때
 
-- 현재 공용 ruleset 식별자: `syntax-atlas.0.15.0`. 그러나 최신 신규 원정은 `word-polish.0.18.5`(희귀도 WORD 10/15/20) 및 `vocabulary.0.19.0` 계열을 사용한다. 동일 ruleset으로 다른 점수 정책 기록이 섞일 수 있다. **공식 경쟁 랭킹으로 개방하기 전에 대상 점수 정책과 과거 완료 기록 처리 기준을 확정하고 테스트해야 한다.** 이번 PR에서는 임의로 랭킹·저장·게임 정책을 변경하지 않는다.
-- Firebase Rules는 유효한 필드/원자적 Top50 갱신은 검사하지만 실제 플레이·득점 진위는 서버에서 재연산하지 않는다. 익명 UID를 1인 1계정으로 신뢰해서는 안 된다.
-- 공유 보드가 단일 Firestore 문서이므로 동시 갱신 경합 및 사용량 제한이 존재한다.
-- 실제 프로젝트의 Firestore 데이터·Rules·Authentication 상태, GitHub variable, 공개 서버 읽기/쓰기 및 실기기 성공은 아직 **미확인**이다.
-- **이 브랜치를 merge만 해서는 공용 랭킹 연결이 활성화되지 않는다.** 위의 수동 Rules 게시/확인, 플래그 true, main 재배포가 필요하다. 안전성 문제 때문에 이를 자동화하지 않는다.
+- 권한이나 할당량 오류가 있으면 공개 연결을 보류한다. 이미 켰다면 변수를 `false`로 바꾸고 다시 빌드·배포한다. 브라우저의 IndexedDB와 대기 중인 기록은 지우지 않는다.
+- 사이트 플래그는 Firestore 규칙을 변경하지 않는다. 축구 권한 문제는 해당 경로의 규칙을 별도로 수정하고 같은 검사를 재실행한다. 전역 허용이나 축구 경로가 빠진 과거 파일을 그대로 복원하지 않는다.

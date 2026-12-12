@@ -169,4 +169,50 @@ export async function testSoccerCoexistence({flow,environment,dbFor,firestoreSDK
   assert.deepEqual(await read(doc(hall,HALL_BOARD_PATH)),update.board);
   assert.deepEqual(await read(doc(hall,HALL_CUT_PATH)),update.cut);
  });
+ await flow('L: late arrival waits for a reopened lobby and retains host-only fields',async()=>{
+  await reserve();
+  const first=initial('s1');
+  await assertFails(setDoc(member(student),{...first,preferredPosition:'other'}));
+  await assertFails(setDoc(member(student),{...first,clientView:{...first.clientView,match:{}}}));
+  await assertFails(setDoc(member(student),{...first,clientView:{...first.clientView,sessionStartedAtMs:1}}));
+  await assertFails(setDoc(member(student),{...first,quizAnswers:{...first.quizAnswers,PRE_QUIZ:{0:1}}}));
+  await join(student);
+  await assertFails(patch(student,{status:'late'}));
+  await updateDoc(room(host),{phase:'Q1',acceptingPlayers:false});
+  await patch(host,{status:'late',clientView:{...first.clientView,phase:'Q1',match:{clock:45}}});
+  await assertFails(join(student));
+  await updateDoc(room(host),{phase:'LOBBY',acceptingPlayers:true});
+  await assertFails(setDoc(member(student),{...initial('s1'),clientView:{...first.clientView,match:{clock:2}}},{merge:true}));
+  await join(student);
+  const current=await read(member(host));
+  assert.equal(current.status,'joined');
+  assert.equal(current.clientView.match.clock,45);
+  await patch(host,{status:'kicked'});
+  await assertFails(join(student));
+ });
+ await flow('M: retired and unrelated paths deny clients without losing stored records',async()=>{
+  // Illustrative paths in the disposable emulator only. This is not a migration.
+  const paths=['jump_king_ranking/old','leaderboard/old','dsgames-ranking-v1/old',
+   'artifacts/dsgames-ranking-v1/public/data/leaderboard/old',
+   'artifacts/default-app-id/public/data/dsgames-ranking-v1/old',
+   'syntaxAtlasHall/board/history/old','unrelated/old'];
+  const prior={value:'preserve'};
+  await environment.withSecurityRulesDisabled(async context=>{
+   const db=context.firestore();
+   for(const path of paths)await setDoc(doc(db,path),prior);
+  });
+  await reserve();await join(student);await submitClient('hall',score);
+  for(const db of [guest,host,hall]){
+   for(const path of paths){
+    const ref=doc(db,path);
+    await assertFails(get(ref));await assertFails(list(ref.parent));
+    await assertFails(setDoc(doc(ref.parent,'new'),{value:'new'}));
+    await assertFails(updateDoc(ref,{value:'changed'}));await assertFails(deleteDoc(ref));
+   }
+  }
+  await environment.withSecurityRulesDisabled(async context=>{
+   const db=context.firestore();
+   for(const path of paths)assert.deepEqual(await read(doc(db,path)),prior);
+  });
+ });
 }

@@ -1,6 +1,6 @@
 # Spark 명예의 전당 연결
 
-기존 `dsgames-fecef` 프로젝트의 Spark 익명 인증만 재사용한다. AWS, Functions, RTDB, Blaze, 새 사이트, 서비스 계정은 필요하지 않다. GitHub Pages 주소는 그대로다. **이 작업에서는 Rules·사이트를 배포하거나 Firebase 설정을 변경하지 않았다.**
+기존 `dsgames-fecef` 프로젝트의 Spark 익명 인증만 재사용한다. AWS, Functions, RTDB, Blaze, 새 사이트, 서비스 계정은 필요하지 않다. GitHub Pages 주소는 그대로다. DS Soccer와 Firestore를 공유한다. 게시와 운영 점검은 [YeomGames 연결 순서](YEOMGAMES_HALL_GO_LIVE.md)를 따른다.
 
 ## 데이터와 읽기 정책
 
@@ -10,10 +10,10 @@
 
 ## 배포 전 필수 조건
 
-1. [실행 보고서](FIRESTORE_HALL_0.16.1_REPORT.md)의 실제 Rules Emulator 성공을 확인한다. 실패/NOT RUN이면 쓰기를 열지 않는다.
+1. [두 게임의 통합 검사 보고서](YEOMGAMES_SOCCER_EMULATOR.md)의 실제 Rules Emulator 성공을 확인한다. 실패/NOT RUN이면 쓰기를 열지 않는다.
 2. 기존 프로젝트에 `(default)` Firestore가 있는지와 실제 기존 Rules를 확인한다. 다른 앱의 Rules를 무단 덮어쓰지 않는다. 필요한 namespace 규칙을 통합하되 기존 광범위한 allow가 `syntaxAtlasHall`에 우회 권한을 주는지도 검토한다. 같은 match의 deny는 다른 allow를 취소하지 못한다.
 3. 프로젝트 전체에 영향을 줄 Rules 배포와 사이트 연결은 사용자 승인을 받은 후 수행한다. 루트 설정은 Firestore 전용이지만 `firebase deploy`를 임의 실행하지 않는다. Functions/Blaze/새 유료 리소스는 만들지 않는다.
-4. 연결 승인 전에는 `.env.local` 및 repository variable의 `VITE_HALL_FIRESTORE_ENABLED`를 false/빈 값으로 유지한다. 승인된 Rules 적용 뒤 기존 공개 웹 설정 네 값과 이 플래그만 설정한다. GitHub Actions build는 repository variables를 읽도록 준비했으며 실제 variables/Pages 설정을 변경하지 않았다.
+4. 연결 승인 전에는 `.env.local` 및 repository variable의 `VITE_HALL_FIRESTORE_ENABLED`를 false/빈 값으로 유지한다. 공개 웹 설정 네 값은 워크플로에 들어 있다. 승인된 규칙을 게시하고 확인한 뒤 플래그를 설정하고 다시 배포한다.
 
 ## 로컬 Rules 검사
 
