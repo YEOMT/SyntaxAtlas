@@ -1,7 +1,7 @@
 // Real Firestore Rules emulator checks. This script cannot target production.
 import assert from 'node:assert/strict';
-import {writeFileSync,mkdirSync} from 'node:fs';
-import {emulatorRules} from './yeomgames-rules.mjs';
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {resolve,dirname} from 'node:path';
 import {makeFirestoreHallUpdate,firestoreHallCut,compareFirestoreHallRows,HALL_BOARD_PATH,HALL_CUT_PATH} from '../shared/firestoreHallContract.js';
@@ -18,9 +18,14 @@ const firestoreSDK=requireTools('firebase/firestore');
 const {doc,getDoc,setDoc,deleteDoc,collection,getDocs,writeBatch,runTransaction}=firestoreSDK;
 const [hostname,port]=host.split(':');
 if(process.argv.slice(2).some(arg=>arg!=='--with-soccer'))throw Error('Only --with-soccer is supported.');
-const withSoccer=process.argv.includes('--with-soccer');
-const ruleset=withSoccer?'hall+soccer-v1':'hall';
-const environment=await initializeTestEnvironment({projectId,firestore:{host:hostname,port:Number(port),rules:emulatorRules(withSoccer)}});
+// The old --with-soccer argument is still accepted. Both invocations now
+// exercise the same deployable file, including the full classroom regression suite.
+const config=JSON.parse(readFileSync(new URL('../firebase.json',import.meta.url),'utf8'));
+const ruleset=config.firestore.rules;
+assert.equal(ruleset,'firebase/firestore.rules');
+const rules=readFileSync(new URL('../'+ruleset,import.meta.url),'utf8');
+const sha256=createHash('sha256').update(rules).digest('hex');
+const environment=await initializeTestEnvironment({projectId,firestore:{host:hostname,port:Number(port),rules}});
 const results=[];
 const candidate=(progress,power=100,name='Player')=>({displayName:name,clearedBattles:progress,bestDamage:power});
 const dbFor=(uid,provider='anonymous')=>environment.authenticatedContext(uid,{firebase:{sign_in_provider:provider}}).firestore();
@@ -119,11 +124,9 @@ try{
   await Promise.all([submitClient('x',candidate(50,700)),submitClient('x',candidate(50,800))]);
   const latest=await read(dbFor('x'));assert.equal(latest.rows.x.bestDamage,800);assert.equal(latest.order[0],'x');assert.equal(latest.order.length,50);
  });
- if(withSoccer){
-  const {testSoccerCoexistence}=await import('./firestore-soccer-coexistence.mjs');
-  await testSoccerCoexistence({flow,environment,dbFor,firestoreSDK,assertFails,submitClient});
- }
- const report={status:'PASS',ruleset,flows:results.length,projectId,results};
+ const {testSoccerCoexistence}=await import('./firestore-soccer-coexistence.mjs');
+ await testSoccerCoexistence({flow,environment,dbFor,firestoreSDK,assertFails,submitClient});
+ const report={status:'PASS',ruleset,sha256,flows:results.length,projectId,results};
  console.log(JSON.stringify(report,null,2));
  if(process.env.HALL_RULES_RESULT){const path=resolve(process.env.HALL_RULES_RESULT);mkdirSync(dirname(path),{recursive:true});writeFileSync(path,JSON.stringify(report,null,2)+'\n');}
 }finally{await environment.cleanup();}

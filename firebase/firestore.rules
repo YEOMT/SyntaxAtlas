@@ -79,7 +79,100 @@ service cloud.firestore {
     && matchingCut(getAfter(/databases/$(database)/documents/syntaxAtlasHall/board).data, request.resource.data);
    allow delete: if false;
   }
-  // No collection listing, per-user history, alternate boards, arbitrary creation or deletion.
+
+  // DS Soccer v2.5.42, protocol 1. No recursive room or session grants.
+  match /artifacts/default-app-id/public/data/dssoccer_rooms_v1/{code} {
+   function signedIn() {
+    return request.auth != null && code.matches('[0-9]{4}');
+   }
+   function lobby(r) {
+    return r.protocolVersion == 1 && r.status == 'WAITING'
+      && r.phase == 'LOBBY' && r.acceptingPlayers == true;
+   }
+   function owner(r) {
+    return r.protocolVersion == 1 && r.hostUid == request.auth.uid;
+   }
+   // Reservation reads a missing document. There is no room directory.
+   allow get: if signedIn();
+   allow create: if signedIn() && owner(request.resource.data)
+     && request.resource.data.code == code && lobby(request.resource.data);
+   allow update: if signedIn() && owner(resource.data)
+     && !request.resource.data.diff(resource.data).affectedKeys()
+        .hasAny(['hostUid', 'code', 'protocolVersion', 'roomInstanceId']);
+   allow delete: if signedIn() && owner(resource.data);
+
+   match /participants/{uid} {
+    function room() {
+     return get(/databases/$(database)/documents/artifacts/default-app-id/public/data/dssoccer_rooms_v1/$(code)).data;
+    }
+    function self() {
+     return request.auth.uid == uid;
+    }
+    function joinFields() {
+     return ['uid','name','source','preferredPosition','team','status','joinedAt','updatedAt','version',
+      'quizAnswers','startAllocation','statsBonus','breakAllocations','breakReady','buildReady',
+      'breakScores','breakPoints','preQuizCorrect','preQuizPoints','totalQuizCorrect','totalGrowthEarned',
+      'growthFocus','preferredRole','roleReady','formationVotes','tacticVotes','quizFlushAck',
+      'lineupStatus','assignedRole','assignedTacticalRole','shirtNumber','clientView'];
+    }
+    function viewFields() {
+     return ['sessionId','sessionStartedAtMs','phase','syncSerial','quiz'];
+    }
+    function validJoin(d, r) {
+     return lobby(r) && d.uid == uid && d.source == 'student' && d.status == 'joined'
+       && d.name is string && d.name.size() > 0 && d.name.size() <= 8
+       && d.preferredPosition in ['FLEX','GK','CB','FB','DM','CM','WING','ST']
+       && d.version is string && d.version.size() <= 32
+       && d.team == null && d.joinedAt == request.time && d.updatedAt == request.time
+       && d.preQuizCorrect == 0 && d.preQuizPoints == 0 && d.totalQuizCorrect == 0 && d.totalGrowthEarned == 0
+       && d.statsBonus == {'speed':0,'technique':0,'kick':0,'physical':0,'intelligence':0}
+       && d.startAllocation == d.statsBonus && d.breakScores == {} && d.breakPoints == {}
+       && d.lineupStatus == 'UNSET' && d.assignedRole == null && d.assignedTacticalRole == null
+       && d.shirtNumber == null && d.buildReady == false && d.roleReady == false
+       && d.preferredRole == 'AUTO' && d.growthFocus == 'BALANCED'
+       && d.breakAllocations == {} && d.breakReady == {} && d.quizFlushAck == null
+       && d.formationVotes == {} && d.tacticVotes == {}
+       && d.quizAnswers.PRE_QUIZ == {} && d.quizAnswers.BREAK25 == {}
+       && d.quizAnswers.HALF == {} && d.quizAnswers.BREAK70 == {}
+       && d.clientView.sessionStartedAtMs == r.get('sessionStartedAtMs',0)
+       && d.clientView.syncSerial is int && d.clientView.syncSerial >= 0
+       && d.clientView.phase == 'LOBBY' && d.clientView.sessionId == r.sessionId
+       && d.clientView.syncSerial <= r.syncSerial && d.clientView.quiz == null;
+    }
+    // V1 re-entry merges the lobby fields into the old document. Only the
+    // host may set a kick or a late cutoff. Kicked players cannot rejoin.
+    function ownUpdate(r, old, next) {
+     let changes = next.diff(old).affectedKeys();
+     return old.uid == uid && r.protocolVersion == 1 && r.status != 'CLOSED'
+       && next.updatedAt == request.time && (
+        (old.status in ['left','full','late'] && next.status == 'joined'
+          && changes.hasOnly(joinFields()) && validJoin(next, r)
+          && next.clientView.diff(old.get('clientView',{})).affectedKeys().hasOnly(viewFields()))
+        || (old.status == 'joined' && next.status == 'joined'
+          && changes.hasOnly(['updatedAt','version','quizAnswers','lastQuizAnswer','quizFlushAck',
+           'startAllocation','buildReady','growthFocus','buildPresetVersion','breakAllocations','breakReady',
+           'preferredRole','roleReady','formationVotes','tacticVotes','voteMeta','inputMeta','stageCloseAck']))
+        || (old.status == 'joined' && next.status == 'left'
+          && changes.hasOnly(['status','leftAt','updatedAt']))
+        || (old.status in ['joined','full'] && next.status == 'full'
+          && changes.hasOnly(['status','rejectedAt','updatedAt']))
+       );
+    }
+    // Student reads own document before it exists. The two roster queries
+    // around admission include where(status == 'joined') and need no prior membership.
+    allow get: if signedIn() && (self() || owner(room()));
+    allow list: if signedIn() && (owner(room()) || (lobby(room()) && resource.data.status == 'joined'));
+    allow create: if signedIn() && self() && request.resource.data.keys().hasOnly(joinFields())
+      && request.resource.data.clientView.keys().hasOnly(viewFields())
+      && request.resource.data.quizAnswers.keys().hasOnly(['PRE_QUIZ','BREAK25','HALF','BREAK70'])
+      && validJoin(request.resource.data, room());
+    allow update: if signedIn() && (owner(room())
+      || (self() && ownUpdate(room(), resource.data, request.resource.data)));
+    allow delete: if signedIn() && owner(room());
+   }
+  }
+
+  // All unlisted paths, including retired leaderboards, stay closed to clients.
   match /{document=**} { allow read, write: if false; }
  }
 }
