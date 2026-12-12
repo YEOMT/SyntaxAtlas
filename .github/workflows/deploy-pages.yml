@@ -25,12 +25,14 @@ jobs:
       - run: npm run validate:data
       - run: npm run build
         env:
-          # Disabled until verified Rules are installed and the owner approves connection.
-          VITE_HALL_FIRESTORE_ENABLED: ${{ vars.VITE_HALL_FIRESTORE_ENABLED }}
-          VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}
-          VITE_FIREBASE_AUTH_DOMAIN: ${{ vars.VITE_FIREBASE_AUTH_DOMAIN }}
-          VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
-          VITE_FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID }}
+          # Firebase Web SDK values are public project identifiers, not Admin SDK credentials.
+          # Live submission remains disabled unless the owner sets this Actions variable
+          # after publishing and verifying restrictive Firestore Rules.
+          VITE_HALL_FIRESTORE_ENABLED: ${{ vars.VITE_HALL_FIRESTORE_ENABLED || 'false' }}
+          VITE_FIREBASE_API_KEY: "AIzaSyBtK7NAfw4wDsS4LRacWF78PHT3zls50IQ"
+          VITE_FIREBASE_AUTH_DOMAIN: "dsgames-fecef.firebaseapp.com"
+          VITE_FIREBASE_PROJECT_ID: "dsgames-fecef"
+          VITE_FIREBASE_APP_ID: "1:723943517090:web:3e8596971cedf46cc460fb"
       - name: Upload production site
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
