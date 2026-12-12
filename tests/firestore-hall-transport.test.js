@@ -55,6 +55,29 @@ test('Spark auth restores the existing named app UID and cancels before anonymou
  assert.deepEqual(await helper.getClient({expectedUid:'kept-uid'}),{uid:'kept-uid',app});assert.deepEqual(calls,['persist']);
  allowed=false;await assert.rejects(helper.getClient({shouldContinue:()=>allowed}),{code:'hall/cancelled'});
 });
+test('Hall creates its named app without touching the existing default Firebase session',async()=>{
+ const config={apiKey:'demo',projectId:'demo-syntax-atlas',appId:'web'};
+ const main={name:'[DEFAULT]',options:config},apps=[main],sessions=new Map();
+ const existing={uid:'classroom-user',isAnonymous:true};
+ sessions.set(main,{currentUser:existing});
+ const appApi={getApps:()=>apps,initializeApp:(options,name)=>{
+  assert.equal(name,'syntax-atlas-hall');
+  const app={name,options};apps.push(app);
+  sessions.set(app,{currentUser:null,authStateReady:async()=>{}});
+  return app;
+ }};
+ let signIns=0;
+ const authApi={browserLocalPersistence:'local',
+  getAuth:app=>{assert.notEqual(app,main);return sessions.get(app);},
+  setPersistence:async(auth,mode)=>{assert.equal(auth,sessions.get(apps[1]));assert.equal(mode,'local');},
+  signInAnonymously:async auth=>{signIns++;auth.currentUser={uid:'hall-user',isAnonymous:true};}
+ };
+ const connect=()=>createFirebaseAnonymousAuth({config,loadSdk:async()=>[appApi,authApi]}).getClient();
+ const first=await connect(),reopened=await connect();
+ assert.deepEqual(first,{uid:'hall-user',app:apps[1]});
+ assert.equal(reopened.app,first.app);assert.equal(reopened.uid,first.uid);
+ assert.equal(apps.length,2);assert.equal(signIns,1);assert.equal(sessions.get(main).currentUser,existing);
+});
 test('Firestore retries a denied concurrent write only after observing an advanced revision',async()=>{
  const f=fixture();await f.transport.submit(candidate);const ordinary=f.api.runTransaction;let attempts=0;
  f.api.runTransaction=async(db,fn,options)=>{
