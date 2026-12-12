@@ -124,9 +124,6 @@ html[data-portrait=true][data-handheld=true] .app-dialog .dictionary-toolbar inp
 html[data-portrait=true][data-handheld=true] .app-dialog .settings-row{grid-template-columns:76px minmax(0,1fr) 38px;gap:6px}
 html[data-portrait=true][data-handheld=true] .app-dialog .save-slot{gap:10px;padding:12px;align-items:stretch}
 html[data-portrait=true][data-handheld=true] .app-dialog .save-slot-actions{flex-wrap:wrap}
-html[data-portrait=true][data-handheld=true] .hall-columns,
-html[data-portrait=true][data-handheld=true] .hall-entry>.hall-row{grid-template-columns:24px minmax(0,1fr) 64px 70px;gap:6px;overflow-wrap:anywhere}
-html[data-portrait=true][data-handheld=true] .hall-entry>.hall-row{font-size:12px}
 html[data-portrait=true][data-handheld=true] .reward-page .reward-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 html[data-portrait=true][data-handheld=true] .reward-access{width:calc(var(--visual-width) - 24px);flex-wrap:wrap;justify-content:center;bottom:12px}
 html[data-portrait=true][data-handheld=true] .reward-access button{min-height:44px;padding:8px}

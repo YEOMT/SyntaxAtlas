@@ -5,3 +5,46 @@
   box-shadow:0 0 0 1px rgb(225 205 150 / .22),0 3px 12px #0002;
 }
 .last-sentence-shop :is(.shop-heading,.shop-footer){padding-inline:8px;}
+
+/* Equal shelves, including upgrades and insufficient funds. Keep the existing
+   pager and the compact landscape service column independent. */
+#app .last-sentence-shop .shop-inventory{align-items:stretch;align-content:start}
+.last-sentence-shop .shop-art{display:grid;justify-items:center;align-items:end;min-height:104px}
+.last-sentence-shop .shop-item>button{margin-top:auto;flex:none}
+.last-sentence-shop .shop-item>.shop-price{margin-top:auto}
+.last-sentence-shop .shop-price+button{margin-top:0}
+.last-sentence-shop .shop-service{min-width:0}
+html[data-handheld=false] .last-sentence-shop.responsive-shop{
+  overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain
+}
+html[data-handheld=false] #app .last-sentence-shop .shop-inventory{
+  margin-block-start:auto;overflow:visible;flex-shrink:0
+}
+html[data-handheld=false] .last-sentence-shop .shop-services{margin-top:8px;gap:12px}
+html[data-handheld=false] .last-sentence-shop .shop-item{padding:12px;gap:8px}
+html[data-handheld=false] .last-sentence-shop .shop-item :is(small,p),
+html[data-handheld=false] .last-sentence-shop .shop-service :is(p,strong){font-size:12px;line-height:1.4}
+html[data-handheld=false] .last-sentence-shop :is(.shop-item,.shop-service)>button,
+html[data-handheld=false] .last-sentence-shop #leave-shop{font-size:14px;min-height:44px;padding-inline:12px}
+html[data-handheld=false] .last-sentence-shop .shop-footer .helper{font-size:13px}
+html[data-portrait=true][data-handheld=true] .last-sentence-shop .shop-art{min-height:126px}
+html[data-handheld=true][data-portrait=false] .last-sentence-shop .shop-art{min-height:82px}
+html[data-handheld=true][data-portrait=false] .last-sentence-shop .shop-notices>summary{padding-inline:5px}
+/* Keep the first shelf and the service controls clear of the pager when
+   browser chrome leaves only 310px. Long descriptions still scroll. */
+html[data-handheld=true][data-portrait=false][data-short-viewport=true] .shop-page.last-sentence-shop{
+  grid-template-columns:minmax(0,1fr) min(28%,222px)
+}
+html[data-handheld=true][data-portrait=false] .last-sentence-shop .shop-inventory:not(:has(.shop-item:not([hidden]) .word-card)) .shop-art{
+  min-height:58px
+}
+html[data-handheld=true][data-portrait=false] .last-sentence-shop .shop-service{
+  flex-direction:row;align-items:center;flex:none;gap:6px
+}
+html[data-handheld=true][data-portrait=false] .last-sentence-shop .shop-service button{
+  width:auto;flex:none
+}
+html[data-handheld=false] .last-sentence-shop .shop-notices[open]>.shop-notice-content,
+html[data-portrait=true] .last-sentence-shop .shop-notices[open]>.shop-notice-content{
+  position:static;max-height:none;overflow:visible
+}

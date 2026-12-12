@@ -101,7 +101,7 @@ function persistFinalClear(next,record){
 function newController(){hallNetworkEpoch++;persistedEndingRunId=null;firstPreparation.clear();controller=new RunController({profile,onProfileEvent:(event,next)=>{if(event.type==='FINAL50_CLEAR')void persistFinalClear(next,event.clearRecord);else void persistProfile(next);}});}
 function showClearLeaderboard(options={}){
  const owner=controller,playerId=profile?.playerId,route=location.hash,epoch=hallNetworkEpoch;
- return saveQueue.catch(()=>{}).then(()=>{if(owner!==controller||playerId!==profile?.playerId||route!==location.hash||epoch!==hallNetworkEpoch){options.onClose?.();return;}return openClearLeaderboard(leaderboard(),{profile,version:controller?.getState()?.playFeedbackPolicy?'0.15.0':controller?.getState()?.version??'0.15.0',memory:!store.available||rankingSessionFallback,...options});});
+ return saveQueue.catch(()=>{}).then(()=>{if(owner!==controller||playerId!==profile?.playerId||route!==location.hash||epoch!==hallNetworkEpoch){options.onClose?.();return;}return openClearLeaderboard(leaderboard(),{profile,version:location.hash!=='#game'||controller?.getState()?.playFeedbackPolicy?'0.15.0':controller?.getState()?.version??'0.15.0',memory:!store.available||rankingSessionFallback,...options});});
 }
 function hallRequestGuard({lobbyOnly=false}={}){
  const epoch=hallNetworkEpoch,owner=controller,playerId=profile?.playerId;
@@ -113,8 +113,8 @@ async function showHallOfFame(){
  if(location.hash==='#game'&&!fromEnding){if(!isEndedHallRun(controller?.getState()))return;await new Promise(resolve=>{window.addEventListener('hashchange',resolve,{once:true});changeRoute('lobby');});}
  const route=location.hash,contextCurrent=hallRequestGuard({lobbyOnly:!fromEnding});
  const shouldContinue=()=>location.hash===route&&contextCurrent();
- await saveQueue.catch(()=>{});if(!shouldContinue())return;
- openHallOfFame(hall,{profile,rulesetId:HALL_CURRENT_RULESET,shouldContinue,onLocalLeaderboard:showClearLeaderboard,onRetrySubmission:()=>hall.flush({shouldContinue}),onClose:()=>{if(fromEnding&&shouldContinue())changeRoute('lobby');}});
+ await saveQueue.catch(()=>{});if(!shouldContinue()||document.querySelector('dialog[open]'))return;
+ openHallOfFame(hall,{profile,rulesetId:HALL_CURRENT_RULESET,shouldContinue,repository:leaderboard(),trackBack:true,onRetrySubmission:()=>hall.flush({shouldContinue}),onClose:()=>{if(fromEnding&&shouldContinue())changeRoute('lobby');}});
 }
 const finalClear=state=>state?.status==='CONTENT_COMPLETE'&&state.clearKind==='FINAL_CLEAR'&&state.progress?.contentBoundary==='FINAL50_CLEAR';
 const flushHall=()=>{const shouldContinue=hallRequestGuard();if(shouldContinue())void hall.flush({shouldContinue}).catch(error=>console.warn('Hall transmission pending',error));};
@@ -267,8 +267,27 @@ function openOverlay(kind){
   if(kind==='dictionary')return openDictionary(state);
   if(kind==='deck'||kind==='draw'||kind==='discard'||kind==='exhausted')return openDeck(state,kind==='deck'?'all':kind);
   if(kind==='leaderboard')return showClearLeaderboard();
-  if(kind==='records'){const view=openRecords(profile,state);view.dialog.querySelector('.dialog-body')?.prepend(button('이 기기의 클리어 랭킹',showClearLeaderboard,'secondary'));return view;}
-  if(kind==='recent')return openRecentAttack(state);
+  if(kind==='records'||kind==='recent'){
+    const route=location.hash,run=route==='#game'?state:null;
+    const owner=controller,playerId=profile?.playerId,epoch=hallNetworkEpoch;
+    const current=()=>!starting&&location.hash===route&&controller===owner&&playerId===profile?.playerId&&epoch===hallNetworkEpoch;
+    const options={
+      trackBack:true,
+      getOwnBest:query=>hall.getOwnBest(query),
+      onDevice:async(parent,rulesetId)=>{
+        await saveQueue.catch(()=>{});
+        if(!current()||!parent.dialog.open||parent.dialog.classList.contains('hall-dialog'))return;
+        const deviceOnly=route==='#game'||rulesetId!==HALL_CURRENT_RULESET;
+        const guard=hallRequestGuard({lobbyOnly:true});
+        const shouldContinue=()=>current()&&(deviceOnly||guard());
+        openHallOfFame(hall,{parent,profile,rulesetId,repository:leaderboard(),deviceOnly,shouldContinue,trackBack:true,
+          onRetrySubmission:deviceOnly?undefined:()=>hall.flush({shouldContinue})});
+      },
+    };
+    if(kind==='recent')return openRecentAttack(run,profile,options);
+    const initialTab=['BATTLE','SHOP'].includes(run?.status)?'grammar':'summary';
+    return openRecords(profile,run,{...options,initialTab});
+  }
   if(kind==='settings')return openSettings(settings(),next=>updateSettings(next),()=>openTutorialPractice(root));
   if(kind==='saves'){
     if(!profile){toast('프로필을 선택하거나 원정을 먼저 시작하세요.');return;}
@@ -301,7 +320,7 @@ function render(){
     if(state.status==='BATTLE'){showCombat(state);return;}
     if(state.status==='REWARD'){cleanup=renderReward(root,state,{command:runCommand,onSaves:()=>openOverlay('saves'),onDictionary:()=>openOverlay('dictionary'),onLobby:leaveToLobby});return;}
     if(state.status==='BETWEEN_BATTLES'){cleanup=renderBetween(root,state,{onNext:()=>runCommand({type:'NEXT_BATTLE'}),onSaves:()=>openOverlay('saves'),onDictionary:()=>openOverlay('dictionary'),onLobby:leaveToLobby});return;}
-    if(state.clearKind==='FINAL_CLEAR'&&state.status==='CONTENT_COMPLETE'){musicDirector.endingResult(state,controller);cleanup=renderFinalClear(root,state,{playerName:state.finale?.clearRecord?.displayName||profile?.displayName,localSaved:store.available&&persistedEndingRunId===state.runId,onRetryLocal:()=>retryEndingSave(state),onLobby:leaveToLobby,onSaves:()=>openOverlay('saves'),onLeaderboard:showClearLeaderboard,onHallOfFame:showHallOfFame,onReplayEnding:()=>replayEnding(state),registrationStatus:'등록 상태 확인 중…'});refreshHallStatus();return;}
+    if(state.clearKind==='FINAL_CLEAR'&&state.status==='CONTENT_COMPLETE'){musicDirector.endingResult(state,controller);cleanup=renderFinalClear(root,state,{playerName:state.finale?.clearRecord?.displayName||profile?.displayName,sessionOnly:!store.available||rankingSessionFallback,localSaved:store.available&&persistedEndingRunId===state.runId,onRetryLocal:()=>retryEndingSave(state),onLobby:leaveToLobby,onSaves:()=>openOverlay('saves'),onLeaderboard:showClearLeaderboard,onHallOfFame:showHallOfFame,onReplayEnding:()=>replayEnding(state),registrationStatus:'등록 상태 확인 중…'});refreshHallStatus();return;}
     if(state.status==='CONTENT_COMPLETE'||state.status==='DEFEAT'){renderResult(root,state,{onNew:()=>startRun({displayName:profile.displayName,profileId:profile.playerId,vocabularyMode:state.config.vocabularyMode}),onRetrySeed:()=>startRun({displayName:profile.displayName,profileId:profile.playerId,...state.config}),onLoad:()=>openOverlay('saves'),onSaves:()=>openOverlay('saves'),onLobby:leaveToLobby,onRecords:()=>openOverlay('records')});return;}
   }
   renderLobby(root,{profiles,activeProfile:profile,onStart:startRun,onLoad:()=>openOverlay('saves'),onHallOfFame:showHallOfFame,onSettings:()=>openOverlay('settings'),onRecords:()=>openOverlay('records'),onSandbox:import.meta.env.DEV?()=>changeRoute('sandbox'):null,onProfile:id=>{profile=profiles.find(p=>p.playerId===id)||null;controller=null;render();},onCreateProfile:()=>{profile=null;controller=null;render();}});

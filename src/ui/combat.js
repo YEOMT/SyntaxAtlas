@@ -46,8 +46,9 @@ export function renderCombat(root,state,{command,openOverlay,selected=new Set(),
   locked=locked||combat.phase==='OPERATION_PRESENTING';
   const guided=isGuided(state);if(guided)selected=new Set(state.tutorialSession.selectedIds);
   let cleanupDrag,handPager,cleanupBoard,attack,prepare;
-  let discardMode=retained?.discardMode??false;
+  let discardMode=!guided&&combat.exchangesRemaining>0&&(retained?.discardMode??false);
   let exchangePending=false;
+  let lastExchangeAt=retained?.lastExchangeAt??-Infinity;
   const portrait=()=>document.documentElement.dataset.portrait==='true';
   const mobile=()=>document.documentElement.dataset.handheld==='true';
   for(const id of selected)if(!combat.handIds.includes(id))selected.delete(id);
@@ -79,7 +80,12 @@ export function renderCombat(root,state,{command,openOverlay,selected=new Set(),
     const cardIds=[...selected].filter(id=>combat.handIds.includes(id));
     // A checked card is already a complete selection: the next click submits,
     // rather than consuming an extra click to enter mobile selection mode.
-    if(!cardIds.length){if(mobile()&&!guided){discardMode=true;renderHand();}return;}
+    if(!cardIds.length){
+      // A second tap can land on the freshly rendered empty button.
+      if(mobile()&&!guided&&performance.now()-lastExchangeAt>250){discardMode=true;renderHand();}
+      return;
+    }
+    lastExchangeAt=performance.now();
     exchangePending=true;discardMode=false;renderHand();
     try{await doCommand({type:'EXCHANGE',cardIds});}
     finally{exchangePending=false;if(hand.isConnected)renderHand();}
@@ -96,9 +102,11 @@ export function renderCombat(root,state,{command,openOverlay,selected=new Set(),
     hand.classList.toggle('expanded-hand',combat.handIds.length>10);
     hand.replaceChildren(...combat.handIds.map(id=>wordCard(cardModel(state.cardInstances[id],handSelection(id),state,state.wordPolishPolicy),{zone:'hand',sealed:isTurnSealed(state,id),selected:selected.has(id),readonly:locked||exchangePending,onSelect:()=>toggleSelection(id),onActivate:()=>selecting?toggleSelection(id):doCommand({type:'ADD_CARD',cardId:id}),onUse:()=>selecting?toggleSelection(id):useCard(id),useDisabled:!selecting&&!operationAvailability(state,id).ok,useCount:operationAvailability(state,id).actualDrawCount})));
     if(combat.exchangesRemaining===0)hand.querySelectorAll('.card-select').forEach(n=>{n.disabled=true;});
-    confirmExchange.textContent=selected.size?`${selected.size}장 버리기`:'버리기';
+    confirmExchange.textContent=selected.size?`${selected.size}장 버리기`:selecting?'버릴 카드 선택':'버리기';
+    confirmExchange.classList.toggle('discard-ready',selected.size>0);
+    confirmExchange.classList.toggle('discard-prompt',selecting&&selected.size===0);
     confirmExchange.disabled=locked||exchangePending||((!mobile()||discardMode||guided)&&selected.size===0)||combat.exchangesRemaining===0;
-    cancelExchange.hidden=guided||(!discardMode&&!selected.size);cancelExchange.disabled=locked||exchangePending;
+    cancelExchange.hidden=guided||(!selecting&&!selected.size);cancelExchange.disabled=locked||exchangePending;
     hand.classList.toggle('discard-selecting',selecting);
     if(attack)attack.disabled=locked||exchangePending||!combat.sentenceSlots.length||selecting;
     if(prepare)prepare.disabled=locked||exchangePending||selecting;
@@ -243,5 +251,5 @@ export function renderCombat(root,state,{command,openOverlay,selected=new Set(),
   const escape=e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')&&!locked&&!exchangePending&&!guided){discardMode=false;selected.clear();renderHand();}};window.addEventListener('keydown',escape);
   const removePhasesListener=()=>document.removeEventListener('atlas:viewport',placePhases);
   let cleaned=false;
-  return{battleKey,cleanupMonster,get discardMode(){return discardMode;},get boardScroll(){return sentence.scrollTop;},handPageMemory:handPager.memory,matches:next=>`${next.runId}:${next.combat?.enemyState.id}:${next.tutorialSession?.sessionId??''}`===battleKey,cleanup({preserveStage=false}={}){if(cleaned)return;cleaned=true;clearFormFeedback(root);removePhasesListener();document.removeEventListener('atlas:viewport',placeActions);if(!preserveStage){cleanupMonster();shell.querySelector('.scene-backdrop')?.cleanup?.();}stageGeometry.disconnect();commaTool.cleanup();handPager.cleanup();cleanupBoard();cleanupRunes();cleanupDrag();window.removeEventListener('keydown',escape);},beginPresentation(){score.hidden=false;if(shell.querySelector('.score-idle'))shell.querySelector('.score-idle').hidden=true;},showAnalysis(analysis){issue.textContent=analysis.messageKo||'문장을 확인하세요.';if(shell.querySelector('.score-idle'))shell.querySelector('.score-idle').hidden=true;for(const id of analysis.issues?.flatMap(i=>i.cardIds||[])||[]){[...shell.querySelectorAll('[data-card-id]')].find(n=>n.dataset.cardId===id)?.classList.add('grammar-error');}},element:shell};
+  return{battleKey,cleanupMonster,get discardMode(){return discardMode;},get lastExchangeAt(){return lastExchangeAt;},get boardScroll(){return sentence.scrollTop;},handPageMemory:handPager.memory,matches:next=>`${next.runId}:${next.combat?.enemyState.id}:${next.tutorialSession?.sessionId??''}`===battleKey,cleanup({preserveStage=false}={}){if(cleaned)return;cleaned=true;clearFormFeedback(root);removePhasesListener();document.removeEventListener('atlas:viewport',placeActions);if(!preserveStage){cleanupMonster();shell.querySelector('.scene-backdrop')?.cleanup?.();}stageGeometry.disconnect();commaTool.cleanup();handPager.cleanup();cleanupBoard();cleanupRunes();cleanupDrag();window.removeEventListener('keydown',escape);},beginPresentation(){score.hidden=false;if(shell.querySelector('.score-idle'))shell.querySelector('.score-idle').hidden=true;},showAnalysis(analysis){issue.textContent=analysis.messageKo||'문장을 확인하세요.';if(shell.querySelector('.score-idle'))shell.querySelector('.score-idle').hidden=true;for(const id of analysis.issues?.flatMap(i=>i.cardIds||[])||[]){[...shell.querySelectorAll('[data-card-id]')].find(n=>n.dataset.cardId===id)?.classList.add('grammar-error');}},element:shell};
 }

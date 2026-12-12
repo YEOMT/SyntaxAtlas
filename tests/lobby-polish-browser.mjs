@@ -15,7 +15,7 @@ try{
  if(!focused){
  await page.locator('#player-name').fill('UI QA');await page.getByRole('radio',{name:'중급',exact:true}).check();await page.locator('.seed-details summary').click();await page.locator('#run-seed').fill('lobby.polish');
  await page.getByRole('button',{name:'설정',exact:true}).click();await page.keyboard.press('Escape');
- await page.getByRole('button',{name:'기록',exact:true}).click();await page.keyboard.press('Escape');
+ await page.getByRole('button',{name:'내 기록',exact:true}).click();await page.keyboard.press('Escape');
  await page.getByRole('button',{name:'수동 저장 불러오기',exact:true}).click();await page.keyboard.press('Escape');
  await expect(page.locator('#player-name')).toHaveValue('UI QA');await expect(page.locator('#run-seed')).toHaveValue('lobby.polish');
  await page.screenshot({path:out+'/lobby.png',fullPage:true});

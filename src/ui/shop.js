@@ -84,9 +84,17 @@ export function renderShop(root,state,{command,onDictionary,onRecords,onSaves,on
         !item.purchased&&level>0&&el('small',{text:`현재: ${runeDescription(def,level)}`}),el('p',{text:`${item.purchased?'구매 효과':'획득 후'}: ${runeDescription(def,item.purchased?item.offeredLevel:nextLevel)}`}),el('small',{text:runeReadiness(item.runeId,state)})];
     }else{
       const model=cardModel({instanceId:`shop.preview.${item.itemId}`,cardDefId:item.cardDefId,polishLevel:0},null,state,state.wordPolishPolicy);
-      detail=[wordCard(model,{readonly:true}),el('p',{text:item.role==='LOCAL_SYNTAX_RELEVANT'?(snow?'비교·정도에 사용할 단어 카드 한 장':sky?'절 연결에 사용할 단어 카드 한 장':'항구 문장에 사용할 단어 카드 한 장'):(model.cardKind==='OPERATION'?'손패에서 사용하는 운영 카드':'덱에 추가할 단어 카드')}),el('small',{text:model.descriptionKo??model.glossKo})];
+      // Supply belongs to the next stage, independently of the shop's art and music.
+      const use=item.role==='LOCAL_SYNTAX_RELEVANT'&&({
+        'stage.02':'항구 문장에 사용할 단어 카드 한 장',
+        'stage.04':'절 연결에 사용할 단어 카드 한 장',
+        'stage.06':'비교·정도에 사용할 단어 카드 한 장',
+      })[shop.stageId];
+      detail=[wordCard(model,{readonly:true}),el('p',{text:use||(model.cardKind==='OPERATION'?'손패에서 사용하는 운영 카드':'덱에 추가할 단어 카드')}),el('small',{text:model.descriptionKo??model.glossKo})];
     }
-    return el('article',{class:'shop-item panel',dataset:{itemId:item.itemId,itemKind:item.kind,purchased:String(item.purchased)}},...detail,
+    const [art,...description]=detail;
+    return el('article',{class:'shop-item panel',dataset:{itemId:item.itemId,itemKind:item.kind,purchased:String(item.purchased)}},
+      el('div',{class:'shop-art'},art),...description,
       gold<item.price&&!item.purchased&&el('strong',{class:'shop-price',text:`가격 ${item.price} 골드`}),
       button(item.purchased?'구매 완료':gold<item.price?'골드 부족':`구매 · ${item.price} 골드`,()=>buy(item),'primary',{disabled:item.purchased||gold<item.price,'aria-label':`${item.kind==='RUNE'?runeForVersion(item.runeId,state.version).nameKo:cardModel({instanceId:'preview',cardDefId:item.cardDefId},null,state,state.wordPolishPolicy).surface} 구매`}));
   });
@@ -97,7 +105,7 @@ export function renderShop(root,state,{command,onDictionary,onRecords,onSaves,on
   const animateGrant=grant&&!displayedGrants.has(grant.entryGrantId);
   if(grant)displayedGrants.add(grant.entryGrantId);
   root.replaceChildren(el('header',{class:'topbar shop-topbar'},el('span',{class:'brand-small',text:'SYNTAX ATLAS'}),
-    el('nav',{},soundButton(),button('사전',onDictionary,'quiet'),button('도감',onRecords,'quiet'),button('저장',onSaves,'quiet'),button('로비',onLobby,'quiet'))),
+    el('nav',{},soundButton(),button('사전',onDictionary,'quiet'),button('도감',onRecords,'quiet'),onSaves&&button('저장',onSaves,'quiet',{id:'save-shop'}),button('로비',onLobby,'quiet'))),
     el('main',{class:'shop-page harbor-page last-sentence-shop'},
       el('header',{class:'shop-heading'},el('div',{},el('h1',{text:stageDisplayName(place)+(finale?' · 마지막 준비 상점':' · 상점')})),
         el('div',{class:'shop-resources'},el('strong',{text:`${gold} 골드`,dataset:{shopGold:String(gold)}}),el('span',{text:`현재 덱 ${state.activeCardIds.length}장 · 룬 ${state.runes.orderedInstanceIds.length} / ${state.runes.slotLimit}`}))),
@@ -110,7 +118,7 @@ export function renderShop(root,state,{command,onDictionary,onRecords,onSaves,on
         el('div',{class:'entry-grant-cards'},grant.cardInstanceIds.filter(id=>state.cardInstances[id]).map(id=>wordCard(cardModel(state.cardInstances[id],null,state,state.wordPolishPolicy),{readonly:true,compact:true})))),
       el('section',{class:'shop-inventory','aria-label':'고정된 상점 상품'},inventory),
       el('section',{class:'shop-services','aria-label':'상점 서비스'},services),
-      el('footer',{class:'shop-footer flow-actions'},onSaves&&button('저장',onSaves,'secondary',{id:'save-shop'}),el('p',{class:'helper',text:'상점을 나가면 이번 방문은 끝납니다.'}),
+      el('footer',{class:'shop-footer flow-actions'},el('p',{class:'helper',text:'상점을 나가면 이번 방문은 끝납니다.'}),
         button('상점 나가기',()=>confirmDialog('상점을 나가시겠습니까?',postBoss?'이 방문은 끝나며 다시 돌아올 수 없습니다. 다음 지역 입장 화면으로 이동합니다.':'이 방문은 끝나며 다시 돌아올 수 없습니다. 현재 덱을 섞고 '+(finale?'최종전':corridor?'별의 회랑':waterways?'수로도시':snow?'설원':sky?'하늘섬':'항구')+' 첫 전투를 시작합니다.',postBoss?'다음 지역으로':'전투 시작',()=>transaction('LEAVE_SHOP',{})),'primary',{id:'leave-shop'}))));
   const background=sceneBackdrop(root,'shop','background',{full:true});
   const viewportCleanup=shopViewport(root.querySelector('.shop-page')),dragCleanup=bindRuneDrag(root.querySelector('.shop-equipped-grid')??root,orderRunes,{enabled:()=>!pending});

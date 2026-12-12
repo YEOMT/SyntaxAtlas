@@ -50,10 +50,10 @@ test('display name, exact message and creator punctuation stay presentation-only
  const run=state();run.finale={clearRecord:{displayName:'<긴 이름 & 여행자>'}};
  assert.equal(buildEndingModel(run).playerName,'<긴 이름 & 여행자>');assert.equal(buildEndingModel({...run,finale:null,config:{}}).playerName,'여행자');
  assert.equal(ENDING_PRESENTATION.creatorName,'YeomT.');assert.equal(ENDING_PRESENTATION.teacherName,'대송중 교사 염정현');
- assert.deepEqual(ENDING_PRESENTATION.messageLines,['수많은 단어 중에서','어떤 말을 고를지는 언제나 당신의 몫이었습니다.','앞으로도 당신만의 문장으로','당신의 이야기를 써 내려가길.']);
+ assert.deepEqual(ENDING_PRESENTATION.messageParagraphs,[['수많은 단어 중에서','어떤 말을 고를지는','언제나 당신의 몫이었습니다.'],['앞으로 당신만의 문장으로','당신의 이야기를 써 내려가길.']]);
 });
 test('readable final-deck copies keep eight-pixel gaps at narrow widths without extending the scene',()=>{
- for(const width of [296,336,366,808,988,1330])for(const count of [28,36,48,49,120]){
+ for(const width of [296,336,366,808,988,1330])for(const count of [13,28,36,48,49,60,120]){
   const rows=count>48?2:1,total=Math.max(66000,Math.ceil(count/rows)*1500+12000),layout=cardParadeLayout(width,rows===2?108:68,count,total,rows);
   const centers=[cardCenter(0,count,total,rows),cardCenter(rows,count,total,rows)],spacing=(width+layout.width)*(centers[1]-centers[0])/layout.travel;
   assert.ok(spacing-layout.width>=8,JSON.stringify({width,count,spacing,layout}));
@@ -63,12 +63,16 @@ test('readable final-deck copies keep eight-pixel gaps at narrow widths without 
   for(let i=0;i<count;i++){const center=cardCenter(i,count,total,rows);assert.ok(paradePosition(0,center,layout.travel,width,layout.width).progress<0);assert.ok(paradePosition(total,center,layout.travel,width,layout.width).progress>1);}
  }
 });
-test('all fifty idle bodies retain their size and twelve-pixel spacing throughout each transit',()=>{
+test('all fifty moving bodies scale once to 82%, maintain twelve-pixel spacing and keep their static sizes',()=>{
  const model=buildEndingModel(state()),total=model.paradeDuration;
  for(const [width,height]of [[296,400],[336,440],[366,500],[808,140],[988,450],[1330,430],[1884,620]]){
   const motion=[...actorParadeMotion(model.actors,total,11,width,height).values()];
   for(const [i,body]of motion.entries()){
    const original=actorBodySize(model.actors[i],width,height);assert.equal(body.width,original.width);assert.equal(body.height,original.height);
+   const actor=model.actors[i],[,,left,top,right,bottom]=actor.bounds;
+   const previousUnit=cap=>Math.min(Math.max(20,height*.78)/(bottom-top),cap/(right-left));
+   assert.equal(body.unit,previousUnit(Math.max(80,width*(width<600?.48:.28)))*.82);
+   assert.equal(actorBodySize(actor,width,height,true).unit,previousUnit(Math.max(1,width/actor.stageCount-8)));
    assert.ok(body.center-body.travel/2>0);assert.ok(body.center+body.travel/2<total);assert.ok(body.travel<=6000);
    if(!i)continue;const previous=motion[i-1];
    for(const offset of [-1000,0,1000]){const time=(previous.center+body.center)/2+offset,a=paradePosition(time,previous.center,previous.travel,width,previous.width),b=paradePosition(time,body.center,body.travel,width,body.width),gap=b.x-body.width/2-a.x-previous.width/2;

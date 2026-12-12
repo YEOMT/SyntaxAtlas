@@ -33,7 +33,7 @@ export async function verifyHallBackClose(page){
  await page.getByRole('button',{name:'슬롯 1 불러오기',exact:true}).click();
  await expect(page.getByRole('heading',{name:'여정의 끝',exact:true})).toBeVisible();
  await page.locator('#finale-hall-of-fame').click();
- await page.getByRole('button',{name:'기기 내 클리어 기록',exact:true}).click();
+ await page.getByRole('tab',{name:'내 기기 기록',exact:true}).click();
  await expect(page.locator('dialog[open] .finale-leaderboard')).toBeVisible();
  await page.goBack();await page.locator('#start-run').waitFor();
  // close and onClose restoration are asynchronous browser events.

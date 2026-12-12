@@ -1,4 +1,3 @@
-import {STAGE_BY_ID} from '../data/stages.js';
 import {APP_VERSION} from '../appVersion.js';
 import {soundButton} from './soundControls.js';
 import './lobby.css';
@@ -24,14 +23,21 @@ export function renderLobby(root,{profiles=[],activeProfile,onStart,onLoad,onPro
     modeGroup,
     el('details',{class:'seed-details'},el('summary',{text:'원정 시드 직접 입력'}),seedInput)),
     el('div',{class:'setup-actions'},
-    el('button',{type:'submit',class:'primary start-button',id:'start-run',text:'원정 시작하기  →'}),
+    el('button',{type:'submit',class:'primary start-button',id:'start-run',text:'원정 시작하기 →'}),
     button('수동 저장 불러오기',onLoad,'secondary full-width'),
     onHallOfFame&&button('명예의 전당',onHallOfFame,'secondary full-width hall-open-button',{id:'open-hall-of-fame'}),
     el('p',{class:'local-note',text:'이 기기에 기록되는 개인 원정 · 계정 없이 플레이'})));
   const preview=el('div',{class:'hero-card-fan','aria-hidden':'true'},[['I','대명사','PRONOUN'],['make','동사','VERB'],['stories','명사','NOUN']].map(([word,pos,type],i)=>el('div',{class:`hero-word-card pos-${type} fan-${i}`},el('span',{text:pos}),el('strong',{text:word}),el('small',{text:'10  ◇'}))));
-  root.replaceChildren(el('header',{class:'topbar lobby-topbar'},el('a',{class:'brand-small',href:'#lobby',text:'SYNTAX ATLAS'}),el('nav',{},soundButton(),fullscreenButton({entry:true}),el('span',{class:'lobby-install'},appInstallButton()),button('기록',onRecords,'quiet'),button('설정',onSettings,'quiet'),el('span',{class:'version-badge',text:APP_VERSION}))),
+  const header=el('header',{class:'topbar lobby-topbar'},
+    el('a',{class:'brand-small',href:'#lobby',text:'SYNTAX ATLAS'}),
+    el('nav',{},soundButton(),fullscreenButton({entry:true}),el('span',{class:'lobby-install'},appInstallButton()),
+      button('내 기록',onRecords,'quiet'),button('설정',onSettings,'quiet lobby-settings',{'aria-label':'설정',title:'설정'}),
+      el('span',{class:'version-badge',text:APP_VERSION})));
+  const regions=el('div',{class:'chapter-preview region-summary',role:'img','aria-label':'11개 지역, 50번의 전투'},
+    '11 REGIONS　',el('span',{text:'✦'}),'　50 BATTLES');
+  root.replaceChildren(header,
     el('main',{class:'lobby'},el('section',{class:'hero'},el('div',{class:'eyebrow hero-eyebrow'},el('span',{class:'tiny-diamond'}),'SENTENCE BECOMES POWER'),el('h1',{},'Syntax',el('br'),el('span',{text:'Atlas'})),el('p',{class:'hero-description',text:'영단어 문장 조합 덱빌딩'}),preview,
-    el('div',{class:'chapter-preview region-name-list','aria-label':'모험 지역'},Array.from({length:10},(_,i)=>el('span',{text:STAGE_BY_ID['stage.'+String(i+1).padStart(2,'0')].nameKo})))),setup),
+    regions),setup),
     el('footer',{class:'lobby-footer'},el('span',{text:'The more complete your sentence, the more powerful it becomes.'}),onSandbox&&button('문장 샌드박스 ↗',onSandbox,'quiet')));
   sceneBackdrop(root,'lobby','background',{full:true});
 }

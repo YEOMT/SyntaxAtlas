@@ -25,7 +25,7 @@ const boot=async()=>page.evaluate(async()=>{
    return service.buildClearRecord({runId,playerId,displayName,bestAttackSnapshot:service.buildBestAttackSnapshot({run,resolution}),completionEvidence:{boundary:'FINAL50_CLEAR',phaseClearReceipts:[48,49,50].map(battleNumber=>({runId,battleNumber,settlementId:`${runId}:${battleNumber}:VICTORY`}))},eligible:true});
   },
   async save(record){let profile=this.profiles[record.playerId]??{...storage.newProfile(record.displayName),playerId:record.playerId};profile=storage.applyProfileEvent(profile,{type:'FINAL50_CLEAR',clearRecord:record});const saved=await store.saveFinaleClear(profile,record);this.profiles[record.playerId]=profile;this.records[record.clearId]=record;return saved;},
-  async show(playerId){document.querySelectorAll('dialog').forEach(d=>d.remove());await ui.openClearLeaderboard(this.repository,{profile:playerId?{playerId}:undefined});},
+  async show(playerId){document.querySelectorAll('dialog').forEach(d=>d.remove());await ui.openClearLeaderboard(this.repository,{version:'0.11.0',profile:playerId?{playerId}:undefined});},
  };
 });
 try{
