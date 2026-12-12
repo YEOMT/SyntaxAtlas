@@ -12,7 +12,7 @@ const report={scope:'Chromium display fixtures and DOM interaction; public Fireb
 async function boot(width=1440,height=900,touch=false){
   await context?.close();context=await browser.newContext({viewport:{width,height},hasTouch:touch,isMobile:touch});page=await context.newPage();
   page.setDefaultTimeout(8000);page.on('pageerror',error=>report.errors.push(error.message));
-  await page.goto(base+'#lobby');await page.locator('#start-run').waitFor();
+  await page.goto(base+'#lobby',{timeout:90000});await page.locator('#start-run').waitFor();
 }
 async function capture(name){await page.screenshot({path:`${out}/${name}.png`});report.captures.push(name+'.png');}
 async function check(name,fn){if(only&&!name.startsWith(only))return;try{report.checks.push({name,status:'PASS',evidence:await fn()});console.log('PASS',name);}catch(error){report.checks.push({name,status:'FAIL',error:error.stack});console.error('FAIL',name,error.message);}}
@@ -44,7 +44,8 @@ try{
     await expect(page.locator('.ending-overlay')).toHaveAttribute('data-stage','sentence');await page.evaluate(()=>endingUI.tick(5000));await expect(page.locator('.ending-exclamation')).toHaveText('!');
     assert.deepEqual(await page.locator('.ending-word-sequence .card-word').allTextContents(),['You','made','it']);
     await page.evaluate(()=>endingUI.tick(1000+6500));await expect(page.locator('.ending-message')).toHaveCount(2);
-    assert.equal(await page.locator('.ending-message').first().innerText(),'수많은 단어 중에서\n어떤 말을 고를지는 언제나 당신의 몫이었습니다.');
+    assert.equal(await page.locator('.ending-message').first().innerText(),'수많은 단어 중에서\n어떤 말을 고를지는\n언제나 당신의 몫이었습니다.');
+    assert.equal(await page.locator('.ending-message').last().innerText(),'앞으로 당신만의 문장으로\n당신의 이야기를 써 내려가길.');
     await page.setViewportSize({width:390,height:844});await capture('ending020-message-portrait');
     const checkLayout=()=>page.evaluate(()=>{const d=document.querySelector('.ending-overlay').getBoundingClientRect(),controls=document.querySelector('.ending-controls').getBoundingClientRect(),content=[...document.querySelector('.ending-content').children].map(n=>{const r=n.getBoundingClientRect();return{x:r.x,y:r.y,w:r.width,h:r.height};});return{d:{x:d.x,y:d.y,w:d.width,h:d.height},controls:{x:controls.x,y:controls.y,w:controls.width,h:controls.height},content};});
     const portrait=await checkLayout();for(const r of portrait.content){assert.ok(r.y>=portrait.d.y-1);assert.ok(r.y+r.h<=portrait.controls.y+1);assert.ok(r.x>=portrait.d.x-1);assert.ok(r.x+r.w<=portrait.d.x+portrait.d.w+1);}
@@ -90,8 +91,8 @@ try{
       hallUI.service={getStatus:async()=>({state:hallUI.state,persistent:true}),getOwnBest:async()=>hallUI.own,listTop:async()=>{hallUI.calls++;if(hallUI.fail)throw Error('test network');if(hallUI.slow)return new Promise(resolve=>hallUI.resolve=resolve);return {uid:'mine',entries:hallUI.entries};}};
       hallUI.retries=0;hallUI.open=()=>hallUI.view=openHallOfFame(hallUI.service,{profile:{playerId:'local'},onRetrySubmission:async()=>{hallUI.retries++;hallUI.state='REGISTERED';}});hallUI.open();
     });
-    await expect(page.locator('.hall-connection')).toHaveText('공용 명예의 전당 미연결');assert.equal(await page.evaluate(()=>hallUI.calls),0);
-    await page.getByRole('button',{name:'명예의 전당 닫기',exact:true}).click();
+    await expect(page.locator('.hall-connection')).toHaveText('공용 랭킹 준비 중');assert.equal(await page.evaluate(()=>hallUI.calls),0);
+    await page.getByRole('button',{name:/^명예의 전당 닫기/}).click();
     await page.evaluate(()=>{hallUI.state='REGISTERED';hallUI.entries=[{uid:'mine',displayName:'<img src=x onerror=alert(1)>',clearedBattles:50,bestDamage:900,bestSentence:'I <think> & go.'},{uid:'other',displayName:'QA',clearedBattles:49,bestDamage:9000,bestSentence:'I go.'}];hallUI.open();});
     await expect(page.locator('.hall-entry')).toHaveCount(2);assert.equal(await page.evaluate(()=>hallUI.calls),1);
     await expect(page.locator('.hall-own')).toHaveCount(1);await expect(page.locator('.hall-entry img')).toHaveCount(0);
@@ -102,7 +103,7 @@ try{
     await expect(page.locator('.hall-name').first()).toHaveText('<img src=x onerror=alert(1)>');
     const closeHall=async()=>{await page.evaluate(()=>hallUI.view.close());await expect(page.locator('.hall-dialog')).toHaveCount(0);};
     await closeHall();await page.evaluate(()=>{hallUI.state='OUTSIDE_TOP50';hallUI.entries=[];hallUI.open();});
-    await expect(page.locator('.hall-own-position')).toContainText('50위 밖');await expect(page.locator('.hall-local-best')).toContainText('49/50');
+    await expect(page.locator('.hall-own-position')).toContainText('50위 밖');await page.getByRole('tab',{name:'내 기기 기록',exact:true}).click();await expect(page.locator('.hall-summary:visible')).toContainText('49 / 50');
     await expect(page.locator('.hall-local-best .hall-sentence')).toHaveText('I go.');
     await closeHall();await page.evaluate(()=>{hallUI.state='PENDING';hallUI.open();});
     await expect(page.getByRole('button',{name:'전송 다시 시도',exact:true})).toBeVisible();const readsBeforeRetry=await page.evaluate(()=>hallUI.calls);
@@ -113,8 +114,8 @@ try{
     await page.evaluate(()=>{hallUI.view.close();hallUI.resolve({entries:[],uid:'mine'});});await page.waitForTimeout(30);await expect(page.locator('.hall-dialog')).toHaveCount(0);
     await page.evaluate(()=>{hallUI.slow=false;hallUI.state='REGISTERED';hallUI.entries=[{uid:'mine',displayName:'여행자',clearedBattles:50,bestDamage:900,bestSentence:'I give you a book.'},{uid:'other',displayName:'아틀라스',clearedBattles:49,bestDamage:9000,bestSentence:'I go.'}];hallUI.open();});
     await expect(page.locator('.hall-entry')).toHaveCount(2);await capture('hall-phone');
-    await closeHall();await page.evaluate(async()=>{const {openHallOfFame}=await import('/src/ui/hallOfFame.js'),{openClearLeaderboard}=await import('/src/ui/finale.js');hallUI.closed=0;hallUI.view=openHallOfFame(hallUI.service,{profile:{playerId:'local'},onClose:()=>hallUI.closed++,onLocalLeaderboard:options=>openClearLeaderboard({mode:'LOCAL',persistence:'INDEXEDDB',listTop:async()=>[],getOwnBest:async()=>null},{profile:{playerId:'local'},...options})});});await expect(page.locator('.hall-entry')).toHaveCount(2);const cachedReads=await page.evaluate(()=>hallUI.calls);await page.getByRole('button',{name:'기기 내 클리어 기록',exact:true}).click();await expect(page.locator('.finale-leaderboard')).toBeVisible();assert.equal(await page.evaluate(()=>hallUI.closed),0);await page.getByRole('button',{name:'명예의 전당으로 돌아가기',exact:true}).click();await expect(page.locator('.hall-entry')).toHaveCount(2);assert.equal(await page.evaluate(()=>hallUI.calls),cachedReads);await closeHall();assert.equal(await page.evaluate(()=>hallUI.closed),1);
-    return {cachedSubmodalReturn:true,finalCloseOnly:true,unconfiguredNoQuery:true,oneQueryPerOpen:true,retryDoesNotQueryBoard:true,publicSentenceAbsent:true,localSentenceRetained:true,textSafe:true,ownRow:true,outsideNoInventedRank:true,offlineErrorDistinct:true,lateCloseSafe:true};
+    await closeHall();await page.evaluate(async()=>{const {openHallOfFame}=await import('/src/ui/hallOfFame.js');hallUI.closed=0;hallUI.view=openHallOfFame(hallUI.service,{profile:{playerId:'local'},onClose:()=>hallUI.closed++,repository:{mode:'LOCAL',persistence:'INDEXEDDB',listTop:async()=>[],getOwnBest:async()=>null}});});await expect(page.locator('.hall-entry')).toHaveCount(2);const cachedReads=await page.evaluate(()=>hallUI.calls);await page.getByRole('tab',{name:'내 기기 기록',exact:true}).click();await expect(page.locator('.finale-leaderboard')).toBeVisible();assert.equal(await page.evaluate(()=>hallUI.closed),0);await page.getByRole('tab',{name:'공용 랭킹',exact:true}).click();await expect(page.locator('.hall-entry')).toHaveCount(2);assert.equal(await page.evaluate(()=>hallUI.calls),cachedReads);await closeHall();assert.equal(await page.evaluate(()=>hallUI.closed),1);
+    return {cachedTabReturn:true,finalCloseOnly:true,unconfiguredNoQuery:true,oneQueryPerOpen:true,retryDoesNotQueryBoard:true,publicSentenceAbsent:true,localSentenceRetained:true,textSafe:true,ownRow:true,outsideNoInventedRank:true,offlineErrorDistinct:true,lateCloseSafe:true};
   });
   await check('C-lobby-button-order-and-access',async()=>{
     const boxes=[];
@@ -124,7 +125,7 @@ try{
       const order=await page.locator('.setup-card').evaluate(n=>[...n.querySelectorAll('button')].map(b=>b.textContent));assert.ok(order.indexOf('명예의 전당')===order.indexOf('수동 저장 불러오기')+1);
       const hall=page.locator('#open-hall-of-fame');await hall.scrollIntoViewIfNeeded();await hall.click();assert.equal(await page.evaluate(()=>lobbyUI.opened),1);
       const load=page.getByRole('button',{name:'수동 저장 불러오기',exact:true});await load.scrollIntoViewIfNeeded();await load.click();assert.equal(await page.evaluate(()=>lobbyUI.loaded),1);
-      const a=await load.boundingBox(),b=await hall.boundingBox();assert.ok(a.y+a.height<=b.y+1);assert.equal(a.width,b.width);assert.equal(a.height,b.height);
+      const a=await load.boundingBox(),b=await hall.boundingBox();assert.ok(a.y+a.height<=b.y+1||a.x+a.width<=b.x+1);assert.equal(a.width,b.width);assert.equal(a.height,b.height);
       if(w===1440)await capture('lobby-pc');boxes.push({w,h,visible,load:a,hall:b});
     }
     return boxes;

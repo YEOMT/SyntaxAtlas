@@ -21,8 +21,8 @@ const baseSha=process.env.SB_IDENTITY_BASE_SHA||'13ad8f72f3a399a9baf36c2bdd7e0a3
 const out=process.env.SB_IDENTITY_OUT||'.local-validation/v0183/public-identity';await fs.mkdir(out,{recursive:true});
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const report={scope:'Compiled /SyntaxAtlas/ HTTP/media decode + assigned legacy/current saves through existing LocalStore and production load/save UI',base,baseSha,files:[],storage:[],checks:[],errors:[],notRun:['Physical device listening','Actual OS PWA installation','Public URL deployment and real repository rename','Natural 50-battle campaign','Live Firebase authentication or ranking write']};
-const media=[...new Set([...Object.values(SCENE_ASSETS).flatMap(v=>[v.background,v.entry,v.combat,v.bgm,...Object.values(v.combatByEnemy??{})]),...Object.values(MONSTER_ASSETS).flatMap(v=>[v.idle,v.hit,...Object.values(v.states??{}).flatMap(s=>[s.idle,s.hit])])].filter(Boolean))];
-const runes=Object.values(RUNE_ART).map(v=>v.file);assert.equal(media.length,139);assert.equal(runes.length,22);
+const media=[...new Set([...Object.values(SCENE_ASSETS).flatMap(v=>[v.background,v.entry,v.combat,v.bgm,...Object.values(v.combatByEnemy??{}),...Object.values(v.bgmByEnemy??{})]),...Object.values(MONSTER_ASSETS).flatMap(v=>[v.idle,v.hit,...Object.values(v.states??{}).flatMap(s=>[s.idle,s.hit])])].filter(Boolean))];
+const runes=Object.values(RUNE_ART).map(v=>v.file);assert.equal(media.length,146);assert.equal(runes.length,22);
 const profile={...newProfile('주소 전환 저장 검사'),guidedTutorialCompletedVersion:'0.2.1'};
 const fixtures=[LegacyController,RunController].map((Controller,i)=>{const c=new Controller({profile});for(const command of [{type:'NEW_RUN',config:{seed:`public.identity0183.${i}`}},{type:'START_BATTLE'}]){const result=c.dispatch(command);assert.equal(result.ok,true,result.message);}return c.getState();});
 assert.equal(fixtures[0].wordPolishPolicy,undefined);assert.ok(fixtures[1].wordPolishPolicy);

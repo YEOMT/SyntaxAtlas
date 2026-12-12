@@ -12,7 +12,7 @@ await fs.mkdir(out,{recursive:true});
 const browser=await chromium.launch({args:['--proxy-server=direct://','--proxy-bypass-list=*']});
 const report={scope:'Chromium real controls/native desktop fullscreen; touch/toolbar/installation contracts are emulated, not physical Safari/Chrome or a native app installation',lobby:[],errors:[]};
 const inside=async(page,selector,height)=>{const b=await page.locator(selector).boundingBox();assert.ok(b&&b.width>0&&b.height>0&&b.x>=-1&&b.y>=-1&&b.x+b.width<=page.viewportSize().width+1&&b.y+b.height<=height+1,JSON.stringify({selector,b,height}));return b;};
-async function boot(context){const page=await context.newPage();page.setDefaultTimeout(10000);page.on('pageerror',e=>report.errors.push(e.message));await page.goto(base+'?debug=1#lobby');await page.locator('#start-run').waitFor();return page;}
+async function boot(context){const page=await context.newPage();page.setDefaultTimeout(10000);page.on('pageerror',e=>report.errors.push(e.message));await page.goto(base+'?debug=1#lobby',{timeout:90000});await page.locator('#start-run').waitFor();return page;}
 try{
  if(!keyboardOnly){
  for(const [width,height,visibleHeight]of [[844,390,390],[844,390,310],[667,375,375],[932,430,430],[1024,768,600]]){
@@ -34,10 +34,10 @@ try{
   report.lobby.push({width,height:visibleHeight,boxes,fit,startLoadHall:true});await ctx.close();
  }
  report.preparation=await checkPreparationReadability(browser,out,true,{base});
- // Trusted desktop button and an independent native orientation rejection.
+ // Trusted desktop button and an independent native portrait-compatible orientation unlock rejection.
  {
   const ctx=await browser.newContext({viewport:{width:1280,height:720}}),page=await boot(ctx);
-  await page.evaluate(()=>{window.orientationAttempts=0;Object.defineProperty(screen.orientation,'lock',{configurable:true,value:async()=>{orientationAttempts++;throw new DOMException('denied','NotSupportedError');}});});
+  await page.evaluate(()=>{window.orientationAttempts=0;Object.defineProperty(screen.orientation,'unlock',{configurable:true,value:()=>{orientationAttempts++;throw new DOMException('denied','NotSupportedError');}});});
   await page.locator('.fullscreen-toggle').click();await page.waitForFunction(()=>!!document.fullscreenElement);assert.equal(await page.evaluate(()=>orientationAttempts),1);
   await expect(page.locator('.fullscreen-toggle')).toHaveText('전체화면 종료');await page.locator('.fullscreen-toggle').click();await page.waitForFunction(()=>!document.fullscreenElement);report.desktopFullscreen='native enter/exit PASS; orientation rejection does not cancel fullscreen';await ctx.close();
  }

@@ -22,6 +22,15 @@ try{
   await page.evaluate(async state=>{q.view.cleanup();const {renderFinalClear}=await import('/src/ui/finale.js');window.resultQA={closed:0,replay:0};window.resultCleanup=renderFinalClear(document.querySelector('#app'),state,{playerName:'여행자',localSaved:true,onLobby:()=>resultQA.closed++,onSaves:()=>{},onReplayEnding:()=>resultQA.replay++,onHallOfFame:()=>{}});},plan.finalState);
   await expect(page.locator('.scene-backdrop-full')).toHaveAttribute('data-ready','true');await page.waitForTimeout(500);
   await expect(page.locator('.finale-full-sentence')).toHaveText(plan.finalState.finale.qaBestAttackSnapshot.sentenceText);
+  const result=await page.evaluate(()=>{
+   const body=document.querySelector('.finale-result-body'),bounds=body.getBoundingClientRect(),line=body.querySelector('.finale-full-sentence');
+   const inside=(selector,clip=false)=>{
+    const r=document.querySelector(selector).getBoundingClientRect();
+    return r.width>0&&r.height>0&&r.left>=0&&r.right<=visualViewport.width+1&&r.top>=0&&r.bottom<=visualViewport.height+1&&(!clip||r.top>=bounds.top-1&&r.bottom<=bounds.bottom+1);
+   };
+   return {scrollTop:body.scrollTop,start:line.scrollLeft,sentence:inside('.finale-full-sentence',true),power:inside('.finale-best-power',true),hall:inside('#finale-hall-of-fame'),topbars:document.querySelectorAll('#app>.topbar').length};
+  });
+  assert.deepEqual(result,{scrollTop:0,start:0,sentence:true,power:true,hall:true,topbars:0},'visible before clicking or scrolling');
   const replayBox=await page.locator('#replay-ending').boundingBox();assert.ok(replayBox.y+replayBox.height<=height+1,'result action stays visible without scrolling');await page.locator('#replay-ending').click();assert.equal(await page.evaluate(()=>resultQA.replay),1);
   await page.locator('.finale-result-body').evaluate(n=>n.scrollTop=0);await page.screenshot({path:`${out}/${width}x${height}-result.png`});
   await page.evaluate(async state=>{resultCleanup();const {renderEnding}=await import('/src/ui/ending.js');window.endingView={t:0,fn:null};endingView.cleanup=renderEnding(document.querySelector('#app'),{state,playerName:'여행자',clock:{now:()=>endingView.t,schedule:fn=>{endingView.fn=fn;return 1;},cancel:()=>{endingView.fn=null;}},onDone:()=>endingView.done=true});endingView.t=23000;endingView.fn();},plan.finalState);
@@ -30,7 +39,7 @@ try{
   for(const id of ['#ending-speed','#pause-ending','#skip-ending']){const r=await page.locator(id).boundingBox();assert.ok(r.x>=0&&r.y>=0&&r.x+r.width<=width+1&&r.y+r.height<=height+1,id+' visible');}
   if(width===844){await visibleArea(page,310);const box=await page.locator('#skip-ending').boundingBox();assert.ok(box.y+box.height<=310+1);await page.setViewportSize({width:390,height:844});await page.locator('#skip-ending').click();}
   else await page.locator('#skip-ending').click();assert.equal(await page.evaluate(()=>endingView.done),true);
-  report.views.push({width,height,setup,...geometry});await page.close();
+  report.views.push({width,height,setup,result,...geometry});await page.close();
  }
  assert.deepEqual(report.errors,[]);report.status='PASS';console.log('PASS six viewports: lobby/hand/result/parade; reduced viewport and rotation');
 }catch(e){report.status='FAIL';report.failure=e.stack;if(page&&!page.isClosed()){await page.screenshot({path:out+'/failure.png'});report.body=await page.locator('body').innerText();}throw e;}

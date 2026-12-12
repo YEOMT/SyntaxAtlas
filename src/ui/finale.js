@@ -30,46 +30,140 @@ function recordRow(record,rank){
     el('summary',{},el('strong',{text:`${rank}  ${record.displayName}`}),el('span',{class:'finale-ranking-line',text:`${best.finalPower.toLocaleString()}점 · ${best.sentenceText}`})),
     el('p',{class:'finale-full-sentence',text:best.sentenceText}),el('small',{text:`달성 전투 ${best.battleNumber} · 실제 제출 문장`}));
 }
-export async function openClearLeaderboard(repository,{profile,memory=false,version='0.15.0',onClose}={}){
-  const rulesetId=rulesetForVersion(version);
+const clearRules=[
+  ['0.15.0','현재 규칙'],['0.14.0','0.14 쉼표·분사구문 규칙'],['0.12.1','0.12 이전 규칙'],
+];
+
+/** The local tab and the standalone leaderboard share one read-only renderer. */
+export async function renderClearLeaderboard(content,repository,{profile,memory=false,version='0.15.0',embedded=false,onRulesChange}={}){
   const local=repository.mode==='LOCAL',sessionOnly=memory||repository.persistence==='MEMORY';
-  const content=el('section',{class:'finale-leaderboard','aria-live':'polite'},el('p',{text:'클리어 기록을 읽는 중입니다.'}));
-  let switching=false;
-  const view=modal(local?LOCAL_LEADERBOARD_LABEL:'공용 클리어 랭킹',content,{wide:true,onClose:()=>{if(!switching)onClose?.();},actions:onClose?[button('명예의 전당으로 돌아가기',()=>view.close(),'secondary')]:undefined});
-  if(!local&&repository.connected===false){content.replaceChildren(el('p',{text:'공용 랭킹 미연결'}));return view;}
-  try{
-    const [entries,own]=await Promise.all([repository.listTop({rulesetId,limit:20}),profile?.playerId?repository.getOwnBest({playerKey:profile.playerId,rulesetId}):null]);
-    const position=own?entries.findIndex(entry=>entry.playerId===own.playerId):-1;
-    content.replaceChildren(...[
-      el('p',{class:'helper',text:version==='0.15.0'?'0.15 예견·두 실 규칙':version==='0.14.0'?'0.14 쉼표·분사구문 규칙':'이전 규칙 · 당시 점수 보존'}),
-      button('다른 규칙 랭킹',()=>{switching=true;view.close();openClearLeaderboard(repository,{profile,memory,onClose,version:version==='0.15.0'?'0.14.0':version==='0.14.0'?'0.12.1':'0.15.0'});},'quiet'),
-      el('p',{class:'helper',text:local?LOCAL_LEADERBOARD_NOTICE:'공용 서비스에서 제공하는 클리어 기록입니다.'}),
-      sessionOnly&&el('p',{class:'helper finale-memory-notice',text:MEMORY_LEADERBOARD_NOTICE}),
-      own&&el('p',{class:'finale-own-rank',text:position>=0?`클리어 완료 · 현재 ${position+1}위 · 개인 최고 ${own.bestAttackSnapshot.finalPower.toLocaleString()}점`:'클리어 완료 · 현재 Top20 밖'}),
-      own&&position<0&&el('p',{class:'finale-full-sentence',text:`개인 최고 ${own.bestAttackSnapshot.finalPower.toLocaleString()}점 · ${own.bestAttackSnapshot.sentenceText}`}),
-      entries.length?el('div',{class:'finale-ranking-list'},entries.map((entry,index)=>recordRow(entry,index+1))):el('p',{text:'아직 등록된 원정 클리어 기록이 없습니다.'}),
-      local&&el('small',{class:'helper',text:'기기 내 기록이며 외부 변조를 검증한 공용 기록이 아닙니다.'})].filter(Boolean));
-  }catch(error){content.replaceChildren(el('p',{text:`클리어 기록을 읽지 못했습니다. ${error.message}`}));}
+  if(!local&&repository.connected===false){content.replaceChildren(el('p',{text:'공용 랭킹 미연결'}));return;}
+  const result=el('div',{'aria-live':'polite'});
+  const selector=el('select',{'aria-label':'클리어 기록 규칙',onchange:()=>load(selector.value)},
+    clearRules.map(([value,text])=>el('option',{value,text,selected:rulesetForVersion(value)===rulesetForVersion(version)})));
+  content.replaceChildren(el('div',{class:'clear-controls'},el('h3',{text:'완주 기록 · 상위 20명'}),selector),
+    ...(!embedded?[el('p',{class:'helper',text:local?LOCAL_LEADERBOARD_NOTICE:'공용 서비스에서 제공하는 클리어 기록입니다.'})]:[]),
+    ...(!embedded&&sessionOnly?[el('p',{class:'helper finale-memory-notice',text:MEMORY_LEADERBOARD_NOTICE})]:[]),result);
+  let request=0;
+  async function load(selected){
+    const id=++request,rulesetId=rulesetForVersion(selected);
+    result.replaceChildren(el('p',{text:'클리어 기록을 읽는 중입니다.'}));
+    onRulesChange?.(rulesetId);
+    try{
+      const [entries,own]=await Promise.all([repository.listTop({rulesetId,limit:20}),profile?.playerId?repository.getOwnBest({playerKey:profile.playerId,rulesetId}):null]);
+      if(id!==request)return;
+      const position=own?entries.findIndex(entry=>entry.playerId===own.playerId):-1;
+      result.replaceChildren(...[
+        own&&el('p',{class:'finale-own-rank',text:position>=0?`클리어 완료 · 현재 ${position+1}위 · 개인 최고 ${own.bestAttackSnapshot.finalPower.toLocaleString()}점`:'클리어 완료 · 현재 Top20 밖'}),
+        own&&position<0&&el('p',{class:'finale-full-sentence',text:`개인 최고 ${own.bestAttackSnapshot.finalPower.toLocaleString()}점 · ${own.bestAttackSnapshot.sentenceText}`}),
+        entries.length?el('div',{class:'finale-ranking-list'},entries.slice(0,20).map((entry,index)=>recordRow(entry,index+1))):el('p',{text:'아직 등록된 50전투 클리어 기록이 없습니다.'}),
+        local&&el('small',{class:'helper',text:'기기 내 기록이며 외부 변조를 검증한 공용 기록이 아닙니다.'})].filter(Boolean));
+    }catch(error){if(id===request)result.replaceChildren(el('p',{text:`클리어 기록을 읽지 못했습니다. ${error.message}`}));}
+  }
+  await load(version);
+}
+
+export async function openClearLeaderboard(repository,options={}){
+  const content=el('section',{class:'finale-leaderboard'});
+  const view=modal(repository.mode==='LOCAL'?LOCAL_LEADERBOARD_LABEL:'공용 클리어 랭킹',content,
+    {wide:true,onClose:options.onClose,actions:options.onClose?[button('명예의 전당으로 돌아가기',()=>view.close(),'secondary')]:undefined});
+  await renderClearLeaderboard(content,repository,options);
   return view;
 }
 
-export function renderFinalClear(root,state,{onLobby,onSaves,onLeaderboard,onHallOfFame,onReplayEnding,registrationStatus,playerName,localSaved=false,onRetryLocal}={}){
+// Fit the actual rendered glyphs, including spaces. Only the text viewport
+// scrolls and the buttons live beside it, so neither endpoint is obscured.
+function bestSentence(text){
+  const words=el('span',{text}),line=el('p',{class:'finale-full-sentence',lang:'en'},words);
+  const previous=button('‹',()=>move(-1),'secondary',{'aria-label':'문장 왼쪽으로 이동',hidden:true});
+  const next=button('›',()=>move(1),'secondary',{'aria-label':'문장 오른쪽으로 이동',hidden:true});
+  const row=el('div',{class:'finale-sentence-row'},previous,line,next);
+  let observer,alive=true,measuredWidth;
+  function update(){
+    previous.disabled=line.scrollLeft<1;
+    next.disabled=line.scrollWidth-line.clientWidth-line.scrollLeft<1;
+  }
+  function move(direction){
+    line.scrollLeft+=direction*Math.max(1,Math.floor(line.clientWidth*.8));update();
+  }
+  line.addEventListener('scroll',update);
+  line.addEventListener('keydown',event=>{
+    if(event.altKey||event.ctrlKey||event.metaKey)return;
+    switch(event.key){
+      case 'Home':line.scrollLeft=0;break;
+      case 'End':line.scrollLeft=line.scrollWidth;break;
+      case 'ArrowLeft':move(-1);break;
+      case 'ArrowRight':move(1);break;
+      default:return;
+    }
+    event.preventDefault();update();
+  });
+  function fit(){
+    if(!alive||!row.isConnected||!row.clientWidth)return;
+    measuredWidth=row.clientWidth;
+    const style=getComputedStyle(row),minimum=parseInt(style.getPropertyValue('--sentence-min'),10);
+    let low=minimum,high=parseInt(style.getPropertyValue('--sentence-max'),10),size=minimum;
+    while(low<=high){
+      const trial=Math.floor((low+high)/2);
+      line.style.fontSize=trial+'px';
+      if(words.getBoundingClientRect().width<=measuredWidth){size=trial;low=trial+1;}
+      else high=trial-1;
+    }
+    line.style.fontSize=size+'px';
+    const overflow=words.getBoundingClientRect().width>measuredWidth;
+    previous.hidden=next.hidden=!overflow;
+    line.tabIndex=overflow?0:-1;
+    line.scrollLeft=0;update();
+  }
+  function mount(){
+    fit();
+    document.fonts?.ready.then(fit);
+    if(globalThis.ResizeObserver){
+      observer=new ResizeObserver(()=>{if(row.clientWidth!==measuredWidth)fit();});
+      observer.observe(row);
+    }
+    document.addEventListener('atlas:viewport',fit);
+    return ()=>{alive=false;observer?.disconnect();document.removeEventListener('atlas:viewport',fit);};
+  }
+  return {row,mount};
+}
+
+export function renderFinalClear(root,state,{onLobby,onSaves,onLeaderboard,onHallOfFame,onReplayEnding,registrationStatus,playerName,localSaved=false,sessionOnly=false,onRetryLocal}={}){
   applyStageTheme(state);
   const qa=state.config?.qaFixture===true,best=qa?state.finale?.qaBestAttackSnapshot:state.finale?.bestAttackSnapshot;
-  const nav=el('header',{class:'topbar'},el('span',{class:'brand-small',text:'SYNTAX ATLAS'}),el('nav',{},onSaves&&button('저장',onSaves,'quiet'),onLobby&&button('로비',onLobby,'quiet')));
-  const panel=el('section',{class:'finale-result-panel'},
-    el('span',{class:'eyebrow',text:isFinalEndingResult(state)?qa?'지정 상태 · 최종전 완료':'50 / 50 CLEAR':'원정 결과'}),el('h1',{text:'여정의 끝'}),
+  const clear=isFinalEndingResult(state);
+  // Archiving the completed run and keeping the local ranking are separate writes.
+  const localStatus=localSaved
+    ? (sessionOnly?'기기에 보관됨 · 기기 랭킹은 이번 세션에만 보관':'기기에 보관됨')
+    : (sessionOnly?'이번 세션에만 보관 중':'기기 저장이 확인되지 않았습니다.');
+  const sentence=best&&bestSentence(best.sentenceText);
+  const header=el('header',{class:'finale-result-header'},
+    el('span',{class:qa?'eyebrow finale-qa-notice':'eyebrow',text:qa?'지정 덱 QA · 랭킹 제외':clear&&localSaved?'✦ 50 / 50 CLEAR ✦':'원정 결과'}),
+    el('h1',{text:'여정의 끝'}),
     el('p',{class:'finale-player',text:state.finale?.clearRecord?.displayName?.trim()||playerName?.trim()||'여행자'}),
-    qa&&el('p',{class:'finale-qa-notice',text:'지정 덱 QA · 랭킹 제외'}),
-    el('div',{class:'finale-run-summary'},el('span',{text:`공격 횟수 ${state.stats?.attacks??0}`}),el('span',{text:`최종 덱 ${endingPermanentDeck(state).length}장`})),
-    el('section',{class:'finale-best-attack'},el('h2',{text:'YOUR BEST SENTENCE'}),
-      best?el('div',{},el('p',{class:'finale-full-sentence',text:best.sentenceText}),el('strong',{class:'finale-best-power',text:best.finalPower.toLocaleString()}),el('small',{text:`${stageDisplayName(STAGE_BY_ID[best.stageId]??{id:best.stageId})||best.stageId} · 전투 ${best.battleNumber} · 최종 위력`})):el('p',{text:'보존된 실제 최고 문장 기록이 없습니다.'})),
-    el('p',{class:'helper finale-local-status',text:localSaved?'이 기기에 완료 기록이 보관되었습니다.':'기기 저장이 확인되지 않았습니다. 현재 결과를 수동 저장하거나 다시 시도하세요.'}),
-    !localSaved&&onRetryLocal&&button('기기 기록 저장 다시 시도',onRetryLocal,'secondary',{id:'retry-ending-save'}),
-    el('p',{class:'helper finale-registration finale-registration-status',id:'finale-registration',text:qa?'QA 기록은 공용 랭킹에 등록하지 않습니다.':registrationStatus||'공용 명예의 전당 미연결'}),
-    el('div',{class:'reward-footer flow-actions'},onSaves&&button('완료 상태 저장',onSaves,'secondary',{id:'save-final-clear'}),onReplayEnding&&button('엔딩 다시보기',onReplayEnding,'secondary',{id:'replay-ending'}),onLobby&&button('메인 화면으로',onLobby,'secondary',{id:'finale-lobby'}),onHallOfFame?button('명예의 전당으로 →',onHallOfFame,'primary',{id:'finale-hall-of-fame'}):onLeaderboard&&button(LOCAL_LEADERBOARD_LABEL,onLeaderboard,'primary',{id:'finale-leaderboard'})));
-  const actions=panel.querySelector('.reward-footer'),body=el('div',{class:'finale-result-body'},[...panel.children].filter(node=>node!==actions));
-  panel.replaceChildren(body,actions);
-  root.replaceChildren(nav,el('main',{class:'result-page finale-clear'},panel));
-  const backdrop=sceneBackdrop(root,'ending','background',{full:true});return()=>backdrop?.cleanup?.();
+    el('p',{class:'finale-run-summary',text:`공격 ${state.stats?.attacks??0}회 · 최종 덱 ${endingPermanentDeck(state).length}장`}));
+  const record=el('section',{class:'finale-best-attack'},
+    el('h2',{text:'YOUR BEST SENTENCE'}),
+    best?[sentence.row,el('strong',{class:'finale-best-power',text:best.finalPower.toLocaleString()}),
+      el('small',{text:`${stageDisplayName(STAGE_BY_ID[best.stageId]??{id:best.stageId})||best.stageId} · ${best.battleNumber}번째 전투`})]
+      :el('p',{text:'보존된 실제 최고 문장 기록이 없습니다.'}));
+  const status=el('div',{class:'finale-save-state',role:'status'},
+    el('span',{class:'finale-local-status',text:localStatus}),
+    el('span',{class:qa?'finale-registration':'finale-registration finale-registration-status',id:'finale-registration',text:qa?'QA 기록은 공용 랭킹에 등록하지 않습니다.':registrationStatus||'공용 명예의 전당 미연결'}),
+    !localSaved&&onRetryLocal&&button('기기 기록 저장 다시 시도',onRetryLocal,'secondary',{id:'retry-ending-save'}));
+  function action(id,full,short,callback){
+    return callback&&el('button',{id,type:'button',class:'secondary',onclick:callback,'aria-label':full},
+      el('span',{class:'long-label',text:full}),el('span',{class:'short-label',text:short}));
+  }
+  const actions=el('div',{class:'reward-footer flow-actions'},
+    onHallOfFame?button('명예의 전당으로 →',onHallOfFame,'primary',{id:'finale-hall-of-fame'}):onLeaderboard&&button(LOCAL_LEADERBOARD_LABEL,onLeaderboard,'primary',{id:'finale-leaderboard'}),
+    action('save-final-clear','완료 상태 저장','저장',onSaves),
+    action('replay-ending','엔딩 다시보기','다시보기',onReplayEnding),
+    action('finale-lobby','메인 화면으로','메인으로',onLobby));
+  const panel=el('section',{class:'finale-result-panel'},el('div',{class:'finale-result-body'},header,record,status),actions);
+  root.replaceChildren(el('main',{class:'result-page finale-clear'},panel));
+  const backdrop=sceneBackdrop(root,'ending','background',{full:true});
+  if(backdrop)backdrop.style.removeProperty('background-position');
+  const release=sentence?.mount();
+  return ()=>{release?.();backdrop?.cleanup?.();};
 }

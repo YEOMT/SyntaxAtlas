@@ -1,0 +1,68 @@
+html body dialog.app-dialog.wide.records-dialog[open]{
+  height:min(780px,calc(var(--visual-height) - var(--safe-top) - var(--safe-bottom) - 20px));
+  width:min(960px,calc(var(--visual-width) - var(--safe-left) - var(--safe-right) - 20px));
+  border:1px solid #b09766
+}
+html body dialog.app-dialog.wide.records-dialog[open]>.dialog-header{
+  padding:12px 20px;min-height:52px;border:none;background:#10223a;color:var(--record-ink)
+}
+html body dialog.app-dialog.wide.records-dialog[open]>.dialog-header h2{font-size:23px;color:inherit}
+html body dialog.app-dialog.wide.records-dialog[open]>.dialog-body{padding:0;overflow:hidden;flex:1}
+.records-dialog .records{display:flex;flex-direction:column;height:100%;min-height:0}
+.records-dialog .records .record-tabs{border-radius:0;border-inline:none}
+.records-dialog .record-panel{
+  padding:20px 24px 30px;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;
+  scroll-padding:12px;overflow-wrap:anywhere;line-height:1.5
+}
+.records-dialog .records .record-grid{max-width:none;gap:10px;margin:16px 0}
+.records-dialog .records .record-grid>div,.records-dialog .records .dictionary-entry{
+  min-width:0;background:#132641;border:1px solid var(--record-line);padding:14px;border-radius:10px
+}
+.records-dialog .record-grid strong{font-size:26px;color:var(--record-gold)}
+.records-dialog .record-grid span,.records-dialog .records small,.records-dialog .records .muted{
+  font-size:13px;color:var(--record-sub);line-height:1.6
+}
+.records-dialog .records h3{margin:0;font-size:18px;color:var(--record-ink)}
+.records-dialog .records .record-best{
+  color:var(--record-ink);font:600 20px/1.55 Georgia,serif;margin:10px 0 18px;
+  padding:8px 14px;border-left:3px solid var(--record-gold)
+}
+.records-dialog .records .record-section,.records-dialog .records .record-preview,.records-dialog .previous-rule{
+  display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin:10px 0
+}
+.records-dialog .records .record-preview{margin:0;padding:10px 0;border-bottom:1px solid var(--record-line);font-size:16px}
+.records-dialog .record-preview span{flex:1 1 260px}
+.records-dialog .previous-rule{background:#172d49;color:var(--record-gold);padding-inline:14px;margin:0}
+.records-dialog .record-history{margin:12px 0}
+.records-dialog .record-history button{margin:10px 8px 0 0}
+.records-dialog .records summary{cursor:pointer;min-height:44px;padding:6px 0}
+.records-dialog .records .save-slots{margin-top:12px;grid-template-columns:minmax(0,1fr)}
+.records-dialog .records .dictionary-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.records-dialog .records .dictionary-entry p{font-size:14px;line-height:1.6;color:#dce5f2}
+.records-dialog .records .grammar-entry .grammar-heading{font-size:18px;color:var(--record-ink)}
+.records-dialog .grammar-entry .grammar-pattern,.records-dialog .grammar-count{font-size:14px;color:var(--record-sub)}
+.records-dialog .records .grammar-entry[data-used=true]{border-color:#c1a264}
+.records-dialog .grammar-entry[data-used=true] .grammar-count{color:var(--record-gold)}
+.records-dialog .records .grammar-entry>summary{display:block;padding-right:20px;position:relative}
+.records-dialog .records .grammar-entry>summary::after{content:'+';position:absolute;right:0;top:5px;color:var(--record-gold)}
+.records-dialog .records .grammar-entry[open]>summary::after{content:'−'}
+.records-dialog .records .timeline-table{width:100%;table-layout:fixed}
+.records-dialog .records .timeline-table :is(th,td){white-space:normal;overflow-wrap:anywhere}
+.records-dialog .records button{min-height:44px}
+@media(max-width:700px){
+  html body dialog.app-dialog.wide.records-dialog[open]>.dialog-header{padding:6px 12px}
+  html body dialog.app-dialog.wide.records-dialog[open]>.dialog-header h2{font-size:20px}
+  .records-dialog .record-panel{padding:14px}
+  .records-dialog .records .dictionary-grid{grid-template-columns:minmax(0,1fr)}
+  .records-dialog .records .record-grid{gap:5px;margin:12px 0}
+  .records-dialog .records .record-grid>div{padding:10px 5px;text-align:center;word-break:keep-all}
+  .records-dialog .records .record-grid strong{font-size:19px}
+  .records-dialog .records .record-grid span{font-size:12px}
+  .records-dialog .records .record-tabs button{font-size:14px}
+  .records-dialog .records .record-best{font-size:17px;margin:8px 0}
+}
+html[data-short-viewport=true] body dialog.app-dialog.wide.records-dialog[open]>.dialog-header{min-height:44px;padding:0 14px}
+html[data-short-viewport=true] .records-dialog .records .record-tabs{padding:1px}
+
+html body dialog.app-dialog.wide.records-dialog[open] .records .secondary{background:#223957;color:var(--record-ink);border:1px solid #829abc}
+.records-dialog .records .record-grid span{text-wrap:balance}

@@ -1,32 +1,135 @@
-.hall-dialog{width:min(860px,calc(var(--visual-width,100vw) - 28px))!important}
-.hall-dialog{position:relative;isolation:isolate;background:#101d32;border-color:#c6b77b77}
-.hall-dialog>.scene-backdrop{background-position:center;opacity:.72}
-.hall-dialog>.dialog-header{background:#0a182ccf}
-.hall-dialog>.dialog-body{background:#0b192bc7;overscroll-behavior:contain;touch-action:pan-y}
-.hall-list{max-height:min(50vh,430px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
-.hall-entry[data-rank="1"] .hall-row>span:first-child{color:#eaca7c;font-weight:700}
-.hall-entry[data-rank="2"] .hall-row>span:first-child{color:#d0e0ec;font-weight:700}
-.hall-entry[data-rank="3"] .hall-row>span:first-child{color:#dba278;font-weight:700}
-.hall-of-fame{color:#e9ebdf;min-width:0}
-.hall-of-fame>.helper{line-height:1.5}
-.hall-connection{color:#e6cf8c;font-size:14px;margin:10px 0}
-.hall-columns,.hall-entry>.hall-row{display:grid;grid-template-columns:42px minmax(100px,1fr) 110px 130px;gap:12px;align-items:center}
-.hall-columns{font-size:12px;color:#b9c9c6;padding:10px 12px;border-bottom:1px solid #b6c6be55}
-.hall-entry{border-bottom:1px solid #b6c6be30;padding:0 12px}
-.hall-entry>.hall-row{min-height:48px;font-size:14px;padding:8px 0}
-.hall-name{overflow-wrap:anywhere}
-.hall-damage{text-align:right;font-variant-numeric:tabular-nums;color:#e7d49c}
-.hall-columns>span:last-child{text-align:right}
-.hall-entry.hall-own{background:#bba3621a;box-shadow:inset 3px 0 #d5ba75}
-.hall-sentence{line-height:1.7;overflow-wrap:anywhere;margin:8px 0 12px;font-size:15px}
-.hall-local-best{margin:16px 0;padding:12px;border:1px solid #9cb7ad55;border-radius:8px;background:#102d3680}
-.hall-local-best h3{margin:0 0 8px;font-size:14px;color:#ddca98}
-.hall-local-best p{margin:6px 0}
-.hall-actions{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 10px}
-.hall-actions button{min-height:34px;font-size:13px}
-.finale-clear .reward-footer{flex-wrap:wrap}
-.finale-clear .finale-registration{color:#d8c286;margin:12px 0}
-.lobby .hall-open-button{margin-top:8px}
-/* Two old sticky buttons cannot share their bottom edge with a third action. */
-html[data-handheld=true] .lobby .setup-card.has-hall :is(.start-button,.full-width.secondary){position:static}
-@media(max-width:700px){.hall-columns,.hall-entry>.hall-row{grid-template-columns:30px minmax(60px,1fr) 90px 94px;gap:8px}.hall-entry>.hall-row{font-size:12px}.hall-columns{font-size:11px}.hall-entry,.hall-columns{padding-left:6px;padding-right:6px}.hall-sentence{font-size:14px}}
+/* These views sit outside #app in the native top layer. */
+html body dialog.app-dialog:is(.hall-dialog,.records-dialog)[open]{
+  --record-ink:#fff5dc;--record-gold:#f5d58a;--record-sub:#c3d1e3;
+  --record-bg:#0b182bee;--record-line:#829abc69;
+  color:var(--record-ink);background:#0b182b;isolation:isolate;
+  font-size:15px;line-height:1.5;overflow:hidden
+}
+html body dialog.app-dialog.wide.hall-dialog[open]{
+  position:fixed;inset:var(--visual-top) auto auto var(--visual-left);margin:0;transform:none;
+  width:var(--visual-width);height:var(--visual-height);max-width:none;max-height:none;
+  padding:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+  border:0;border-radius:0
+}
+.hall-dialog>.scene-backdrop{opacity:1}
+html body dialog.app-dialog.wide.hall-dialog[open]>.dialog-header{
+  position:relative;display:grid;justify-content:center;text-align:center;
+  padding:clamp(14px,calc(var(--visual-height)*.04),44px) 0 20px;
+  border:none;background:linear-gradient(#061225b3,transparent)
+}
+html body dialog.app-dialog.wide.hall-dialog[open]>.dialog-header h2{
+  margin:0;color:var(--record-ink);font-size:28px;line-height:1.25;text-shadow:0 2px 4px #060e1f,0 0 12px #040918
+}
+.hall-dialog>.dialog-header small,.hall-dialog>.dialog-header span{display:block;font-size:14px;font-weight:500;letter-spacing:0;margin-top:8px}
+.hall-dialog>.dialog-header small{font:700 12px Georgia,serif;color:var(--record-gold);letter-spacing:.22em;margin:0 0 5px}
+html body dialog.app-dialog.wide.hall-dialog[open]>.dialog-header button{
+  position:absolute;right:clamp(12px,3vw,44px);top:50%;transform:translateY(-50%);
+  background:#0b182bbc;border:1px solid #889bb6;color:var(--record-ink);min-height:44px;font-size:14px
+}
+html body dialog.app-dialog.wide.hall-dialog[open]>.dialog-body{
+  flex:1;align-self:center;width:min(940px,100% - 28px);display:flex;
+  padding:0 0 clamp(12px,calc(var(--visual-height)*.045),52px);overflow:hidden
+}
+.hall-of-fame{display:flex;flex-direction:column;width:100%;min-width:0}
+:is(.records-dialog,.hall-dialog) .record-tabs:not([hidden]){
+  display:flex;gap:4px;flex:none;border:1px solid var(--record-line);border-radius:12px 12px 0 0;
+  padding:5px;background:var(--record-bg)
+}
+:is(.records-dialog,.hall-dialog) .record-tabs button{
+  flex:1;min-width:0;min-height:44px;padding:5px 2px;border:1px solid transparent;
+  background:none;color:var(--record-sub);font-size:15px;font-weight:650;border-radius:7px
+}
+:is(.records-dialog,.hall-dialog) .record-tabs button[aria-selected=true]{background:#3b3940;color:var(--record-gold);border-color:#eaca87}
+:is(.records-dialog,.hall-dialog) .record-tabs button:hover{color:var(--record-ink);background:#25364c}
+:is(.records-dialog,.hall-dialog) :is([role=tabpanel],.hall-list,.hall-device-list):focus-visible{outline:2px solid var(--record-gold);outline-offset:-3px}
+.hall-dialog .record-panel{flex:1;min-height:0;background:#0a172be6;border:1px solid var(--record-line);border-top:none;border-radius:0 0 12px 12px;overflow:hidden}
+.hall-dialog .record-panel:not([hidden]){display:flex;flex-direction:column}
+.hall-notices{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:0 12px;text-align:center;
+  background:#172943f7;font-size:14px;color:var(--record-sub)}
+.hall-notices>*{margin:0;padding:6px 8px}
+.hall-connection{color:var(--record-gold);font-weight:700}
+.hall-connection:empty{display:none}
+.hall-notices strong{color:#fff2c4}
+.hall-dialog .hall-list,.hall-dialog .hall-device-list{
+  min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scroll-padding-block:48px 8px
+}
+.hall-dialog .hall-list{display:grid;grid-template-columns:64px minmax(0,1fr) 140px minmax(160px,max-content);
+  align-content:start;column-gap:12px;font-variant-numeric:tabular-nums}
+.hall-dialog :is(.hall-list>.hall-rules,.hall-empty){grid-column:1/-1;justify-self:center;max-width:600px;margin:20px;padding:12px;color:var(--record-sub)}
+.hall-dialog .hall-list :is(.hall-columns,.hall-entry,.hall-entry>.hall-row){
+  grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center;
+  text-align:center;overflow-wrap:normal;font-size:15px
+}
+.hall-dialog .hall-list .hall-columns{position:sticky;top:0;z-index:1;background:#14253e;color:var(--record-sub);min-height:38px;font-size:13px}
+.hall-dialog :is(.hall-columns,.hall-row)>:nth-child(2){text-align:left}
+.hall-dialog :is(.hall-columns,.hall-row)>:last-child{text-align:right;padding-right:24px}
+.hall-dialog .hall-entry{border-bottom:1px solid #8da5c233}
+.hall-dialog .hall-entry>.hall-row{min-height:48px}
+.hall-dialog .hall-entry[data-rank="1"]{--medal:#ffd379;background:#efc2741c}
+.hall-dialog .hall-entry[data-rank="2"]{--medal:#d5e6fb;background:#c6e3f814}
+.hall-dialog .hall-entry[data-rank="3"]{--medal:#f2ae87;background:#c679531c}
+.hall-dialog .hall-rank{display:inline-grid;place-items:center;width:26px;height:26px;background:var(--medal,transparent);border-radius:50%}
+.hall-dialog .hall-entry:is([data-rank="1"],[data-rank="2"],[data-rank="3"]) .hall-rank{font-weight:750;color:#14233b}
+.hall-dialog .hall-entry.hall-own{box-shadow:inset 0 0 0 2px var(--record-gold)}
+.hall-dialog .hall-traveler{display:flex;align-items:center;min-width:0;gap:5px}
+.hall-dialog .hall-traveler small{flex:none;border:1px solid var(--record-gold);border-radius:4px;color:var(--record-gold);padding:0 3px;font-size:12px}
+.hall-dialog .hall-traveler .hall-name{
+  min-width:0;min-height:44px;color:inherit;font:inherit;text-align:left;font-weight:600;
+  overflow-wrap:anywhere;padding:3px 0;border:none;background:none
+}
+.hall-dialog .hall-name:not(:focus):not([aria-pressed=true]){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.hall-dialog .hall-name[aria-pressed=true]{color:var(--record-gold)}
+.hall-dialog .hall-damage{color:var(--record-gold);white-space:nowrap}
+.hall-dialog .hall-summary{
+  display:flex;align-items:center;justify-content:center;gap:8px 16px;flex:none;padding:10px 20px;
+  background:#192d48;color:var(--record-gold);font-weight:650;text-align:center;border-top:1px solid var(--record-line)
+}
+.hall-dialog .hall-summary p{margin:0}
+.hall-dialog .hall-summary .hall-own-position{flex:1;text-align:left}
+.hall-dialog .hall-summary:has(details[open]){flex-wrap:wrap}
+.hall-dialog .hall-summary details[open]{width:100%}
+.hall-dialog .hall-rules{color:var(--record-sub);font-size:14px;line-height:1.6;text-align:left;font-weight:400}
+.hall-dialog .hall-rules summary{cursor:pointer;min-height:44px;padding:10px 0;white-space:nowrap}
+.hall-dialog .hall-device-list{padding:0 clamp(14px,3vw,28px) 20px}
+.hall-dialog .hall-device-list h3{font-size:18px;color:var(--record-gold);margin:0}
+.hall-dialog .hall-device-list p{margin:10px 0}
+.hall-dialog .hall-local-best:not(:empty){padding:18px 0 10px;border-bottom:1px solid var(--record-line)}
+.hall-dialog .hall-sentence{line-height:1.5;overflow-wrap:anywhere;font:600 20px/1.5 Georgia,serif}
+.finale-leaderboard .clear-controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:16px 0}
+html body dialog.hall-dialog .clear-controls select{max-width:100%;min-height:44px;padding-inline:10px;background:#14253e;color:var(--record-ink);border:1px solid #829abc;font-size:14px}
+.hall-dialog .finale-leaderboard{overflow-wrap:anywhere}
+.hall-dialog .finale-ranking-entry summary{min-height:44px}
+.hall-dialog .finale-leaderboard .helper{display:block;color:var(--record-sub);font-size:13px;margin-top:14px}
+.hall-dialog .finale-leaderboard .finale-own-rank{color:var(--record-gold)}
+@media(max-width:700px){
+  html body dialog.app-dialog.wide.hall-dialog[open]>.dialog-header h2{font-size:22px}
+  .hall-dialog>.dialog-header span{display:none}
+  html body dialog.app-dialog.wide.hall-dialog[open]>.dialog-body{width:calc(100% - 20px)}
+  .hall-dialog .hall-list{grid-template-columns:36px minmax(0,1fr) 55px minmax(82px,max-content);column-gap:4px}
+  .hall-dialog .hall-list :is(.hall-columns,.hall-entry>.hall-row){font-size:14px}
+  .hall-dialog .hall-list .hall-columns{font-size:12px}
+  .hall-dialog :is(.hall-columns,.hall-row)>:last-child{padding-right:8px}
+  .hall-dialog .hall-entry>.hall-row{line-height:1.3}
+  .hall-dialog .hall-summary{font-size:14px;flex-wrap:wrap;gap:2px 10px;padding:8px 12px}
+  .hall-dialog .hall-summary:has(button) .hall-own-position{flex-basis:100%}
+  .hall-dialog .hall-notices{padding-inline:6px;font-size:13px;line-height:1.4}
+  .hall-dialog .hall-device-list h3{font-size:16px}
+  .hall-dialog .clear-controls select{width:100%}
+  .hall-notices>*+*{padding-top:0}
+}
+html[data-short-viewport=true] body dialog.app-dialog.wide.hall-dialog[open]>.dialog-header{padding:0;min-height:46px}
+html[data-short-viewport=true] body dialog.app-dialog.wide.hall-dialog[open]>.dialog-header h2{font-size:20px}
+html[data-short-viewport=true] .hall-dialog>.dialog-header small{display:inline;margin:0 10px}
+html[data-short-viewport=true] .hall-dialog>.dialog-header span{display:none}
+html[data-short-viewport=true] body dialog.app-dialog.wide.hall-dialog[open]>.dialog-body{padding-bottom:4px}
+html[data-short-viewport=true] .hall-dialog .record-tabs{padding:1px}
+html[data-short-viewport=true] .hall-notices>*{padding:2px;font-size:13px}
+html[data-short-viewport=true] .hall-dialog .hall-summary{padding:0 12px;min-height:38px;font-size:14px;gap:0 8px}
+html[data-short-viewport=true] .hall-dialog .hall-summary details[open]{font-size:12px}
+html[data-short-viewport=true] .hall-dialog .hall-summary:has(details[open])>:not(details){display:none}
+html[data-short-viewport=true] .hall-dialog .hall-list .hall-columns{min-height:28px}
+html[data-short-viewport=true] .hall-dialog .hall-entry>.hall-row{min-height:44px}
+
+.hall-dialog .hall-notices p,.hall-dialog .hall-device-list .helper{text-wrap:balance;word-break:keep-all}
+.hall-dialog .hall-summary .hall-own-position{text-wrap:balance}
+.hall-dialog .hall-device-list:not(:has(.finale-ranking-entry)) .finale-leaderboard>div[aria-live]{text-align:center;margin:clamp(12px,calc(var(--visual-height)*.08),100px) auto 0}

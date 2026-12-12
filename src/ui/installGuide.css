@@ -1,5 +1,39 @@
 /* Installation help has its own compact profile; other dialogs keep their layout. */
 .lobby-topbar .lobby-install { display:inline-flex; }
+html[data-portable=true] body .lobby-topbar .lobby-install .app-install { min-height:44px; font-size:14px; }
+/* Compact only the lobby controls. Keep the same button nodes, focus order
+   and accessible names through fullscreen and installation state changes. */
+html[data-handheld=true] body #app>.topbar.lobby-topbar {
+  min-height:52px; height:auto; justify-content:center; padding:4px 8px;
+  background:linear-gradient(#091d3cee,#0c2148c9);
+}
+html[data-handheld=true] #app>.lobby-topbar :is(.brand-small,.version-badge) { display:none; }
+html[data-handheld=true] body #app>.topbar.lobby-topbar nav { justify-content:center; gap:clamp(4px,2vw,14px); }
+html[data-handheld=true] body #app>.topbar.lobby-topbar nav button {
+  min-height:44px; min-width:44px; font-size:14px; padding:5px 8px; white-space:nowrap;
+}
+html[data-handheld=true] body #app>.topbar.lobby-topbar nav .sound-toggle { font-size:20px; }
+html[data-handheld=true] body #app>.topbar.lobby-topbar nav :is(.fullscreen-toggle,.lobby-settings) {
+  display:grid; place-content:center; font-size:0; line-height:0; padding:0;
+}
+html[data-handheld=true] .lobby-topbar .lobby-settings::before { content:'⚙︎'; font-size:25px; line-height:1; }
+html[data-handheld=true] .lobby-topbar .fullscreen-toggle::before {
+  content:''; width:21px; height:18px; border:2px solid; border-radius:3px;
+  mask:linear-gradient(to right,#000 32%,transparent 32% 68%,#000 68%),
+       linear-gradient(#000 36%,transparent 36% 64%,#000 64%);
+  mask-composite:intersect;
+}
+html[data-handheld=true] .lobby-topbar .fullscreen-toggle[aria-pressed=true]::before {
+  width:9px; height:7px; border:none; border-radius:0;
+  box-shadow:0 0 0 2px currentColor; outline:2px solid; outline-offset:5px;
+  mask:none;
+}
+@media(max-width:375px) {
+  html[data-handheld=true] body #app>.topbar.lobby-topbar nav .app-install { font-size:0; line-height:0; }
+  html[data-handheld=true] body #app>.lobby-topbar nav .app-install::before { content:'설치'; font-size:14px; line-height:1.2; }
+  html[data-handheld=true] body #app>.lobby-topbar nav .app-install[data-install-state=installed]::before { content:'설치됨'; }
+  html[data-handheld=true] body #app>.lobby-topbar nav .app-install[data-install-state=standalone]::before { content:'실행 중'; }
+}
 .install-guide-dialog.app-dialog { width:min(520px,calc(var(--visual-width,100vw) - 16px)); }
 .install-guide-dialog .dialog-body { padding:14px; }
 .install-guide-dialog p { margin:0 0 10px; }

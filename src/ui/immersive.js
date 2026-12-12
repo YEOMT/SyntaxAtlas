@@ -148,13 +148,14 @@ function label(node) {
   const available = fullscreenCapability(document) && !restricted.has(document);
   node.textContent = active ? '전체화면 종료' : installed ? '앱 실행 중' : available ? '전체화면' : '화면 안내';
   node.setAttribute('aria-pressed', String(active));
-  node.setAttribute('aria-label', active || available && !installed ? '전체화면 전환' : installed ? '홈 화면 앱 안내' : '전체화면 안내');
+  node.setAttribute('aria-label', active ? '전체화면 종료' : installed ? '홈 화면 앱 안내' : available ? '전체화면 전환' : '전체화면 안내');
   node.title = node.textContent;
 }
 
 function installationLabel(node) {
   const state = appInstallState(window,installationConfirmed);
   node.textContent = state.standalone ? '앱 실행 중' : state.installed ? '설치됨 · 실행 안내' : '앱으로 설치';
+  node.setAttribute('aria-label',node.textContent);
   node.dataset.installState = state.standalone ? 'standalone' : state.installed ? 'installed' : 'browser';
   node.title = state.installed ? 'Syntax Atlas 설치 및 실행 안내' : '주소창 없이 더 넓은 화면으로 플레이하세요.';
   node.disabled = installationPending;

@@ -59,7 +59,7 @@ export function actorCenter(actor,total,stageCount){const margin=Math.min(3000,t
 export function actorBodySize(actor,width,height,reduced=false){
  const b=actor.bounds??[100,100,0,0,100,100],bodyWidth=Math.max(1,b[4]-b[2]),bodyHeight=Math.max(1,b[5]-b[3]);
  const cap=reduced?Math.max(1,width/actor.stageCount-8):Math.max(80,width*(width<600?.48:.28));
- const unit=Math.min(Math.max(20,height*.78)/bodyHeight,cap/bodyWidth);
+ const unit=Math.min(Math.max(20,height*.78)/bodyHeight,cap/bodyWidth)*(reduced?1:.82);
  return {width:bodyWidth*unit,height:bodyHeight*unit,unit};
 }
 /** One horizontal velocity prevents differently sized bodies catching each other. */
@@ -79,6 +79,8 @@ export function cardParadeLayout(width,height,count,total,rows=1){
  const h=Math.min(Math.max(0,(height-rowGap*rows)/rows),width<600?100:120);
  const margin=Math.min(6000,total*.18),interval=(total-margin*2)/Math.max(1,Math.ceil(count/rows));
  // Horizontal speed × adjacent centre time must leave at least eight CSS pixels.
- const travel=Math.min(10000,total*.3,Math.max(1,Math.floor((width+w)*interval/(w+8))));
+ // The first/last centres have an extra half-interval. Spend it on screen
+ // for sparse decks, leaving room for complete entry and exit at the edges.
+ const travel=Math.min(2*margin+interval-100,total*.3,Math.max(1,Math.floor((width+w)*interval/(w+9))));
  return {width:w,height:h,rowGap,travel};
 }
