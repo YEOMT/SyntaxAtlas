@@ -1,4 +1,5 @@
 import {el} from './dom.js';
+import {blockedRects,feedbackArea,freeCenterY} from './feedbackSpace.js';
 import {runeArt} from './runeArt.js';
 import {createAtlasFx} from './atlasFx.js';
 import {runeFxProfile,RUNE_MOTIFS} from './runeFxProfiles.js';
@@ -85,11 +86,9 @@ export function cueOnce(audio,id,owner,opts={},fallback='operation'){
 export function presentRune(root,receipt,cmd,{audio,sourceRect,quiet,speed,owner,flash}){
  const {level,definition:def,runeId,instanceId,from,to,condition,source,spent}=receipt;
  const profile=runeFxProfile(runeId,{runeLevel:level,runeRarity:def.rarity});
- const doc=root.ownerDocument,win=doc.defaultView,v=win.visualViewport;
- const top=Math.max(0,v?.offsetTop??0,root.querySelector('.topbar')?.getBoundingClientRect().bottom??0);
- const bottom=Math.min((v?.height??win.innerHeight)+(v?.offsetTop??0),
-  root.querySelector('.shop-footer,.flow-actions')?.getBoundingClientRect().top??Infinity);
- const x0=v?.offsetLeft??0,width=v?.width??win.innerWidth,height=Math.max(0,bottom-top-6);
+ const doc=root.ownerDocument,win=doc.defaultView;
+ const area=feedbackArea(root),{top,left:x0,width,height}=area;
+ const bottom=top+height+6;
  const slot=Array.from(root.querySelectorAll('[data-rune-instance-id]')).find(e=>e.dataset.runeInstanceId===instanceId);
  const item=Array.from(root.querySelectorAll('[data-item-id]')).find(e=>e.dataset.itemId===cmd.itemId);
  const dest=slot?.getClientRects().length?slot:item??root.querySelector('[data-service-kind=RUNE_UPGRADE]');
@@ -117,29 +116,27 @@ export function presentRune(root,receipt,cmd,{audio,sourceRect,quiet,speed,owner
  // A boss reward may already have opened a shop. Fit the receipt between
  // actions on that actual screen instead of floating over a purchase button.
  const xFor=w=>clamp(position&&!big?position.x-x0-width*.03:width/2,w/2+4,width-w/2-4);
+ const blocks=blockedRects(shop,'button,summary,.shop-heading,.shop-price,.service-cost,.shop-advice');
+ let x;
  const freeCenter=()=>{
-  const w=panel.offsetWidth,h=panel.offsetHeight,x=xFor(w);
-  const target=big?height/2:position?position.y-top:height*.37;
-  const fits=[];
-  let start=0;
-  const space=end=>{
-   if(end-start>=h+6)fits.push(clamp(target,start+h/2+3,end-h/2-3));
-  };
-  for(const r of Array.from(shop?.querySelectorAll('button,summary')??[],el=>el.getBoundingClientRect()).sort((a,b)=>a.top-b.top)){
-   if(!r.height||r.bottom<=top||r.top>=top+height||r.right<x0+x-w/2||r.left>x0+x+w/2)continue;
-   space(r.top-top);
-   start=Math.max(start,r.bottom-top);
+  const w=panel.offsetWidth,h=panel.offsetHeight;
+  const target=big?top+height/2:position?.y??top+height*.37;
+  for(const at of [xFor(w),width/2,w/2+4,width-w/2-4]){
+   const y=freeCenterY(area,blocks,x0+at,target,w,h,3);
+   if(y!==undefined){x=at;return y-top;}
   }
-  space(height);
-  return fits.sort((a,b)=>Math.abs(a-target)-Math.abs(b-target))[0];
  };
  let y=freeCenter();
+ if(shop&&big&&y===undefined){
+  panel.classList.add('promotion-snug');
+  y=freeCenter();
+ }
  if(big&&(y===undefined||panel.offsetWidth>width-8)){
-  panel.classList.remove('promotion-hero');
+  panel.classList.remove('promotion-hero','promotion-snug');
   big=false;
   y=freeCenter();
  }
- const x=xFor(panel.offsetWidth);
+ x??=xFor(panel.offsetWidth);
  y??=height/2;
  panel.style.left=x+'px';
  panel.style.top=y+'px';

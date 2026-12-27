@@ -1,0 +1,842 @@
+{
+ "pass": true,
+ "failures": [],
+ "base": {
+  "rows": 162,
+  "overall": {
+   "n": 1911,
+   "median": 25.5,
+   "signedMedian": 25.5,
+   "p95": 77.8
+  },
+  "focus": {
+   "long/word_1": {
+    "n": 21,
+    "median": 167.1,
+    "signedMedian": 167.1,
+    "p95": 211.9
+   },
+   "long/diamond": {
+    "n": 21,
+    "median": 152.9,
+    "signedMedian": 152.9,
+    "p95": 206.3
+   },
+   "harbor/topaz": {
+    "n": 21,
+    "median": 100.9,
+    "signedMedian": 100.9,
+    "p95": 134.267
+   }
+  },
+  "readyMedianMs": {
+   "boss/1": 5075.3,
+   "boss/1.5": 3489.3,
+   "boss/2": 2672.2,
+   "harbor/1": 5244.5,
+   "harbor/1.5": 3517.3,
+   "harbor/2": 2746.5,
+   "ice/1": 4510.1,
+   "ice/1.5": 3182.7,
+   "ice/2": 2435,
+   "long/1": 15385.6,
+   "long/1.5": 10370.7,
+   "long/2": 8299.5,
+   "partial/1": 4002.8,
+   "partial/1.5": 2679.1,
+   "partial/2": 2027.1,
+   "zero/1": 1493.9,
+   "zero/1.5": 1494.9,
+   "zero/2": 1503
+  },
+  "bySpeed": {
+   "boss/1": {
+    "n": 70,
+    "median": 28.45,
+    "signedMedian": 28.45,
+    "p95": 61.9
+   },
+   "boss/1.5": {
+    "n": 70,
+    "median": 28.75,
+    "signedMedian": 28.75,
+    "p95": 66.7
+   },
+   "boss/2": {
+    "n": 70,
+    "median": 27.75,
+    "signedMedian": 27.75,
+    "p95": 59.2
+   },
+   "harbor/1": {
+    "n": 70,
+    "median": 34.4,
+    "signedMedian": 34.4,
+    "p95": 132.5
+   },
+   "harbor/1.5": {
+    "n": 70,
+    "median": 32.8,
+    "signedMedian": 32.8,
+    "p95": 100.8
+   },
+   "harbor/2": {
+    "n": 70,
+    "median": 32.85,
+    "signedMedian": 32.85,
+    "p95": 100.9
+   },
+   "ice/1": {
+    "n": 70,
+    "median": 27.4,
+    "signedMedian": 27.4,
+    "p95": 54.8
+   },
+   "ice/1.5": {
+    "n": 70,
+    "median": 30.15,
+    "signedMedian": 30.15,
+    "p95": 65.1
+   },
+   "ice/2": {
+    "n": 70,
+    "median": 28.7,
+    "signedMedian": 28.7,
+    "p95": 77.8
+   },
+   "long/1": {
+    "n": 385,
+    "median": 14.8,
+    "signedMedian": 14.8,
+    "p95": 66.8
+   },
+   "long/1.5": {
+    "n": 385,
+    "median": 15.4,
+    "signedMedian": 15.4,
+    "p95": 91.0
+   },
+   "long/2": {
+    "n": 385,
+    "median": 24.7,
+    "signedMedian": 24.7,
+    "p95": 102.9
+   },
+   "partial/1": {
+    "n": 42,
+    "median": 11.4,
+    "signedMedian": 11.4,
+    "p95": 49.7
+   },
+   "partial/1.5": {
+    "n": 42,
+    "median": 12.5,
+    "signedMedian": 12.5,
+    "p95": 38.5
+   },
+   "partial/2": {
+    "n": 42,
+    "median": 11.55,
+    "signedMedian": 11.55,
+    "p95": 40.5
+   }
+  },
+  "byCue": {
+   "boss/CONSTRUCTIONS": {
+    "n": 21,
+    "median": 13.4,
+    "signedMedian": 13.4,
+    "p95": 50.7
+   },
+   "boss/frame_land": {
+    "n": 21,
+    "median": 14.4,
+    "signedMedian": 14.4,
+    "p95": 18.2
+   },
+   "boss/full_lock": {
+    "n": 21,
+    "median": 27.2,
+    "signedMedian": 27.2,
+    "p95": 37.5
+   },
+   "boss/target": {
+    "n": 21,
+    "median": 26.5,
+    "signedMedian": 26.5,
+    "p95": 41.4
+   },
+   "boss/word_1": {
+    "n": 21,
+    "median": 60.3,
+    "signedMedian": 60.3,
+    "p95": 96.3
+   },
+   "boss/word_2": {
+    "n": 21,
+    "median": 36.0,
+    "signedMedian": 36.0,
+    "p95": 64.1
+   },
+   "boss/word_3": {
+    "n": 21,
+    "median": 29.0,
+    "signedMedian": 29.0,
+    "p95": 54.8
+   },
+   "boss/word_4": {
+    "n": 21,
+    "median": 28.9,
+    "signedMedian": 28.9,
+    "p95": 45.967
+   },
+   "boss/word_5": {
+    "n": 42,
+    "median": 28.65,
+    "signedMedian": 28.65,
+    "p95": 41.8
+   },
+   "harbor/diamond": {
+    "n": 21,
+    "median": 67.733,
+    "signedMedian": 67.733,
+    "p95": 91.333
+   },
+   "harbor/frame_land": {
+    "n": 21,
+    "median": 20.8,
+    "signedMedian": 20.8,
+    "p95": 51.6
+   },
+   "harbor/full_lock": {
+    "n": 21,
+    "median": 31.3,
+    "signedMedian": 31.3,
+    "p95": 42.7
+   },
+   "harbor/target": {
+    "n": 21,
+    "median": 27.5,
+    "signedMedian": 27.5,
+    "p95": 32.5
+   },
+   "harbor/topaz": {
+    "n": 21,
+    "median": 100.9,
+    "signedMedian": 100.9,
+    "p95": 134.267
+   },
+   "harbor/word_1": {
+    "n": 21,
+    "median": 54.4,
+    "signedMedian": 54.4,
+    "p95": 72.3
+   },
+   "harbor/word_2": {
+    "n": 21,
+    "median": 34.5,
+    "signedMedian": 34.5,
+    "p95": 63.4
+   },
+   "harbor/word_3": {
+    "n": 21,
+    "median": 30.8,
+    "signedMedian": 30.8,
+    "p95": 35.5
+   },
+   "harbor/word_4": {
+    "n": 21,
+    "median": 31.9,
+    "signedMedian": 31.9,
+    "p95": 42.5
+   },
+   "harbor/word_5": {
+    "n": 21,
+    "median": 30.8,
+    "signedMedian": 30.8,
+    "p95": 37.6
+   },
+   "ice/CONSTRUCTIONS": {
+    "n": 21,
+    "median": 13.8,
+    "signedMedian": 13.8,
+    "p95": 44.7
+   },
+   "ice/frame_land": {
+    "n": 21,
+    "median": 14.0,
+    "signedMedian": 14.0,
+    "p95": 41.1
+   },
+   "ice/full_lock": {
+    "n": 21,
+    "median": 26.4,
+    "signedMedian": 26.4,
+    "p95": 36.1
+   },
+   "ice/target": {
+    "n": 21,
+    "median": 25.7,
+    "signedMedian": 25.7,
+    "p95": 37.4
+   },
+   "ice/word_1": {
+    "n": 21,
+    "median": 57.5,
+    "signedMedian": 57.5,
+    "p95": 80.7
+   },
+   "ice/word_2": {
+    "n": 21,
+    "median": 29.1,
+    "signedMedian": 29.1,
+    "p95": 77.8
+   },
+   "ice/word_3": {
+    "n": 21,
+    "median": 30.8,
+    "signedMedian": 30.8,
+    "p95": 38.0
+   },
+   "ice/word_4": {
+    "n": 21,
+    "median": 28.4,
+    "signedMedian": 28.4,
+    "p95": 36.7
+   },
+   "ice/word_5": {
+    "n": 42,
+    "median": 28.9,
+    "signedMedian": 28.9,
+    "p95": 46.3
+   },
+   "long/LINKS": {
+    "n": 21,
+    "median": 41.4,
+    "signedMedian": 41.4,
+    "p95": 56.3
+   },
+   "long/RUNES": {
+    "n": 525,
+    "median": 25.8,
+    "signedMedian": 25.8,
+    "p95": 50.0
+   },
+   "long/SIMPLE_MODIFIERS": {
+    "n": 21,
+    "median": 29.6,
+    "signedMedian": 29.6,
+    "p95": 62.6
+   },
+   "long/diamond": {
+    "n": 21,
+    "median": 152.9,
+    "signedMedian": 152.9,
+    "p95": 206.3
+   },
+   "long/frame_land": {
+    "n": 21,
+    "median": 30.5,
+    "signedMedian": 30.5,
+    "p95": 47.0
+   },
+   "long/full_lock": {
+    "n": 21,
+    "median": 40.1,
+    "signedMedian": 40.1,
+    "p95": 53.0
+   },
+   "long/topaz": {
+    "n": 21,
+    "median": 89.9,
+    "signedMedian": 89.9,
+    "p95": 123.3
+   },
+   "long/word_1": {
+    "n": 21,
+    "median": 167.1,
+    "signedMedian": 167.1,
+    "p95": 211.9
+   },
+   "long/word_2": {
+    "n": 21,
+    "median": 8.1,
+    "signedMedian": 8.1,
+    "p95": 14.5
+   },
+   "long/word_3": {
+    "n": 21,
+    "median": 11.7,
+    "signedMedian": 11.7,
+    "p95": 26.1
+   },
+   "long/word_4": {
+    "n": 21,
+    "median": 10.7,
+    "signedMedian": 10.7,
+    "p95": 25.5
+   },
+   "long/word_5": {
+    "n": 420,
+    "median": 11.8,
+    "signedMedian": 11.8,
+    "p95": 25.9
+   },
+   "partial/ACCURACY": {
+    "n": 21,
+    "median": 17.9,
+    "signedMedian": 17.9,
+    "p95": 21.4
+   },
+   "partial/frame_land": {
+    "n": 21,
+    "median": 7.1,
+    "signedMedian": 7.1,
+    "p95": 18.0
+   },
+   "partial/partial": {
+    "n": 21,
+    "median": 11.1,
+    "signedMedian": 11.1,
+    "p95": 14.367
+   },
+   "partial/target": {
+    "n": 21,
+    "median": 11.8,
+    "signedMedian": 11.8,
+    "p95": 13.6
+   },
+   "partial/word_1": {
+    "n": 21,
+    "median": 40.5,
+    "signedMedian": 40.5,
+    "p95": 51.2
+   },
+   "partial/word_2": {
+    "n": 21,
+    "median": 11.5,
+    "signedMedian": 11.5,
+    "p95": 21.9
+   }
+  }
+ },
+ "candidate": {
+  "rows": 162,
+  "overall": {
+   "n": 1911,
+   "median": 0.3,
+   "signedMedian": 0.3,
+   "p95": 2.1
+  },
+  "focus": {
+   "long/word_1": {
+    "n": 21,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 0.6
+   },
+   "long/diamond": {
+    "n": 21,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 0.5
+   },
+   "harbor/topaz": {
+    "n": 21,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 0.4
+   }
+  },
+  "readyMedianMs": {
+   "boss/1": 5070.1,
+   "boss/1.5": 3445.8,
+   "boss/2": 2655.7,
+   "harbor/1": 5220.5,
+   "harbor/1.5": 3509.7,
+   "harbor/2": 2747.5,
+   "ice/1": 4510.8,
+   "ice/1.5": 3093.5,
+   "ice/2": 2391.1,
+   "long/1": 15358.4,
+   "long/1.5": 10358.9,
+   "long/2": 7961.8,
+   "partial/1": 3975.8,
+   "partial/1.5": 2677.6,
+   "partial/2": 2026.7,
+   "zero/1": 1493.4,
+   "zero/1.5": 1493.6,
+   "zero/2": 1493
+  },
+  "bySpeed": {
+   "boss/1": {
+    "n": 70,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 1.9
+   },
+   "boss/1.5": {
+    "n": 70,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 2.1
+   },
+   "boss/2": {
+    "n": 70,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 2.867
+   },
+   "harbor/1": {
+    "n": 70,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 1.9
+   },
+   "harbor/1.5": {
+    "n": 70,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 2.9
+   },
+   "harbor/2": {
+    "n": 70,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 2.1
+   },
+   "ice/1": {
+    "n": 70,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 2.0
+   },
+   "ice/1.5": {
+    "n": 70,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 1.8
+   },
+   "ice/2": {
+    "n": 70,
+    "median": 0.2,
+    "signedMedian": 0.2,
+    "p95": 2.5
+   },
+   "long/1": {
+    "n": 385,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 0.6
+   },
+   "long/1.5": {
+    "n": 385,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 2.7
+   },
+   "long/2": {
+    "n": 385,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 0.5
+   },
+   "partial/1": {
+    "n": 42,
+    "median": 0.2,
+    "signedMedian": 0.2,
+    "p95": 0.3
+   },
+   "partial/1.5": {
+    "n": 42,
+    "median": 0.2,
+    "signedMedian": 0.2,
+    "p95": 0.4
+   },
+   "partial/2": {
+    "n": 42,
+    "median": 0.2,
+    "signedMedian": 0.2,
+    "p95": 0.4
+   }
+  },
+  "byCue": {
+   "boss/CONSTRUCTIONS": {
+    "n": 21,
+    "median": 0.2,
+    "signedMedian": 0.2,
+    "p95": 0.5
+   },
+   "boss/frame_land": {
+    "n": 21,
+    "median": 0.2,
+    "signedMedian": 0.2,
+    "p95": 0.4
+   },
+   "boss/full_lock": {
+    "n": 21,
+    "median": 2.0,
+    "signedMedian": 2.0,
+    "p95": 3.0
+   },
+   "boss/target": {
+    "n": 21,
+    "median": 0.2,
+    "signedMedian": 0.2,
+    "p95": 0.4
+   },
+   "boss/word_1": {
+    "n": 21,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 0.6
+   },
+   "boss/word_2": {
+    "n": 21,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 0.4
+   },
+   "boss/word_3": {
+    "n": 21,
+    "median": 0.2,
+    "signedMedian": 0.2,
+    "p95": 0.4
+   },
+   "boss/word_4": {
+    "n": 21,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 0.4
+   },
+   "boss/word_5": {
+    "n": 42,
+    "median": 0.2,
+    "signedMedian": 0.2,
+    "p95": 0.4
+   },
+   "harbor/diamond": {
+    "n": 21,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 0.6
+   },
+   "harbor/frame_land": {
+    "n": 21,
+    "median": 0.2,
+    "signedMedian": 0.2,
+    "p95": 0.4
+   },
+   "harbor/full_lock": {
+    "n": 21,
+    "median": 1.8,
+    "signedMedian": 1.8,
+    "p95": 12.367
+   },
+   "harbor/target": {
+    "n": 21,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 0.4
+   },
+   "harbor/topaz": {
+    "n": 21,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 0.4
+   },
+   "harbor/word_1": {
+    "n": 21,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 0.4
+   },
+   "harbor/word_2": {
+    "n": 21,
+    "median": 0.2,
+    "signedMedian": 0.2,
+    "p95": 0.4
+   },
+   "harbor/word_3": {
+    "n": 21,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 0.4
+   },
+   "harbor/word_4": {
+    "n": 21,
+    "median": 0.2,
+    "signedMedian": 0.2,
+    "p95": 0.5
+   },
+   "harbor/word_5": {
+    "n": 21,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 0.3
+   },
+   "ice/CONSTRUCTIONS": {
+    "n": 21,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 0.4
+   },
+   "ice/frame_land": {
+    "n": 21,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 0.4
+   },
+   "ice/full_lock": {
+    "n": 21,
+    "median": 2.0,
+    "signedMedian": 2.0,
+    "p95": 2.9
+   },
+   "ice/target": {
+    "n": 21,
+    "median": 0.2,
+    "signedMedian": 0.2,
+    "p95": 0.3
+   },
+   "ice/word_1": {
+    "n": 21,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 0.4
+   },
+   "ice/word_2": {
+    "n": 21,
+    "median": 0.2,
+    "signedMedian": 0.2,
+    "p95": 0.4
+   },
+   "ice/word_3": {
+    "n": 21,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 0.7
+   },
+   "ice/word_4": {
+    "n": 21,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 0.5
+   },
+   "ice/word_5": {
+    "n": 42,
+    "median": 0.25,
+    "signedMedian": 0.25,
+    "p95": 0.4
+   },
+   "long/LINKS": {
+    "n": 21,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 0.4
+   },
+   "long/RUNES": {
+    "n": 525,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 0.5
+   },
+   "long/SIMPLE_MODIFIERS": {
+    "n": 21,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 0.4
+   },
+   "long/diamond": {
+    "n": 21,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 0.5
+   },
+   "long/frame_land": {
+    "n": 21,
+    "median": 0.2,
+    "signedMedian": 0.2,
+    "p95": 0.3
+   },
+   "long/full_lock": {
+    "n": 21,
+    "median": 3.1,
+    "signedMedian": 3.1,
+    "p95": 4.5
+   },
+   "long/topaz": {
+    "n": 21,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 10.867
+   },
+   "long/word_1": {
+    "n": 21,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 0.6
+   },
+   "long/word_2": {
+    "n": 21,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 0.4
+   },
+   "long/word_3": {
+    "n": 21,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 0.5
+   },
+   "long/word_4": {
+    "n": 21,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 0.4
+   },
+   "long/word_5": {
+    "n": 420,
+    "median": 0.2,
+    "signedMedian": 0.2,
+    "p95": 0.4
+   },
+   "partial/ACCURACY": {
+    "n": 21,
+    "median": 0.2,
+    "signedMedian": 0.2,
+    "p95": 0.5
+   },
+   "partial/frame_land": {
+    "n": 21,
+    "median": 0.2,
+    "signedMedian": 0.2,
+    "p95": 0.3
+   },
+   "partial/partial": {
+    "n": 21,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 0.3
+   },
+   "partial/target": {
+    "n": 21,
+    "median": 0.2,
+    "signedMedian": 0.2,
+    "p95": 0.4
+   },
+   "partial/word_1": {
+    "n": 21,
+    "median": 0.3,
+    "signedMedian": 0.3,
+    "p95": 0.4
+   },
+   "partial/word_2": {
+    "n": 21,
+    "median": 0.2,
+    "signedMedian": 0.2,
+    "p95": 0.3
+   }
+  }
+ }
+}

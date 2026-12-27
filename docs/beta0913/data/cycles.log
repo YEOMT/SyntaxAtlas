@@ -1,0 +1,25 @@
+0 FINISHED FULL [ 1 ] [ 'IO', 'DO', 'DO' ] word_1 word_2 word_3 word_4 word_5 full_lock frame_land topaz diamond target compress strike veil_crack overkill dissolve rune_offer_1 rune_offer_2 rune_offer_3 rune_shimmer 0 0
+1 FINISHED FULL [ 1 ] [ 'IO', 'DO', 'DO' ]  0 0
+retained views 1
+2 FINISHED FULL [ 0 ] [ 'IO', 'DO', 'DO' ] word_1 word_2 word_3 word_4 word_5 full_lock frame_land topaz diamond target compress strike veil_crack overkill dissolve 0 0
+3 FINISHED FULL [ 0 ] [ 'IO', 'DO', 'DO' ] word_1 word_2 word_3 word_4 word_5 full_lock frame_land topaz diamond target compress strike veil_crack overkill dissolve 0 0
+4 FINISHED FULL [ 1 ] [ 'IO', 'DO', 'DO' ] word_1 word_2 word_3 word_4 word_5 full_lock frame_land diamond topaz target compress strike veil_crack overkill dissolve 0 0
+5 FINISHED FULL [ 2 ] [
+  'IO', 'DO', 'DO',
+  'IO', 'DO', 'DO',
+  'IO', 'DO', 'DO',
+  'IO', 'DO', 'DO',
+  'DO'
+] word_1 word_2 word_3 word_4 word_5 word_5 word_5 word_5 word_5 word_5 word_5 word_5 word_5 word_5 word_5 word_5 word_5 word_5 word_5 word_5 word_5 word_5 word_5 word_5 full_lock frame_land topaz diamond target compress strike veil_crack overkill dissolve 0 0
+6 FAST_FORWARDED FULL [] [] word_1 word_2 0 0
+7 FINISHED FULL [ 1 ] [ 'IO', 'DO', 'DO' ] word_1 word_2 word_3 word_4 word_5 full_lock frame_land topaz diamond target compress strike veil_crack overkill dissolve 0 0
+retained views 1
+8 FINISHED FULL [ 1 ] [] word_1 word_2 word_3 word_4 full_lock frame_land compress heavy 0 0
+9 FINISHED FULL [ 1 ] [ 'IO', 'DO', 'DO' ] word_1 word_2 word_3 word_4 word_5 full_lock frame_land topaz diamond target compress strike veil_crack overkill dissolve 0 0
+retained views 1
+[
+  { documents: 3, nodes: 567, jsEventListeners: 180 },
+  { documents: 3, nodes: 567, jsEventListeners: 180 },
+  { documents: 3, nodes: 567, jsEventListeners: 180 }
+]
+remaining [] { documents: 3, nodes: 440, jsEventListeners: 143 }

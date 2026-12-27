@@ -3,6 +3,7 @@ import {el} from './dom.js';
 import {createAtlasFx} from './atlasFx.js';
 import {cardModel} from './models.js';
 import {wordCard} from './cards.js';
+import {rewardPlan} from '../services/cueBank.js';
 import './rewardMotion.css';
 
 const openSounds=['pack_fan','deal_1','deal_2','deal_3','face_1','face_2','face_3','uncommon','rare_glint',
@@ -27,13 +28,19 @@ function scope(audio,settings,onStop){
   const owner=Symbol('reward');
   const events=new AbortController(),timers=[],animations=[];
   const speed=settings.speed||1;
+  let finished=false;
+  const finish=()=>{
+    if(finished)return;
+    finished=true;
+    for(const timer of timers)clearTimeout(timer);
+    for(const animation of animations)animation.cancel();
+    onStop();
+  };
   const stop=()=>{
     if(events.signal.aborted)return;
     events.abort();
-    for(const timer of timers)clearTimeout(timer);
-    for(const animation of animations)animation.cancel();
     audio?.cancelCues?.(owner);
-    onStop();
+    finish();
   };
   const on=(target,event,fn,opts)=>target.addEventListener(event,fn,{...opts,signal:events.signal});
   on(document,'visibilitychange',stop);
@@ -51,7 +58,12 @@ function scope(audio,settings,onStop){
   const animate=(node,frames,duration,delay=0)=>{
     if(node.animate)animations.push(node.animate(frames,{duration:duration/speed,delay:delay/speed,fill:'both',easing:'ease-out'}));
   };
-  return {stop,later,cue,animate,on,speed};
+  const schedule=cues=>{
+    if(!audio||document.hidden||events.signal.aborted)return;
+    const baseTime=audio.context?.currentTime??0;
+    for(const {id,...options} of cues)audio.cue?.(id,{...options,owner,baseTime});
+  };
+  return {stop,finish,later,cue,animate,on,speed,schedule};
 }
 
 // The pointer must begin *and* end on a still candidate. A held tap
@@ -104,7 +116,12 @@ function openingInput(grid,opening,finish,inspect){
     const t=tile(e.target);
     if(t&&!opening()&&e.pointerType==='mouse'&&!t.contains(e.relatedTarget))inspect(t);
   });
-  listen('focusin',e=>{const t=tile(e.target);if(t&&!opening())inspect(t);});
+  // Touch focus may arrive after pointerup finishes the reveal and before
+  // the matching click. It is still the skip gesture, not a new inspection.
+  listen('focusin',e=>{
+    const t=tile(e.target);
+    if(t&&!press?.reveal&&!press?.cancel&&!opening())inspect(t);
+  });
   return ()=>active.abort();
 }
 
@@ -121,7 +138,6 @@ export function revealOffer(dialog,offer,{fresh,settings={},audio}={}){
   const grid=dialog.querySelector('.mixed-rewards');
   const choices=offer.choices;
   if(!grid||!choices.length)return ()=>{};
-  const runes=choices.every(c=>c.kind==='RUNE');
   const cards=choices.map((choice,i)=>{
     const tile=grid.children[i];
     return {choice,tile,art:tile.querySelector('.word-card,.service-symbol,.rune-art')};
@@ -169,9 +185,9 @@ export function revealOffer(dialog,offer,{fresh,settings={},audio}={}){
   if(!fresh||!firstTime(offer.offerId)||document.hidden||cards.some(c=>!c.art)){
     fx.stop();return cleanup;
   }
-  const gap=runes?93:78;
+  const {runes,gap,cues,finishAt}=rewardPlan(choices,fx.speed);
   if(reduce(settings)){
-    fx.cue(runes?'rune_shimmer':'pack_fan',0,'operation');
+    fx.schedule([{id:runes?'rune_shimmer':'pack_fan',delayMs:0,fallback:'operation'}]);
     return cleanup;
   }
   // The real grid, labels and all buttons remain fully laid out at all times.
@@ -198,20 +214,7 @@ export function revealOffer(dialog,offer,{fresh,settings={},audio}={}){
   grid.append(canvas);
   grid.dataset.opening='true';
   const start=performance.now();
-  if(!runes)fx.cue('pack_fan');
-  const grade=choices.some(c=>c.rarity==='RARE')?'RARE':'UNCOMMON';
-  const accent=choices.findLastIndex(c=>c.rarity===grade&&c.kind!=='RUNE');
-  for(const [i,choice] of choices.entries()){
-    const ms=i*gap;
-    if(choice.kind==='RUNE')fx.cue('rune_offer_'+(i+1),ms,'rune');
-    else{
-      fx.cue('deal_'+(i+1),ms,false);
-      fx.cue('face_'+(i+1),ms+264);
-      if(i===accent)fx.cue(grade==='RARE'?'rare_glint':'uncommon',ms+315,false);
-    }
-  }
-  if(runes)fx.cue('rune_shimmer',(cards.length-1)*gap+245,false);
-  const finishAt=(cards.length-1)*gap+(runes?292:325);
+  fx.schedule(cues);
   deadline=start+finishAt/fx.speed;
   const release=()=>{
     if(!grid.hasAttribute('data-opening'))return;
@@ -225,7 +228,10 @@ export function revealOffer(dialog,offer,{fresh,settings={},audio}={}){
   function paint(){
     const elapsed=(performance.now()-start)*fx.speed;
     ctx.clearRect(0,0,area.width,area.height);
-    if(!dialog.open||!grid.isConnected||elapsed>=finishAt+285){fx.stop();return;}
+    if(!dialog.open||!grid.isConnected){fx.stop();return;}
+    // Let the face and accent tails ring out on natural completion. The
+    // reveal owner can still interrupt them on selection, exit or hide.
+    if(elapsed>=finishAt+285){fx.finish();return;}
     if(elapsed>=finishAt)release();
     for(const [i,row] of cards.entries()){
       const {choice,tile,art,x,y,w,h,color}=row;

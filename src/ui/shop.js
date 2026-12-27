@@ -1,4 +1,5 @@
-import {entryAdvice,previewEntry} from '../game/entryPreview.js';
+import {entryAdvice} from '../game/entryPreview.js';
+import {entryResources} from './entryResources.js';
 import {prepareShopFeedback} from './runePromotion.js';
 import './shopFeedback.css';
 import {shopRuneQuote} from '../game/shopRuneUpgrades.js';
@@ -106,9 +107,6 @@ export function renderShop(root,state,{command,onDictionary,onRecords,onSaves,on
     if(text.length<=26)return el('small',{text});
     return el('details',{class:'shop-item-info'},el('summary',{title:'전체 설명 열기 · 접기'},el('small',{text})));
   }
-  const entry=previewEntry(state);
-  const advisory=entry.choices.length?(sky?'연결어 선택':'관계사 선택'):
-    entry.cardDefIds.length?'입장 시 +'+entry.cardDefIds.length+'장':'';
   const inventory=shop.inventory.map(item=>{
     const advice=entryAdvice(state,item);
     const upgrade=!!item.targetRuneInstanceId;
@@ -139,7 +137,7 @@ export function renderShop(root,state,{command,onDictionary,onRecords,onSaves,on
   const polishSummary=operationPolishSummary(state);
   const services=Object.entries(shop.services).filter(([kind])=>kind!=='RUNE_UPGRADE').map(([kind,entry])=>el('article',{class:'shop-service panel',dataset:{serviceKind:kind}},
     el('div',{},el('h2',{text:kind==='POLISH'?'카드 연마':'카드 제거'}),el('p',{text:kind==='POLISH'?(polishSummary?'단어 최대 +3 · '+polishSummary:'카드 최대 +3'):'카드 한 장을 덱에서 뺍니다.'}),
-      el('strong',{text:entry.used?'사용 완료 · 상점당 1회':gold<entry.price?`${entry.price} 골드 · 상점당 1회`:'상점당 1회'})),
+      el('strong',{class:!entry.used&&gold<entry.price?'service-cost':undefined,text:entry.used?'사용 완료 · 상점당 1회':gold<entry.price?`${entry.price} 골드 · 상점당 1회`:'상점당 1회'})),
     button(entry.used?'사용 완료':gold<entry.price?'골드 부족':`${kind==='POLISH'?'연마':'제거'} · ${entry.price} 골드`,()=>targets(kind),'secondary',{disabled:entry.used||gold<entry.price,'aria-label':`${kind==='POLISH'?'연마':'제거'} 대상 선택`})));
   if(levelService){
     const summary=!quoted.length?'보유 룬 없음':quoted.every(q=>q.rune.level===3)?'모두 최고 레벨':
@@ -155,7 +153,7 @@ export function renderShop(root,state,{command,onDictionary,onRecords,onSaves,on
     el('nav',{},soundButton(),button('사전',onDictionary,'quiet'),button('도감',onRecords,'quiet'),button('로비',onLobby,'quiet'))),
     el('main',{class:'shop-page harbor-page last-sentence-shop'},
       el('header',{class:'shop-heading'},el('div',{},el('h1',{text:stageDisplayName(place)+(finale?' · 마지막 준비 상점':' · 상점')})),
-        el('div',{class:'shop-resources'},el('strong',{text:`${gold} 골드`,dataset:{shopGold:String(gold)}}),el('span',{class:'shop-counts'},`현재 덱 ${state.activeCardIds.length}장`,advisory&&el('b',{class:'shop-advice',text:' · '+advisory}),` · 룬 ${state.runes.orderedInstanceIds.length} / ${state.runes.slotLimit}`))),
+        el('div',{class:'shop-resources'},el('strong',{text:`${gold} 골드`,dataset:{shopGold:String(gold)}}),el('span',{class:'shop-counts'},entryResources(state)))),
       describeBoss(nextBoss,{run:nextRegion,preview:true})&&el('section',{class:'shop-boss-hint'},el('p',{text:'다음 보스 · '+enemyDisplayName(nextBoss)}),button('보스 공략',()=>openBossGuide(nextBoss,{run:nextRegion,preview:true}),'secondary')),
       state.runes.orderedInstanceIds.length>0&&el('details',{class:'shop-equipped'},el('summary',{text:'현재 장착 룬 설명'}),
         el('div',{class:'shop-equipped-grid'},state.runes.orderedInstanceIds.map((id,index)=>runeView(state.runes.instances[id],{index,total:state.runes.orderedInstanceIds.length,run:state,version:state.version,command:cmd=>pending?null:command(cmd),onOrder:orderRunes})))),

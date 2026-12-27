@@ -1,0 +1,65 @@
+[
+  {
+    "variant": "asIs",
+    "speed": 1,
+    "trials": 155,
+    "failed": 100,
+    "peak": 6
+  },
+  {
+    "variant": "asIs",
+    "speed": 1.5,
+    "trials": 155,
+    "failed": 100,
+    "peak": 6
+  },
+  {
+    "variant": "asIs",
+    "speed": 2,
+    "trials": 155,
+    "failed": 100,
+    "peak": 6
+  },
+  {
+    "variant": "short",
+    "speed": 1,
+    "trials": 155,
+    "failed": 12,
+    "peak": 5
+  },
+  {
+    "variant": "short",
+    "speed": 1.5,
+    "trials": 155,
+    "failed": 12,
+    "peak": 5
+  },
+  {
+    "variant": "short",
+    "speed": 2,
+    "trials": 155,
+    "failed": 12,
+    "peak": 5
+  },
+  {
+    "variant": "shortSorted",
+    "speed": 1,
+    "trials": 155,
+    "failed": 0,
+    "peak": 5
+  },
+  {
+    "variant": "shortSorted",
+    "speed": 1.5,
+    "trials": 155,
+    "failed": 0,
+    "peak": 5
+  },
+  {
+    "variant": "shortSorted",
+    "speed": 2,
+    "trials": 155,
+    "failed": 0,
+    "peak": 5
+  }
+]

@@ -384,11 +384,25 @@ export function createDOMPresentation(root, { audio, hpMax } = {}) {
     if(!boxes.every(validBox))return null;
     const left=Math.min(...boxes.map(r=>r.left)),top=Math.min(...boxes.map(r=>r.top));
     const rect={left,top,width:Math.max(...boxes.map(r=>r.right))-left,height:Math.max(...boxes.map(r=>r.bottom))-top},body=root.ownerDocument.createElement('div');body.className='core-attack-body';body.inert=true;body.setAttribute('aria-hidden','true');
+    // A submitted board never changes its text. Cache computed paint only
+    // within this snapshot. Engravings on equal frames share no text metrics.
+    const paint=new Map();
     for(const [index,source] of sources.entries()){
       const box=boxes[index],copy=source.cloneNode(true);
+      const frame=[source.className,source.style.cssText,box.width,box.height].join('|');
+      const face=frame+'|'+source.dataset.definition+'|'+source.dataset.form+'|'+source.textContent;
       const originals=[source,...source.querySelectorAll('*')],copies=[copy,...copy.querySelectorAll('*')];
-      originals.forEach((node,i)=>{const style=getComputedStyle(node),target=copies[i];
-        target.style.cssText+=';'+paintKeys.map(key=>key+':'+style.getPropertyValue(key)).join(';');
+      originals.forEach((node,i)=>{
+        const target=copies[i];
+        const decoration=node.matches('.card-rarity-finish,.card-engraving,.engraving-corner,.engraving-line');
+        const key=[decoration?frame:face,i,node.className,node.style.cssText].join('|');
+        let css=paint.get(key);
+        if(!css){
+          const style=getComputedStyle(node);
+          css=paintKeys.map(prop=>prop+':'+style.getPropertyValue(prop)).join(';');
+          paint.set(key,css);
+        }
+        target.style.cssText+=';'+css;
         for(const attr of [...target.attributes])if(attr.name==='id'||attr.name.startsWith('data-')||attr.name==='tabindex')target.removeAttribute(attr.name);
         target.removeAttribute('aria-label');if('tabIndex'in target)target.tabIndex=-1;target.style.animation='none';target.style.transition='none';target.style.transform='none';target.style.pointerEvents='none';
       });
@@ -714,14 +728,21 @@ export function createDOMPresentation(root, { audio, hpMax } = {}) {
         :cue?.repeatTotal?`${(runeFxProfile(event.sourceId)?.name??label).replace(/ 룬$/,'')} ${cue.repeatIndex}/${cue.repeatTotal}`+(evidence?.surface?' · '+evidence.surface:'')
         :token?.surface?token.surface+(event.polishBonus>0?` · 연마 +${event.polishBonus} 포함`:'')
         :feedback.kind==='defense'?label:creditLoss?'✎ '+scoreFeedbackLabel(event,label):detail;
-      overlay.score(event,cue,short);
-      runeEffects.amplify(event,cue);
       cue=sentenceCue(current,event,cue,celebration);
-      if(cue&&cue.cueKind!=='NEUTRAL'&&cue.cueKind!=='PIERCE'){
-        const tone=event.sourceType==='RUNE'?{...cue,runeProfile:runeFxProfile(event.sourceId,event)}:cue;
+      let stitch;
+      const playTone=()=>{
+        if(!currentCue(cue)||!cue||cue.cueKind==='NEUTRAL'||cue.cueKind==='PIERCE')return;
+        const tone=stitch?{...cue,lockDelayMs:Math.max(0,cue.lockDelayMs-(stitch.currentTime??0))}
+          :event.sourceType==='RUNE'?{...cue,runeProfile:runeFxProfile(event.sourceId,event)}:cue;
         sound('playScoreCue',event,tone);
-      }
-      scoreEffects.score(event,combo,cue);
+      };
+      // A completion stitch owns an independent, timed crest. Ordinary
+      // increments and rune landings sound on the first pulse of the counter.
+      const atPulse=cue?.deadline!=null&&cue.cueKind!=='PIERCE';
+      overlay.score(event,cue,short,atPulse?playTone:null);
+      runeEffects.amplify(event,cue);
+      if(!atPulse)playTone();
+      stitch=scoreEffects.score(event,combo,cue);
       if(feedback.kind==='grammar-loss'){
         for(const id of event.highlightCardIds??[]){const card=findCard(root,id);if(card){card.classList.remove('presentation-highlight');card.classList.add('grammar-error');}}
         if(event.sourceId==='PUNCTUATION.COMMA')root.querySelector('.comma-marker')?.classList.add('grammar-error');

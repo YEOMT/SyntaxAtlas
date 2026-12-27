@@ -1,0 +1,77 @@
+{
+  "mode": "frozen-0912-vs-0.90.13",
+  "results": [
+    {
+      "name": "parallel",
+      "rows": 190,
+      "matched": 190,
+      "failed": 0,
+      "errors": 0,
+      "hold": 0,
+      "inputsAndBaseMatch": true,
+      "expectedDifferences": 0,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "name": "extended",
+      "rows": 100,
+      "matched": 100,
+      "failed": 0,
+      "errors": 0,
+      "hold": 0,
+      "inputsAndBaseMatch": true,
+      "expectedDifferences": 0,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "name": "regression",
+      "rows": 1372,
+      "matched": 1372,
+      "failed": 0,
+      "errors": 0,
+      "hold": 0,
+      "inputsAndBaseMatch": true,
+      "expectedDifferences": 0,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "name": "student",
+      "rows": 432,
+      "matched": 432,
+      "failed": 0,
+      "errors": 0,
+      "hold": 0,
+      "inputsAndBaseMatch": true,
+      "expectedDifferences": 0,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "name": "fx",
+      "rows": 20,
+      "matched": 20,
+      "failed": 0,
+      "errors": 0,
+      "hold": 0,
+      "inputsAndBaseMatch": true,
+      "expectedDifferences": 0,
+      "code": 0,
+      "ok": true
+    },
+    {
+      "name": "touch",
+      "rows": 36,
+      "matched": 36,
+      "failed": 0,
+      "errors": 0,
+      "hold": 0,
+      "inputsAndBaseMatch": true,
+      "expectedDifferences": 0,
+      "code": 0,
+      "ok": true
+    }
+  ]
+}

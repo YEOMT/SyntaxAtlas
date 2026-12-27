@@ -1,0 +1,20 @@
+warm 1 { state: 'running', audioMs: 1629.3333333333333, ended: 8 }
+after first tap {
+  trace: [
+    [ 'pack_fan', 9254.40000000596 ],
+    [ 'deal_1', 9254.700000017881 ],
+    [ 'deal_2', 9254.800000011921 ],
+    [ 'deal_3', 9254.90000000596 ],
+    [ 'face_1', 9255 ],
+    [ 'face_2', 9255.100000023842 ],
+    [ 'rare_glint', 9255.200000017881 ],
+    [ 'face_3', 9255.300000011921 ],
+    [ 'pointerover', 'primary', 'touch', 9433.40000000596 ],
+    [ 'pointerdown', 'primary', 'touch', 9433.90000000596 ],
+    [ 'pointerup', 'primary', 'touch', 9434.5 ],
+    [ 'focusin', 'primary', undefined, 9464.5 ],
+    [ 'inspect', 9464.700000017881 ],
+    [ 'click', 'primary', 'touch', 9465.5 ]
+  ],
+  live: [ 'inspect' ]
+}

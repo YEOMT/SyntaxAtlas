@@ -1,0 +1,146 @@
+after 390 service {
+  at: 342,
+  ms: 352,
+  controls: [
+    {
+      tap: true,
+      edges: true,
+      at: 795,
+      cover: 'BUTTON',
+      overlap: false
+    },
+    {
+      tap: true,
+      edges: true,
+      at: 795,
+      cover: 'BUTTON',
+      overlap: false
+    }
+  ],
+  note: 'Lv.3\n비취 룬 Lv.2 → Lv.3 · −16골드\n수식에 사용한 부사 카드 한 장마다\n+35점 → +80점',
+  locked: 'true',
+  art: true,
+  clipped: false
+}
+after 390 item {
+  at: 342,
+  ms: 359,
+  controls: [
+    {
+      tap: true,
+      edges: true,
+      at: 795,
+      cover: 'BUTTON',
+      overlap: false
+    },
+    {
+      tap: true,
+      edges: true,
+      at: 795,
+      cover: 'BUTTON',
+      overlap: false
+    }
+  ],
+  note: 'Lv.2\n화석 룬 Lv.1 → Lv.2 · −10골드\n과거 시제를 사용하면\n+30점 → +50점',
+  locked: 'true',
+  art: true,
+  clipped: false
+}
+.local-validation/beta0913/fastshops/after-shop.webm 91 4.117815017700195
+after 390 topaz {
+  at: 342,
+  ms: 345,
+  controls: [
+    {
+      tap: true,
+      edges: true,
+      at: 795,
+      cover: 'BUTTON',
+      overlap: false
+    },
+    {
+      tap: true,
+      edges: true,
+      at: 795,
+      cover: 'BUTTON',
+      overlap: false
+    }
+  ],
+  note: 'Lv.1\n토파즈 룬 Lv.1 → Lv.2\n주절이 4형식이면\n×1.70 → ×2.40',
+  locked: undefined,
+  art: true,
+  clipped: false
+}
+after 1366 service {
+  at: 342,
+  ms: 365,
+  controls: [
+    {
+      tap: true,
+      edges: true,
+      at: 713,
+      cover: 'BUTTON',
+      overlap: false
+    },
+    {
+      tap: true,
+      edges: true,
+      at: 713,
+      cover: 'BUTTON',
+      overlap: false
+    }
+  ],
+  note: 'Lv.3\n비취 룬 Lv.2 → Lv.3 · −16골드\n수식에 사용한 부사 카드 한 장마다\n+35점 → +80점',
+  locked: 'true',
+  art: true,
+  clipped: false
+}
+after 1366 item {
+  at: 342,
+  ms: 356,
+  controls: [
+    {
+      tap: true,
+      edges: true,
+      at: 714,
+      cover: 'BUTTON',
+      overlap: false
+    },
+    {
+      tap: true,
+      edges: true,
+      at: 714,
+      cover: 'BUTTON',
+      overlap: false
+    }
+  ],
+  note: 'Lv.2\n화석 룬 Lv.1 → Lv.2 · −10골드\n과거 시제를 사용하면\n+30점 → +50점',
+  locked: 'true',
+  art: true,
+  clipped: false
+}
+after 1366 topaz {
+  at: 342,
+  ms: 349,
+  controls: [
+    {
+      tap: true,
+      edges: true,
+      at: 713,
+      cover: 'BUTTON',
+      overlap: false
+    },
+    {
+      tap: true,
+      edges: true,
+      at: 713,
+      cover: 'BUTTON',
+      overlap: false
+    }
+  ],
+  note: 'Lv.1\n토파즈 룬 Lv.1 → Lv.2\n주절이 4형식이면\n×1.70 → ×2.40',
+  locked: undefined,
+  art: true,
+  clipped: false
+}
+.local-validation/beta0913/fastshops/after-reward.webm 18 2.024066925048828

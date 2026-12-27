@@ -16,6 +16,15 @@ function subtract(rect,hole){
   .filter(r=>r.right-r.left>.5&&r.bottom-r.top>.5);
 }
 
+// The burst is already sized from HP loss. Borrow a spark only for a true
+// overkill. Ordinary heavy blows and phase changes keep their own trails.
+export function streakCount(profile,available){
+ const third=Math.floor(available/3);
+ if(profile.killed&&profile.actualHpLoss>0&&profile.overkill>0&&profile.surplus>0&&!profile.transition&&available>0)
+  return Math.min(available,Math.max(1,third));
+ return profile.bodyTier>=5||profile.transition?third:0;
+}
+
 /** Presentation only. All durations are already scaled by the presentation
  * clock. No state callbacks, gameplay RNG, timers, damage labels or HUD motion. */
 export function createCombatImpact(root,profile,settings={}){
@@ -210,7 +219,7 @@ export function createCombatImpact(root,profile,settings={}){
     ],duration,{remove:true,easing:'linear'});
    }
    const spread=Math.min(geometry.radius*(2.1+profile.bodyTier*.1),geometry.height*.56,mobile()?86:150);
-   const streaks=profile.bodyTier>=5||profile.surplus||profile.transition?Math.floor((count-motes)/3):0;
+   const streaks=streakCount(profile,count-motes);
    for(let i=0;i<count-motes;i++){
     // Golden-angle sampling is deterministic and never consumes game RNG.
     const angle=i*2.3999632297,speed=.5+(i%7)/12,dx=Math.cos(angle)*spread*speed,dy=Math.sin(angle)*spread*speed;
@@ -218,11 +227,22 @@ export function createCombatImpact(root,profile,settings={}){
     if(i<streaks){
      // Divert one third of the burst to thin sparks as the body springs back.
      const delay=duration*(.18+(i%4)*.025);
-     const ray=t=>`translate(-50%,-50%) translate(${dx*t}px,${dy*t}px) rotate(${angle}rad)`;
+     // Project along the visible body, not its tier-zero contact radius.
+     // The stage and HUD exclusion mask still clip the outer tip.
+     const reach=profile.surplus?Math.min(geometry.width*.34,
+       Math.hypot(geometry.bodyWidth*Math.cos(angle),geometry.bodyHeight*Math.sin(angle))*.66):0;
+     const length=reach*(.45+profile.surplus*.55);
+     const travel=reach?Math.max(reach*.85,spread*speed):spread*speed;
+     const ray=t=>`translate(-50%,-50%) translate(${Math.cos(angle)*travel*t}px,${Math.sin(angle)*travel*t}px) rotate(${angle}rad)`;
      p.classList.add('combat-impact-streak');
-     if(profile.surplus)p.style.filter='brightness('+(1+profile.surplus*.8)+')';
+     if(profile.surplus){
+      p.dataset.surplus='true';
+      p.style.background='linear-gradient(90deg,transparent,var(--impact-color) 30%,#fffde6 84%,transparent)';
+      p.style.boxShadow='none';
+      p.style.filter='brightness('+(1+profile.surplus*.8)+')';
+     }
      if(profile.transition)p.style.background='#a6ecff';
-     animate(p,[{opacity:0,transform:ray(.1)},{opacity:.95,offset:.24,transform:ray(.65)+' scale('+(3+3.4*(profile.surplus||0))+',.48)'},{opacity:0,transform:ray(1.24)+' scale(1.4,.25)'}],Math.min(tail,duration-delay),{delay,remove:true,easing:'ease-out'});
+     animate(p,[{opacity:0,transform:ray(.1)},{opacity:.95,offset:.24,transform:ray(.65)+' scale('+(Math.max(3,length/size))+',.48)'},{opacity:0,transform:ray(1.24)+' scale(1.4,.25)'}],Math.min(tail,duration-delay),{delay,remove:true,easing:'ease-out'});
      continue;
     }
     animate(p,[{opacity:1,transform:'translate(-50%,-50%) scale(1)'},{opacity:.8,offset:.25},{opacity:0,transform:`translate(-50%,-50%) translate(${dx}px,${dy}px) rotate(${i*31}deg) scale(.25)`}],tail*(.7+(i%4)*.1),{remove:true});

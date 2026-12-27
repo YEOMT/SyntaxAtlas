@@ -1,0 +1,906 @@
+{
+  "version": "after",
+  "chromium": "134.0.6998.35",
+  "counts": [
+    {
+      "stage": "stage.02",
+      "status": "SHOP",
+      "battle": 4,
+      "deck": 28,
+      "added": 1,
+      "choice": null,
+      "theme": "stage.01",
+      "text": "현재 덱 28장 · 입장 시 +1장 · 룬 2 / 3",
+      "focus": "#CADDBB"
+    },
+    {
+      "stage": "stage.02",
+      "status": "STAGE_INTRO",
+      "battle": 4,
+      "deck": 28,
+      "added": 1,
+      "choice": null,
+      "theme": "stage.02",
+      "text": "덱 28장 · 입장 시 +1장 · 룬 2개 · 6 골드\n난이도 1 ·\n여행자",
+      "focus": "#B8DCE5"
+    },
+    {
+      "stage": "stage.04",
+      "status": "SHOP",
+      "battle": 13,
+      "deck": 30,
+      "added": 1,
+      "choice": "연결어 선택",
+      "theme": "stage.03",
+      "text": "현재 덱 30장 · 입장 시 +1장 · 연결어 선택 · 룬 4 / 4",
+      "focus": "#DED0C1"
+    },
+    {
+      "stage": "stage.04",
+      "status": "STAGE_INTRO",
+      "battle": 13,
+      "deck": 32,
+      "added": 0,
+      "choice": null,
+      "theme": "stage.04",
+      "text": "덱 32장 · 룬 4개 · 37 골드\n난이도 1 ·\n여행자",
+      "focus": "#CFE5F5"
+    },
+    {
+      "stage": "stage.06",
+      "status": "SHOP",
+      "battle": 23,
+      "deck": 34,
+      "added": 0,
+      "choice": null,
+      "theme": "stage.05",
+      "text": "현재 덱 34장 · 룬 4 / 4",
+      "focus": "#E9D3AF"
+    },
+    {
+      "stage": "stage.06",
+      "status": "STAGE_INTRO",
+      "battle": 23,
+      "deck": 34,
+      "added": 0,
+      "choice": null,
+      "theme": "stage.06",
+      "text": "덱 34장 · 룬 4개 · 80 골드\n난이도 1 ·\n여행자",
+      "focus": "#D2ECF6"
+    },
+    {
+      "stage": "stage.08",
+      "status": "SHOP",
+      "battle": 33,
+      "deck": 36,
+      "added": 0,
+      "choice": "관계사 선택",
+      "theme": "stage.07",
+      "text": "현재 덱 36장 · 관계사 선택 · 룬 4 / 4",
+      "focus": "#E8BEA6"
+    },
+    {
+      "stage": "stage.08",
+      "status": "STAGE_INTRO",
+      "battle": 33,
+      "deck": 37,
+      "added": 0,
+      "choice": null,
+      "theme": "stage.08",
+      "text": "덱 37장 · 룬 4개 · 136 골드\n난이도 1 ·\n여행자",
+      "focus": "#B6DCD2"
+    },
+    {
+      "stage": "stage.10",
+      "status": "SHOP",
+      "battle": 43,
+      "deck": 37,
+      "added": 0,
+      "choice": null,
+      "theme": "stage.09",
+      "text": "현재 덱 37장 · 룬 4 / 4",
+      "focus": "#DAD0EE"
+    },
+    {
+      "stage": "stage.10",
+      "status": "STAGE_INTRO",
+      "battle": 43,
+      "deck": 37,
+      "added": 0,
+      "choice": null,
+      "theme": "stage.10",
+      "text": "덱 37장 · 룬 4개 · 206 골드\n난이도 1 ·\n여행자",
+      "focus": "#CBCEEE"
+    },
+    {
+      "stage": "stage.final",
+      "status": "SHOP",
+      "battle": 48,
+      "deck": 39,
+      "added": 0,
+      "choice": null,
+      "theme": "stage.10",
+      "text": "현재 덱 39장 · 룬 4 / 4",
+      "focus": "#CBCEEE"
+    },
+    {
+      "stage": "stage.final",
+      "status": "STAGE_INTRO",
+      "battle": 48,
+      "deck": 39,
+      "added": 0,
+      "choice": null,
+      "theme": "stage.final",
+      "text": "덱 39장 · 룬 4개 · 238 골드\n난이도 1 ·\n여행자",
+      "focus": "#E0ECEC"
+    },
+    {
+      "stage": "stage.02",
+      "status": "STAGE_INTRO",
+      "battle": 4,
+      "deck": 28,
+      "added": 1,
+      "choice": null,
+      "theme": "stage.02",
+      "text": "덱 28장 · 입장 시 +1장 · 룬 3개 · 24 골드\n난이도 1 ·\n여행자",
+      "focus": "#B8DCE5"
+    },
+    {
+      "stage": "stage.02",
+      "status": "SHOP",
+      "battle": 4,
+      "deck": 28,
+      "added": 1,
+      "choice": null,
+      "theme": "stage.01",
+      "text": "현재 덱 28장 · 입장 시 +1장 · 룬 3 / 3",
+      "focus": "#CADDBB"
+    },
+    {
+      "stage": "stage.02",
+      "status": "SHOP",
+      "battle": 4,
+      "deck": 27,
+      "added": 2,
+      "choice": null,
+      "theme": "stage.01",
+      "text": "현재 덱 27장 · 입장 시 +2장 · 룬 3 / 3",
+      "focus": "#CADDBB"
+    },
+    {
+      "stage": "stage.02",
+      "status": "STAGE_INTRO",
+      "battle": 4,
+      "deck": 27,
+      "added": 2,
+      "choice": null,
+      "theme": "stage.02",
+      "text": "덱 27장 · 입장 시 +2장 · 룬 3개 · 18 골드\n난이도 1 ·\n여행자",
+      "focus": "#B8DCE5"
+    },
+    {
+      "stage": "stage.03",
+      "status": "STAGE_INTRO",
+      "battle": 8,
+      "deck": 29,
+      "added": 1,
+      "choice": null,
+      "theme": "stage.03",
+      "text": "덱 29장 · 입장 시 +1장 · 룬 3개 · 40 골드\n난이도 1 ·\n여행자",
+      "focus": "#DED0C1"
+    },
+    {
+      "stage": "stage.05",
+      "status": "STAGE_INTRO",
+      "battle": 18,
+      "deck": 33,
+      "added": 1,
+      "choice": null,
+      "theme": "stage.05",
+      "text": "덱 33장 · 입장 시 +1장 · 룬 4개 · 73 골드\n난이도 1 ·\n여행자",
+      "focus": "#E9D3AF"
+    },
+    {
+      "stage": "stage.07",
+      "status": "STAGE_INTRO",
+      "battle": 28,
+      "deck": 36,
+      "added": 0,
+      "choice": null,
+      "theme": "stage.07",
+      "text": "덱 36장 · 룬 4개 · 112 골드\n난이도 1 ·\n여행자",
+      "focus": "#E8BEA6"
+    },
+    {
+      "stage": "stage.09",
+      "status": "STAGE_INTRO",
+      "battle": 38,
+      "deck": 37,
+      "added": 0,
+      "choice": null,
+      "theme": "stage.09",
+      "text": "덱 37장 · 룬 4개 · 187 골드\n난이도 1 ·\n여행자",
+      "focus": "#DAD0EE"
+    },
+    {
+      "stage": "stage.02",
+      "status": "BETWEEN_BATTLES",
+      "battle": 4,
+      "deck": 29,
+      "added": 0,
+      "choice": null,
+      "theme": "stage.02",
+      "text": "덱 29장 · 룬 3개 · 12 골드\n난이도 1 ·\n여행자",
+      "focus": "#B8DCE5"
+    },
+    {
+      "stage": "stage.final",
+      "status": "BETWEEN_BATTLES",
+      "battle": 48,
+      "deck": 39,
+      "added": 0,
+      "choice": null,
+      "theme": "stage.final",
+      "text": "덱 39장 · 룬 4개 · 248 골드\n난이도 1 ·\n여행자",
+      "focus": "#CAECEF"
+    },
+    {
+      "stage": "stage.final",
+      "status": "BETWEEN_BATTLES",
+      "battle": 49,
+      "deck": 39,
+      "added": 0,
+      "choice": null,
+      "theme": "stage.final",
+      "text": "덱 39장 · 룬 4개 · 256 골드\n난이도 1 ·\n여행자",
+      "focus": "#EBF1F2"
+    },
+    {
+      "stage": "stage.04",
+      "status": "SHOP",
+      "battle": 13,
+      "deck": 30,
+      "added": 1,
+      "choice": "연결어 선택",
+      "theme": "stage.03",
+      "text": "현재 덱 30장 · 입장 시 +1장 · 연결어 선택 · 룬 4 / 4",
+      "focus": "#DED0C1"
+    },
+    {
+      "stage": "stage.04",
+      "status": "SHOP",
+      "battle": 13,
+      "deck": 30,
+      "added": 1,
+      "choice": "연결어 선택",
+      "theme": "stage.03",
+      "text": "현재 덱 30장 · 입장 시 +1장 · 연결어 선택 · 룬 4 / 4",
+      "focus": "#DED0C1"
+    },
+    {
+      "stage": "stage.04",
+      "status": "SHOP",
+      "battle": 13,
+      "deck": 30,
+      "added": 1,
+      "choice": "연결어 선택",
+      "theme": "stage.03",
+      "text": "현재 덱 30장 · 입장 시 +1장 · 연결어 선택 · 룬 4 / 4",
+      "focus": "#DED0C1"
+    }
+  ],
+  "samples": [
+    {
+      "id": "shop-01",
+      "state": "resources",
+      "body": 7.91
+    },
+    {
+      "id": "shop-01",
+      "state": "normal",
+      "body": 9.78,
+      "edge": 10.41
+    },
+    {
+      "id": "shop-01",
+      "state": "hover",
+      "body": 9.78,
+      "edge": 12.57
+    },
+    {
+      "id": "shop-01",
+      "state": "down",
+      "body": 9.68,
+      "edge": 12.57
+    },
+    {
+      "id": "shop-01",
+      "state": "key",
+      "body": 9.78,
+      "edge": 10.41,
+      "outline": 12.57
+    },
+    {
+      "id": "shop-01",
+      "state": "disabled",
+      "body": 11.49,
+      "edge": 10.41
+    },
+    {
+      "id": "shop-01",
+      "state": "description",
+      "body": 9.54
+    },
+    {
+      "id": "prep-02",
+      "state": "resources",
+      "body": 7.84
+    },
+    {
+      "id": "prep-02",
+      "state": "normal",
+      "body": 9.81,
+      "edge": 10.02
+    },
+    {
+      "id": "prep-02",
+      "state": "hover",
+      "body": 9.81,
+      "edge": 12.22
+    },
+    {
+      "id": "prep-02",
+      "state": "down",
+      "body": 9.81,
+      "edge": 12.22
+    },
+    {
+      "id": "prep-02",
+      "state": "key",
+      "body": 9.81,
+      "edge": 10.02,
+      "outline": 12.22
+    },
+    {
+      "id": "prep-02",
+      "state": "disabled",
+      "body": 10.87,
+      "edge": 10.02
+    },
+    {
+      "id": "shop-03",
+      "state": "resources",
+      "body": 7.97
+    },
+    {
+      "id": "shop-03",
+      "state": "normal",
+      "body": 8.97,
+      "edge": 9.51
+    },
+    {
+      "id": "shop-03",
+      "state": "hover",
+      "body": 8.97,
+      "edge": 11.91
+    },
+    {
+      "id": "shop-03",
+      "state": "down",
+      "body": 8.94,
+      "edge": 11.91
+    },
+    {
+      "id": "shop-03",
+      "state": "key",
+      "body": 8.97,
+      "edge": 9.51,
+      "outline": 11.91
+    },
+    {
+      "id": "shop-03",
+      "state": "disabled",
+      "body": 10.96,
+      "edge": 9.51
+    },
+    {
+      "id": "shop-03",
+      "state": "description",
+      "body": 9.41
+    },
+    {
+      "id": "prep-04",
+      "state": "resources",
+      "body": 8.58
+    },
+    {
+      "id": "prep-04",
+      "state": "normal",
+      "body": 12.34,
+      "edge": 11.98
+    },
+    {
+      "id": "prep-04",
+      "state": "hover",
+      "body": 12.34,
+      "edge": 13.64
+    },
+    {
+      "id": "prep-04",
+      "state": "down",
+      "body": 12.34,
+      "edge": 13.64
+    },
+    {
+      "id": "prep-04",
+      "state": "key",
+      "body": 12.34,
+      "edge": 11.98,
+      "outline": 13.64
+    },
+    {
+      "id": "prep-04",
+      "state": "disabled",
+      "body": 11.41,
+      "edge": 11.98
+    },
+    {
+      "id": "shop-05",
+      "state": "resources",
+      "body": 7.93
+    },
+    {
+      "id": "shop-05",
+      "state": "normal",
+      "body": 9.5,
+      "edge": 10.05
+    },
+    {
+      "id": "shop-05",
+      "state": "hover",
+      "body": 9.5,
+      "edge": 12.33
+    },
+    {
+      "id": "shop-05",
+      "state": "down",
+      "body": 9.5,
+      "edge": 12.33
+    },
+    {
+      "id": "shop-05",
+      "state": "key",
+      "body": 9.5,
+      "edge": 10.05,
+      "outline": 12.33
+    },
+    {
+      "id": "shop-05",
+      "state": "disabled",
+      "body": 11.16,
+      "edge": 10.05
+    },
+    {
+      "id": "shop-05",
+      "state": "description",
+      "body": 7.64
+    },
+    {
+      "id": "prep-06",
+      "state": "resources",
+      "body": 9.08
+    },
+    {
+      "id": "prep-06",
+      "state": "normal",
+      "body": 12.78,
+      "edge": 13.1
+    },
+    {
+      "id": "prep-06",
+      "state": "hover",
+      "body": 12.78,
+      "edge": 14.52
+    },
+    {
+      "id": "prep-06",
+      "state": "down",
+      "body": 12.78,
+      "edge": 14.52
+    },
+    {
+      "id": "prep-06",
+      "state": "key",
+      "body": 12.78,
+      "edge": 13.1,
+      "outline": 14.52
+    },
+    {
+      "id": "prep-06",
+      "state": "disabled",
+      "body": 11.88,
+      "edge": 13.1
+    },
+    {
+      "id": "shop-07",
+      "state": "resources",
+      "body": 7.8
+    },
+    {
+      "id": "shop-07",
+      "state": "normal",
+      "body": 7.38,
+      "edge": 8.21
+    },
+    {
+      "id": "shop-07",
+      "state": "hover",
+      "body": 7.38,
+      "edge": 10.95
+    },
+    {
+      "id": "shop-07",
+      "state": "down",
+      "body": 7.3,
+      "edge": 10.95
+    },
+    {
+      "id": "shop-07",
+      "state": "key",
+      "body": 7.38,
+      "edge": 8.21,
+      "outline": 10.95
+    },
+    {
+      "id": "shop-07",
+      "state": "disabled",
+      "body": 11.28,
+      "edge": 8.21
+    },
+    {
+      "id": "shop-07",
+      "state": "description",
+      "body": 9.08
+    },
+    {
+      "id": "prep-08",
+      "state": "resources",
+      "body": 6.93
+    },
+    {
+      "id": "prep-08",
+      "state": "normal",
+      "body": 9.22,
+      "edge": 9.74
+    },
+    {
+      "id": "prep-08",
+      "state": "hover",
+      "body": 9.22,
+      "edge": 12.08
+    },
+    {
+      "id": "prep-08",
+      "state": "down",
+      "body": 9.22,
+      "edge": 12.08
+    },
+    {
+      "id": "prep-08",
+      "state": "key",
+      "body": 9.22,
+      "edge": 9.74,
+      "outline": 12.08
+    },
+    {
+      "id": "prep-08",
+      "state": "disabled",
+      "body": 10.9,
+      "edge": 9.74
+    },
+    {
+      "id": "shop-09",
+      "state": "resources",
+      "body": 8.19
+    },
+    {
+      "id": "shop-09",
+      "state": "normal",
+      "body": 9.35,
+      "edge": 10.02
+    },
+    {
+      "id": "shop-09",
+      "state": "hover",
+      "body": 9.35,
+      "edge": 12.36
+    },
+    {
+      "id": "shop-09",
+      "state": "down",
+      "body": 9.25,
+      "edge": 12.36
+    },
+    {
+      "id": "shop-09",
+      "state": "key",
+      "body": 9.35,
+      "edge": 10.02,
+      "outline": 12.36
+    },
+    {
+      "id": "shop-09",
+      "state": "disabled",
+      "body": 11.51,
+      "edge": 10.02
+    },
+    {
+      "id": "shop-09",
+      "state": "description",
+      "body": 9.49
+    },
+    {
+      "id": "prep-10",
+      "state": "resources",
+      "body": 10.08
+    },
+    {
+      "id": "prep-10",
+      "state": "normal",
+      "body": 8.56,
+      "edge": 9.51
+    },
+    {
+      "id": "prep-10",
+      "state": "hover",
+      "body": 8.56,
+      "edge": 12.08
+    },
+    {
+      "id": "prep-10",
+      "state": "down",
+      "body": 8.56,
+      "edge": 12.08
+    },
+    {
+      "id": "prep-10",
+      "state": "key",
+      "body": 8.56,
+      "edge": 9.51,
+      "outline": 12.08
+    },
+    {
+      "id": "prep-10",
+      "state": "disabled",
+      "body": 11.94,
+      "edge": 9.51
+    },
+    {
+      "id": "shop-10",
+      "state": "resources",
+      "body": 8.71
+    },
+    {
+      "id": "shop-10",
+      "state": "normal",
+      "body": 8.58,
+      "edge": 9.51
+    },
+    {
+      "id": "shop-10",
+      "state": "hover",
+      "body": 8.58,
+      "edge": 12.08
+    },
+    {
+      "id": "shop-10",
+      "state": "down",
+      "body": 8.55,
+      "edge": 12.08
+    },
+    {
+      "id": "shop-10",
+      "state": "key",
+      "body": 8.58,
+      "edge": 9.51,
+      "outline": 12.08
+    },
+    {
+      "id": "shop-10",
+      "state": "disabled",
+      "body": 11.94,
+      "edge": 9.51
+    },
+    {
+      "id": "shop-10",
+      "state": "description",
+      "body": 9.34
+    },
+    {
+      "id": "prep-final",
+      "state": "resources",
+      "body": 10.99
+    },
+    {
+      "id": "prep-final",
+      "state": "normal",
+      "body": 13.05,
+      "edge": 13.66
+    },
+    {
+      "id": "prep-final",
+      "state": "hover",
+      "body": 13.05,
+      "edge": 15.15
+    },
+    {
+      "id": "prep-final",
+      "state": "down",
+      "body": 13.05,
+      "edge": 15.15
+    },
+    {
+      "id": "prep-final",
+      "state": "key",
+      "body": 13.05,
+      "edge": 13.66,
+      "outline": 15.15
+    },
+    {
+      "id": "prep-final",
+      "state": "disabled",
+      "body": 12.8,
+      "edge": 13.66
+    },
+    {
+      "id": "polish-stage.01",
+      "state": "confirmation",
+      "body": 9.14
+    },
+    {
+      "id": "polish-stage.03",
+      "state": "confirmation",
+      "body": 8.13
+    },
+    {
+      "id": "polish-stage.05",
+      "state": "confirmation",
+      "body": 8.58
+    }
+  ],
+  "materials": [
+    {
+      "type": "word-card pos-VERB rarity-RARE polish-1   ",
+      "face": "linear-gradient(155deg, rgba(255, 250, 242, 0.22), rgba(0, 0, 0, 0) 48%, rgba(181, 162, 123, 0.05))",
+      "base": "rgb(247, 240, 220)",
+      "band": "#d56e65",
+      "rune": "",
+      "parts": [],
+      "print": [
+        [
+          "희귀",
+          "rgb(133, 99, 35)"
+        ],
+        [
+          "",
+          "rgb(133, 121, 96)"
+        ],
+        [
+          "✦ ",
+          "rgb(213, 110, 101)"
+        ]
+      ],
+      "filter": "none",
+      "ink": "rgb(39, 56, 47)"
+    },
+    {
+      "type": "word-card pos-VERB rarity-UNCOMMON polish-2 split-band dual-usage-card",
+      "face": "linear-gradient(155deg, rgba(255, 250, 242, 0.22), rgba(0, 0, 0, 0) 48%, rgba(181, 162, 123, 0.05))",
+      "base": "rgb(247, 240, 220)",
+      "band": "#d56e65",
+      "rune": "",
+      "parts": [
+        "rgb(213, 110, 101)",
+        "rgb(106, 165, 212)"
+      ],
+      "print": [
+        [
+          "고급",
+          "rgb(82, 103, 126)"
+        ],
+        [
+          "",
+          "rgb(133, 121, 96)"
+        ],
+        [
+          "✦ ",
+          "rgb(213, 110, 101)"
+        ]
+      ],
+      "filter": "none",
+      "ink": "rgb(39, 56, 47)"
+    },
+    {
+      "type": "word-card operation-card rarity-COMMON polish-1 ",
+      "face": "none",
+      "base": "rgb(241, 243, 244)",
+      "band": "#83979f",
+      "rune": "",
+      "parts": [],
+      "print": [
+        [
+          "✦ ",
+          "rgb(112, 87, 48)"
+        ],
+        [
+          "일반",
+          "rgb(116, 108, 85)"
+        ]
+      ],
+      "filter": "none",
+      "ink": "rgb(39, 56, 47)"
+    },
+    {
+      "type": "word-card pos-FUNCTION rarity-COMMON polish-0 frost-card",
+      "face": "none",
+      "base": "rgb(217, 238, 246)",
+      "band": "#3B9848",
+      "rune": "",
+      "parts": [],
+      "print": [
+        [
+          "일반",
+          "rgb(116, 108, 85)"
+        ],
+        [
+          "빙정",
+          "rgb(49, 90, 106)"
+        ]
+      ],
+      "filter": "none",
+      "ink": "rgb(22, 55, 70)"
+    },
+    {
+      "type": "rune-art rune-art-panel",
+      "face": "none",
+      "base": "rgba(0, 0, 0, 0)",
+      "band": "",
+      "rune": "#edac38",
+      "parts": [],
+      "print": [],
+      "icon": "http://127.0.0.1:5403/assets/runes/rune.svoo.png",
+      "filter": "none",
+      "ink": null
+    }
+  ],
+  "polish": [
+    {
+      "theme": "stage.01",
+      "text": "동사\n25\nbe\n고급\n✦ +1\nbe · 연마 +1\n15 → 25점\n카드 점수",
+      "border": "rgb(177, 205, 154)",
+      "background": "linear-gradient(155deg, rgb(37, 68, 55), color(srgb 0.070902 0.149176 0.13051))",
+      "shadow": "color(srgb 0.0470588 0.0941176 0.0941176 / 0.7) 0px 4px 14px 0px, color(srgb 0.584314 0.733333 0.462745 / 0.26) 0px 0px 12px 0px inset",
+      "filter": "none",
+      "printed": "word-card pos-VERB rarity-UNCOMMON polish-1  compact "
+    },
+    {
+      "theme": "stage.03",
+      "text": "동사\n25\nbe\n고급\n✦ +1\nbe · 연마 +1\n15 → 25점\n카드 점수",
+      "border": "rgb(206, 185, 163)",
+      "background": "linear-gradient(155deg, rgb(72, 67, 74), color(srgb 0.140078 0.139294 0.160157))",
+      "shadow": "color(srgb 0.0862745 0.0862745 0.113725 / 0.7) 0px 4px 14px 0px, color(srgb 0.741176 0.631373 0.509804 / 0.26) 0px 0px 12px 0px inset",
+      "filter": "none",
+      "printed": "word-card pos-VERB rarity-UNCOMMON polish-1  compact "
+    },
+    {
+      "theme": "stage.05",
+      "text": "동사\n25\nbe\n고급\n✦ +1\nbe · 연마 +1\n15 → 25점\n카드 점수",
+      "border": "rgb(222, 189, 136)",
+      "background": "linear-gradient(155deg, rgb(84, 64, 52), color(srgb 0.163137 0.126118 0.199686))",
+      "shadow": "color(srgb 0.101961 0.0784314 0.137255 / 0.7) 0px 4px 14px 0px, color(srgb 0.823529 0.65098 0.368627 / 0.26) 0px 0px 12px 0px inset",
+      "filter": "none",
+      "printed": "word-card pos-VERB rarity-UNCOMMON polish-1  compact "
+    }
+  ],
+  "issues": []
+}

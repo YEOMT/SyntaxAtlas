@@ -39,6 +39,7 @@ export function createScoreEffects(root,display=()=>({})){
    const total=cue.lockDurationMs*(settings.speed??1);
    if(!total)return;
    const peak=cue.lockDelayMs/cue.lockDurationMs;
+   let firstLine;
    rows.forEach((row,index)=>{
      const gap=Math.min(24,.34*total/Math.max(1,row.cards.length-1));
      row.cards.forEach((card,i)=>{
@@ -54,12 +55,14 @@ export function createScoreEffects(root,display=()=>({})){
        const remove=()=>{n.remove();particles.delete(n);};
        const a=animate(n,frames,{duration:total,easing:'linear'});
        if(a)a.finished.then(remove,remove);else remove();
+       if(cls==='completion-stitch')firstLine??=a;
      };
      draw('completion-stitch',{left:row.left+'px',height:'2px',width:row.right-row.left+'px',transformOrigin:'0 50%',background:'#b4ffe2',boxShadow:'0 0 7px #32f4c3'},
        [{transform:'scaleX(0)',opacity:0},{offset:peak,transform:'scaleX(1)',opacity:1},{opacity:0,transform:'scaleX(1)'}]);
      if(index===rows.length-1&&!cue.lowBudget)draw('sentence-spark',{left:row.right-12+'px',top:row.bottom-12+'px',width:'15px',height:'15px',background:'#fffedc',clipPath:'polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)'},
        [{opacity:0},{offset:.5,opacity:0,transform:'scale(.25)'},{offset:peak,opacity:1,transform:'scale(1.45)'},{opacity:0,transform:'scale(.45)'}]);
    });
+   return firstLine;
  };
  const clear=()=>{for(const a of animations)a.cancel();animations.clear();for(const n of particles)n.remove();particles.clear();root.querySelectorAll('.evidence-static,.combo-static').forEach(n=>n.classList.remove('evidence-static','combo-static'));root.querySelectorAll('[data-feedback]').forEach(n=>{delete n.dataset.feedback;delete n.dataset.comboTier;n.style.removeProperty('color');n.style.removeProperty('text-shadow');});};
  return {
@@ -84,7 +87,7 @@ export function createScoreEffects(root,display=()=>({})){
    }
    if(feedback.delta<=0)return;
    let hidden=0;const ids=[...new Set(event.highlightCardIds??[])];
-   if(cue?.fullLock){stitch(ids,cue);return;}
+   if(cue?.fullLock)return stitch(ids,cue);
    ids.forEach((id,i)=>{
     const card=cards.get(id);
     if(!card||card.hidden){hidden++;return;}
