@@ -1,7 +1,7 @@
 // Linguistic evidence only. The scorer owns all amounts, floors and rounding.
 // A trial never touches the editor, RNG or inventory. Insertions are unowned
 // grammatical slots (null), used only to prove a reading, never to score one.
-import {hasGrammar097,hasGrammar098,hasGrammar0910,hasPropositions} from '../../data/betaPolicy.js';
+import {hasGrammar097,hasGrammar098,hasGrammar0910,hasGrammar0911,hasPropositions} from '../../data/betaPolicy.js';
 import {formsForCard} from '../../data/language/index.js';
 import {incompleteFeedback,parallelFeedback} from './correction.js';
 import {parseSupportedClause} from './parser.js';
@@ -229,8 +229,16 @@ function corrections(a,ts,trial){
     }
    }
   }else if(expected){
+   // A multipurpose card can be indexed by a noun or adjective even
+   // when this predicate selected its verb. Reparse that same card.
+   let source=t;
+   if(hasGrammar0911(trial.registry.gradingPolicy)&&issue.code==='INFINITIVE_BASE_REQUIRED'){
+    const form=t.forms.find(f=>f.grammaticalFeatures.tense&&
+     trial.registry.lexemeById[f.lexemeId]?.lemma===expected);
+    if(form)source={...t,lexemeId:form.lexemeId,lex:trial.registry.lexemeById[form.lexemeId]};
+   }
    const replacement=issue.code==='DETERMINER_NUMBER_AGREEMENT'&&hasGrammar0910(trial.registry.gradingPolicy)?
-    trial.singular(t):trial.form(expected,t.position,t,issue.requiredTense);
+    trial.singular(t):trial.form(expected,t.position,source,issue.requiredTense);
    if(replacement){edits.push({at:t.position,replacement});issue.expected=replacement.surface;}
   }
  }
@@ -321,7 +329,11 @@ function intrusion(ts,raw,trial){
    bare?'사역동사 뒤의 목적격보어에는 to 없이 동사원형을 써요.':
    t.surface+' 카드가 이어서 두 번 나왔어요. 한 장을 빼 보세요.';
   const code=doubleTo?'DUPLICATE_INFINITIVE_TO':modal?'MODAL_BASE_REQUIRED':bare?'CAUSATIVE_BASE_REQUIRED':'EXTRA_WORD';
-  return {base,interruption:word(t)==='to'?i:null,issues:[mark(code,t,message,{anchorId:id(ts[i-1])})],
+  // Proof by removing a repeated connector cannot unlock the very
+  // construction that crosses it. Independent goals remain available.
+  const brokenLink=same&&hasGrammar0911(trial.registry.gradingPolicy)&&
+   base.grammarHits.some(h=>h.connectorCardIds?.includes(id(ts[i-1])));
+  return {base,interruption:word(t)==='to'||brokenLink?i:null,issues:[mark(code,t,message,{anchorId:id(ts[i-1])})],
    removed:[id(t)],ceiling:kept.map(id),examples:[sentence(kept)]};
  }
 }
@@ -553,6 +565,22 @@ function recover(ts,raw,trial){
   return {creditPartition:proof,issues,removed:markers};
  }
  if(leftOK){
+  // A complete infinitive followed by a stranded marker (or a predicate
+  // without its required argument) is a recoverable unfinished structure.
+  // Never export a target or rune from a truncated prefix.
+  if(hasGrammar0911(trial.registry.gradingPolicy)&&left.status==='VALID'&&
+     ['and','or','but'].includes(word(ts[boundary]))&&word(lead)==='to'&&
+     left.nonfinitePhrases.some(n=>n.interpretation==='INFINITIVE'&&n.cardIds.at(-1)===id(prefix.at(-1)))){
+   const head=part[1];
+   const needsObject=part.length===2&&verb(head)&&accepts(head,'frame.svo')&&!accepts(head,'frame.sv');
+   if(part.length===1||needsObject){
+    const anchor=part.at(-1);
+    return {extra:{...row(ts.map(id)),role:'MAIN',id:'clause.main'},
+     removed:ts.slice(boundary).map(id),ceiling:prefix.map(id),
+     issues:[mark('UNFINISHED_CLAUSE',anchor,anchor.surface+(needsObject?
+      ' 뒤에 동작의 대상을 이어 보세요.':' 뒤에 이어지는 동사의 원형을 넣어 보세요.'),{level:'FRAGMENT',gap:ts.length})]};
+   }
+  }
   const incompleteAux=subjectOK&&(part.length===headIndex+2||
     part.length===headIndex+3&&v?.lex.lemma==='be'&&['a','an','the'].includes(word(part.at(-1))))&&
     ['be','can','will'].includes(v?.lex.lemma)
@@ -648,14 +676,14 @@ function recover(ts,raw,trial){
 
 // A deletion proof can establish clause boundaries, but a structure
 // crossing the removed marker is not an unassisted goal or rune witness.
-function markInterrupted(a,issue,tokens){
+function markInterrupted(a,issue,tokens,includePhrase=false){
  const adjacent=tokens.slice(issue.position-1,issue.position+2).filter(t=>t.position!==issue.position).map(id);
  const spans=row=>adjacent.every(cid=>row.cardIds.includes(cid));
  for(const row of [...(a.relativeClauses??[]),...(a.nominalStructures??[])])if(spans(row)){
   row.validity='RECOVERED';row.bonusEligible=false;row.ownIssueIds.push(issue.id);
  }
  for(const row of a.nonfinitePhrases??[])if(spans(row))row.issueIds.push(issue.id);
- for(const h of a.grammarHits)if((h.tag.startsWith('CLAUSE.')||h.tag==='LINK.CLAUSE')&&spans(h)){
+ for(const h of a.grammarHits)if((h.tag.startsWith('CLAUSE.')||h.tag==='LINK.CLAUSE'||includePhrase&&h.tag==='LINK.PHRASE')&&spans(h)){
   h.validity='RECOVERED';h.bonusEligible=false;
  }
 }
@@ -818,7 +846,7 @@ export function gradeSubmission(base,tokens,registry,punctuation){
  const clauses=attribute(attribution,tokens,extra,excluded);
  a.issues=attribution.issues;
  if(hasPropositions(registry.gradingPolicy)&&proposal?.interruption!=null)
-  markInterrupted(a,a.issues.find(i=>i.position===proposal.interruption),tokens);
+  markInterrupted(a,a.issues.find(i=>i.position===proposal.interruption),tokens,hasGrammar0911(registry.gradingPolicy));
  if(!zero&&a.issues.length&&!examples.length)examples=corrections(a,tokens,trial);
  // A noun/verb homograph after HAVE can support either a missing article
  // or a missing participle. Keep the original choices and show both readings.

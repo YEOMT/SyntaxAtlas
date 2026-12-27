@@ -1,0 +1,62 @@
+.practice-actions{display:grid;justify-items:start;gap:3px;margin-block:.5rem}
+@media (orientation:landscape) and (max-height:450px){
+ .app-dialog[data-size="grammar"] .credit-panel:has(+.practice-actions){line-height:1.35;gap:2px}
+ .app-dialog[data-size="grammar"] .credit-panel+.practice-actions{margin-block:3px 0}
+}
+.practice-actions button,.practice-sheet button{min-height:44px;min-width:44px}
+button.verdict-button{font-size:.86rem;text-decoration:underline;text-underline-offset:3px}
+dialog.app-dialog.practice-open[open]{display:block;width:min(55rem,96vw);height:min(40rem,calc(var(--app-height,100dvh) - 18px));max-height:calc(var(--app-height,100dvh) - 18px);max-width:96vw;overflow:hidden;padding:0;transform:none}
+.practice-open>.practice-paused{display:none!important}
+.practice-sheet{display:flex;box-sizing:border-box;flex-direction:column;height:100%;min-height:0;gap:.5rem;padding:.6rem;overflow:hidden}
+.practice-sheet header,.practice-note,.practice-row{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;justify-content:center}
+.practice-sheet header{justify-content:space-between;flex-wrap:nowrap}
+.practice-sheet header h2{font-size:clamp(15px,3.4vw,21px);margin:0}
+.practice-note{font-size:.84rem;line-height:1.45;gap:0 .85rem}
+.practice-note span+span{color:var(--gold,#ffe5aa)}
+.practice-sheet button:not(.form-button){padding:.5rem .65rem;white-space:nowrap}
+.practice-copy textarea::selection{color:white;background:#1c4074}
+.practice-copy textarea{width:100%;flex:1;min-height:0;overflow:auto;resize:none;padding:.75rem;color:inherit;background:#080e1966;font:14px/1.4 monospace;user-select:text;-webkit-user-select:text;touch-action:pan-y}
+.practice-tools,.practice-feedback,.practice-board{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+.practice-feedback:empty{display:none}
+.practice-feedback{max-height:24%;min-height:48px;font-size:.9rem;line-height:1.4}
+.practice-feedback strong{font-size:inherit}
+.practice-tools{max-height:25%;min-height:46px}
+.practice-tools small{line-height:1.3;font-size:.82rem}
+.practice-tools button small{display:block;font-size:.8rem}
+.practice-tools button+button{margin:0}
+.practice-board{flex:1;min-height:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(91px,1fr));align-content:start;justify-content:center;gap:10px;padding:10px;background:#04141e50;border:1px solid #e8debb55;border-radius:10px}
+.practice-board .word-card,.practice-open>.drag-ghost{width:100%;height:118px;max-width:124px;justify-self:center;min-width:0;container-type:inline-size;--card-width:100px;--card-height:118px}
+.practice-board .word-card{overflow:visible}
+.practice-open .word-card .card-body{display:grid;grid-template-rows:12px minmax(0,1fr);grid-template-columns:100%;align-items:center;justify-items:center;min-height:0;height:67px;padding:7px 3px 2px;gap:0}
+.practice-open .word-card :is(.card-value,.card-footline){display:none}
+dialog.app-dialog.practice-open .word-card .card-body{touch-action:none}
+.practice-open .word-card .card-topline{width:100%;padding-inline:2px}
+.practice-open .word-card .card-word{display:flex;align-items:center;justify-content:center;line-height:1;margin:0;padding:0;width:100%;grid-column:1;min-width:0;font-size:clamp(10px,calc(92cqw / var(--fit-factor)),20px);white-space:nowrap;text-align:center}
+.practice-open .word-card .form-button{height:44px;width:100%;min-height:44px;margin-top:auto}
+.practice-open .word-card.practice-selected{outline:3px solid #8de1ff;outline-offset:2px}
+.practice-open .practice-changed .card-word{color:#126656}
+.practice-open .practice-issue .card-word{text-decoration:underline 2px #af271a;text-underline-offset:4px}
+.practice-open .practice-comma{position:absolute;bottom:36%;right:-10px;z-index:2;background:#693812;color:#fff5de;line-height:1;font-size:28px;pointer-events:none}
+.practice-open .practice-comma.before{right:auto;left:-10px}
+.practice-board .word-card:is(.drop-before,.drop-after)::before{content:'';position:absolute;inset:0 auto 0 -8px;width:5px;background:#49bfff;z-index:2}
+.practice-board .word-card.drop-after::before{inset:0 -8px 0 auto}
+@keyframes practice-confirm{from{box-shadow:0 0 12px 3px #bdffe0;filter:brightness(1.17)}}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.effects-off) .practice-open .practice-corrected{animation:practice-confirm .32s ease-out}
+ body:not(.effects-off) .practice-open .practice-corrected .card-word{animation:practice-confirm .3s ease-out}
+}
+@media(max-width:410px){
+ .practice-sheet{gap:.28rem;padding:.42rem}
+ .practice-sheet button:not(.form-button){font-size:.86rem;padding:.45rem}
+ .practice-board{gap:8px;grid-template-columns:repeat(auto-fit,minmax(82px,1fr))}
+}
+@media(max-height:530px){
+ .practice-sheet{gap:3px;padding:4px 8px}
+ .practice-sheet header{padding:0}
+ .practice-note{position:absolute;top:6px;left:39%;width:40%;font-size:12px}
+ .practice-sheet .practice-feedback{font-size:13px;max-height:18%}
+ .practice-sheet .practice-tools{max-height:18%}
+ .practice-board{padding-block:5px}
+ .practice-board .word-card,.practice-open>.drag-ghost{height:99px;--card-height:99px}
+ .practice-open .word-card .card-body{height:48px;padding-top:3px}
+}

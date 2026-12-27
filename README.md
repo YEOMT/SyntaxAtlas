@@ -1,3 +1,5 @@
+**Syntax Atlas 0.9.11 베타** · [검증 요약](docs/beta0911/REPORT.md) · [원정별 공개 동의와 이어하기](docs/beta0911/PRIVACY.md) · [내 문장 다시 고쳐보기](docs/beta0911/PRACTICE.md) · [시작 덱과 저장 호환](docs/beta0911/DECKS.md)
+
 **Syntax Atlas 0.9.10 베타** · [문법과 부분 점수 검증](docs/beta0910/REPORT.md) · [편집과 상점](docs/beta0910/INPUT.md) · [연출 전후 측정](docs/beta0910/FX.md) · [양 난이도 50전투](docs/beta0910/ROUTE.md)
 
 **Syntax Atlas 0.9.9 베타** · [룬 27종과 저항 돌파, 원정·상점·세이브 검증](docs/beta099/REPORT.md) · [공격 시간](docs/beta099/attacks.csv) · [두 난이도 완주 경로](docs/beta099/route.csv)

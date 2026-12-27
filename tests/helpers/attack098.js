@@ -11,7 +11,7 @@ function check(condition,message){
 // Assigned battle fixture. Supply one physical copy at a time, leaving
 // form selection, punctuation, scoring, enemy HP and settlement to the game.
 export function attack(difficulty,battleNumber,text,{
- registry=gradingRegistry,seed='grammar-policy-097',prefix='fixture',returnController=false,expectedZero=false,selections={},runes=[],cardChoices={}
+ registry=gradingRegistry,seed='grammar-policy-097',prefix='fixture',returnController=false,expectedZero=false,selections={},runes=[],cardChoices={},inspectEdit
 }={}){
  const c=new RunController({profile:{...newProfile('Grammar QA'),guidedTutorialCompletedVersion:GUIDED_VERSION,
   firstRuneIntroSeen:true,storyClearCount:1,difficulty2Unlocked:true,finalClearIds:['qa.final']}});
@@ -55,6 +55,7 @@ export function attack(difficulty,battleNumber,text,{
   send('SET_FORM',{cardId,formId});
  }
  if(punctuation.length)send('SET_COMMA',{afterCardInstanceId:orderedTokens[punctuation[0].gapIndex-1].cardInstanceId});
+ if(inspectEdit)inspectEdit(c);
  const r=send('SUBMIT').resolution;
  const slots=tokens=>tokens.map(t=>[t.cardInstanceId,t.selectionId]);
  check(JSON.stringify(slots(r.sentenceSnapshot.orderedTokens))===JSON.stringify(slots(orderedTokens)),'Submitted cards or forms changed');

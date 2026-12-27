@@ -109,14 +109,14 @@ html body #app:has(>main.lobby) {
       }
       & .setup-actions button {font-family:var(--sky-heading);font-weight:700;letter-spacing:.02em}
       & :is(.secondary,.new-profile):enabled:hover {background:#294c71;border-color:var(--sky-light)}
-      & #start-run:enabled {
+      & :is(#start-run.start-button,#continue-run):enabled {
         color:var(--sky-ink);background:linear-gradient(115deg,#a5d7fc,#d3f3ff 46%,#b3cafa);
         border:1px solid #effaff;border-radius:5px;
         box-shadow:inset 0 0 0 3px #b1dbff,inset 0 0 0 4px #36659d66,0 2px 0 var(--scene-bevel),0 4px 15px #07112e99;
         text-shadow:none;
       }
-      & #start-run:enabled:hover {filter:brightness(1.08)}
-      & #start-run:enabled:active {box-shadow:inset 0 2px 5px #34598788;transform:translateY(2px)}
+      & :is(#start-run.start-button,#continue-run):enabled:hover {filter:brightness(1.08)}
+      & :is(#start-run.start-button,#continue-run):enabled:active {box-shadow:inset 0 2px 5px #34598788;transform:translateY(2px)}
       & :is(.secondary,#start-run):disabled {color:#b6c5dc;background:#1b2a42;border-color:#43587b;box-shadow:none;opacity:1}
     }
   }
@@ -219,7 +219,7 @@ html[data-keyboard=true][data-handheld=true][data-portrait=false] body #app:has(
 }
 /* Use the same north star as the expedition compass on the main action. */
 html body #app:has(>main.lobby)>main.lobby {
-  & .setup-card.lobby-compact #start-run {
+  & .setup-card.lobby-compact #start-run.start-button {
     position:relative;inset:auto;
     &::before,&::after {
       content:"";pointer-events:none;position:absolute;top:50%;
@@ -258,4 +258,20 @@ html[data-handheld=true] body #app:has(>main.lobby)>.topbar.lobby-topbar nav .lo
     & .hero-description {margin:6px 0}
     & .hall-choice label {min-height:28px}
   }
+}
+
+/* A confirmed checkpoint replaces the primary departure action. */
+html body #app:has(>main.lobby)>main.lobby .setup-card.lobby-compact .setup-actions {
+  & :is(#continue-run,#retry-progress)[hidden] {display:none}
+  & #retry-progress {grid-column:1/-1}
+  & #continue-run:not([hidden]) {
+    display:flex; flex-direction:column; justify-content:center; align-items:center;
+    gap:2px; grid-column:1/-1; padding:7px 4px; min-height:54px; font-size:17px;
+    & small { color:inherit; font:600 clamp(11px,1.1vw,14px)/1.4 var(--sky-heading); letter-spacing:0; word-break:keep-all }
+  }
+}
+html body #app:has(>main.lobby)>main.lobby .setup-card.lobby-compact.has-progress.has-hall .setup-actions {
+  grid-template-columns:1fr 1fr 1.25fr; gap:6px;
+  & :is(#start-run,#load-run,#open-hall-of-fame){grid-column:auto;font-size:14px;min-height:44px;letter-spacing:0;padding:4px 1px}
+  & #start-run .departure-choice {display:none}
 }

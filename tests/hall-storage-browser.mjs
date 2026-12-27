@@ -18,16 +18,16 @@ async function close(){await page?.evaluate(()=>q.store.db.close());await contex
 const check=async(name,fn)=>{try{const evidence=await fn();report.checks.push({name,status:'PASS',evidence});console.log('PASS',name);}catch(error){report.checks.push({name,status:'FAIL',error:String(error.stack)});throw error;}};
 try{
  await boot();
- await check('candidate-survives-browser-restart',async()=>{await page.evaluate(async()=>{await q.service.setParticipation(q.profile.playerId,true);await q.service.capture(q.run(),q.profile);});const before=await page.evaluate(()=>q.store.getHallState());await close();await boot();const after=await page.evaluate(()=>q.store.getHallState());assert.deepEqual(after,before);return{queued:Object.keys(after.pending).length};});
+ await check('candidate-survives-browser-restart',async()=>{await page.evaluate(async()=>{await q.service.setParticipation(q.profile.playerId,true);await q.service.capture(q.run(),q.profile,{participate:true});});const before=await page.evaluate(()=>q.store.getHallState());await close();await boot();const after=await page.evaluate(()=>q.store.getHallState());assert.deepEqual(after,before);return{queued:Object.keys(after.pending).length};});
  await check('offline-and-stale-ack-preserve-new-whole-run',async()=>{
   await page.evaluate(async()=>{q.service=new q.hall.HallOfFameService({store:q.store,transport:{configured:true,readCut:async()=>null,getUid:async()=> 'isolated-uid',submit:async()=>{throw Object.assign(Error('offline'),{code:'functions/unavailable'});}}});q.offline=await q.service.flush();});assert.equal(await page.evaluate(()=>q.offline.status),'PENDING');
   await page.evaluate(()=>{q.resolvers=[];q.submissions=[];q.service.transport.submit=c=>{q.submissions.push(c);return new Promise(r=>q.resolvers.push(r));};q.sending=q.service.flush().then(()=>q.finished=true);});await page.waitForFunction(()=>q.resolvers.length===1);
-  await page.evaluate(()=>q.service.capture(q.run(48,700,'isolated.better-progress'),q.profile));await page.evaluate(()=>q.resolvers[0]({status:'REGISTERED'}));await page.waitForFunction(()=>q.resolvers.length===2);
+  await page.evaluate(()=>q.service.capture(q.run(48,700,'isolated.better-progress'),q.profile,{participate:true}));await page.evaluate(()=>q.resolvers[0]({status:'REGISTERED'}));await page.waitForFunction(()=>q.resolvers.length===2);
   const entries=await page.evaluate(async()=>Object.values((await q.store.getHallState()).pending));assert.equal(entries.length,1);assert.equal(entries[0].candidate.runId,'isolated.better-progress');assert.equal(entries[0].candidate.bestDamage,700);
   await page.evaluate(()=>q.resolvers[1]({status:'REGISTERED'}));await page.waitForFunction(()=>q.finished);assert.equal(await page.evaluate(async()=>Object.keys((await q.store.getHallState()).pending).length),0);return{retained:entries[0].candidate.runId,automaticallyDrained:true};
  });
  await check('debug-exclusion-sticks-and-idb-abort-is-atomic',async()=>{
-  await page.evaluate(()=>q.service.capture(q.run(47,1000,'debug.run'),q.profile,{debug:true}));await page.reload();await init();assert.equal(await page.evaluate(()=>q.service.capture(q.run(49,9000,'debug.run'),q.profile)),null);
+  await page.evaluate(()=>q.service.capture(q.run(47,1000,'debug.run'),q.profile,{debug:true}));await page.reload();await init();assert.equal(await page.evaluate(()=>q.service.capture(q.run(49,9000,'debug.run'),q.profile,{participate:true})),null);
   const before=await page.evaluate(()=>q.store.getHallState());const error=await page.evaluate(async()=>{try{await q.store.updateHallState(s=>{s.best.overwrite={bad:true};throw Error('injected transaction abort');});return null;}catch(e){return e.message;}});assert.match(error,/injected transaction abort/);assert.deepEqual(await page.evaluate(()=>q.store.getHallState()),before);return{sticky:true,atomic:true};
  });
  await check('one-anonymous-account-two-owners-and-consent',async()=>{
@@ -39,20 +39,20 @@ try{
     const [a,b]=['A','B'].map(name=>({playerId:'user-'+name+reverse,displayName:name}));
     for(const who of reverse?[b,a]:[a,b]){
      await service.setParticipation(who.playerId,true);
-     await service.capture(q.run(who===a?8:3,200,'run-'+who.playerId),who);
+     await service.capture(q.run(who===a?8:3,200,'run-'+who.playerId),who,{participate:true});
     }
     await service.flush();
     const statuses=await Promise.all([a,b].map(async who=>[(await service.getStatus(who)).state,(await service.getOwnBest(who)).clearedBattles]));
-    await service.capture(q.run(10,100,'b10'+reverse),b);
-    await service.capture(q.run(9,100,'a9'+reverse),a);
+    await service.capture(q.run(10,100,'b10'+reverse),b,{participate:true});
+    await service.capture(q.run(9,100,'a9'+reverse),a,{participate:true});
     await service.setParticipation(b.playerId,false);
     const fresh=new q.hall.HallOfFameService({store:q.store,transport:remote});
     await fresh.flush();
     const opted=await fresh.getParticipation(b.playerId);
     await fresh.setParticipation(b.playerId,true);
-    await fresh.capture(q.run(10,999,'tie'+reverse),b);await fresh.flush();
+    await fresh.capture(q.run(10,999,'tie'+reverse),b,{participate:true});await fresh.flush();
     evidence.push({sent:[...sent],statuses,opted,personal:(await fresh.getOwnBest(b)).clearedBattles});
-    await fresh.capture(q.run(11,100,'b11'+reverse),b);await fresh.flush();
+    await fresh.capture(q.run(11,100,'b11'+reverse),b,{participate:true});await fresh.flush();
     if(sent.join()!=='A,A,B')throw Error('next personal best missing');
    }
    return evidence;
@@ -80,7 +80,7 @@ try{
     states.push([result.code??result.status,(await service.getStatus(profile)).state,submissions]);
    };
    for(const n of [12,13,14]){
-    await service.capture(q.run(n,300,'auth'+n),profile);
+    await service.capture(q.run(n,300,'auth'+n),profile,{participate:true});
     await check();
    }
    uid='two';await check();

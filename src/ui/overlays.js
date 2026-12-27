@@ -9,6 +9,7 @@ import {rulesetForRun} from '../services/clearLeaderboard.js';
 import {recordTabs,trackRecordBack} from './recordTabs.js';
 import './records.css';
 import {creditPanel} from './creditFeedback.js';
+import {practiceActions} from './practice.js';
 import {formatSentence} from '../punctuation.js';
 import {cardPager} from './viewport.js';
 import {fullscreenButton,linkSettings} from './immersive.js';
@@ -32,7 +33,7 @@ import {runBadge} from './starterDeckArt.js';
 const locked = state => ['RESOLVING', 'PRESENTING', 'OPERATION_PRESENTING', 'TURN_START'].includes(state?.combat?.phase);
 const number = value => Number.isFinite(value) ? value.toLocaleString('ko-KR') : '0';
 import {saveSummary} from './saveSummary.js';
-const sentenceText = resolution => formatSentence(resolution?.sentenceSnapshot);
+const sentenceText = resolution => formatSentence(resolution?.sentenceSnapshot)||resolution?.sentenceText||resolution?.sentence||'원문 없음';
 const small = text => el('p', { class: 'muted', text });
 
 function zoneOf(state, id) {
@@ -105,11 +106,12 @@ export function openDictionary(state) {
   return modal('사전',[el('div',{class:'dictionary-toolbar'},search,count),grid],{size:'dictionary'});
 }
 
-function learningBlock(record,feedback){
- record=displayLearningRecord(record);
+function learningBlock(record,feedback,{review=true}={}){
  if(!record)return small('이전 문장 기록이 없습니다.');
+ if(!record.sentenceSnapshot?.orderedTokens?.length)return practiceActions(record);
  return el('section',{class:'learning-evidence'},el('strong',{text:studentStatus(record)}),
   record.credit&&creditPanel(record),
+  review&&practiceActions(record),
   ...(record.lexicalUses??[]).map(r=>el('p',{class:'lexical-use',text:(record.sentenceSnapshot.orderedTokens.find(t=>t.cardInstanceId===r.cardInstanceId)?.surface??'')+' · '+POS_LABELS[r.selectedPos]})),
   el('div',{class:'grammar-badges'},...(record.scoreableTags??[]).filter(tag=>GRAMMAR_GUIDE[tag]).map(tag=>el('span',{class:'badge',text:GRAMMAR_GUIDE[tag].label}))),
   ...(record.clauses?.length?record.clauses.map(c=>el('section',{class:'clause-learning'+(c.parentClauseId?' nested-clause':''),style:'--clause-depth:'+Math.min(c.level,3)},el('strong',{text:(c.id===record.primaryScoringClauseId&&record.clauses.some(x=>x.role==='COORDINATE'&&!x.parentClauseId)?'첫 번째 절 · 계산 기준':CLAUSE_ROLES[c.role]??'절')}),el('p',{class:'player-sentence',text:c.cardIds.map(id=>record.sentenceSnapshot.orderedTokens.find(t=>t.cardInstanceId===id)?.surface??'').join(' ')}),...(record.roles??[]).filter(r=>r.clauseId===c.id&&ROLE_GUIDE[r.role]).map(r=>el('p',{text:r.text+' · '+ROLE_GUIDE[r.role].label})))):(record.roles??[]).filter(r=>ROLE_GUIDE[r.role]).map(r=>el('p',{text:r.text+' · '+ROLE_GUIDE[r.role].label,title:ROLE_GUIDE[r.role].description}))),
@@ -174,7 +176,7 @@ function catalogEntry({dataset,name,pattern,description,entries,eligible}){
     count>0&&small('당시 최고 위력 '+number(Math.max(...entries.map(r=>r.bestPower)))),
     examples.map(({kind,value})=>el('section',{},el('small',{class:'record-metadata',text:kind==='first'?'처음 완성':'최고 완성 문장'}),
       el('p',{class:'player-sentence',text:formatSentence(value.sentenceSnapshot)}),
-      el('details',{class:'learning-details'},el('summary',{text:'문법·위력 상세'}),small('위력 '+number(value.finalPower)+' · 실제 피해 '+number(value.actualHpLoss)),learningBlock(value)))));
+      el('details',{class:'learning-details'},el('summary',{text:'문법·위력 상세'}),small('위력 '+number(value.finalPower)+' · 실제 피해 '+number(value.actualHpLoss)),learningBlock(value,undefined,{review:false})))));
 }
 
 function grammarCatalog(profile,state){
@@ -311,7 +313,7 @@ export function openSettings(settings = {}, onChange, onGuide) {
 }
 
 /** Three manual slots, transaction completion before success, and validated load through caller. */
-export function openSaves({ store, profile, state, onLoad, onSaved, dirty=false, profiles=[profile] }) {
+export function openSaves({ store, profile, state, onLoad, onSaved, localOnly=true, dirty=false, profiles=[profile] }) {
   const list = el('div',{class:'save-slots'});
   const message = el('p',{class:'muted',role:'status','aria-live':'polite'});
   const present = locked(state), canSave = canSaveRun(state) && !present;
@@ -342,7 +344,7 @@ export function openSaves({ store, profile, state, onLoad, onSaved, dirty=false,
         saved && el('small',{text:date+' · 덱 '+(run?.activeCardIds?.length??'—')+'장 · '+(run?.economy?.gold??'—')+'골드'}));
       const save=state && button('저장하기',()=>{
         const write=()=>perform(async()=>{
-          const record=await store.saveRun(owner.playerId,slot,state,saved??null);
+          const record=await store.saveRun(owner.playerId,slot,state,saved??null,{localOnly});
           if(!current())return;
           slots=slots.filter(row=>row.slot!==slot).concat(record);
           message.textContent='슬롯 '+slot+'에 저장했습니다.';
@@ -354,7 +356,7 @@ export function openSaves({ store, profile, state, onLoad, onSaved, dirty=false,
       },'secondary',{disabled:busy||!loaded||!canSave,'aria-label':'슬롯 '+slot+' 저장'});
       const load=button('불러오기',()=>{
         const read=()=>perform(async()=>{
-          const run=await store.loadRun(owner.playerId,slot);
+          const run=await store.loadRun(owner.playerId,slot,saved??undefined);
           if(!current())return;
           const result=await onLoad(run,owner,current);
           if(result?.ok===false)throw Error(result.message);

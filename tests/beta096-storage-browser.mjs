@@ -73,7 +73,7 @@ for(const engine of [chromium,webkit]){
     }};
    const service=new HallOfFameService({store,transport});
    await service.setParticipation(profile.playerId,true);
-   await service.capture(game,retro);
+   await service.capture(game,retro,{participate:true});
    await service.flush();
    const waiting=Object.values((await store.getHallState()).pending);
    fail=false;

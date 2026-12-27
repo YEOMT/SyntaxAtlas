@@ -2,7 +2,7 @@ import {fairnessLanguage} from './fairness094.js';
 import {betaLanguage,installGradingLanguage,finalGrading,propositionGrading} from './beta.js';
 import {syntax095} from './syntax095.js';
 import {syntax098} from './syntax098.js';
-import {GRADING_POLICY,GRADING_098,GRADING_097,GRADING_095,hasFairness,GRADING_094,PREVIOUS_GRADING,isBeta,isSubmissionPolicy} from '../betaPolicy.js';
+import {GRADING_POLICY,GRADING_0910,GRADING_098,GRADING_097,GRADING_095,hasFairness,GRADING_094,PREVIOUS_GRADING,isBeta,isSubmissionPolicy} from '../betaPolicy.js';
 import {addClause014} from './clause014.js';
 import {addVocabulary019} from './vocabulary019.js';
 import {punctuationFromEditor,validatePunctuation} from '../../punctuation.js';
@@ -252,10 +252,11 @@ const senses0910=grading098.senses.map(s=>{
  }
  return s;
 });
-export const gradingRegistry=freeze({...grading098,gradingPolicy:GRADING_POLICY,
+export const grading0910=freeze({...grading098,gradingPolicy:GRADING_0910,
  lexemes:lexemes0910,lexemeById:index(lexemes0910),senses:senses0910,senseById:index(senses0910)});
+export const gradingRegistry=freeze({...grading0910,gradingPolicy:GRADING_POLICY});
 // A classroom expedition keeps its own inventory, form IDs and prices.
-const byPolicy=new Map([grading092,grading093,grading094,grading095,grading097,grading098,gradingRegistry]
+const byPolicy=new Map([grading092,grading093,grading094,grading095,grading097,grading098,grading0910,gradingRegistry]
  .map(rules=>[rules.gradingPolicy,rules]));
 const viewsByPolicy=new Map(Array.from(byPolicy.values(),rules=>[rules,new WeakMap()]));
 export function submissionRegistry(run,policy=GRADING_POLICY){

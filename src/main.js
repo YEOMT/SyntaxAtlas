@@ -186,7 +186,7 @@ function persistFinalClear(next,record,{restored=false}={}){
  const frozen=structuredClone(next),snapshot=structuredClone(record);
  saveQueue=saveQueue.catch(()=>{}).then(()=>store.available?store.saveFinaleClear(frozen,snapshot,{restored}):sessionLeaderboard.upsertClear(snapshot,{restored})).catch(async error=>{rankingSessionFallback=true;await sessionLeaderboard.upsertClear(snapshot,{restored});toast(`클리어는 완료했습니다. 기록은 이번 세션에 보존합니다: ${error.message}`);});return saveQueue;
 }
-let savedCheckpoint=null,localOnlyRun=false;
+let savedCheckpoint=null,localOnlyRun=true;
 let recovery=null;
 const shownSaveHint=new WeakSet();
 async function inspectProgress(playerId){
@@ -202,31 +202,36 @@ function rememberProgress(state,closed=false){
   if(!closed&&session.last===key)return;
   session.last=key;
   session.closed=closed;
-  const localOnly=localOnlyRun;
+  const localOnly=localOnlyRun!==false||!!session.runId&&state.runId!==session.runId;
   // Queue the controller's immutable snapshot. No re-dispatch, RNG or UI state.
   saveQueue=saveQueue.catch(()=>{}).then(async()=>{
     session.prior=await store.writeProgress(session.playerId,session.prior,state,{closed,localOnly});
     session.warned=false;
   }).catch(error=>{
     if(!session.warned||closed)toast((closed?'종료 상태를 저장하지 못했습니다. ':'최근 진행 저장 실패. 수동 슬롯을 사용하세요. ')+error.message);
+    if(controller?.getState()?.runId===state.runId&&session===recovery)localOnlyRun=true;
     session.warned=true;
   });
 }
 async function availableSaves(){
   if(!store.available)return false;
+  const playerId=profile?.playerId;
   await saveQueue.catch(()=>{});
   const rows=await Promise.all(profiles.map(async p=>{
     const manual=await store.listSlots(p.playerId);
     const recent=await store.recentProgress(p.playerId).catch(()=>({damaged:true}));
-    return {id:p.playerId,manual:manual.some(s=>!s.empty),recent:recent&&!recent.closed};
+    return {id:p.playerId,manual:manual.some(s=>!s.empty),recent};
   }));
-  return {available:rows.some(p=>p.manual||p.recent),recovery:rows.some(p=>p.id===profile?.playerId&&p.recent)};
+  const recent=rows.find(p=>p.id===playerId)?.recent;
+  if(recent?.damaged)throw Error('최근 진행을 확인할 수 없습니다.');
+  // The pristine intro belongs to quick resume, not to the manual slot list.
+  return {available:rows.some(p=>p.manual||canSaveRun(p.recent?.run)),recent};
 }
 function makeController(owner){return new RunController({profile:owner,onProfileEvent:(event,next)=>{if(event.type==='FINAL50_CLEAR')void persistFinalClear(next,event.clearRecord);else void persistProfile(next);}});}
 function newController(next=makeController(profile)){
  unsavedDefeat=null;
  recovery=null;
- localOnlyRun=false;
+ localOnlyRun=true;
  hallNetworkEpoch++;persistedEndingRunId=null;firstPreparation.clear();controller=next;
  savedCheckpoint=checkpoint(controller.getState());
 }
@@ -271,7 +276,8 @@ function showDeviceRetry(){
 function persistRunResult(before,after,{restored=false}={}){
  if(!restored&&['CONTENT_COMPLETE','DEFEAT'].includes(after?.status))rememberProgress(after,true);
  if(!profile||!shouldCaptureHallResult(before,after,{restored}))return Promise.resolve();
- const frozen=structuredClone(after),owner=structuredClone(profile),session=controller,participate=!localOnlyRun&&!restored;
+ const frozen=structuredClone(after),owner=structuredClone(profile),session=controller,
+   participate=localOnlyRun===false&&!restored&&recovery?.playerId===owner.playerId&&recovery.runId===after.runId;
  saveQueue=saveQueue.catch(()=>{}).then(()=>hall.capture(frozen,owner,{debug:debugSession,participate,restored})).then(candidate=>{
   if(frozen.status==='DEFEAT'&&candidate&&controller===session){
    unsavedDefeat=hall.persistent?null:session;
@@ -332,19 +338,40 @@ async function startRun(config,{sameSeed=false}={}){
   }
   starting=true;hallNetworkEpoch++;void audio.unlock();
   try{
-    await clearCompletionReturn();
+    await saveQueue.catch(()=>{});
     if(!profile||config.profileId!==profile.playerId){const p=newProfile(config.displayName||'여행자');p.settings={...sessionSettings,vocabularyMode:config.vocabularyMode||'BEGINNER'};await persistProfile(p);}
     else {profile={...profile,displayName:profile.displayName?.trim()?profile.displayName:(config.displayName||'여행자'),settings:{...profile.settings,vocabularyMode:config.vocabularyMode||profile.settings.vocabularyMode}};await persistProfile(profile);}
     const candidate=makeController(profile);
     const result=candidate.dispatch({type:'NEW_RUN',playerId:profile.playerId,config:{character:'traveler',starterDeckId,difficulty:config.difficulty??1,vocabularyMode:config.vocabularyMode||'BEGINNER',...(debugSession?{debug:true}:{}),...(config.seed?{seed:config.seed}:{})},profile});
     if(!result.ok){toast(result.message);return;}
-    newController(candidate);localOnlyRun=!!config.localOnly;
+    const playerId=profile.playerId,initial=candidate.getState();
+    let localOnly=config.localOnly!==false||!hall.configured||!store.available;
     if(hall.configured&&config.participate!==undefined){
-      try{await hall.setParticipation(profile.playerId,config.participate);}
-      catch{localOnlyRun=true;toast('참여 설정을 저장하지 못해 이번 기록은 이 기기에만 남겨요.');}
+      try{await hall.setParticipation(playerId,config.participate);}
+      catch{localOnly=true;toast('참여 설정을 저장하지 못해 이번 기록은 이 기기에만 남겨요.');}
     }
-    recovery=await inspectProgress(profile.playerId);
-    savedCheckpoint=checkpoint(controller.getState());selected.clear();changeRoute('game');
+    if(!localOnly){
+      const consent=await hall.participationChoice(playerId).catch(()=>null);
+      localOnly=consent?.checked!==true||consent.needsConfirmation;
+    }
+    // The original progress stays recoverable until the first new checkpoint
+    // has been validated, read back and committed in the same transaction.
+    let progress=null;
+    if(store.available){
+      const previous=await store.recentProgress(playerId);
+      if(config.expectedGeneration!==undefined&&(previous?.closed?null:previous?.generation??null)!==config.expectedGeneration)
+        throw Error('최근 진행이 바뀌었어요. 다시 확인해 주세요.');
+      if(playerId!==profile?.playerId)throw Error('여행자가 바뀌었어요.');
+      const prior=await store.writeProgress(playerId,previous,initial,{localOnly});
+      progress={playerId,runId:initial.runId,prior,last:checkpoint(initial)};
+    }
+    newController(candidate);localOnlyRun=localOnly;recovery=progress;
+    void clearCompletionReturn();
+    selected.clear();changeRoute('game');
+  }catch(error){
+    toast('새 원정을 시작하지 못했어요. 기존 저장은 그대로예요. '+error.message);
+    if(!controller?.getState())render();
+    return false;
   }finally{starting=false;}
 }
 // The old clear screen's only forward command. Consume it at the command boundary,
@@ -516,19 +543,21 @@ function leaveToLobby(){
    button('로비로',()=>{view.close();changeRoute('lobby');},'secondary')
  ]});
 }
-function showSaves(leaveAfterSave=false){
- const session=controller,route=location.hash,playing=route==='#game';
+function showSaves(leaveAfterSave=false,quick=null){
+ const session=controller,route=location.hash,playing=route==='#game',epoch=hallNetworkEpoch;
  const state=playing?controller?.getState():null;
- return openSaves({store,profile,state:savePoint(state),dirty:unsaved(state,savedCheckpoint),profiles:playing?[profile]:profiles,
+ const options={store,profile,state:savePoint(state),localOnly:localOnlyRun!==false,dirty:unsaved(state,savedCheckpoint),profiles:playing?[profile]:profiles,
    onSaved:(saved,view)=>{
      if(session!==controller||route!==location.hash)return;
      savedCheckpoint=checkpoint(state);
      if(leaveAfterSave&&!unsaved(controller.getState(),savedCheckpoint)){view.close();changeRoute('lobby');}
    },
    onLoad:async(loaded,owner,current,recent)=>{
+     const valid=()=>current()&&session===controller&&location.hash===route&&epoch===hallNetworkEpoch;
      await saveQueue.catch(()=>{});
+     if(!valid())throw Error('화면이 변경되었습니다.');
      owner=await recoverDecks(owner);
-     if(!current()||session!==controller||location.hash!==route)throw Error('화면이 변경되었습니다.');
+     if(!valid())throw Error('화면이 변경되었습니다.');
      const candidate=makeController(owner);
      const result=continueJourney(candidate,{type:'RESUME_RUN',state:loaded});
      if(!result.ok)throw Error(result.message);
@@ -536,7 +565,7 @@ function showSaves(leaveAfterSave=false){
      if(record&&record.playerId!==owner.playerId)throw Error('다른 여행자의 완료 기록입니다.');
      const next=record?applyProfileEvent(owner,{type:'FINAL50_CLEAR',clearRecord:record}):owner;
      let progress=null;
-     if(!current()||session!==controller||location.hash!==route)throw Error('화면이 변경되었습니다.');
+     if(!valid())throw Error('화면이 변경되었습니다.');
      if(recent){
        const prior=await store.writeProgress(owner.playerId,recent,loaded,{claim:true});
        progress={playerId:owner.playerId,prior,last:checkpoint(loaded)};
@@ -545,16 +574,20 @@ function showSaves(leaveAfterSave=false){
        progress=await inspectProgress(owner.playerId);
        if(progress)progress.last=checkpoint(loaded);
      }
-     if(!current()||session!==controller||location.hash!==route)throw Error('화면이 변경되었습니다.');
+     if(!valid())throw Error('화면이 변경되었습니다.');
      profile=next;profiles=profiles.map(p=>p.playerId===owner.playerId?next:p);
      newController(candidate);selected.clear();
      recovery=progress;
-     if(recent)localOnlyRun=!!recent.localOnly;
+     if(progress)progress.runId=loaded.runId;
+     localOnlyRun=!progress||(recent?progress.prior.localOnly!==false:
+       store.privateRun(owner.playerId,loaded)||progress.prior?.runId===loaded.runId&&progress.prior.localOnly!==false);
      if(!finalClear(loaded))void clearCompletionReturn();
      if(record){controller.setProfile(next);void persistFinalClear(next,record,{restored:true});}
      await persistRunResult(null,controller.getState(),{restored:true});
      if(controller===candidate)changeRoute('game');
-   }});
+   }};
+ if(quick)return options.onLoad(quick.recent.run,profile,quick.current,quick.recent);
+ return openSaves(options);
 }
 function openOverlay(kind){
   if(presenting)return;const state=controller?.getState();
@@ -646,7 +679,7 @@ function render(){
     if(state.status==='CONTENT_COMPLETE'||state.status==='DEFEAT'){renderResult(root,state,{viewer:profile,onNew:()=>startRun({displayName:profile.displayName,profileId:profile.playerId,starterDeckId:state.config.starterDeckId,difficulty:state.config.difficulty,vocabularyMode:state.config.vocabularyMode,localOnly:localOnlyRun}),onRetrySeed:()=>startRun({displayName:profile.displayName,profileId:profile.playerId,localOnly:localOnlyRun,...state.config}),onLoad:()=>openOverlay('saves'),onSaves:()=>openOverlay('saves'),onLobby:leaveToLobby,onRecords:()=>openOverlay('records')});showDeviceRetry();return;}
   }
   renderLobby(root,{storageAvailable:store.available,profiles,activeProfile:profile,hall,hasSaves:availableSaves,
-    onStart:startRun,onLoad:()=>openOverlay('saves'),onHallOfFame:showHallOfFame,onSettings:()=>openOverlay('settings'),onRecords:()=>openOverlay('records'),onSandbox:import.meta.env.DEV?()=>changeRoute('sandbox'):null,
+    onContinue:(recent,current)=>showSaves(false,{recent,current}),onStart:startRun,onLoad:()=>openOverlay('saves'),onHallOfFame:showHallOfFame,onSettings:()=>openOverlay('settings'),onRecords:()=>openOverlay('records'),onSandbox:import.meta.env.DEV?()=>changeRoute('sandbox'):null,
     onStarterChoice:id=>{if(profile)void persistProfile({...profile,selectedStarterDeckId:id});},
     onProfile:selectLobbyProfile,onCreateProfile:()=>{profile=null;sessionSettings={...defaultSettings};applySettings();controller=null;render();}});
   void revealPendingDecks(true);

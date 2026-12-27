@@ -8,7 +8,8 @@ import assert from 'node:assert/strict';
 import {cpus,platform,release} from 'node:os';
 import {createRequire} from 'node:module';
 const arg=name=>process.argv.includes(name)?process.argv[process.argv.indexOf(name)+1]:null;
-const beta0910=process.argv.includes('--0910');
+const beta0911=process.argv.includes('--0911');
+const beta0910=beta0911||process.argv.includes('--0910');
 const beta099=beta0910||process.argv.includes('--099');
 const beta098=beta099||process.argv.includes('--098');
 const beta097=beta098||process.argv.includes('--097');
@@ -122,10 +123,14 @@ function validate(row,which,long,difficulty){
  // The unmodified reference may hit its own watchdog. Preserve that failure
  // in the full series without dropping, repeating or counting it as FINISHED.
  assert.equal(row.status,'FINISHED');
- if(difficulty===1)assert.equal(row.plan,long?(beta0910&&which==='C'?7512:9312):5048);
+ if(difficulty===1)assert.equal(row.plan,long?(beta0911||beta0910&&which==='C'?7512:9312):5048);
  if(which==='C')assert.equal(row.deck,'traveler');
  assert.equal(row.policy,standard?'boss.096.v1':'boss.095.v1');
- if(beta0910){
+ if(beta0911){
+  assert.equal(row.grading,which==='C'?'grading.0911.v1':'grading.0910.v1');
+  assert.equal(row.submission,which==='A'?'grading.0910.v1':'grading.0911.v1');
+  if(long)assert.deepEqual([28,52,53,54].map(i=>row.events[i].after),[17629,17917,57334,177735]);
+ }else if(beta0910){
   assert.equal(row.grading,which==='C'?'grading.0910.v1':'grading.098.v1');
   assert.equal(row.submission,which==='A'?'grading.098.v1':'grading.0910.v1');
   if(long)assert.deepEqual([28,52,53,54].map(i=>row.events[i].after),[17629,17917,57334,177735]);
@@ -175,7 +180,7 @@ try{
   for(const scene of scenes)await attack(single,scene,'single');
  }else{
   const focused=process.argv.includes('--candidate');
-  const orders=focused?['BC','CB','BC','CB','BC','CB']:['ABC','BCA','CAB','CBA','ACB','BAC'];
+  const orders=beta0911&&!focused?['AC','CA','AC','CA','AC','CA']:focused?['BC','CB','BC','CB','BC','CB']:['ABC','BCA','CAB','CBA','ACB','BAC'];
   if(focused)for(const scene of scenes)await attack('A',scene,'reference');
   const resume=process.argv.includes('--continue');
   const finished={long:0,harbor:0};
@@ -206,7 +211,7 @@ try{
    }
    assert.equal(finished[scene],7);
   }
-  for(const which of ['B','C'])for(const scene of scenes){
+  for(const which of beta0911&&!focused?['A','C']:['B','C'])for(const scene of scenes){
    const values=summary.filter(r=>r.which===which&&r.scene===scene).map(r=>r.elapsed).sort((a,b)=>a-b);
    assert.equal(values.length,7);
    assert(scene==='long'?values[3]<=10000:values[3]>=4800&&values[3]<=5400);

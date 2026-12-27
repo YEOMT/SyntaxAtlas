@@ -56,27 +56,60 @@ import {explicitFormSelection,generateStarterDeck,createBattlePiles,drawCards,ex
 import {assertRunInvariants} from './invariants.js';
 import {createRewardOffer,resolveReward} from './rewards.js';
 import {grantStage2Entry,createShop,buyShopItem,useShopService,closeShop} from './shop.js';
-import {applyProfileEvent,reviewTimeUnlocks,reviewDesertUnlocks,newProfile,validateRunState,canSaveRun} from '../services/localStore.js';
+import {practiceContext} from '../engine/practice.js';
+import {applyProfileEvent,reviewTimeUnlocks,reviewDesertUnlocks,newProfile,validateRunState,canResumeRun} from '../services/localStore.js';
 
 const EDITS=new Set(['ADD_CARD','RETURN_CARD','REORDER_SENTENCE','SET_FORM','SWAP_CARDS','CLEAR_SENTENCE','SET_COMMA','REMOVE_COMMA']);
 const fail=(message,extra={})=>({ok:false,message,...extra});
 let runSequence=0;
 const freshRunId=()=>`run.${globalThis.crypto?.randomUUID?.()??`${Date.now()}.${++runSequence}`}`;
+// The editing sidecar is optional. Never let a stale or corrupt choice
+// invalidate a valid save, create a card, or change another copy's form.
+function takeReturnedForms(state){
+ const c=state.combat, rows=c?.returnedForms, result=new Map();
+ if(c)delete c.returnedForms;
+ if(!Array.isArray(rows)||state.status!=='BATTLE'||!isBeta(state)||c.phase!=='EDIT')return result;
+ const language=registryForVersion(state), grading=submissionRegistry(state);
+ const seen=new Set();
+ for(const row of rows){
+  const id=row?.cardInstanceId, selection=row?.selection;
+  if(!c.handIds.includes(id))continue;
+  if(seen.has(id)){result.delete(id);continue;}
+  seen.add(id);
+  const card=state.cardInstances[id],formId=selection?.formId;
+  if(!card||typeof formId!=='string'||cardKind(card,state)!=='WORD'||
+     !formsForCard(card,{registry:language}).some(f=>f.id===formId))continue;
+  const allowed=explicitFormSelection(card,formId,grading);
+  if(['fixedTense','fixedCase'].some(k=>selection[k]!==undefined&&selection[k]!==false&&
+      (selection[k]!==true||!allowed[k])))continue;
+  result.set(id,{formId,...(selection.fixedCase?{fixedCase:true}:{}),...(selection.fixedTense?{fixedTense:true}:{})});
+ }
+ return result;
+}
+
 /** Only this class commits RunState. All engines receive value snapshots. */
 export class RunController {
   constructor({onProfileEvent=()=>{},analyzer=analyzeSentence,attackResolver=resolveAttack,initialState=null,profile=null}={}){
     this._state=null;this.profile=clone(profile??newProfile('여행자'));this.onProfileEvent=onProfileEvent;this.analyzer=analyzer;this.attackResolver=attackResolver;this.undo=[];this.returnedForms=new Map();this.busy=false;this.operationRequest=null;
-    if(initialState){validateRunState(initialState,registry);const copy=clone(initialState);ensureBossSupport(copy,{restoring:true});this._commit(copy);}
+    if(initialState){validateRunState(initialState,registry);const copy=clone(initialState);ensureBossSupport(copy,{restoring:true});this.returnedForms=takeReturnedForms(copy);this._commit(copy);}
   }
-  getState(){return clone(this._state);}
-  // Live editor choices, like undo history; never alter card definitions or save policy.
+  getState(){
+    const state=clone(this._state), c=state?.combat;
+    if(state?.status==='BATTLE'&&isBeta(state)&&c?.phase==='EDIT'&&this.returnedForms.size){
+      const choices=c.handIds.filter(id=>this.returnedForms.get(id)?.formId)
+        .map(cardInstanceId=>({cardInstanceId,selection:this.getHandSelection(cardInstanceId)}));
+      if(choices.length)c.returnedForms=choices;
+    }
+    return state;
+  }
+  // Only hand choices are portable. Undo and pointer state stay local.
   getHandSelection(id){return clone(this.returnedForms.get(id)??null);}
   get canUndoEdit(){return this.undo.length>0;}
   getProfile(){return clone(this.profile);}
   setProfile(profile){if(this.busy||this.operationRequest||['PRESENTING','OPERATION_PRESENTING'].includes(this._state?.combat?.phase))return fail('공격 연출 후 프로필을 바꿀 수 있습니다.');if(!profile?.playerId)return fail('프로필 ID가 없습니다.');this.profile=clone(profile);return {ok:true};}
   _profileEvent(event){this.profile=applyProfileEvent(this.profile,event);try{this.onProfileEvent(clone(event),clone(this.profile));}catch(error){console.warn('Profile persistence callback',error);}}
   _commit(next){assertRunInvariants(next,registry);this._state=next;}
-  restoreRun(state){if(this.busy||this.operationRequest||['PRESENTING','OPERATION_PRESENTING'].includes(this._state?.combat?.phase))return fail('공격 연출 후 불러올 수 있습니다.');try{validateRunState(state,registry);if(!canSaveRun(state))return fail('안전 지점 저장이 아닙니다.');const copy=clone(state);ensureBossSupport(copy,{restoring:true});this._commit(copy);this.undo=[];this.returnedForms.clear();return {ok:true};}catch(e){return fail(e.message);}}
+  restoreRun(state){if(this.busy||this.operationRequest||['PRESENTING','OPERATION_PRESENTING'].includes(this._state?.combat?.phase))return fail('공격 연출 후 불러올 수 있습니다.');try{validateRunState(state,registry);if(!canResumeRun(state))return fail('안전 지점 저장이 아닙니다.');const copy=clone(state);ensureBossSupport(copy,{restoring:true});const forms=takeReturnedForms(copy);this._commit(copy);this.undo=[];this.returnedForms=forms;return {ok:true};}catch(e){return fail(e.message);}}
   _beginBattle(next){
     const rules=clone(deriveCombatRules(combatBalanceForVersion(next.version),next.config.character,next.config.difficulty,next.runes.orderedInstanceIds.map(id=>next.runes.instances[id]),{version:next.version,policy:next,slotLimit:next.runes.slotLimit}));
     const firstBattle=next.progress.battleNumber===1;
@@ -413,6 +446,7 @@ export class RunController {
           const cards=nc.sentenceSlots.map(s=>{const card=next.cardInstances[s.cardInstanceId],def=registryForVersion(next).cardById[card.cardDefId];return {...card,baseScore:def.baseScore,...(next.wordPolishPolicy===WORD_RARITY_POLICY?{rarity:def.rarity}:{}),displayCategory:def.displayCategory};});
           const resolution=this.attackResolver({trackContributions:!isGuided(next),attackId,runId:next.runId,battleId:nc.enemyState.id,expectedRevision:current.revision,sentenceSnapshot:snapshot,analysis,cards,equippedRunes:next.runes.orderedInstanceIds.map(id=>next.runes.instances[id]),enemy:clone(nc.enemyState),temporaryCardMeta:clone(nc.temporaryCardMeta??{}),stage:stageForRun(next),policyVersion:next.version,wordPolishPolicy:next.wordPolishPolicy,comboEligibility:['0.2.2','0.3.0','0.4.0','0.5.0','0.5.1','0.6.0','0.6.1','0.7.0','0.8.0','0.8.1','0.9.0','0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(next.version)?comboEligibility(next):null});
           if(!resolution?.accepted||resolution.expectedRevision!==current.revision||resolution.battleId!==nc.enemyState.id||this._state.revision!==current.revision)return fail('이전 상태의 판정 결과를 취소했습니다.');
+          if(!isGuided(next)&&isBeta(next))resolution.practiceContext=practiceContext(next);
           if(next.playFeedbackPolicy)resolution.rulesetId=rulesetForRun(next);
           if(['FATE_CLAUSE_THREADS','FATE_FORESIGHT_THREADS'].includes(nc.enemyState.bossMechanic?.id))nc.clauseThreadReceipts.push(clauseThreadReceipt(resolution));
           nc.enemyState.hp=resolution.enemyHpAfter;

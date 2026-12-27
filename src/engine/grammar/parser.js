@@ -1,4 +1,4 @@
-import {hasFairness,hasGrammar095,hasGrammar097,hasGrammar098,hasGrammar0910,hasPropositions,GRADING_092} from '../../data/betaPolicy.js';
+import {hasFairness,hasGrammar095,hasGrammar097,hasGrammar098,hasGrammar0910,hasGrammar0911,hasPropositions,GRADING_092} from '../../data/betaPolicy.js';
 import {correction} from './correction.js';
 import {EXTRAPOSITION_PREDICATES} from '../../data/language/libraryLanguage.js';
 import {skyEvidence} from './skyEvidence.js';
@@ -27,6 +27,7 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
  const syntax095=linked&&hasGrammar095(registry.gradingPolicy);
  const syntax097=linked&&hasGrammar097(registry.gradingPolicy);
  const syntax098=linked&&hasGrammar098(registry.gradingPolicy);
+ const syntax0911=linked&&hasGrammar0911(registry.gradingPolicy);
  const syntax0910=linked&&hasGrammar0910(registry.gradingPolicy);
  const fairGrading=linked&&hasPropositions(registry.gradingPolicy);
  const finalGrading=fairGrading||linked&&registry.gradingPolicy===GRADING_092;
@@ -640,7 +641,8 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
    const gap=beta?openPP(end-1,objectGap):phrase('PP',end-1,end,end-1,{preposition:word(end-1),gapRole:'PREPOSITION_OBJECT',antecedentHead:objectGap.head,roles:[role(end-1,'PREPOSITION')]});results.push({...r,chunks:[...r.chunks,gap],nonfiniteGapRole:'PREPOSITION_OBJECT'});
   }
   for(const r of results){const ownIssues=!['ING','PP'].includes(kind)&&!base?[issue('INFINITIVE_BASE_REQUIRED',[vi])]:[],interp=interpretation??(kind==='ING'?'GERUND':'INFINITIVE'),tag=interp==='PARTICIPLE'?(kind==='PP'?'PARTICIPLE.PAST':'PARTICIPLE.PRESENT'):interp==='GERUND'?'CLAUSE.GERUND':'CLAUSE.INFINITIVE';
-   const valid=!ownIssues.length&&!r.issues.some(i=>i.code==='AUXILIARY_FORM_REQUIRED');
+   const valid=!ownIssues.length&&!r.issues.some(i=>i.code==='AUXILIARY_FORM_REQUIRED'||
+    syntax0911&&i.code==='INFINITIVE_BASE_REQUIRED');
    const raw={...hit(tag,start,end,vi),comboImplemented:kind!=='BARE'&&(ember||interp!=='PARTICIPLE'),bonusEligible:kind!=='BARE'&&(ember||interp!=='PARTICIPLE')&&valid,validity:valid?'VALID':'RECOVERED',function:fn,interpretation:interp};
    // A WH dependency passing through another infinitive belongs to its
    // deepest open argument. The intermediate verb already has its object.
@@ -663,6 +665,13 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
       hits:[...first.hits,...second.hits,linkHit('LINK.PHRASE',start,second.end,k,'PHRASE_COORDINATION')],
       connectorIndex:k,linkRole:'PHRASE_COORDINATION'}));
     }
+   }
+   if(syntax0911&&withTo){
+    // Prefer two complete object complements when both have an overt
+    // marker. Keep evidence for the good half even if its sibling errs.
+    // A shared object still needs the single coordinated VP fallback.
+    const pairs=choices.filter(c=>c.kind==='NONFINITE_COORDINATION');
+    if(pairs.length)return [...pairs,...choices.filter(c=>c.kind!=='NONFINITE_COORDINATION')];
    }
    return choices;
   }
@@ -1253,6 +1262,11 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
      if(syntax0910&&!passive&&!objectGap){
       const dative=availableBindings.find(b=>b.frameId==='frame.svoo'&&b.dativePreposition);
       if(dative&&['frame.svo','frame.svoo'].includes(internalFrame)){
+       // A coordinated list of things (including a verb/noun homograph)
+       // cannot serve as the joint recipient of a second gift.
+       if(syntax0911&&internalFrame==='frame.svoo'&&
+          complement.indirectObject?.linkRole==='PHRASE_COORDINATION'&&
+          thing(complement.indirectObject)&&!eachHead(complement.directObject,personHead))continue;
        const prep=dative.dativePreposition;
        const supplied=recipients(complement,prep)+recipients(suffix,prep);
        if(supplied>(internalFrame==='frame.svo'?1:0))continue;
@@ -1310,11 +1324,20 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
    return [...pending,...complete];
   }
   function* peers(k){
-   const prefixes=syntax0910?parseAdverbRun(k+1,'PRE_VERB',{recoverVery:true}):[phrase('ADVERBS',k+1,k+1,k+1)];
+   // A repeated marker still belongs to the infinitive. Keep it in the
+   // selected VP (including shared-object readings), never in a finite VP.
+   const repeated=syntax0911&&options.nonfiniteKind==='TO'&&options.finite===false&&word(k+1)==='to';
+   const nextStart=k+(repeated?2:1);
+   const prefixes=syntax0910?parseAdverbRun(nextStart,'PRE_VERB',{recoverVery:true}):[phrase('ADVERBS',nextStart,nextStart,nextStart)];
    for(const prefix of prefixes){
     const start=prefix.end;
     if(syntax0910&&(start>=end||tok(start)?.lex.pos!=='VERB'))continue;
-    for(const left of leftPredicates(k,start)){
+    const lefts=leftPredicates(k,start);
+    // An extraposed infinitive supplies the logical subject. Its dummy
+    // subject cannot double as the agent of a second, finite verb. Reject
+    // the competing purpose attachment at the same boundary, too.
+    if(syntax0911&&lefts.some(l=>l.complement.nominal?.kind==='EXTRAPOSED_SUBJECT_TO'))continue;
+    for(const left of lefts){
      const vp=left.chunks.find(c=>c.verbPhrase)?.verbPhrase;
      const auxRole=vp?.auxiliaries.at(-1)?.role??options.sharedAuxiliary;
      // A shared auxiliary selects a non-finite form. The same subject
@@ -1330,7 +1353,10 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
        if(auxRole==='PASSIVE')mode.nonfiniteKind=shared?'PP':null;
       }
       for(const result of predicate(start,subject,end,depth+1,mode)){
-       const right=start===k+1?result:{...result,chunks:[prefix,...result.chunks],issues:[...prefix.issues,...result.issues]};
+       const parts=[];
+       if(repeated)parts.push(phrase('INFINITIVE_MARKER',k+1,nextStart,k+1,{roles:[role(k+1,'INFINITIVE_CONNECTOR')]}));
+       if(start!==nextStart)parts.push(prefix);
+       const right=parts.length?{...result,chunks:[...parts,...result.chunks],issues:[...prefix.issues,...result.issues]}:result;
        yield {left,right,shared,auxRole,start};
       }
      }
@@ -1344,7 +1370,8 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
     const required=shared?({'HAVE_TO':'BASE','GOING_TO':'BASE','DO':'BASE','WILL':'BASE','MODAL':'BASE','PERFECT':'PAST_PARTICIPLE','PROGRESSIVE':'PRESENT_PARTICIPLE','PASSIVE':'PAST_PARTICIPLE'})[auxRole]:null;
     const effectiveRequired=required??(desert&&options.finite===false&&!options.sharedAuxiliary?(options.nonfiniteKind==='ING'?'PRESENT_PARTICIPLE':ember&&options.nonfiniteKind==='PP'?'PAST_PARTICIPLE':'BASE'):null);
     const correct=!effectiveRequired||tok(start)?.forms.some(f=>effectiveRequired==='BASE'?(syntax0910?acceptsBase(start):f.surface.toLowerCase()===tok(start).lex.lemma.toLowerCase()):f.grammaticalFeatures.tense===effectiveRequired);
-    const mismatch=correct?[]:[issue('AUXILIARY_FORM_REQUIRED',[start],{required:effectiveRequired})];
+    const infinitive=syntax0911&&!shared&&options.nonfiniteKind==='TO';
+    const mismatch=correct?[]:[issue(infinitive?'INFINITIVE_BASE_REQUIRED':'AUXILIARY_FORM_REQUIRED',[start],{required:effectiveRequired})];
     if(classroom&&!linked&&mismatch.length&&subject?.kind==='IMPLICIT_SUBJECT'&&!shared){
      mismatch[0].messageKo='명령문에서 연결한 두 번째 동사도 원형으로 쓰세요.';
     }
@@ -1793,6 +1820,11 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
    const right=parseRange(comma,tokens.length);
    for(const subject of parseNP(0,'SUBJECT',{allowPostPP:false,allowRelative:false})){
     const start=subject.end,kind=ingAt(start)?'ING':ppAt(start)?'PP':null;
+    // A complete perfect adjunct can also start with a shorter gerund NP.
+    // Its verb's selected gerund object is not a separate absolute subject.
+    if(syntax0911&&subject.children.some(n=>n.nonfinite)&&adjunctCandidates.some(c=>
+      c.adjunctBoundary===comma&&c.tree.children[0].adjunct.perfect&&!c.issues.length&&
+      scans(c.tree.children[0],n=>n.nonfinite?.function==='OBJECT'&&n.nonfinite.interpretation==='GERUND')))continue;
     if(kind&&start<comma&&right.length&&desertNonfinite(start,comma,0,{kind,interpretation:'PARTICIPLE',function:'ADVERBIAL_ADJUNCT',controller:subject}).length)return unsupported('cap.participial.absolute');
    }
    const prefixKind=ingAt(0)?'ING':ppAt(0)?'PP':null;

@@ -2,6 +2,7 @@ import {el,modal} from './dom.js';
 import {tapButton} from './inputGuard.js';
 import {learningRecord,studentStatus} from '../engine/learningRecords.js';
 import {hasGrammar098} from '../data/betaPolicy.js';
+import {practiceActions,orderLocation} from './practice.js';
 import './creditFeedback.css';
 
 const number=n=>n.toLocaleString('ko-KR');
@@ -23,6 +24,7 @@ function submitted({sentenceSnapshot,issues}){
   ]),marker(sentenceSnapshot.orderedTokens.length));
 }
 function causeText(issue,tokens){
+ if(issue.code==='DATIVE_ORDER')return orderLocation(issue,tokens);
  const pos=issue.displayPosition;
  const gap=issue.kind?.startsWith('MISPLACED_')?null:issue.gap;
  if(Number.isInteger(gap)&&gap>=0&&gap<=tokens.length){
@@ -91,8 +93,8 @@ export function lastFeedback(state,mode){
  const record=learningRecord(r);
  const title=studentStatus(record);
  if(mode==='result')return el('details',{class:'credit-result'},
-  el('summary',{text:title+' · 지난 문장 보기'}),creditPanel(record));
- const view=()=>modal(title,creditPanel(record),{size:'grammar'});
+  el('summary',{text:title+' · 지난 문장 보기'}),creditPanel(record),practiceActions(record));
+ const view=()=>modal(title,[creditPanel(record),practiceActions(record)],{size:'grammar'});
  return el('div',{class:'board-placeholder credit-board'},
   el('span',{text:title+' · 피해 '+number(record.actualHpLoss)}),
   tapButton('지난 문장 살펴보기',view,'secondary credit-review',{'aria-haspopup':'dialog'}));
