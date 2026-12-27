@@ -49,7 +49,7 @@ export function releasedRuneForAttack(resolution){
 export function createRuneEffects(root,{score=()=>null,audio}={}){
  const doc=root.ownerDocument,win=doc.defaultView;let options={},nodes=new Set(),animations=new Set(),state={seen:new Set()};
  const staticMode=()=>options.effectsOff||options.reducedMotion||win.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
- const flightNodes=new Set();
+ const flightNodes=new Set(),pathsByVector=new Map();
  let arrival=null,slots=[],cardsById=new Map(),launch=null;
  const slot=event=>slots.find(n=>n.dataset.runeId===event.sourceId&&(!event.runeInstanceId||n.dataset.runeInstanceId===event.runeInstanceId));
  const indexBoard=()=>{
@@ -64,7 +64,7 @@ export function createRuneEffects(root,{score=()=>null,audio}={}){
  };
  const land=()=>{for(const n of flightNodes)retire(n);flightNodes.clear();};
  const remove=n=>{nodes.delete(n);n.remove();};
- const clear=()=>{for(const a of animations)a.cancel();animations.clear();for(const n of nodes)n.remove();nodes.clear();flightNodes.clear();arrival=launch=null;};
+ const clear=()=>{pathsByVector.clear();for(const a of animations)a.cancel();animations.clear();for(const n of nodes)n.remove();nodes.clear();flightNodes.clear();arrival=launch=null;};
  function refresh(){
   const previous=launch;
   clear();indexBoard();
@@ -159,11 +159,16 @@ export function createRuneEffects(root,{score=()=>null,audio}={}){
   for(const side of paths){
    const path=doc.createElementNS(NS,'path');
    // Sample the centreline once for both the coloured stroke and moving glyph.
-   const points=Array.from({length:17},(_,i)=>{
-    const t=i/16,s=Math.sin(t*Math.PI),s2=Math.sin(t*Math.PI*2);
-    const bend=({arc:s,split:side*s,wave:s2*.56,orbit:s2,halo:s*s,fan:side*s*.65,gather:side*s*(1-t)})[p.trail]??0;
-    return {x:dx*t+dy/len*arc*bend,y:dy*t-dx/len*arc*bend,offset:t};
-   });
+    const key=[p.trail,side,dx,dy].join('/');
+    let points=pathsByVector.get(key);
+    if(!points){
+      points=Array.from({length:17},(_,i)=>{
+        const t=i/16,s=Math.sin(t*Math.PI),s2=Math.sin(t*Math.PI*2);
+        const bend=({arc:s,split:side*s,wave:s2*.56,orbit:s2,halo:s*s,fan:side*s*.65,gather:side*s*(1-t)})[p.trail]??0;
+        return {x:dx*t+dy/len*arc*bend,y:dy*t-dx/len*arc*bend,offset:t};
+      });
+      pathsByVector.set(key,points);
+    }
    motion??=points;
    path.setAttribute('d',points.map(({x,y},i)=>(i?'L':'M')+(a.x+x)+' '+(a.y+y)).join(' '));
    path.setAttribute('pathLength','1');path.style.strokeWidth=String(2.3*p.weight);

@@ -84,6 +84,8 @@ export function createScoreOverlay(root){
  let digitAnimation=null,peakLimit=1,confirmed=false,delta=null,counter=null,fromValue=0;
  let bounds=null,base=0,digits=null,lastCountFrame=-1;
  const widths=new Map();
+ let measureContext;
+ let beatFrame=null;
  const setDigits=next=>{const text=String(next);if(digits.data!==text)digits.data=text;};
  const settleCount=()=>{
   if(!counter)return;
@@ -151,7 +153,7 @@ export function createScoreOverlay(root){
   // digit at each heat size, also for fallback fonts without tabular figures.
   if(!widths.has(natural)){
    const style=win.getComputedStyle(number);
-   const ctx=doc.createElement('canvas').getContext('2d');
+   const ctx=measureContext??=doc.createElement('canvas').getContext('2d');
    ctx.font=style.fontWeight+' '+natural+'px '+style.fontFamily;
    const tracking=parseFloat(style.letterSpacing)||0;
    widths.set(natural,Math.max(...Array.from('0123456789',n=>ctx.measureText(n).width))+tracking);
@@ -164,12 +166,14 @@ export function createScoreOverlay(root){
   const limit=Math.max(1,Math.min(1.18,room()));
   if(limit<peakLimit)digitAnimation?.cancel();
   peakLimit=limit;
+  const halfWidth=number.offsetWidth*limit/2;
+  const numberHeight=number.offsetHeight;
   delete delta.dataset.below;
   if(delta.textContent){
-   const right=number.offsetWidth*limit/2+8;
+   const right=halfWidth+8;
    const beside=right+delta.offsetWidth<=geometry.maxWidth/2;
    if(beside){
-    Object.assign(delta.style,{left:right+'px',top:-(number.offsetHeight+delta.offsetHeight)/2+'px',translate:'none'});
+    Object.assign(delta.style,{left:right+'px',top:-(numberHeight+delta.offsetHeight)/2+'px',translate:'none'});
    }else{
     delta.dataset.below='true';
     const height=delta.offsetHeight;
@@ -188,9 +192,10 @@ export function createScoreOverlay(root){
   const parent=doc.fullscreenElement??doc.body;if(host.parentNode!==parent)parent.append(host);
   bounds??=availableBounds(root,host.dataset.launched==='true');if(!bounds)return;
   label.style.maxWidth=Math.max(1,bounds.labelMax)+'px';
-  delta.style.fontSize='';
-  if(delta.offsetWidth>bounds.maxWidth)delta.style.fontSize=Math.max(8,parseFloat(win.getComputedStyle(delta).fontSize)*bounds.maxWidth/delta.offsetWidth*.95)+'px';
   label.style.removeProperty('font-size');
+  delta.style.fontSize='';
+  const deltaWidth=delta.offsetWidth;
+  if(deltaWidth>bounds.maxWidth)delta.style.fontSize=Math.max(8,parseFloat(win.getComputedStyle(delta).fontSize)*bounds.maxWidth/deltaWidth*.95)+'px';
   geometry=reserveLabel(bounds,label);
   // Keep a wrapped boss explanation from squeezing out the power figure.
   if(bounds.portrait&&geometry.maxHeight<26&&label.offsetHeight>25){
@@ -231,10 +236,12 @@ export function createScoreOverlay(root){
   const room=runeFxRoom(doc),count=Math.min(room,doc.documentElement.dataset.portable==='true'?2:state.tier>=8?5:3),r=number.getBoundingClientRect();
   for(let i=0;i<count;i++){const n=doc.createElement('i');n.className='combo-particle score-heat-ember';n.setAttribute('aria-hidden','true');n.style.pointerEvents='none';n.style.background=scoreHeatVisual(state.value).glow;n.style.left=(r.left+r.width*(i+1)/(count+1))+'px';n.style.top=(r.bottom-4)+'px';(doc.fullscreenElement??doc.body).append(n);particles.add(n);animate(n,[{opacity:.9,transform:'translateY(0) scale(1)'},{opacity:0,transform:`translate(${i%2?6:-6}px,-${12+state.tier*2}px) scale(.2)`}],380/(settings.speed??1),true);}
  }
- function clear(){heat.reset();stopEffects();observer?.disconnect();observer=null;host?.remove();host=number=label=delta=digits=null;geometry=bounds=null;base=0;widths.clear();root.classList.remove('has-score-overlay');listen(false);}
+ function clear(){
+  if(beatFrame!=null)win.cancelAnimationFrame(beatFrame);
+  beatFrame=null;heat.reset();stopEffects();observer?.disconnect();observer=null;host?.remove();host=number=label=delta=digits=null;geometry=bounds=null;base=0;widths.clear();root.classList.remove('has-score-overlay');listen(false);}
  return {
   get number(){return number;},get label(){return label;},
-  pending(time){return counter!==null||time<=lastCountFrame;},
+  pending(time){return beatFrame!==null||counter!==null||time<=lastCountFrame;},
   begin(id,options={}){
    if(host&&host.dataset.attackId===String(id)&&settings.replaySessionId===options.replaySessionId)return;
    clear();heat.begin(options.replaySessionId??id);settings=options;confirmed=false;
@@ -250,7 +257,7 @@ export function createScoreOverlay(root){
    if(name==='score'&&Number(next)!==value){tier(Number(next));fit();}
    if(name==='label'){label.textContent=String(next);label.toggleAttribute('data-hit',/피해|격파/.test(next)&&label.textContent.length<=16);position();}
   },
-  score(event,cue=buildScoreCrescendoPlan({scoreTimeline:[event]})[0],detail){
+  score(event,cue=buildScoreCrescendoPlan({scoreTimeline:[event]})[0],detail,onPulse){
    if(!host||confirmed||stale(cue))return;
    const state=heat.apply({eventId:cue.displayEventKey,before:event.before,after:event.after});
    if(state.duplicate)return;
@@ -283,7 +290,17 @@ export function createScoreOverlay(root){
    const remaining=cue.deadline==null?Infinity:cue.deadline-win.performance.now();
    if(cue.actualDurationMs&&!cue.lowBudget&&remaining>50)count(event.before,Math.min(remaining-34,cue.actualDurationMs*.46,(resonance?130:102)/(settings.speed??1)));
    if(state.burst&&!staticMode())host.dataset.bursts=String(Number(host.dataset.bursts)+1);
-   pulse(cue,state.burst,resonance);
+   // A busy layout can outlive an entire scheduled flight. Pair the real
+   // accent with the counter's first animation frame, never a wall-clock delay.
+   if(onPulse)beatFrame=win.requestAnimationFrame(time=>{
+    beatFrame=null;
+    if(!host||confirmed||stale(cue)||doc.hidden)return;
+    // On a missed deadline, paint this increment before the next one.
+    if(!counter)lastCountFrame=time;
+    onPulse();
+    pulse(cue,state.burst,resonance);
+   });
+   else pulse(cue,state.burst,resonance);
    if(!cue.lowBudget&&!resonance)embers(state);
   },
   launched(){if(host){host.dataset.launched='true';invalidate();}},

@@ -1,4 +1,4 @@
-import {CueBank, battleSounds, runeSound, runeTexture} from './cueBank.js';
+import {CueBank, battleSounds, leadMs, runeSound, runeTexture} from './cueBank.js';
 import { assetUrl } from './assets.js';
 import { scoreFeedback } from '../engine/scoreFeedback.js';
 
@@ -260,7 +260,7 @@ export class AudioManager {
   beginAttack(replaySessionId) {
     if(this.attackSession?.id===replaySessionId)return;
     if(this.attackSession)this.endAttack(this.attackSession.id);
-    this.attackSession={id:replaySessionId,seen:new Set(),primed:new Set(),words:0};
+    this.attackSession={id:replaySessionId,seen:new Set(),primed:new Set(),rising:new Set(),words:0};
   }
 
   endAttack(replaySessionId) {
@@ -274,8 +274,18 @@ export class AudioManager {
     if(!session||session.id!==owner||!id||!(event.after>event.before))return;
     const key='SCORE:'+(cue.displayEventKey??event.eventId);
     if(session.seen.has(key)||session.primed.has(key))return;
-    const delayMs=cue.arrivalAt!=null?cue.arrivalAt-performance.now():delay+duration;
-    if(this.cue(id,{owner,key,delayMs}))session.primed.add(key);
+    if(cue.arrivalAt!=null){
+      // Only the lead-in can safely use the predicted arrival time. Play the
+      // accent from its onset offset once the counter actually pulses.
+      const delayMs=cue.arrivalAt-performance.now();
+      if(delayMs>8&&!session.rising.has(key)&&this.context?.state==='running'){
+        session.rising.add(key);
+        this.samples.play(id,{owner,key:'FLIGHT:'+key,baseTime:this.context.currentTime,
+          delayMs,lengthMs:Math.min(delayMs,leadMs[id]),priority:1});
+      }
+      return;
+    }
+    if(this.cue(id,{owner,key,delayMs:delay+duration}))session.primed.add(key);
   }
 
   playScoreCue(event,cue={}) {
@@ -291,7 +301,9 @@ export class AudioManager {
     else if(up&&event.phase==='MAIN_FRAME')id='frame_land';
     else if(up&&event.phase==='REGION')id='target';
     else if(up&&event.sourceType==='RUNE')id=runeSound(event.sourceId);
-    const sample=session?.primed.delete(key)||(id&&this.cue(id,{owner,key,rate,delayMs:cue.lockDelayMs,lengthMs:Math.max(130,(cue.actualDurationMs??320)+105)}));
+    const landing=session?.rising.delete(key);
+    const sample=session?.primed.delete(key)||(id&&this.cue(id,{owner,key,rate,delayMs:cue.lockDelayMs,
+      lengthMs:landing?undefined:Math.max(130,(cue.actualDurationMs??320)+105)}));
     if(sample)session?.seen.add(key);
     const played=sample||this.playCue(owner,key,scoreVoicePlan(event,cue));
     const texture=up&&event.sourceType==='RUNE'&&runeTexture(event.sourceId);
