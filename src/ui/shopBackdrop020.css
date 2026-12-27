@@ -14,13 +14,13 @@
 .rune-upgrade-summary{grid-template-columns:68px minmax(0,1fr)}
 :is(.rune-upgrade-option,.rune-upgrade-summary)>.rune-art{width:100%;height:auto;max-width:100%;aspect-ratio:1}
 .shop-upgrade-info p{font-size:14px;line-height:1.5;margin-block:4px;text-wrap:pretty}
-.shop-upgrade-info .rune-steps,.shop-balance-preview{color:var(--gold)}
-.shop-balance-preview{text-align:center}
+.shop-upgrade-info .rune-steps{color:var(--scene-title)}
+.shop-balance-preview{color:var(--gold);text-align:center}
 .rune-upgrade-option button{display:block;min-height:44px}
 .rune-upgrade-option small{display:block;line-height:1.5}
 .shop-item-info{width:100%;font-size:12px}
 .shop-item-info summary{display:block;cursor:pointer;color:var(--stage-muted);line-height:1.45}
-.shop-item-info summary::after{content:' 펼치기 ▾';font-size:11px;color:var(--gold)}
+.shop-item-info summary::after{content:' 펼치기 ▾';font-size:11px;color:var(--scene-focus)}
 .shop-item-info[open] summary::after{content:' 접기 ▴'}
 .shop-item-info:not([open]) small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .shop-item-info[open] small{display:block}

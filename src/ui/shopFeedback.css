@@ -1,6 +1,22 @@
-.shop-page .shop-advice{color:#ffe19b;font-weight:600;word-break:keep-all}
+#app :is(.shop-page,.preparation-resources) .shop-advice{color:var(--scene-focus);font-weight:600;word-break:keep-all}
+.shop-page .shop-service strong:not(.service-cost){color:var(--scene-title)}
+/* Wrap between groups. Keep the deck and the promised increment together. */
+#app :is(.shop-counts,.preparation-resources) :is(.entry-deck,.entry-balance,.shop-advice){display:inline-block;white-space:pre}
+.shop-heading .shop-counts{white-space:normal}
 .shop-page .shop-item .shop-advice{line-height:1.32;font-size:13px}
-.shop-page .shop-item:focus-visible{outline:2px solid #ffe19b;outline-offset:-3px}
+.shop-page :is(.shop-item,.shop-service):focus-visible{outline:2px solid var(--scene-focus);outline-offset:-3px}
+
+/* Footer buttons can sit flush with a bright panel edge. Keep their keyline
+   and keyboard focus ring isolated from the shop art and the panel edge. */
+#app :is(.responsive-shop .shop-footer,.preparation-actions) button:not(:focus-visible){
+ outline:2px solid var(--scene-shadow);outline-offset:0
+}
+#app :is(.responsive-shop .shop-footer,.preparation-actions) button:disabled{
+ border-color:var(--scene-border)
+}
+html body[data-stage-theme] #app :is(.responsive-shop .shop-footer,.preparation-actions) button:focus-visible{
+ outline-offset:2px;box-shadow:0 0 0 5px var(--scene-shadow)
+}
 
 /* Restoring an expanded notice before layout used to grow the flex root
    and place the entire footer below the visual viewport. Scroll shelves only. */
@@ -54,6 +70,8 @@
 .promotion-hero.in-shop{gap:14px;padding:18px 14px}
 .promotion-hero.in-shop .promotion-gem .rune-art.rune-art-offer{--rune-art-size:clamp(80px,12vh,115px)}
 .promotion-hero.in-shop .promotion-copy{gap:4px}
+.promotion-hero.promotion-snug{padding-block:10px;gap:12px}
+.promotion-hero.promotion-snug .promotion-gem .rune-art.rune-art-offer{--rune-art-size:clamp(72px,10vh,102px)}
 @media (max-width:375px),(max-height:430px){
  .promotion-panel:not(.promotion-hero){padding:7px 10px;gap:8px}
  .promotion-gem .rune-art.rune-art-offer{--rune-art-size:46px}

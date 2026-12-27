@@ -8,8 +8,10 @@
 .transfer-awaiting{visibility:hidden!important}
 .purchase-feedback{animation:purchase-feedback 650ms ease-out}
 .shop-resources{position:relative}
-.shop-resources .gold-change{position:absolute;right:0;top:0;font-size:14px;line-height:1.6;white-space:nowrap;background:#18352c;color:#f3eacb;border-radius:4px;padding:1px 4px}
-.polish-feedback{position:relative;margin:8px auto;padding:8px 16px;border:1px solid #b9ce83;border-radius:8px;background:#18352c;color:#f3eacb;max-width:640px;text-align:center}
-@keyframes purchase-feedback{0%,45%{outline:2px solid #e4c575;filter:brightness(1.24)}100%{outline-color:transparent;filter:none}}
+/* Light the transaction boundary without re-tinting the card or gemstone. */
+@keyframes purchase-feedback{
+ 0%,45%{outline:2px solid var(--scene-focus);box-shadow:0 0 12px var(--scene-glow)}
+ 100%{outline-color:transparent}
+}
 @media(max-width:960px){.dictionary-gloss{font-size:16px}.dictionary-word-heading{gap:12px}}
-@media(prefers-reduced-motion:reduce){.purchase-feedback{animation:none;outline:1px solid #e4c575}}
+@media(prefers-reduced-motion:reduce){.purchase-feedback{animation:none;outline:1px solid var(--scene-focus)}}
