@@ -105,6 +105,24 @@ assert.deepEqual(errors,[]);
 async function shotError(p,width){await p.screenshot({path:out+'/'+width+'-error.png'}).catch(()=>{});}
 async function extra({width,height,touch,p,assert,drag,move,drop,press,setup,click,check,ops,board,hand,shot,finger}){
  const clean=async()=>assert.equal(await p.locator('.drag-source,.drag-ghost,.swap-confirm,.swap-progress,.drop-before,.drop-after,.drop-replace').count(),0);
+ // The first new tap after inserting at any boundary must still be delivered.
+ for(const index of [0,1,2]){
+  await setup(2);
+  const before=await p.evaluate(()=>{
+   const c=q.c.getState().combat;
+   return {hand:c.handIds.slice(0,2),board:c.sentenceSlots.map(s=>s.cardInstanceId)};
+  });
+  const edge=await p.evaluate(i=>q.spot(q.board,Math.min(i,1),i===2 ? .82 : .18),index);
+  await drag(await hand(0),edge);
+  await press(...await hand(0));
+  await check(['ADD_CARD','ADD_CARD']);
+  const expected=before.board.slice();
+  expected.splice(index,0,before.hand[0]);
+  expected.push(before.hand[1]);
+  assert.deepEqual(await p.evaluate(()=>q.c.getState().combat.sentenceSlots.map(s=>s.cardInstanceId)),expected);
+  await clean();
+ }
+ console.log(width,height,'insert then tap 3/3');
  const held=async(from,to)=>{
   await drag(from,to,touch?520:400,false);
   await p.locator('.swap-confirm').waitFor();
