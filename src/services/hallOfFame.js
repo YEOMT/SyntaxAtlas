@@ -17,6 +17,7 @@ const consentKey=id=>JSON.stringify(id);
 // but a queued or newly finished run needs a confirmed choice before sending.
 const participates=(s,id)=>s.participation?.[consentKey(id)]===true&&s.confirmedParticipation?.[consentKey(id)]===true;
 const sendable=(entry,state)=>entry?.policy===HALL_SUBMISSION_POLICY&&participates(state,entry.playerId)
+ &&entry.consent?.playerId===entry.playerId&&entry.consent?.runId===entry.endedRunId&&entry.consent?.localOnly===false
  &&publicRuleset(entry.candidate?.rulesetId)&&entry.endedRunId===entry.candidate?.runId&&['DEFEAT','CONTENT_COMPLETE'].includes(entry.endedStatus)
  &&entry.requestKey===hallRequestKey(entry.candidate);
 const matches=(a,b)=>a?.uid===b.uid&&a.playerId===b.playerId&&a.candidate.rulesetId===b.candidate.rulesetId&&a.requestKey===b.requestKey;
@@ -66,7 +67,8 @@ function mergeEndedCapture(state,candidate,playerId,uid,endedStatus,allow){
   return next;
  }
  const requestKey=hallRequestKey(candidate);
- const entry={candidate:copy(candidate),playerId,uid,requestKey,policy:HALL_SUBMISSION_POLICY,endedRunId:candidate.runId,endedStatus};
+ const entry={candidate:copy(candidate),playerId,uid,requestKey,policy:HALL_SUBMISSION_POLICY,endedRunId:candidate.runId,endedStatus,
+  consent:{playerId,runId:candidate.runId,localOnly:false}};
  next.pending[pendingKeyFor(uid,owner)]=entry;
  next.statuses[owner]=receipt(entry,'PENDING');
  return next;
@@ -152,11 +154,13 @@ export class HallOfFameService{
    appVersion:options.restored?null:APP_VERSION,endedAt:options.restored?null:Date.now()
   }):null;
   if(deviceRun)this.deviceRuns.set(id,deviceRun);
-  await this._update(s=>{
+  const allowed=options.participate===true&&!options.restored&&this.configured&&this.persistent&&!this.blocked.has(profile.playerId);
+  await this._update((s,alreadyRecorded)=>{
+   if(alreadyRecorded&&!exclude)return s;
    if(exclude){s.excludedRunIds=[...new Set([...(s.excludedRunIds??[]),run.runId])];for(const [id,row]of Object.entries(s.pending))if(row.candidate.runId===run.runId)delete s.pending[id];for(const [id,row]of Object.entries(s.best))if(row.runId===run.runId){delete s.best[id];delete s.statuses[id];}}
    if(s.excludedRunIds?.includes(run.runId))candidate=null;
    return candidate?mergeEndedCapture(s,candidate,profile.playerId,this.currentUid,run.status,
-     this.configured&&this.persistent&&!this.blocked.has(profile.playerId)&&options.participate!==false):s;
+     allowed&&!this.blocked.has(profile.playerId)):s;
   },{...(completed?{profile,completedRun:run}:{}),deviceRun});
   if(this.persistent||!candidate)this.deviceRuns.delete(id);
   this._notify();return candidate;
@@ -197,7 +201,9 @@ export class HallOfFameService{
   let uid;try{uid=await this.transport.getUid({shouldContinue});this.currentUid=uid;}catch(error){this._notify();return {status:'PENDING',code:error.code??'AUTH'};}
   if(!shouldContinue())return {status:'PENDING',code:'cancelled'};
   await this._update(s=>{const next=copy(s);for(const [id,entry]of Object.entries(next.pending))if(canSend(entry,next)&&entry.uid===null){
-   const boundKey=pendingKeyFor(uid,key(entry.playerId,entry.candidate.rulesetId)),old=next.pending[boundKey],candidate=chooseEnded(old?.candidate,entry.candidate);
+   const boundKey=pendingKeyFor(uid,key(entry.playerId,entry.candidate.rulesetId));
+   const old=canSend(next.pending[boundKey],next)?next.pending[boundKey]:null;
+   const candidate=chooseEnded(old?.candidate,entry.candidate);
    const chosen=old&&candidate.runId===old.candidate.runId?old:entry;
    next.pending[boundKey]={...chosen,candidate,uid,requestKey:hallRequestKey(candidate)};delete next.pending[id];
   }return next;});
@@ -218,7 +224,7 @@ export class HallOfFameService{
    try{
     const cut=await this.transport.readCut({rulesetId:winner.candidate.rulesetId,shouldContinue:valid});
     const latest=await this._read();
-    if(!valid()||!matches(latest.pending[id],winner)||!canSend(winner,latest))return {status:'PENDING',code:'cancelled'};
+    if(!valid()||!matches(latest.pending[id],winner)||!canSend(latest.pending[id],latest))return {status:'PENDING',code:'cancelled'};
     result=qualifiesFirestoreHallCut(publicCandidate(winner.candidate),cut)?
       await this.transport.submit(winner.candidate,{expectedUid:uid,shouldContinue:valid}):{status:'OUTSIDE_TOP50'};
     if(!['REGISTERED','KEPT','OUTSIDE_TOP50'].includes(result?.status))throw Object.assign(Error('잘못된 랭킹 응답'),{code:'invalid-response'});

@@ -79,7 +79,7 @@ for(const n of numbers){
  }
  const result=checked(restored,{type:'SUBMIT'}).resolution;
  assert.equal(result.clauseThreadResult.unlockedThreads.length,2);
- assert.equal(result.analysis.credit.policy,'grading.0910.v1');
+ assert.equal(result.analysis.credit.policy,'grading.0911.v1');
  assert(!restored.dispatch({type:'SUBMIT'}).ok);
  checked(restored,{type:'FINISH_PRESENTATION',attackId:result.attackId});
  const end=restored.getState();

@@ -4,13 +4,14 @@ import {openClassroom} from './classroom.js';
 import {lobbyDestination} from '../services/scenePreloadPlan.js';
 import {soundButton} from './soundControls.js';
 import './lobby.css';
+import {continueSummary} from './saveSummary.js';
 import './installGuide.css';
 import {sceneBackdrop} from '../services/sceneAssets.js';
 import {fullscreenButton, appInstallButton} from './immersive.js';
 import {applyStageTheme} from './theme.js';
-import { el, button, modal, heading } from './dom.js';
+import { el, button, modal, toast } from './dom.js';
 import './hallOfFame.css';
-export function renderLobby(root,{storageAvailable=true,profiles=[],activeProfile,onStart,onLoad,onProfile,onCreateProfile,onStarterChoice,onSandbox,onSettings,onRecords,onHallOfFame,hall,hasSaves}={}){
+export function renderLobby(root,{storageAvailable=true,profiles=[],activeProfile,onStart,onLoad,onProfile,onCreateProfile,onStarterChoice,onSandbox,onSettings,onRecords,onHallOfFame,hall,hasSaves,onContinue}={}){
   applyStageTheme(null);
   const nameInput=el('input',{id:'player-name',type:'text',maxLength:24,placeholder:'닉네임을 입력하세요',value:activeProfile?.displayName||'',readOnly:!!activeProfile?.displayName?.trim(),'aria-label':'플레이어 이름',autocomplete:'off'});
   const vocabularyModes=[['BEGINNER','초급'],['STANDARD','중급'],['ADVANCED','고급'],['FREE','자유']];
@@ -18,17 +19,9 @@ export function renderLobby(root,{storageAvailable=true,profiles=[],activeProfil
   const modeGroup=el('fieldset',{class:'vocabulary-field',id:'vocabulary-mode'},el('legend',{text:'어휘 수준'}),el('div',{class:'vocabulary-segments'},vocabularyModes.map(([value,text])=>el('label',{},el('input',{type:'radio',name:'vocabularyMode',value,checked:initialMode===value}),el('span',{text})))),el('small',{text:'어휘만 달라집니다. 점수와 전투 규칙은 같습니다.'}));
   const seedInput=el('input',{id:'run-seed',type:'text',maxLength:64,placeholder:'비워 두면 무작위', 'aria-label':'선택 시드'});
   const profileSelect=el('select',{'aria-label':'로컬 프로필 선택',onchange:e=>onProfile?.(e.target.value)},el('option',{value:'',text:'새 여행자'}),profiles.map(p=>el('option',{value:p.playerId,text:p.displayName,selected:p.playerId===activeProfile?.playerId})));
-  const load=button('불러오기',onLoad,'secondary full-width',{id:'load-run'});
-  if(hasSaves)hasSaves().then(found=>{
-    load.disabled=!(found?.available??found);
-    if(found?.recovery){
-      const hint=modeGroup.querySelector('small');
-      hint.classList.add('recent-notice');
-      hint.textContent='새 원정은 최근 진행을 바꿉니다. 보존하려면 불러오기 후 슬롯에 저장하세요.';
-    }
-  }).catch(()=>{
-    load.title='저장 목록 조회 실패 · 다시 확인하기';
-  });
+  const load=button('불러오기',()=>{
+    onLoad?.()?.dialog?.addEventListener('close',readProgress,{once:true});
+  },'secondary full-width',{id:'load-run'});
   const publish=el('input',{type:'checkbox',checked:false,id:'share-best','aria-describedby':'share-notice'});
   const note=el('small',{id:'share-notice','aria-live':'polite'});
   const sharing=hall?.configured&&el('div',{class:'hall-choice'},
@@ -58,8 +51,51 @@ export function renderLobby(root,{storageAvailable=true,profiles=[],activeProfil
       !publish.checked?'새 기록은 이 기기에만 남습니다. 이미 공개된 기록은 유지됩니다.':
       disclosure+(confirmPrevious?' 시작할 때 참여 여부를 다시 확인합니다.':touched&&id?' 다음 개인 최고 기록부터 참여합니다.':'');
   }
+  let recent=null,reading=Boolean(hasSaves),readFailed=false,opening=false;
+  const resume=button('이어하기',resumeJourney,'primary start-button',{id:'continue-run',hidden:true});
+  const details=el('small',{class:'recent-notice'});
+  resume.append(details);
+  const retry=button('진행 조회 실패 · 다시 확인',readProgress,'secondary',{id:'retry-progress',hidden:true});
+  function syncButtons(){
+    start.disabled=waiting||reading||opening||readFailed;
+    resume.disabled=reading||waiting||opening;
+    load.disabled=reading||opening||(!readFailed&&!loadable);
+    retry.disabled=reading;
+  }
+  let loadable=true;
+  async function readProgress(){
+    if(!hasSaves||!setup.isConnected)return;
+    reading=true;syncButtons();
+    try{
+      const found=await hasSaves();
+      if(!setup.isConnected)return;
+      loadable=Boolean(found?.available??found);
+      const row=found?.recent;
+      recent=row?.playerId===id&&!row?.closed&&row?.run&&onContinue?row:null;
+      readFailed=false;
+    }catch{
+      recent=null;readFailed=true;
+    }
+    if(!setup.isConnected)return;
+    retry.hidden=!readFailed;
+    resume.hidden=!recent;
+    setup.classList.toggle('has-progress',!!recent);
+    if(recent)details.textContent=continueSummary(recent.run);
+    start.className=recent?'secondary full-width':'primary start-button';
+    start.lastChild.textContent=recent?'새 원정':'원정 시작하기 →';
+    reading=false;syncButtons();
+  }
+  async function resumeJourney(){
+    if(!recent||resume.disabled||!setup.isConnected)return;
+    const expected=recent;
+    opening=true;syncButtons();
+    try{await onContinue(expected,()=>setup.isConnected&&recent===expected);}
+    catch(error){
+      if(setup.isConnected){toast(error.message);await readProgress();}
+    }finally{opening=false;syncButtons();}
+  }
   async function syncChoice(write){
-    waiting=true;start.disabled=publish.disabled=true;
+    waiting=publish.disabled=true;syncButtons();
     try{
       if(write){
         await hall.setParticipation(id,publish.checked);
@@ -71,7 +107,7 @@ export function renderLobby(root,{storageAvailable=true,profiles=[],activeProfil
       }
       failed=false;
     }catch{failed=true;publish.checked=false;confirmPrevious=false;}
-    finally{notice();publish.disabled=!storageAvailable;start.disabled=waiting=false;}
+    finally{notice();publish.disabled=!storageAvailable;waiting=false;syncButtons();}
   }
   if(sharing){
     notice();
@@ -83,30 +119,49 @@ export function renderLobby(root,{storageAvailable=true,profiles=[],activeProfil
       else notice();
     });
   }
-  async function startJourney(){
-    if(waiting||!setup.isConnected)return;
-    if(confirmPrevious){
-      const choose=async enabled=>{
-        if(waiting)return;
-        publish.checked=enabled;
-        dialog.close();
-        await syncChoice(true);
-        if(setup.isConnected)await startJourney();
-      };
-      const dialog=modal('공용 랭킹에 참여할까요?',el('p',{text:disclosure+' 참여하지 않아도 같은 게임을 즐길 수 있어요.'}),{
-        actions:[button('이 기기에만 저장',()=>choose(false),'secondary'),button('참여하고 시작',()=>choose(true),'primary')]
-      });
+  async function startJourney(confirmed=false){
+    if(start.disabled||!setup.isConnected)return;
+    if(!confirmed&&(recent||confirmPrevious)){
+      if(!recent){
+        const choose=async enabled=>{
+          if(!question.dialog.open||waiting)return;
+          publish.checked=enabled;
+          question.close();
+          await syncChoice(true);
+          await startJourney(true);
+        };
+        const question=modal('공용 랭킹에 참여할까요?',el('p',{text:disclosure+' 참여하지 않아도 같은 게임을 즐길 수 있어요.'}),{
+          actions:[button('이 기기에만 저장',()=>choose(false),'secondary'),button('참여하고 시작',()=>choose(true),'primary')]
+        });
+        return;
+      }
+      const consent=el('input',{type:'checkbox'});
+      const replacement='새 원정을 시작하면 최근 진행이 바뀌어요. 저장 슬롯은 그대로 남아요.';
+      const dialog=modal('새 원정을 시작할까요?',[
+        el('p',{text:replacement}),
+        confirmPrevious&&el('p',{text:disclosure+' 참여하지 않아도 같은 게임을 즐길 수 있어요.'}),
+        confirmPrevious&&el('label',{},consent,' 공용 랭킹 참여')
+      ],{actions:[
+        button('취소',()=>dialog.close(),'secondary',{autofocus:true}),
+        button('새 원정 시작',async()=>{
+          if(!dialog.dialog.open||start.disabled)return;
+          dialog.close();
+          if(confirmPrevious){publish.checked=consent.checked;await syncChoice(true);}
+          await startJourney(true);
+        },'primary')
+      ]});
       return;
     }
-    waiting=start.disabled=true;
+    waiting=setup.inert=true;syncButtons();
     try{
       await onStart?.({
         ...(sharing&&!id&&!failed&&storageAvailable?{participate:publish.checked}:{}),
-        ...(failed||!sharing||!publish.checked?{localOnly:true}:{}),
+        localOnly:failed||!sharing||!storageAvailable||!publish.checked,
+        expectedGeneration:recent?.generation??null,
         displayName:activeProfile?.displayName?.trim()?activeProfile.displayName:(nameInput.value.trim()||'여행자'),
         profileId:id,character:'traveler',starterDeckId:deck.value(),difficulty:Number(difficulty.value),vocabularyMode:selectedMode(),seed:seedInput.value.trim()||undefined
       });
-    }finally{waiting=start.disabled=false;}
+    }finally{waiting=setup.inert=false;syncButtons();}
   }
   const setup=el('form',{class:`setup-card lobby-compact${onHallOfFame?' has-hall':''}`,onsubmit:e=>{e.preventDefault();void startJourney();}},
     el('div',{class:'setup-fields'},
@@ -118,7 +173,7 @@ export function renderLobby(root,{storageAvailable=true,profiles=[],activeProfil
     modeGroup,sharing,
     el('details',{class:'seed-details'},el('summary',{text:'원정 시드 직접 입력'}),seedInput)),
     el('div',{class:'setup-actions'},
-    start,
+    resume,retry,start,
     load,
     onHallOfFame&&button('명예의 전당',onHallOfFame,'secondary full-width hall-open-button',{id:'open-hall-of-fame'}),
     !sharing&&!storageAvailable?el('p',{class:'local-note',text:'기기 저장을 사용할 수 없습니다.'}):null));
@@ -140,5 +195,6 @@ export function renderLobby(root,{storageAvailable=true,profiles=[],activeProfil
       el('span',{class:'lobby-slogan',text:'Every world begins with a word.'}),
       onSandbox&&button('문장 샌드박스 ↗',onSandbox,'quiet',{lang:'ko'}),
       el('small',{class:'lobby-signature'},'Developed by ',el('span',{text:'YeomT'}))));
+  void readProgress();
   sceneBackdrop(root,'lobby','background',{full:true,next:lobbyDestination});
 }

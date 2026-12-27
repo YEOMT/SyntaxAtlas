@@ -1,0 +1,51 @@
+id	battle	expected	sentence	forms	family	position
+X1	42	NOM	It is easy to find a book and read it.		shared or repeated infinitive	0
+X2	42	NOM	It is easy to find a book and to read it.		shared or repeated infinitive	0
+X3	42	EMBED_ERROR	It is easy to find a book and reads it.		base required	9
+X4	42	EMBED_ERROR	It is easy to find a book and to reads it.		base required	10
+X5	42	NOM	It is important to help the children or teach them.		shared or repeated infinitive	0
+X6	42	NOM	It is important to help the children or to teach them.		shared or repeated infinitive	0
+X7	42	EMBED_ERROR	It is important to help the children or teaches them.		base required	9
+X8	42	EMBED_ERROR	It is important to help the children or to teaches them.		base required	10
+X9	42	NOM	It is necessary for me to finish my homework and clean my watch.		shared or repeated infinitive	0
+X10	42	NOM	It is necessary for me to finish my homework and to clean my watch.		shared or repeated infinitive	0
+X11	42	EMBED_ERROR	It is necessary for me to finish my homework and cleans my watch.		base required	11
+X12	42	EMBED_ERROR	It is necessary for me to finish my homework and to cleans my watch.		base required	12
+X13	42	NOM	It was good for us to go to school and see our friends.		shared or repeated infinitive	0
+X14	42	NOM	It was good for us to go to school and to see our friends.		shared or repeated infinitive	0
+X15	42	EMBED_ERROR	It was good for us to go to school and sees our friends.		base required	11
+X16	42	EMBED_ERROR	It was good for us to go to school and to sees our friends.		base required	12
+X17	42	NOM	It was kind of you to bring a book and show it to me.		shared or repeated infinitive	0
+X18	42	NOM	It was kind of you to bring a book and to show it to me.		shared or repeated infinitive	0
+X19	42	EMBED_ERROR	It was kind of you to bring a book and shows it to me.		base required	11
+X20	42	EMBED_ERROR	It was kind of you to bring a book and to shows it to me.		base required	12
+X21	42	NOM	It will be very difficult to solve the problem or make a new plan.		shared or repeated infinitive	0
+X22	42	NOM	It will be very difficult to solve the problem or to make a new plan.		shared or repeated infinitive	0
+X23	42	EMBED_ERROR	It will be very difficult to solve the problem or makes a new plan.		base required	11
+X24	42	EMBED_ERROR	It will be very difficult to solve the problem or to makes a new plan.		base required	12
+X25	42	NOM	It is very useful to change the plan and try again.		shared or repeated infinitive	0
+X26	42	NOM	It is very useful to change the plan and to try again.		shared or repeated infinitive	0
+X27	42	EMBED_ERROR	It is very useful to change the plan and tries again.		base required	10
+X28	42	EMBED_ERROR	It is very useful to change the plan and to tries again.		base required	11
+X29	42	NOM	It is good to watch the game and play with friends.		shared or repeated infinitive	0
+X30	42	NOM	It is good to watch the game and to play with friends.		shared or repeated infinitive	0
+X31	42	EMBED_ERROR	It is good to watch the game and plays with friends.		base required	9
+X32	42	EMBED_ERROR	It is good to watch the game and to plays with friends.		base required	10
+X33	42	NOM	It is important for him to read the story and answer my questions.		shared or repeated infinitive	0
+X34	42	NOM	It is important for him to read the story and to answer my questions.		shared or repeated infinitive	0
+X35	42	EMBED_ERROR	It is important for him to read the story and answers my questions.		base required	11
+X36	42	EMBED_ERROR	It is important for him to read the story and to answers my questions.		base required	12
+X37	42	NOM	It was easy to visit the school or go home.		shared or repeated infinitive	0
+X38	42	NOM	It was easy to visit the school or to go home.		shared or repeated infinitive	0
+X39	42	EMBED_ERROR	It was easy to visit the school or goes home.		base required	9
+X40	42	EMBED_ERROR	It was easy to visit the school or to goes home.		base required	10
+X41	42	FULL	She likes to play games and watches my friends.		shared finite subject	0
+X42	42	NOM	It was good to run home and my friends helped me.		different subject	0
+X43	42	NOM	I know that it was important to watch the game and to help our friends.		content	0
+X44	42	FULL	My friend wants to read and to write stories.		shared object	0
+X45	42	FULL	The students who want to go home and to read books are happy.		relative	0
+X46	42	FULL	We enjoy reading stories and writing books.		gerunds	0
+X47	47	FULL	Helping my friends, I found a good answer.		adjunct	0
+X48	42	NOM	My friend knows what I like to read.		what	0
+X49	42	FULL	They need to make a plan and to finish their work.		object infinitives	0
+X50	42	FULL	We want to read a story or to play a game.		object infinitives	0

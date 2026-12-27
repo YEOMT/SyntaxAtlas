@@ -63,16 +63,16 @@ test('callable auth boundary and concurrent retried transactions keep 50 rows an
 });
 test('durable outbox survives service restart; better whole run replaces older; stale ack cannot delete newer candidate',async()=>{
  const db=store(),requests=[],finishes=[];const transport={configured:true,readCut:async()=>null,getUid:async()=> 'uid.one',submit:(candidate,{expectedUid})=>{assert.equal(expectedUid,'uid.one');requests.push(candidate);return new Promise(r=>finishes.push(r));}};
- let service=new HallOfFameService({store:db,transport});await service.capture(run(47,900,'a'),profile);service=new HallOfFameService({store:db,transport});
+ let service=new HallOfFameService({store:db,transport});await service.capture(run(47,900,'a'),profile,{participate:true});service=new HallOfFameService({store:db,transport});
  const sending=service.flush();while(!finishes.length)await new Promise(r=>setImmediate(r));
- await service.capture(run(48,700,'b'),profile);finishes[0]({status:'REGISTERED'});while(finishes.length<2)await new Promise(r=>setImmediate(r));
+ await service.capture(run(48,700,'b'),profile,{participate:true});finishes[0]({status:'REGISTERED'});while(finishes.length<2)await new Promise(r=>setImmediate(r));
  const queued=Object.values((await db.getHallState()).pending);assert.equal(queued.length,1);assert.equal(queued[0].candidate.runId,'b');assert.equal(queued[0].candidate.bestDamage,700);
  assert.equal((await service.getOwnBest({playerId:profile.playerId})).clearedBattles,48);
  assert.deepEqual(requests.map(r=>r.runId),['a','b']);finishes[1]({status:'REGISTERED'});await sending;assert.equal(Object.keys((await db.getHallState()).pending).length,0);
 });
 test('transient submission failure returns once without an automatic retry loop',async()=>{
  const db=store();let calls=0;const service=new HallOfFameService({store:db,transport:{configured:true,readCut:async()=>null,getUid:async()=> 'uid',submit:async()=>{calls++;throw Object.assign(Error('offline'),{code:'functions/unavailable'});}}});
- await service.capture(run(49),profile);assert.equal((await service.flush()).status,'PENDING');await new Promise(r=>setImmediate(r));assert.equal(calls,1);assert.equal(Object.keys((await db.getHallState()).pending).length,1);
+ await service.capture(run(49),profile,{participate:true});assert.equal((await service.flush()).status,'PENDING');await new Promise(r=>setImmediate(r));assert.equal(calls,1);assert.equal(Object.keys((await db.getHallState()).pending).length,1);
 });
 test('Firebase transport refuses an outbox submission if auth UID changes before the call',async()=>{
  const auth={currentUser:{uid:'original'},authStateReady:async()=>{}};let calls=0;
@@ -83,22 +83,22 @@ test('Firebase transport refuses an outbox submission if auth UID changes before
 });
 test('UID-bound pending records never migrate after auth reset; profiles coalesce per UID with no mixed fields',async()=>{
  const db=store();let uid='original',submits=[];const transport={configured:true,readCut:async()=>null,getUid:async()=>uid,submit:async c=>{submits.push(c);throw Object.assign(Error('offline'),{code:'functions/unavailable'});}};
- let service=new HallOfFameService({store:db,transport});await service.capture(run(49,900,'a'),profile);await service.flush();assert.equal(submits.length,1);
+ let service=new HallOfFameService({store:db,transport});await service.capture(run(49,900,'a'),profile,{participate:true});await service.flush();assert.equal(submits.length,1);
  uid='different';service=new HallOfFameService({store:db,transport});await service.flush();assert.equal(submits.length,1);
- await service.capture(run(50,500,'b'),profile);await service.capture(run(49,90000,'c'),{...profile,playerId:'second'});await service.flush();assert.equal(submits.at(-1).runId,'b');assert.equal(submits.at(-1).bestDamage,500);
+ await service.capture(run(50,500,'b'),profile,{participate:true});await service.capture(run(49,90000,'c'),{...profile,playerId:'second'},{participate:true});await service.flush();assert.equal(submits.at(-1).runId,'b');assert.equal(submits.at(-1).bestDamage,500);
  assert.ok(Object.values((await db.getHallState()).pending).some(r=>r.uid==='original'));
 });
 test('offline/auth failures do not erase queue; format rejection is terminal; unconfigured status is explicit',async()=>{
  const db=store();let submissions=0;const transport={configured:true,readCut:async()=>null,getUid:async()=> 'u',submit:async()=>{submissions++;throw Object.assign(Error('invalid'),{code:'functions/invalid-argument'});}};
- const service=new HallOfFameService({store:db,transport});await service.capture(run(49),profile);await service.flush();await service.flush();assert.equal(submissions,1);assert.equal((await service.getStatus({playerId:profile.playerId})).state,'REJECTED');
- await service.capture(run(49),profile);await service.flush();assert.equal(submissions,1);
+ const service=new HallOfFameService({store:db,transport});await service.capture(run(49),profile,{participate:true});await service.flush();await service.flush();assert.equal(submissions,1);assert.equal((await service.getStatus({playerId:profile.playerId})).state,'REJECTED');
+ await service.capture(run(49),profile,{participate:true});await service.flush();assert.equal(submissions,1);
  const off=new HallOfFameService({store:db,transport:{configured:false}});assert.equal((await off.getStatus()).state,'UNCONFIGURED');assert.equal((await off.flush()).status,'UNCONFIGURED');await assert.rejects(off.listTop(),/미연결/);
  let loaded=false;const absent=createFirebaseHallTransport({config:{},loadSdk:()=>{loaded=true;}});await assert.rejects(absent.getUid(),/미연결/);assert.equal(loaded,false);
 });
 test('debug eligibility exclusion persists when query flag disappears after a service restart',async()=>{
  const db=store(),transport={configured:false};let service=new HallOfFameService({store:db,transport});
  await service.capture(run(47),profile,{debug:true});service=new HallOfFameService({store:db,transport});
- assert.equal(await service.capture(run(49),profile),null);assert.equal(await service.getOwnBest({playerId:profile.playerId}),null);assert.equal(Object.keys((await db.getHallState()).pending).length,0);
+ assert.equal(await service.capture(run(49),profile,{participate:true}),null);assert.equal(await service.getOwnBest({playerId:profile.playerId}),null);assert.equal(Object.keys((await db.getHallState()).pending).length,0);
 });
 test('existing IDB stores serialize hall reducer and retain archive-independent manual slots',async()=>{
  const db=new LocalStore(),tables={slots:new Map([['player:1',{key:'player:1',run:{unchanged:true}}]]),profiles:new Map()};let current;

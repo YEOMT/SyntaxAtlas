@@ -180,7 +180,7 @@ test('0.9.8 • all 179 earlier verb readings plus intransitive finish',()=>{
 
 test('0.9.10 • all 180 earlier readings plus watch, clean and plan with on',()=>{
  const current=registryForVersion(start().getState());
- assert.equal(current.gradingPolicy,'grading.0910.v1');
+ assert.equal(current.gradingPolicy,'grading.0911.v1');
  const additions={
   watch:{sv:'My friends watched at home'},
   clean:{sv:'The students clean at school'},

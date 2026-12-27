@@ -94,7 +94,7 @@ export function formMenu(model, forms, onSelect, { onMoveLeft, onMoveRight, onRe
 }
 export function isCompletedCardTap(start,end,bounds){return Math.hypot(end.x-start.x,end.y-start.y)<8&&end.x>=bounds.left&&end.x<=bounds.right&&end.y>=bounds.top&&end.y<=bounds.bottom;}
 /** Pointer capture + one pointer + 8px threshold. Zones and stable IDs are supplied by the caller. */
-export function bindCardDrag(container, onDrop, { enabled = () => true, canDrop = () => true, onTap } = {}) {
+export function bindCardDrag(container, onDrop, { enabled = () => true, canDrop = () => true, onTap, ownerDialog=null } = {}) {
   const doc=container.ownerDocument,guard=installInputGuard(doc,doc.defaultView);
   let active = null,disposed=false,scrollFrame=0;
   const resetHold=()=>{
@@ -124,7 +124,7 @@ export function bindCardDrag(container, onDrop, { enabled = () => true, canDrop 
     saved.ghost?.remove(); saved.node.classList.remove('drag-source');
     try { saved.body.releasePointerCapture(saved.pointerId); } catch {}
   };
-  const valid=()=>active&&!disposed&&active.node.isConnected&&enabled()&&!guard.blocked&&!doc.querySelector('dialog[open]')&&active.revision===inputRevision(container);
+  const valid=()=>active&&!disposed&&active.node.isConnected&&enabled()&&!guard.blocked&&doc.querySelector('dialog[open]')===ownerDialog&&active.revision===inputRevision(container);
   const targetAt = (x, y) => {
     const target = doc.elementFromPoint(x,y);
     const zone = target?.closest('[data-card-zone]');
@@ -219,7 +219,7 @@ export function bindCardDrag(container, onDrop, { enabled = () => true, canDrop 
     scrollFrame=0;
     if(!active?.dragging)return;
     if(!valid()){cleanup();return;}
-    const zone=container.querySelector('.combat-sentence');
+    const zone=container.querySelector(ownerDialog?'.practice-board':'.combat-sentence');
     if(!zone||zone.scrollHeight<=zone.clientHeight+1)return;
     const r=zone.getBoundingClientRect(),{x,y}=active.pointer;
     if(x<r.left||x>r.right||y<r.top||y>r.bottom)return;
@@ -230,7 +230,7 @@ export function bindCardDrag(container, onDrop, { enabled = () => true, canDrop 
     scrollFrame=requestAnimationFrame(autoScroll);
   };
   const down = e => {
-    if (active || disposed || guard.blocked || !enabled() || doc.querySelector('dialog[open]') || e.button !== 0 || e.target.closest('button')) return;
+    if (active || disposed || guard.blocked || !enabled() || doc.querySelector('dialog[open]')!==ownerDialog || e.button !== 0 || e.target.closest('button')) return;
     const body = e.target.closest('.card-body'), node = body?.closest('.word-card');
     if (!node || ['OPERATION','OBSTACLE'].includes(node.dataset.cardKind) || !container.contains(node) || body.tabIndex < 0 || body.getAttribute('aria-disabled')==='true') return;
     const rect=node.getBoundingClientRect();
@@ -243,7 +243,7 @@ export function bindCardDrag(container, onDrop, { enabled = () => true, canDrop 
     const portrait=doc.documentElement.dataset.portrait==='true';
     if(portrait&&active.touch&&active.zone==='sentence'&&!active.dragging){
       const dx=e.clientX-active.startX,dy=e.clientY-active.startY;
-      const board=active.node.closest('.combat-sentence');
+      const board=active.node.closest(ownerDialog?'.practice-board':'.combat-sentence');
       const canScroll=dy>0?board.scrollTop>0:board.scrollTop<board.scrollHeight-board.clientHeight-0.5;
       if(active.scrolling||canScroll&&Math.abs(dy)>=8&&Math.abs(dy)>Math.abs(dx)&&performance.now()-active.started<260){
         active.scrolling=true;board.scrollTop-=e.clientY-active.lastY;active.lastY=e.clientY;e.preventDefault();return;
@@ -262,7 +262,7 @@ export function bindCardDrag(container, onDrop, { enabled = () => true, canDrop 
           for(const name of ['display','width','height','min-height','padding','margin','gap','grid-template-rows','grid-template-columns','justify-content','align-items','align-self','font-size','line-height','position','top','right','bottom'])copies[index].style.setProperty(name,style.getPropertyValue(name));
         });
       }
-      active.ghost.classList.add('drag-ghost'); active.ghost.inert=true; active.ghost.setAttribute('aria-hidden','true'); active.ghost.style.width=`${rect.width}px`; active.ghost.style.height=`${rect.height}px`; active.ghost.removeAttribute('data-card-id');(doc.fullscreenElement??doc.body).append(active.ghost);
+      active.ghost.classList.add('drag-ghost'); active.ghost.inert=true; active.ghost.setAttribute('aria-hidden','true'); active.ghost.style.width=`${rect.width}px`; active.ghost.style.height=`${rect.height}px`; active.ghost.removeAttribute('data-card-id');(ownerDialog??doc.fullscreenElement??doc.body).append(active.ghost);
     }
     if (!active.dragging) return;
     e.preventDefault(); active.ghost.style.left=`${e.clientX-active.offsetX}px`; active.ghost.style.top=Math.max(0,e.clientY-active.offsetY-(active.coarse?30:0))+'px';

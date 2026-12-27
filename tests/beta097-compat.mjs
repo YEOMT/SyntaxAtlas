@@ -11,7 +11,7 @@ import {send} from './helpers/starter096.js';
 const writer=path=>import(pathToFileURL(resolve(process.argv[2],path)).href);
 const {start}=await writer('tests/helpers/starter096.js');
 const {assignSentence}=await writer('tests/helpers/waterways-state.js');
-const legacy='grading.095.v1', intermediate='grading.097.v1', current='grading.0910.v1';
+const legacy='grading.095.v1', intermediate='grading.097.v1', current='grading.0911.v1';
 const prior=path=>import(pathToFileURL(resolve(process.argv[3],path)).href);
 const {RunController:Prior}=await prior('src/game/runController.js');
 const {start:start097}=await prior('tests/helpers/starter096.js');

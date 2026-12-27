@@ -37,7 +37,7 @@ for(const difficulty of [1,2]){
   const v=send(next,type,payload);
   if(type==='SUBMIT'){
    const a=r.resolution,b=v.resolution;
-   assert.equal(b.sentenceSnapshot.gradingPolicy,'grading.0910.v1');
+   assert.equal(b.sentenceSnapshot.gradingPolicy,'grading.0911.v1');
    assert.equal(a.sentenceSnapshot.gradingPolicy,'grading.098.v1');
    assert.equal(b.analysis.credit.grade,a.analysis.credit.grade);
    assert.equal(b.finalPower,a.finalPower);
@@ -52,7 +52,7 @@ for(const difficulty of [1,2]){
    assert.deepEqual(s.rng,o.rng);
    assert.deepEqual(s.progress,o.progress);
    assert.deepEqual(s.stats.history.slice(1),o.stats.history.slice(1));
-   assert.equal(s.stats.history[0].sentenceSnapshot.gradingPolicy,'grading.0910.v1');
+   assert.equal(s.stats.history[0].sentenceSnapshot.gradingPolicy,'grading.0911.v1');
    assert.equal(validateRunState(json(s),registryForVersion(s)),true);
    assert.equal(next.dispatch({type,...payload}).ok,false);
    next=null;

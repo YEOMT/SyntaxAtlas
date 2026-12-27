@@ -1,11 +1,18 @@
+import {starterDeckById} from '../data/starterDecks.js';
 import {stageForRun} from '../data/stages.js';
 import {hasFinaleCampaign} from '../data/campaignFeatures.js';
 import {resolvePresentationRegion} from '../services/presentationRegion.js';
 import {stageDisplayName} from './displayText.js';
 
-export const checkpoint = run => run && JSON.stringify([run.runId, run.revision]);
+export const checkpoint = run => run && JSON.stringify([run.runId, run.revision, run.combat?.returnedForms]);
 export const unsaved = (run, saved) => !!run && !['DEFEAT','CONTENT_COMPLETE'].includes(run.status)
   && checkpoint(run) !== saved;
+
+export function continueSummary(run) {
+  const deck=starterDeckById(run.config?.starterDeckId??'traveler');
+  const where=saveSummary(run).replace('/50전','전');
+  return [where,deck?.name,'난이도 '+(run.config?.difficulty??1)].filter(Boolean).join(' · ');
+}
 
 export function saveSummary(run) {
   const unknown = '저장 정보가 부족해요. 불러오기 전에 확인해 주세요.';

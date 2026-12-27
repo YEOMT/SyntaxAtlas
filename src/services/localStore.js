@@ -123,6 +123,11 @@ export function reviewTimeUnlocks(profile){
 }
 /** Only a new 0.5 run imports verified Stage 4 completion; loaded legacy runs stay frozen. */
 export function reviewDesertUnlocks(profile){const p=reviewTimeUnlocks(profile);if(p.stage4CompletedRunIds?.length){p.unlocks=[...new Set([...(p.unlocks??[]),...DESERT_PACKS])];p.desertUnlockReviewVersion='0.5.0';}return p;}
+// Recovery can also take the pristine first intro. Manual slot policy stays intact.
+export function canResumeRun(run){
+  return canSaveRun(run)||Boolean(run?.version==='0.14.0'&&run.status==='STAGE_INTRO'&&run.revision===0&&
+    run.combat===null&&run.progress?.stageId==='stage.01'&&run.progress.battleNumber===1);
+}
 export function canSaveRun(run) {
   if(!run)return false;
   if(isPreparedShopIntro(run))return true;
@@ -453,6 +458,15 @@ export function validateRunState(run,registry) {
 }
 const deviceKey=(playerId,runId)=>'hall:run:'+JSON.stringify([playerId,runId]);
 // Keep the automatic checkpoint outside both manual-slot and completion key ranges.
+// A slot's metadata is local only, never part of the gameplay snapshot or
+// its receipt. A detached body without matching metadata is private.
+const manualOrigins=new WeakMap();
+const consentStamp=(playerId,run,localOnly)=>({playerId,runId:run.runId,revision:run.revision,localOnly:localOnly!==false});
+function isPrivateSave(row,playerId,run){
+  const proof=row?.consent;
+  return row?.localOnly!==false||proof?.localOnly!==false||proof.playerId!==playerId||
+    proof.runId!==run.runId||proof.revision!==run.revision;
+}
 const recentKey=playerId=>'recent:v1:'+JSON.stringify(playerId);
 const range=prefix=>IDBKeyRange.bound(prefix,prefix+'\uffff');
 function metadataOf(row){
@@ -598,8 +612,9 @@ export class LocalStore {
     // Existing IDB stores: one serialized transaction owns candidate, outbox and final archive.
     return new Promise((resolve,reject)=>{
       const tx=this.db.transaction(completedRun?['slots','profiles']:['slots'],'readwrite'),slots=tx.objectStore('slots');let result,failure;
+      const previous=deviceRun&&slots.get(deviceKey(deviceRun.playerId,deviceRun.candidate.runId));
       const req=slots.get('hall:state:v1');req.onsuccess=()=>{try{
-        result=reducer(clone(req.result?.state??{schemaVersion:1,best:{},pending:{},statuses:{}}));assertSerializable(result);
+        result=reducer(clone(req.result?.state??{schemaVersion:1,best:{},pending:{},statuses:{}}),Boolean(previous?.result));assertSerializable(result);
         if(result.schemaVersion!==1)throw Error('명예의 전당 로컬 형식이 다릅니다.');
         if(deviceRun&&!result.excludedRunIds?.includes(deviceRun.candidate.runId)){
           const key=deviceKey(deviceRun.playerId,deviceRun.candidate.runId);
@@ -692,6 +707,9 @@ export class LocalStore {
   async listClearTop(options={}){const rows=(await this._transaction('slots','readonly',s=>s.getAll(range('finale:best:'))))??[];return topClearRecords(rows.filter(row=>row.kind==='FINAL_CLEAR_BEST').map(row=>row.record),options);}
   async getOwnClearBest({playerKey,rulesetId=FINALE_RULESET_ID}){const row=await this._transaction('slots','readonly',s=>s.get(bestStorageKey(playerKey,rulesetId)));if(!row)return null;validateClearRecord(row.record);if(row.record.playerId!==playerKey||row.record.rulesetId!==rulesetId)throw Error('클리어 순위의 프로필이 다릅니다.');return clone(row.record);}
   async listFinaleClears(playerId){const rows=(await this._transaction('slots','readonly',s=>s.getAll(range('finale:clear:'))))??[];return rows.filter(row=>row.kind==='FINAL_CLEAR'&&row.record.playerId===playerId).map(row=>{validateClearRecord(row.record);return clone(row.record);});}
+  privateRun(playerId,run){
+    return isPrivateSave(manualOrigins.get(run),playerId,run);
+  }
   async recentProgress(playerId){
     const row=await this._transaction('slots','readonly',s=>s.get(recentKey(playerId)));
     if(!row)return null;
@@ -699,18 +717,20 @@ export class LocalStore {
        !Number.isSafeInteger(row.revision)||!Number.isFinite(row.savedAt))throw Error('최근 진행의 저장 정보나 버전을 확인할 수 없습니다.');
     if(row.closed&&!row.run)return row;
     if(row.closed||row.run?.runId!==row.runId||row.run.revision!==row.revision||
-       row.run.status==='CONTENT_COMPLETE'||!canSaveRun(row.run))throw Error('최근 진행이 안전한 저장 지점이 아닙니다.');
+       row.run.status==='CONTENT_COMPLETE'||!canResumeRun(row.run))throw Error('최근 진행이 안전한 저장 지점이 아닙니다.');
     validateRunState(row.run,this.registry);
+    row.localOnly=isPrivateSave(row,playerId,row.run);
+    if(await this._transaction('slots','readonly',s=>s.get(deviceKey(playerId,row.runId))))return {...row,closed:true,run:null,alreadyEnded:true};
     return row;
   }
 
   // A stamp belongs to one open controller, never re-read it on a failed write.
   // Closing keeps a small tombstone so an older tab cannot recreate a missing row.
-  async writeProgress(playerId,expected,run,{closed=false,claim=false,localOnly=false}={}){
+  async writeProgress(playerId,expected,run,{closed=false,claim=false,localOnly=true}={}){
     if(!playerId||!run?.runId||!Number.isSafeInteger(run.revision)||
        (expected&&expected.playerId!==playerId))throw Error('최근 진행의 여행자와 원정을 확인하세요.');
     if(!closed){
-      if(!canSaveRun(run)||run.status==='CONTENT_COMPLETE')throw Error('저장 가능한 진행 상태가 아닙니다.');
+      if(!canResumeRun(run)||run.status==='CONTENT_COMPLETE')throw Error('저장 가능한 진행 상태가 아닙니다.');
       validateRunState(run,this.registry);
     }
     const key=recentKey(playerId);
@@ -725,14 +745,17 @@ export class LocalStore {
           const old=read.result??null;
           if(old?.playerId!==expected?.playerId||old?.runId!==expected?.runId||
              old?.generation!==expected?.generation||old?.revision!==expected?.revision||
-             old?.closed!==expected?.closed)throw Error('다른 창에서 진행이 바뀌었습니다. 저장 목록을 다시 확인하세요.');
+             (old?.closed!==expected?.closed&&!expected?.alreadyEnded))throw Error('다른 창에서 진행이 바뀌었습니다. 저장 목록을 다시 확인하세요.');
           if(!closed&&(ended.result||old?.runId===run.runId&&old.closed))throw Error('이미 종료된 원정입니다.');
           if(old?.runId===run.runId&&old.revision>run.revision)throw Error('더 최근 진행을 유지했습니다.');
           if(claim){
             if(!old?.run||JSON.stringify(old.run)!==JSON.stringify(run))throw Error('최근 진행이 바뀌었습니다.');
             record.savedAt=old.savedAt;
-            record.localOnly=old.localOnly;
+            record.localOnly=isPrivateSave(old,playerId,run)||isPrivateSave(expected,playerId,run);
+          }else{
+            record.localOnly=localOnly!==false||(old?.runId===run.runId&&(!old.run||isPrivateSave(old,playerId,old.run)));
           }
+          record.consent=consentStamp(playerId,run,record.localOnly);
           verifiedSlotWrite(slots,record,e=>{failure=e;tx.abort();});
         }catch(error){failure=error;tx.abort();}
       };
@@ -741,9 +764,10 @@ export class LocalStore {
     });
   }
   async listSlots(playerId){const rows=(await this._transaction('slots','readonly',s=>s.getAll(range(playerId+':'))))??[];return [1,2,3].map(slot=>rows.find(r=>r.key===`${playerId}:${slot}`)??{slot,empty:true});}
-  async saveRun(playerId,slot,run,expected=undefined){
+  async saveRun(playerId,slot,run,expected=undefined,{localOnly=true}={}){
     requireInteger(slot,'slot',1,3);if(!canSaveRun(run))throw Error('전투 시작 전이나 보상·전투 사이에서 저장할 수 있습니다.');validateRunState(run,this.registry);
-    const record={key:`${playerId}:${slot}`,slot,playerId,savedAt:Date.now(),version:SAVE_VERSION,run:clone(run)};
+    const record={key:`${playerId}:${slot}`,slot,playerId,savedAt:Date.now(),version:SAVE_VERSION,run:clone(run),
+      localOnly:localOnly!==false,consent:consentStamp(playerId,run,localOnly)};
     if(expected===undefined)await this._transaction('slots','readwrite',slots=>{
       const write=slots.put(record);
       if(slots.transaction){
@@ -767,5 +791,16 @@ export class LocalStore {
     });
     return record;
   }
-  async loadRun(playerId,slot){requireInteger(slot,'slot',1,3);const row=await this._transaction('slots','readonly',s=>s.get(`${playerId}:${slot}`));if(!row)throw Error('비어 있는 슬롯입니다.');if(row.playerId!==playerId||row.slot!==slot||!supportedVersion(row.version))throw Error('지원하지 않는 저장 버전입니다.');validateRunState(row.run,this.registry);if(!canSaveRun(row.run))throw Error('안전 지점 저장이 아닙니다.');return clone(row.run);}
+  async loadRun(playerId,slot,expected=undefined){
+    requireInteger(slot,'slot',1,3);
+    const row=await this._transaction('slots','readonly',s=>s.get(`${playerId}:${slot}`));
+    if(!row)throw Error('비어 있는 슬롯입니다.');
+    if(row.playerId!==playerId||row.slot!==slot||!supportedVersion(row.version))throw Error('지원하지 않는 저장 버전입니다.');
+    if(expected!==undefined&&JSON.stringify(row)!==JSON.stringify(expected))throw Error('다른 창에서 슬롯이 변경됐어요.');
+    validateRunState(row.run,this.registry);
+    if(!canSaveRun(row.run))throw Error('안전 지점 저장이 아닙니다.');
+    const run=clone(row.run);
+    manualOrigins.set(run,{localOnly:row.localOnly,consent:row.consent});
+    return run;
+  }
 }

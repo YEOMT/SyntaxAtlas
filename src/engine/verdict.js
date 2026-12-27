@@ -1,0 +1,63 @@
+import {APP_VERSION} from '../appVersion.js';
+import {PREVIOUS_GRADING,isSubmissionPolicy} from '../data/betaPolicy.js';
+import {gradingRegistry as registry,makeToken} from '../data/language/index.js';
+import {GRAMMAR_GUIDE} from '../data/grammarGuideData.js';
+import {formatSentence} from '../punctuation.js';
+import {practiceOrigin} from './practiceSession.js';
+
+// Public vocabulary of the export format. Unknown codes are omitted, not
+// echoed, even if an imported profile puts user text in a diagnostics field.
+const issueCodes=new Set(`ARTICLE_COUNTABILITY_MISMATCH ARTICLE_FORM ASPECT_USAGE AS_REQUIRES_POSITIVE_DEGREE
+ AUXILIARY_FORM_REQUIRED BARE_COMPLEMENT_REQUIRED BE_FORM_REQUIRED CAUSATIVE_BASE_REQUIRED
+ CLAUSE_CONNECTOR_REQUIRED COMMA_MISSING COMMA_POSITION COMMA_SPLICE COMPARISON_FORM_MISMATCH
+ COMPARISON_STANDARD_REQUIRED CORE_WORD_ORDER DATIVE_ORDER DETERMINER_NUMBER_AGREEMENT DETERMINER_REQUIRED
+ DOUBLE_COMPARISON_MARKING DUPLICATE_INFINITIVE_TO DUPLICATE_OBJECT EMBEDDED_QUESTION_ORDER
+ EXTRA_WORD FINITE_PAST_REQUIRED GERUND_REQUIRED IMPERATIVE_BASE_REQUIRED INCOMPLETE_INFINITIVE
+ INFINITIVE_BASE_REQUIRED INVALID_ADVERB_TARGET MANNER_ADVERB_REQUIRED MISPLACED_ADVERB
+ MISSING_COPULA MISSING_DIRECTION_TO MISSING_FINITE_VERB MISSING_GOVERNED_PREPOSITION
+ MISSING_INFINITIVE_TO MISSING_MAIN_PREDICATE MISSING_PLACE_PREPOSITION MISSING_REQUIRED_COMPLEMENT
+ MISSING_SUBJECT MODAL_BASE_REQUIRED OBJECT_TO_REQUIRED PARTICIPIAL_STRUCTURE PASSIVE_TO_REQUIRED
+ PRONOUN_CASE RECIPIENT_THEME_REQUIRED RELATIVE_MARKER_ANTECEDENT SUBJECT_VERB_AGREEMENT
+ SUPERLATIVE_FORM_OR_DETERMINER UNFINISHED_CLAUSE UNNECESSARY_DIRECTION_TO UNSELECTED_BE VERB_ORDER`.split(/\s+/));
+const tags=new Set([...Object.keys(GRAMMAR_GUIDE),...Object.keys(registry.grammarTags),
+ 'COMPARISON.MULTIPLIER','ADVERB.TWICE','QUANTIFIER.MORE','QUANTIFIER.MOST']);
+const allowed=(value,values)=>values.includes(value)?value:null;
+const int=(n,min,max)=>Number.isSafeInteger(n)&&min<=n&&n<=max?n:null;
+const list=v=>Array.isArray(v)?v:[];
+const bool=v=>typeof v==='boolean'?v:null;
+const version=(value,mask)=>typeof value==='string'&&mask.test(value)?value:null;
+
+export function verdict(record,practice=null){
+ const source=practice??record;
+ const origin=practiceOrigin(source);
+ if(!origin)return null;
+ const s=source.sentenceSnapshot;
+ const tokens=origin.slots.map(({cardDefId,selection:{formId:selectionId,fixedCase,fixedTense}},index)=>{
+  const {surface}=makeToken('practice.'+index,cardDefId,selectionId,index,registry,fixedCase||fixedTense);
+  return {surface,cardDefId,selectionId,fixedCase,fixedTense};
+ });
+ const punctuation=list(s.punctuation).map(({gapIndex})=>({kind:'COMMA',gapIndex}));
+ const text=formatSentence({orderedTokens:tokens,punctuation});
+ const a=source.analysis??source;
+ const policy=s.gradingPolicy??a.credit?.policy;
+ const context=record.practiceContext??{};
+ const issues=list(a.issues).filter(i=>issueCodes.has(i?.code)).map(i=>{
+  const gap=int(i.gap,0,tokens.length);
+  if(gap!==null)return {code:i.code,gapIndex:gap};
+  const positions=s.orderedTokens.flatMap((t,n)=>t.cardInstanceId&&list(i.cardIds).includes(t.cardInstanceId)?[n+1]:[]);
+  const pos=int(i.position,0,tokens.length-1);
+  return {code:i.code,positions:positions.length||pos===null?positions:[pos+1]};
+ });
+ const hits=list(a.grammarHits??a.scoreableTags).map(h=>h?.tag??h).filter(tag=>tags.has(tag));
+ return {schema:'syntax-atlas-verdict-v1',source:practice?'practice':'record',
+  appVersion:practice?APP_VERSION:allowed(context.appVersion,[APP_VERSION,'0.90.10']),
+  gradingPolicy:isSubmissionPolicy(policy)||policy===PREVIOUS_GRADING?policy:null,
+  languagePolicy:version(s.languageVersion??a.languagePolicyVersion,/^0\.(?:[1-9]|1[01249])\.[012]$/),
+  stageId:version(context.stageId,/^stage\.(?:0[1-9]|10|final)$/),
+  battleNumber:int(context.battleNumber,1,50),difficulty:int(context.difficulty,1,2),
+  sentence:text.charAt(0).toUpperCase()+text.slice(1)+'.',tokens,punctuation,
+  status:allowed(a.status,['VALID','INVALID_CORE','VALID_WITH_ISSUES','UNSUPPORTED','ENGINE_ERROR']),
+  grade:allowed(a.credit?.grade,['FULL','MINOR','LOCAL','FRAGMENT','ZERO']),
+  issues,grammarHits:[...new Set(hits)],
+  ...(!practice?{regionCount:int(record.regionCount,0,1),suppressed:bool(record.turnEndReceipt?.suppressed)}:{})};
+}

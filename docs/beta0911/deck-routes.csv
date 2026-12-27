@@ -1,0 +1,61 @@
+case,deck,difficulty,seed,revision,outcome,last,lastStatus,wins,submissions,discard,prepare,operation,power,actualLoss,runeEvents,regional,breakthrough,shops,commands,sameTrace
+D01,traveler,1,school-7,A,CONTENT_COMPLETE,50,cleared,50,73,42,37,11,160014,78220,149,21,5,6,1336,true
+D01,traveler,1,school-7,B,CONTENT_COMPLETE,50,cleared,50,73,42,37,11,160014,78220,149,21,5,6,1336,true
+D02,traveler,1,class-911,A,DEFEAT,27,turns_exhausted crystals_left=1 HP=1,26,35,15,28,1,36901,16359,50,15,0,3,628,true
+D02,traveler,1,class-911,B,DEFEAT,27,turns_exhausted crystals_left=1 HP=1,26,35,15,28,1,36901,16359,50,15,0,3,628,true
+D03,traveler,1,atlas-911,A,DEFEAT,37,turns_exhausted HP=410,36,64,23,54,1,47990,29970,57,26,5,4,1098,true
+D03,traveler,1,atlas-911,B,DEFEAT,37,turns_exhausted HP=410,36,64,23,54,1,47990,29970,57,26,5,4,1098,true
+D04,traveler,2,school-7,A,DEFEAT,47,turns_exhausted HP=519,46,70,34,38,5,98541,58170,140,24,7,5,1225,true
+D04,traveler,2,school-7,B,DEFEAT,47,turns_exhausted HP=519,46,70,34,38,5,98541,58170,140,24,7,5,1225,true
+D05,traveler,2,class-911,A,DEFEAT,27,turns_exhausted crystals_left=2 HP=1,26,35,15,28,1,36901,16768,50,15,0,3,628,true
+D05,traveler,2,class-911,B,DEFEAT,27,turns_exhausted crystals_left=2 HP=1,26,35,15,28,1,36901,16768,50,15,0,3,628,true
+D06,traveler,2,atlas-911,A,DEFEAT,37,turns_exhausted HP=1465,36,68,42,61,1,40570,29324,57,21,2,4,1163,true
+D06,traveler,2,atlas-911,B,DEFEAT,37,turns_exhausted HP=1465,36,68,42,61,1,40570,29324,57,21,2,4,1163,true
+D07,herald,1,school-7,A,DEFEAT,27,turns_exhausted crystals_left=1 HP=1,26,37,14,27,2,38743,16359,62,13,0,3,651,true
+D07,herald,1,school-7,B,DEFEAT,27,turns_exhausted crystals_left=1 HP=1,26,37,14,27,2,38743,16359,62,13,0,3,651,true
+D08,herald,1,class-911,A,DEFEAT,27,turns_exhausted crystals_left=2 HP=1,26,34,14,29,2,39047,16359,50,14,0,3,621,true
+D08,herald,1,class-911,B,DEFEAT,27,turns_exhausted crystals_left=2 HP=1,26,34,14,29,2,39047,16359,50,14,0,3,621,true
+D09,herald,1,atlas-911,A,DEFEAT,47,turns_exhausted threads_left=1 HP=1567,46,73,25,63,2,101580,56213,96,27,6,5,1279,true
+D09,herald,1,atlas-911,B,DEFEAT,47,turns_exhausted threads_left=1 HP=1567,46,73,25,63,2,101580,56213,96,27,6,5,1279,true
+D10,herald,2,school-7,A,DEFEAT,27,turns_exhausted crystals_left=2 HP=1,26,33,13,27,2,36869,16768,61,14,0,3,596,true
+D10,herald,2,school-7,B,DEFEAT,27,turns_exhausted crystals_left=2 HP=1,26,33,13,27,2,36869,16768,61,14,0,3,596,true
+D11,herald,2,class-911,A,DEFEAT,27,turns_exhausted crystals_left=3 HP=1,26,34,14,29,2,39047,16768,50,14,0,3,621,true
+D11,herald,2,class-911,B,DEFEAT,27,turns_exhausted crystals_left=3 HP=1,26,34,14,29,2,39047,16768,50,14,0,3,621,true
+D12,herald,2,atlas-911,A,DEFEAT,46,turns_exhausted HP=1549,45,82,43,75,1,83373,52140,106,27,8,5,1386,true
+D12,herald,2,atlas-911,B,DEFEAT,46,turns_exhausted HP=1549,45,82,43,75,1,83373,52140,106,27,8,5,1386,true
+D13,editor,1,school-7,A,DEFEAT,27,turns_exhausted crystals_left=2 HP=1,26,37,17,29,1,31124,16359,64,12,0,3,632,true
+D13,editor,1,school-7,B,DEFEAT,27,turns_exhausted crystals_left=2 HP=1,26,37,17,29,1,31124,16359,64,12,0,3,632,true
+D14,editor,1,class-911,A,DEFEAT,17,turns_exhausted shield_active HP=636,16,20,8,21,0,19027,6504,31,11,0,2,362,true
+D14,editor,1,class-911,B,DEFEAT,17,turns_exhausted shield_active HP=636,16,20,8,21,0,19027,6504,31,11,0,2,362,true
+D15,editor,1,atlas-911,A,DEFEAT,22,turns_exhausted HP=252,21,42,17,39,0,14805,11048,24,14,0,2,634,true
+D15,editor,1,atlas-911,B,DEFEAT,22,turns_exhausted HP=252,21,42,17,39,0,14805,11048,24,14,0,2,634,true
+D16,editor,2,school-7,A,DEFEAT,27,turns_exhausted crystals_left=1 HP=1,26,37,13,28,2,28514,16768,63,14,0,3,603,true
+D16,editor,2,school-7,B,DEFEAT,27,turns_exhausted crystals_left=1 HP=1,26,37,13,28,2,28514,16768,63,14,0,3,603,true
+D17,editor,2,class-911,A,DEFEAT,17,turns_exhausted shield_active HP=470,16,20,9,21,0,17589,7079,33,10,0,2,365,true
+D17,editor,2,class-911,B,DEFEAT,17,turns_exhausted shield_active HP=470,16,20,9,21,0,17589,7079,33,10,0,2,365,true
+D18,editor,2,atlas-911,A,DEFEAT,12,turns_exhausted golem_phase=3 HP=89,11,20,6,16,0,6006,4260,4,13,0,1,313,true
+D18,editor,2,atlas-911,B,DEFEAT,12,turns_exhausted golem_phase=3 HP=89,11,20,6,16,0,6006,4260,4,13,0,1,313,true
+D19,collector,1,school-7,A,DEFEAT,37,turns_exhausted seal_active HP=430,36,51,19,23,6,62434,29950,74,17,0,4,910,true
+D19,collector,1,school-7,B,DEFEAT,37,turns_exhausted seal_active HP=430,36,51,19,23,6,62434,29950,74,17,0,4,910,true
+D20,collector,1,class-911,A,DEFEAT,12,turns_exhausted golem_phase=3 HP=200,11,15,1,4,1,13974,3740,17,10,0,1,251,true
+D20,collector,1,class-911,B,DEFEAT,12,turns_exhausted golem_phase=3 HP=200,11,15,1,4,1,13974,3740,17,10,0,1,251,true
+D21,collector,1,atlas-911,A,DEFEAT,27,turns_exhausted crystals_left=1 HP=1,26,51,25,28,5,21943,16359,31,17,0,3,854,true
+D21,collector,1,atlas-911,B,DEFEAT,27,turns_exhausted crystals_left=1 HP=1,26,51,25,28,5,21943,16359,31,17,0,3,854,true
+D22,collector,2,school-7,A,DEFEAT,27,turns_exhausted crystals_left=1 HP=1,26,36,9,17,6,35471,16768,49,16,0,3,637,true
+D22,collector,2,school-7,B,DEFEAT,27,turns_exhausted crystals_left=1 HP=1,26,36,9,17,6,35471,16768,49,16,0,3,637,true
+D23,collector,2,class-911,A,DEFEAT,7,turns_exhausted shield_active HP=282,6,9,4,5,2,3368,1907,11,3,0,1,158,true
+D23,collector,2,class-911,B,DEFEAT,7,turns_exhausted shield_active HP=282,6,9,4,5,2,3368,1907,11,3,0,1,158,true
+D24,collector,2,atlas-911,A,DEFEAT,17,turns_exhausted shield_active HP=614,16,29,13,10,5,9391,6935,15,11,0,2,470,true
+D24,collector,2,atlas-911,B,DEFEAT,17,turns_exhausted shield_active HP=614,16,29,13,10,5,9391,6935,15,11,0,2,470,true
+D25,storyteller,1,school-7,A,DEFEAT,48,turns_exhausted layers_left=1 HP=3786,47,68,46,41,5,110819,62094,133,26,7,6,1197,true
+D25,storyteller,1,school-7,B,DEFEAT,48,turns_exhausted layers_left=1 HP=3786,47,68,46,41,5,110819,62094,133,26,7,6,1197,true
+D26,storyteller,1,class-911,A,DEFEAT,48,turns_exhausted HP=1771,47,67,36,35,5,120908,62909,112,26,7,6,1156,true
+D26,storyteller,1,class-911,B,DEFEAT,48,turns_exhausted HP=1771,47,67,36,35,5,120908,62909,112,26,7,6,1156,true
+D27,storyteller,1,atlas-911,A,DEFEAT,30,turns_exhausted HP=813,29,58,47,45,1,29762,18667,47,17,2,3,893,true
+D27,storyteller,1,atlas-911,B,DEFEAT,30,turns_exhausted HP=813,29,58,47,45,1,29762,18667,47,17,2,3,893,true
+D28,storyteller,2,school-7,A,DEFEAT,37,turns_exhausted HP=318,36,56,29,41,1,63905,30471,94,20,2,4,929,true
+D28,storyteller,2,school-7,B,DEFEAT,37,turns_exhausted HP=318,36,56,29,41,1,63905,30471,94,20,2,4,929,true
+D29,storyteller,2,class-911,A,DEFEAT,7,turns_exhausted no_submission shield_active HP=750,6,6,4,10,0,3172,1439,7,3,0,1,116,true
+D29,storyteller,2,class-911,B,DEFEAT,7,turns_exhausted no_submission shield_active HP=750,6,6,4,10,0,3172,1439,7,3,0,1,116,true
+D30,storyteller,2,atlas-911,A,DEFEAT,12,turns_exhausted golem_phase=2 HP=329,11,19,12,14,0,8580,4020,5,10,0,1,311,true
+D30,storyteller,2,atlas-911,B,DEFEAT,12,turns_exhausted golem_phase=2 HP=329,11,19,12,14,0,8580,4020,5,10,0,1,311,true
