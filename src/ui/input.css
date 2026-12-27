@@ -37,6 +37,9 @@ input[type=range]{touch-action:pan-y}
   translate:calc(-1 * var(--preview-shift,0px)) 0;
   pointer-events:none;
 }
+.word-card.drop-replace {
+  outline:2px solid #ffe59e; outline-offset:-2px;
+}
 .sentence-cards .word-card.drop-replace::before {
   content:""; background:none; border:3px solid #f3be50; box-shadow:inset 0 0 7px #d69032;
   pointer-events:none;

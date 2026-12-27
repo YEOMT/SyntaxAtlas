@@ -56,6 +56,7 @@ export function attachCommaTool(shell, combat, {command, locked=false}={}) {
   }
   function toggle(){
     if(unavailable())return;
+    dock.querySelector('.comma-introduction')?.remove();
     if(!cards().length){toast('단어를 먼저 놓아 주세요.');return;}
     setPlacing(!placing);
   }
@@ -120,7 +121,20 @@ export function attachCommaTool(shell, combat, {command, locked=false}={}) {
     if(!active.dragging)return;
     e.preventDefault();Object.assign(active.ghost.style,{left:e.clientX+'px',top:e.clientY+'px'});clearHint();const target=gapAt(e.clientX,e.clientY);target?.card.classList.add(target.index===cards().indexOf(target.card)?'comma-drop-before':'comma-drop-after');
   };
-  const up=e=>{if(!active||active.id!==e.pointerId)return;if(!valid()){cleanupDrag();return;}const drag=active.dragging,target=drag?gapAt(e.clientX,e.clientY):null;if(drag){e.preventDefault();guard.suppress(e.pointerId);}cleanupDrag(false);if(drag&&target)put(target.index);};
+  const up=e=>{
+    if(!active||active.id!==e.pointerId)return;
+    if(!valid()){cleanupDrag();return;}
+    const {dragging,source,x,y}=active;
+    const target=dragging?gapAt(e.clientX,e.clientY):null;
+    // Both handles are draggable. A short tap after a scroll can lack a
+    // compatibility click, so complete the tap on release just like a card.
+    const tap=!dragging&&e.pointerType==='touch'&&Math.hypot(e.clientX-x,e.clientY-y)<8&&
+      source.contains(doc.elementFromPoint(e.clientX,e.clientY));
+    if(dragging||tap){e.preventDefault();guard.suppress(e.pointerId);}
+    cleanupDrag(false);
+    if(target)put(target.index);
+    else if(tap)source===tool?toggle():markerMenu();
+  };
   const cancel=e=>{if(!e.pointerId||active?.id===e.pointerId)cleanupDrag();};
   const click=e=>{
     if(!placing||unavailable())return;const card=e.target.closest('.word-card[data-zone=sentence]');if(!card||!sentence.contains(card))return;

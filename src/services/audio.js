@@ -272,6 +272,13 @@ export class AudioManager {
     return this.playCue(cue.replaySessionId,'POWER',powerVoicePlan(finalPower,cue));
   }
 
+  playChargeEcho(replaySessionId,duration) {
+    return this.playCue(replaySessionId,'CHARGE_ECHO',fitCue([
+      {frequency:880,wave:'sine',attack:.012,gain:.024,delay:.026,duration:.245,endRatio:1.01},
+      {frequency:1320,wave:'sine',attack:.016,gain:.013,delay:.112,duration:.313,endRatio:.99},
+    ],{actualDurationMs:duration}));
+  }
+
   playBreakthrough(kind,replaySessionId,duration) {
     if(!['BREAK','PIERCE'].includes(kind))return false;
     const frequency=kind==='BREAK'?1580:1260;

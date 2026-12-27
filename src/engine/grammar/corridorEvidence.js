@@ -5,8 +5,14 @@ export function unrealPresentResult(vp,syntax095){
   syntax095&&vp.aspects.length===1&&vp.aspects[0]==='PROGRESSIVE');
 }
 
+// The result licenses irrealis WERE before the condition has been parsed.
+// The final classification still requires two independently well-formed VPs.
+export function unrealResult(vp,syntax095,allowMixed){
+ return unrealPresentResult(vp,syntax095)||allowMixed&&['would','could'].includes(vp?.modal)&&vp.aspects.includes('PERFECT');
+}
+
 /** Derive constructions from selected constituent/VP identities, never word order strings. */
-export function addCorridorEvidence(analysis,tokens,syntax095=false){
+export function addCorridorEvidence(analysis,tokens,syntax095=false,allowMixed=false){
  const {nodes,clauses,verbPhrases:vps,grammarHits:hits,issues}=analysis;
  const token=id=>tokens.find(t=>t.cardInstanceId===id),node=id=>nodes.find(n=>n.id===id);
  const clean=vp=>vp?.finiteCardId&&vp.chainWellFormed&&!vp.issueIds.length;
@@ -23,11 +29,16 @@ export function addCorridorEvidence(analysis,tokens,syntax095=false){
   const r=principal(result?.id),c=principal(condition?.id);
   if(!clean(r)||!clean(c)||issues.some(i=>i.cardIds.some(id=>n.cardIds.includes(id))))continue;
   let kind=null;
-  if(['would','could'].includes(r.modal)&&r.aspects.includes('PERFECT')&&pastPerfect(c))kind='UNREAL_PAST';
+  // Keep one construction, named for its condition, even across time frames.
+  const resultPast=r.aspects.includes('PERFECT');
+  if(allowMixed&&unrealResult(r,syntax095,true)&&
+     (pastPerfect(c)||c.aspects.every(a=>a==='PROGRESSIVE')&&(c.tenseFamily==='PAST'||c.modal==='could')))
+   kind=pastPerfect(c)?'UNREAL_PAST':'UNREAL_PRESENT';
+  else if(['would','could'].includes(r.modal)&&resultPast&&pastPerfect(c))kind='UNREAL_PAST';
   else if(unrealPresentResult(r,syntax095)&&c.aspects.length===0&&(c.tenseFamily==='PAST'||c.modal==='could'))kind='UNREAL_PRESENT';
   else if(['will','can'].includes(r.modal)&&r.aspects.length===0&&c.tenseFamily==='PRESENT'&&!c.modal&&c.aspects.length===0)kind='CONDITIONAL_REAL';
   if(!kind)continue;
-  emit(kind,{nodeId:n.id,conditionClauseId:condition.id,resultClauseId:result.id,verbPhraseIds:[c.id,r.id],connectorCardId:n.connector,cardIds:[...n.cardIds]});
+  emit(kind,{...(allowMixed&&kind.startsWith('UNREAL')&&resultPast!==pastPerfect(c)?{mixed:true}:{}),nodeId:n.id,conditionClauseId:condition.id,resultClauseId:result.id,verbPhraseIds:[c.id,r.id],connectorCardId:n.connector,cardIds:[...n.cardIds]});
   // Mood is not factual past/future evidence for the time golem. Raw morphology
   // remains available as formTenseFamily and the selected physical forms.
   if(kind.startsWith('UNREAL'))for(const vp of [c,r]){vp.formTenseFamily=vp.tenseFamily;vp.tenseFamily=null;vp.mood='COUNTERFACTUAL';for(const h of hits)if(h.scopeNodeId===vp.nodeId&&['TIME.PAST','TIME.FUTURE_WILL'].includes(h.tag))h.bonusEligible=false;}

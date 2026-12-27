@@ -11,7 +11,7 @@ function check(condition,message){
 // Assigned battle fixture. Supply one physical copy at a time, leaving
 // form selection, punctuation, scoring, enemy HP and settlement to the game.
 export function attack(difficulty,battleNumber,text,{
- registry=gradingRegistry,seed='grammar-policy-097',prefix='fixture',returnController=false,expectedZero=false,selections={}
+ registry=gradingRegistry,seed='grammar-policy-097',prefix='fixture',returnController=false,expectedZero=false,selections={},runes=[]
 }={}){
  const c=new RunController({profile:{...newProfile('Grammar QA'),guidedTutorialCompletedVersion:GUIDED_VERSION,
   firstRuneIntroSeen:true,storyClearCount:1,difficulty2Unlocked:true,finalClearIds:['qa.final']}});
@@ -23,8 +23,8 @@ export function attack(difficulty,battleNumber,text,{
  send('NEW_RUN',{config:{seed,difficulty,qaFixture:true,vocabularyMode:'FREE'}});
  const state=c.getState();
  check(state.config.difficulty===difficulty,'Difficulty mismatch');
- state.progress={battleNumber,stageId:({17:'stage.04',37:'stage.08',42:'stage.09',47:'stage.10'})[battleNumber],
-  roundIndex:4,contentBoundary:null};
+ state.progress={battleNumber,stageId:({7:'stage.02',12:'stage.03',17:'stage.04',37:'stage.08',42:'stage.09',47:'stage.10'})[battleNumber],
+  roundIndex:battleNumber===7?3:4,contentBoundary:null};
  state.eligibility.runOwnUnlocks=['pack.corridor','pack.clauseLink','pack.svoo','pack.comparison'];
  // #47 records its card baseline at battle start, before the first hand.
  const {orderedTokens:input,punctuation}=snapshotFromText(text,{registry,prefix});
@@ -36,6 +36,11 @@ export function attack(difficulty,battleNumber,text,{
  for(const {cardInstanceId,cardDefId} of orderedTokens){
   state.cardInstances[cardInstanceId]={instanceId:cardInstanceId,cardDefId,polishLevel:0,specialEffectId:null};
   state.activeCardIds.push(cardInstanceId);
+ }
+ if(runes.length){
+  check(runes.length<=state.runes.slotLimit,'Fixture exceeds equipped limit');
+  state.runes.orderedInstanceIds=runes;
+  state.runes.instances=Object.fromEntries(runes.map(instanceId=>[instanceId,{instanceId,runeId:'rune.'+instanceId,level:3}]));
  }
  c._beginBattle(state);
  c._state=state;

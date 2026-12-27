@@ -52,7 +52,7 @@ function stageStar(){
  return svg;
 }
 
-export function renderCombat(root,state,{command,openOverlay,selected=new Set(),locked=false,handSelection=()=>null,onTutorialSkip,previous=null,speed=1}={}){
+export function renderCombat(root,state,{command,openOverlay,selected=new Set(),locked=false,canUndo=false,handSelection=()=>null,onTutorialSkip,previous=null,speed=1}={}){
   const battleKey=`${state.runId}:${state.combat.enemyState.id}:${state.tutorialSession?.sessionId??''}`;
   const retained=previous?.battleKey===battleKey?previous:null;
   previous?.cleanup({preserveStage:!!retained});
@@ -87,7 +87,7 @@ export function renderCombat(root,state,{command,openOverlay,selected=new Set(),
     const slot=combat.sentenceSlots.find(s=>s.cardInstanceId===id);if(!slot)return;
     const model=cardModel(state.cardInstances[id],slot.selection,state,state.wordPolishPolicy),index=combat.sentenceSlots.indexOf(slot);
     const editing={editor,onMoveLeft:()=>doCommand({type:'REORDER_SENTENCE',cardId:id,index:Math.max(0,index-1)}),onMoveRight:()=>doCommand({type:'REORDER_SENTENCE',cardId:id,index:Math.min(combat.sentenceSlots.length-1,index+1)}),onRemove:()=>doCommand({type:'RETURN_CARD',cardId:id}),onSwap:()=>{let swap;swap=modal('손패와 맞교환',el('div',{class:'form-choices'},combat.handIds.filter(handId=>cardModel(state.cardInstances[handId],null,state,state.wordPolishPolicy).cardKind==='WORD').map(handId=>{
-      const sealed=isTurnSealed(state,handId),word=cardModel(state.cardInstances[handId],null,state,state.wordPolishPolicy).surface;
+      const sealed=isTurnSealed(state,handId),word=cardModel(state.cardInstances[handId],handSelection(handId),state,state.wordPolishPolicy).surface;
       return tapButton(word+(sealed?' · 봉인':''),()=>{swap.close();doCommand({type:'SWAP_CARDS',handCardId:handId,sentenceCardId:id});},'secondary',{disabled:sealed});
     })));}};
     formMenu(model,model.forms,async formId=>{const result=await command({type:'SET_FORM',cardId:id,formId});if(result?.ok&&formId!==model.formId)flashFormChange(root,id);},portrait()&&!editor?{}:editing);
@@ -131,6 +131,7 @@ export function renderCombat(root,state,{command,openOverlay,selected=new Set(),
     confirmExchange.textContent=selected.size?`${selected.size}장 버리기`:selecting?'버리기 취소':'카드 버리기';
     if(attack){
      clear.disabled=locked||selecting||exchangePending||!recoverable;
+     undo.disabled=locked||selecting||exchangePending||!canUndo||combat.phase!=='EDIT';
      sentence.inert=explicitDiscard||exchangePending||(selecting&&!combat.commaUnlocked);
     }
     confirmExchange.classList.toggle('discard-ready',selected.size>0);
@@ -233,7 +234,12 @@ export function renderCombat(root,state,{command,openOverlay,selected=new Set(),
    clear.title='손패가 가득 찼습니다.';
    clear.setAttribute('aria-description',clear.title);
   }
-  heading.querySelector('strong').after(clear);
+  const allowUndo=()=>canUndo&&!locked&&!guided&&!exchangePending&&!discardMode&&!commaTool.placing&&combat.phase==='EDIT'&&!document.querySelector('dialog[open],.drag-ghost');
+  const undo=tapButton('↺',()=>{if(allowUndo())doCommand({type:'UNDO'});},'quiet',{
+    id:'undo-edit',title:'편집 되돌리기 (Ctrl/Cmd+Z)','aria-label':'되돌리기',disabled:locked||!canUndo||combat.phase!=='EDIT'});
+  undo.append(el('span',{text:' 되돌리기'}));
+  const editActions=el('div',{class:'board-edit-actions'},clear,guided?null:undo);
+  heading.querySelector('strong').after(editActions);
   const tools=shell.querySelector('.exchange-row');
   const handSection=shell.querySelector('.hand-section'),drawPile=handSection.querySelector('.pile-button'),discardPile=handSection.querySelector('.pile-discard');
   const dictionary=button('사전',()=>openOverlay('dictionary'),'secondary hand-dictionary',{disabled:locked});
@@ -260,9 +266,9 @@ export function renderCombat(root,state,{command,openOverlay,selected=new Set(),
     if(!portrait())dictionary.remove();
     if(widePhone){
       handSection.insertBefore(drawPile,handSection.querySelector('.hand-center'));handSection.append(discardPile);
-      shell.querySelector('.sentence-area').append(clear);
+      shell.querySelector('.sentence-area').append(editActions);
     }else{
-      heading.querySelector('strong').after(clear);
+      heading.querySelector('strong').after(editActions);
       if(portrait())tools.append(dictionary);
       tools.append(drawPile,discardPile);
     }
@@ -345,7 +351,15 @@ export function renderCombat(root,state,{command,openOverlay,selected=new Set(),
   cleanupBoard=observeBoard(sentence);
   if(portrait()&&retained)sentence.scrollTop=retained.boardScroll??0;
   cleanupDrag=bindCardDrag(shell,d=>{if(d.sourceZone==='hand'&&d.targetZone==='sentence'){if(d.mode==='SWAP'&&d.targetCardId)doCommand({type:'SWAP_CARDS',handCardId:d.cardId,sentenceCardId:d.targetCardId});else doCommand({type:'ADD_CARD',cardId:d.cardId,index:d.index});}else if(d.sourceZone==='sentence'&&d.targetZone==='hand'){if(d.mode==='SWAP'&&d.targetCardId)doCommand({type:'SWAP_CARDS',sentenceCardId:d.cardId,handCardId:d.targetCardId});else doCommand({type:'RETURN_CARD',cardId:d.cardId});}else if(d.sourceZone==='sentence'&&d.targetZone==='sentence'){doCommand({type:'REORDER_SENTENCE',cardId:d.cardId,index:d.index});}},{onTap:({cardId,zone})=>zone==='sentence'?doCommand({type:'RETURN_CARD',cardId}):doCommand({type:'ADD_CARD',cardId}),enabled:()=>!locked&&!exchangePending&&!commaTool.placing&&!discardMode,canDrop:d=>d.sourceZone==='hand'&&d.targetZone==='hand'?false:d.mode==='SWAP'?!guided&&d.targetCardId!==d.cardId&&!isTurnSealed(state,d.sourceZone==='hand'?d.cardId:d.targetCardId):d.sourceZone===d.targetZone?true:d.targetZone==='sentence'?combat.sentenceSlots.length<rules.sentenceLimit:combat.handIds.length<rules.handLimit});
-  const escape=e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!document.querySelector('dialog[open]')&&!locked&&!exchangePending&&!guided){discardMode=false;selected.clear();renderHand();}};window.addEventListener('keydown',escape);
+  const escape=e=>{
+    if(e.defaultPrevented||e.isComposing||document.querySelector('dialog[open]')||locked||exchangePending||guided)return;
+    if(e.key==='Escape'){discardMode=false;selected.clear();renderHand();}
+    if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==='z'&&allowUndo()&&
+       !e.target.isContentEditable&&!e.target.closest?.('input,textarea,select,[role="textbox"]')){
+      e.preventDefault();
+      if(!e.repeat)doCommand({type:'UNDO'});
+    }
+  };window.addEventListener('keydown',escape);
   const removePhasesListener=()=>document.removeEventListener('atlas:viewport',placePhases);
   let cleaned=false;
   return{battleKey,imagesReady:prepared?.gate,cleanupMonster,get discardMode(){return discardMode;},get explicitDiscard(){return explicitDiscard;},get boardScroll(){return sentence.scrollTop;},handPageMemory:handPager.memory,matches:next=>`${next.runId}:${next.combat?.enemyState.id}:${next.tutorialSession?.sessionId??''}`===battleKey,cleanup({preserveStage=false}={}){if(cleaned)return;cleaned=true;clearFormFeedback(root);removePhasesListener();document.removeEventListener('atlas:viewport',placeActions);if(!preserveStage){cleanupMonster();shell.querySelector('.scene-backdrop')?.cleanup?.();}stageGeometry.disconnect();commaTool.cleanup();handPager.cleanup();cleanupBoard();cleanupRunes();cleanupDrag();window.removeEventListener('keydown',escape);},beginPresentation(){score.hidden=false;if(shell.querySelector('.score-idle'))shell.querySelector('.score-idle').hidden=true;},showAnalysis(analysis){issue.textContent=analysis.messageKo||'문장을 확인하세요.';if(shell.querySelector('.score-idle'))shell.querySelector('.score-idle').hidden=true;for(const id of analysis.issues?.flatMap(i=>i.cardIds||[])||[]){[...shell.querySelectorAll('[data-card-id]')].find(n=>n.dataset.cardId===id)?.classList.add('grammar-error');}},element:shell};

@@ -1,7 +1,7 @@
 // Linguistic evidence only. The scorer owns all amounts, floors and rounding.
 // A trial never touches the editor, RNG or inventory. Insertions are unowned
 // grammatical slots (null), used only to prove a reading, never to score one.
-import {hasGrammar097,hasGrammar098,hasPropositions} from '../../data/betaPolicy.js';
+import {hasGrammar097,hasGrammar098,hasGrammar0910,hasPropositions} from '../../data/betaPolicy.js';
 import {formsForCard} from '../../data/language/index.js';
 import {incompleteFeedback,parallelFeedback} from './correction.js';
 import {parseSupportedClause} from './parser.js';
@@ -42,6 +42,13 @@ function attribute(a,tokens,extra,removed){
   rows.push(extra);
   for(const cid of extra.members)owners.set(cid,extra);
   delete extra.members;
+ }
+ // A correction proof can omit the student's infinitive marker. Keep
+ // that card with its governing clause, never with an unrelated matrix.
+ for(const issue of a.issues){
+  if(!['GERUND_REQUIRED','BARE_COMPLEMENT_REQUIRED'].includes(issue.code))continue;
+  const owner=owners.get(issue.anchorId);
+  if(owner)for(const cid of issue.cardIds)if(!owners.has(cid))owners.set(cid,owner);
  }
  const main=rows.find(r=>r.id===a.mainClauseId)??rows[0];
  for(const t of tokens){
@@ -144,6 +151,14 @@ function nounFeedback(a,ts,trial){
 
 // A corrected example has to pass the same parser without any recovery.
 function corrections(a,ts,trial){
+ const order=a.issues.find(i=>i.code==='DATIVE_ORDER');
+ if(order){
+  const {recipient,recipientEnd,start,preposition}=order;
+  const variants=[[...ts.slice(0,start),...ts.slice(recipient,recipientEnd),
+    ...ts.slice(start,recipient),...ts.slice(recipientEnd)]];
+  if(preposition)variants.push(trial.insert(recipient,preposition));
+  return variants.filter(list=>list&&trial.parse(list)?.status==='VALID').map(trial.example);
+ }
  const edits=[];
  for(const issue of a.issues){
   if(issue.punctuation)continue;
@@ -614,12 +629,88 @@ function markInterrupted(a,issue,tokens){
  }
 }
 
+// A repair proves a single valency error only when the corrected form is
+// actually attached to the expected governor. Never forward the proof's
+// grammar hits, synthetic tokens, boss evidence or rune contributions.
+function placeRepair(ts,raw,trial){
+ if(raw.status==='VALID')return;
+ for(let i=2;i<ts.length;i++){
+  const t=ts[i],roles=t.sense.contextualBareRoles;
+  if(!roles?.some(r=>r.role==='PLACE_ADVERB'))continue;
+  const direction=word(ts[i-1])==='to',at=direction?i-1:i;
+  if(!direction&&!roles.some(r=>r.role==='PP_OBJECT'&&r.prepositions.includes('at')))continue;
+  const base=trial.parse(omit(ts,at));
+  if(base?.status!=='VALID')continue;
+  const fixed=direction?omit(ts,at):trial.insert(i,'at');
+  const proof=fixed&&trial.parse(fixed);
+  if(proof?.status!=='VALID')continue;
+  const issue=direction?mark('UNNECESSARY_DIRECTION_TO',ts[at],t.surface+' 자체가 방향을 나타내요. 앞의 to를 빼 보세요.'):
+   mark('MISSING_PLACE_PREPOSITION',t,'장소를 나타낼 때 '+t.surface+' 앞에 at을 넣어 보세요.',{gap:i,expected:'at'});
+  return {base,issues:[issue],removed:[id(ts[at])],examples:[trial.example(fixed)]};
+ }
+}
+function complementRepair(ts,raw,trial){
+ const omitted=raw.relativeClauses?.some(r=>r.markerOmitted);
+ const ambiguousPP=raw.nonfinitePhrases?.some(p=>p.function==='NOUN_MODIFIER');
+ if(raw.status==='VALID'&&!omitted&&!ambiguousPP)return;
+ const proofFor=(fixed,i,code,message,verify,extra={})=>{
+  const proof=fixed&&trial.parse(fixed);
+  if(proof?.status!=='VALID'||!verify(proof))return;
+  const issue=mark(code,ts[i],message,{level:'LOCAL',...extra});
+  // A complete, independent coordinate can still earn its original credit.
+  const split=ts.findLastIndex((t,k)=>k<i&&['and','but','or'].includes(word(t)));
+  const left=split>0&&trial.parse(ts.slice(0,split));
+  const base=left?.status==='VALID'&&proof.clauses.some(c=>c.role==='COORDINATE'&&
+    c.finiteVerbCardIds?.some(cid=>ts.slice(split+1,i+1).some(t=>id(t)===cid)))?left:null;
+  return {base,creditPartition:proof,issues:[issue],examples:[trial.example(fixed)]};
+ };
+ for(let i=1;i<ts.length;i++){
+  const v=ts[i],prev=ts[i-1],to=word(prev)==='to';
+  if(!verb(v)||word(v)!==v.lex.lemma)continue;
+  const head=ts[i-(to?2:1)];
+  if(!head)continue;
+  const gerund=accepts(head,'frame.svo.gerund')&&!accepts(head,'frame.svo.to')&&!accepts(head,'frame.svo.bare');
+  const prep=!to&&pos(head,'PREPOSITION');
+  if((gerund||prep)&&(raw.status!=='VALID'||gerund&&omitted||prep&&ambiguousPP)){
+   const ing=v.lex.formIds.map(k=>trial.registry.formById[k]).find(f=>f.runtimeReady&&f.grammaticalFeatures.tense==='PRESENT_PARTICIPLE');
+   const changed=ing&&trial.form(word(ing),i,v);
+   if(changed){
+    const at=to?i-1:i,fixed=[...ts.slice(0,at),changed,...ts.slice(i+1)];
+    const p=proofFor(fixed,at,'GERUND_REQUIRED',head.surface+' 뒤에는 동명사를 써요. '+ts.slice(at,i+1).map(t=>t.surface).join(' ')+' → '+changed.surface+' 형태로 바꿔 보세요.',
+     a=>a.nonfinitePhrases.some(n=>n.interpretation==='GERUND'&&n.cardIds[0]===id(v)&&
+       (prep?n.function==='PREPOSITION_OBJECT':n.function==='OBJECT'&&a.clauses.some(c=>
+         c.verbCardId===id(head)&&c.internalFrameId==='frame.svo.gerund'&&
+         (raw.status!=='VALID'||c.role==='CONTENT_OBJECT')))),
+     {anchorId:id(head),cardIds:ts.slice(at,i+1).map(id),expected:changed.surface});
+    if(p)return p;
+   }
+  }
+  if(raw.status==='VALID')continue;
+  // A diagnosed causative already has a one-card MINOR repair in intrusion().
+  if(to&&!raw.issues.some(e=>e.code==='CAUSATIVE_BASE_REQUIRED')&&ts.slice(0,i-1).some(t=>accepts(t,'frame.svoc.bare')&&!accepts(t,'frame.svoc.to'))){
+   const p=proofFor(omit(ts,i-1),i-1,'BARE_COMPLEMENT_REQUIRED','목적어 뒤에서 to를 빼고 '+v.surface+' 원형을 써요.',
+    a=>a.nonfinitePhrases.some(n=>n.function==='OBJECT_COMPLEMENT'&&n.formKind==='BARE'&&n.cardIds[0]===id(v)&&
+      a.clauses.some(c=>c.internalFrameId==='frame.svoc.bare'&&c.objectNodeId&&
+       a.nodes.find(node=>node.id===c.objectNodeId)?.cardIds.at(-1)===id(head))),{anchorId:id(head)});
+   if(p)return p;
+  }
+  if(!to&&accepts(prev,'frame.svoc.bare')){
+   const p=proofFor(trial.insert(i,'to'),i,'PASSIVE_TO_REQUIRED','수동태에서는 '+v.surface+' 앞에 to를 넣어요.',
+    a=>a.clauses.some(c=>c.verbCardId===id(prev)&&c.sourceFrameId==='frame.svoc.bare'&&c.internalFrameId==='frame.svc.to')&&
+     a.nonfinitePhrases.some(n=>n.function==='SUBJECT_COMPLEMENT'&&n.cardIds[0]===null&&n.cardIds[1]===id(v)),
+    {anchorId:id(prev),gap:i,expected:'to'});
+   if(p)return p;
+  }
+ }
+}
+
 export function gradeSubmission(base,tokens,registry,punctuation){
  if(!complete(base)&&base.status!=='INVALID_CORE'&&!['cap.svoc','cap.svoo'].includes(base.diagnostics?.capabilityId))return base;
  const trial=trials(tokens,registry,punctuation);
  const current=hasGrammar098(registry.gradingPolicy);
  const a={...base};
- const proposal=(complete(base)&&repeatedAdjuncts(tokens,base,trial))||
+ const proposal=(hasGrammar0910(registry.gradingPolicy)&&(placeRepair(tokens,base,trial)||complementRepair(tokens,base,trial)))||
+    (complete(base)&&repeatedAdjuncts(tokens,base,trial))||
     (current&&['INVALID_CORE','VALID_WITH_ISSUES'].includes(base.status)&&commandForm(tokens,trial,punctuation))||
     (base.status!=='VALID'&&intrusion(tokens,base,trial))||
     (base.status!=='VALID'&&objectInfinitiveGap(tokens,base,trial))||
@@ -630,6 +721,13 @@ export function gradeSubmission(base,tokens,registry,punctuation){
   const {base:structure,issues,removed=[]}=proposal;
   if(structure)Object.assign(a,structure);
   else Object.assign(a,{mainFrameId:null,mainClauseId:null,rootNodeId:null,nodes:[],clauses:[],grammarHits:[],resolvedTokenRoles:[],verbPhrases:[],coverage:{unlicensedCardIds:[]}});
+  if(!structure&&hasGrammar0910(registry.gradingPolicy)){
+   // The rejected reading may have parsed an apparent relative clause.
+   // Never expose that analysis to boss, codex or scoring consumers.
+   for(const key of ['nominalStructures','relativeClauses','questionClauses','embeddedQuestions',
+    'formUses','structures','nonfinitePhrases','evidenceMarks','corridorStructures','ambiguities'])
+    if(Array.isArray(a[key]))a[key]=[];
+  }
   a.issues=[...(structure?.issues??[]),...issues];
   a.status='VALID_WITH_ISSUES';
   extra=proposal.extra;examples=proposal.examples??[];ceiling=proposal.ceiling;

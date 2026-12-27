@@ -2,7 +2,7 @@ import {fairnessLanguage} from './fairness094.js';
 import {betaLanguage,installGradingLanguage,finalGrading,propositionGrading} from './beta.js';
 import {syntax095} from './syntax095.js';
 import {syntax098} from './syntax098.js';
-import {GRADING_POLICY,GRADING_097,GRADING_095,hasFairness,GRADING_094,PREVIOUS_GRADING,isBeta,isSubmissionPolicy} from '../betaPolicy.js';
+import {GRADING_POLICY,GRADING_098,GRADING_097,GRADING_095,hasFairness,GRADING_094,PREVIOUS_GRADING,isBeta,isSubmissionPolicy} from '../betaPolicy.js';
 import {addClause014} from './clause014.js';
 import {addVocabulary019} from './vocabulary019.js';
 import {punctuationFromEditor,validatePunctuation} from '../../punctuation.js';
@@ -231,9 +231,17 @@ const senses097=grading095.senses.map(s=>grading095.lexemeById['lex.try.verb'].s
  :s);
 export const grading097=freeze({...grading095,gradingPolicy:GRADING_097,
  mandativePredicates:['important','necessary'],senses:senses097,senseById:index(senses097)});
-export const gradingRegistry=freeze({...syntax098(grading097,index),gradingPolicy:GRADING_POLICY});
+export const grading098=freeze({...syntax098(grading097,index),gradingPolicy:GRADING_098});
+// Direction is licensed by the lexical predicate, not its auxiliary.
+const homeNote='집을 뜻하는 명사예요. go·come·run·write·be 뒤나 take·bring·send의 목적어 뒤에서는 장소나 방향을 나타내는 부사로도 써요.';
+const lexemes0910=grading098.lexemes.map(l=>l.id==='lex.home.noun'?{...l,usageNoteKo:homeNote}:l);
+const senses0910=grading098.senses.map(s=>s.lexemeId==='lex.now.adverb'?
+ {...s,adverbPolicy:{...s.adverbPolicy,auxiliaryPositions:['AFTER_AUXILIARY']}}:s.lexemeId==='lex.home.noun'?{...s,usageNoteKo:homeNote,
+ contextualBareRoles:[...s.contextualBareRoles,{role:'PLACE_ADVERB',verbs:['run','write'],intransitiveOnly:true}]}:s);
+export const gradingRegistry=freeze({...grading098,gradingPolicy:GRADING_POLICY,
+ lexemes:lexemes0910,lexemeById:index(lexemes0910),senses:senses0910,senseById:index(senses0910)});
 // A classroom expedition keeps its own inventory, form IDs and prices.
-const byPolicy=new Map([grading092,grading093,grading094,grading095,grading097,gradingRegistry]
+const byPolicy=new Map([grading092,grading093,grading094,grading095,grading097,grading098,gradingRegistry]
  .map(rules=>[rules.gradingPolicy,rules]));
 const viewsByPolicy=new Map(Array.from(byPolicy.values(),rules=>[rules,new WeakMap()]));
 export function submissionRegistry(run,policy=GRADING_POLICY){

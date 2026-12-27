@@ -11,11 +11,16 @@ assert.equal(new URL(base).hostname,'127.0.0.1');
 const folder=(process.env.SB_FEEDBACK_DIR??'.local-validation/beta098')+(before?'/before':'/after');
 await mkdir(folder,{recursive:true});
 const assigned=await readFile(new URL('./helpers/attack098.js',import.meta.url),'utf8');
+const latest=process.argv.includes('--0910');
 const examples=[
  ['command','If she is tired, takes her home','takes'],
  ['series','I know who she is and where she live and what she likes','live'],
  ['unfinished','I know what he wants and where to'],
  ['full','I have finished'],
+ ...(latest?[
+  ['dative','My friend will give a gift him',['a','gift','him'],'My friend will give him a gift.'],
+  ['embed','We know that he enjoys to write stories',['to','write'],'We know that he enjoys writing stories.'],
+ ]:[]),
 ];
 const engine=process.argv.includes('--webkit')?webkit:chromium;
 const browser=await engine.launch();
@@ -37,7 +42,7 @@ try{
   for(const [width,height] of widths){
    await page.setViewportSize({width,height});
    await page.waitForFunction(w=>Math.abs(visualViewport.width-w)<2,width);
-   for(const [key,text,underline] of examples){
+   for(const [key,text,underline,correction] of examples){
     const result=await page.evaluate(async({text,key,before})=>{
      const {attack}=await import('/tests/helpers/attack098.js');
      const {openRecentAttack}=await import('/src/ui/overlays.js');
@@ -48,7 +53,7 @@ try{
      return {grade:r.analysis.credit.grade,policy:r.sentenceSnapshot.gradingPolicy,power:r.finalPower,
       recognized:r.turnEndReceipt?.evidenceIds?.length};
     },{key,text,before});
-    assert.equal(result.policy,before?'grading.097.v1':'grading.098.v1');
+    assert.equal(result.policy,before?'grading.097.v1':latest?'grading.0910.v1':'grading.098.v1');
     if(key==='full')await press(page.locator('dialog[open] .dictionary-entry summary').first());
     else await press(page.locator('.credit-review'));
     const panel=page.locator('dialog[open] .credit-panel').first();
@@ -68,9 +73,9 @@ try{
     if(!before){
      assert(detail.over<=1&&detail.visible,JSON.stringify(detail));
      if(underline){
-      assert.deepEqual(detail.underline,[underline]);
+      assert.deepEqual(detail.underline,[underline].flat());
       assert(['MINOR','LOCAL'].includes(result.grade));
-      assert.equal(detail.example,key==='command'?'If she is tired, take her home.':'I know who she is and where she lives and what she likes.');
+      assert.equal(detail.example,correction??(key==='command'?'If she is tired, take her home.':'I know who she is and where she lives and what she likes.'));
      }
      if(key==='series')assert.equal(result.recognized,2);
      if(key==='full'){assert.equal(result.grade,'FULL');assert(!detail.message);}
@@ -88,6 +93,6 @@ try{
   assert.deepEqual(errors,[]);
   await page.close();
  }
- assert.equal(rows.length,20);
+ assert.equal(rows.length,latest?30:20);
  await writeFile(folder+'/'+engine.name()+'.json',JSON.stringify(rows,null,2));
 }finally{await browser.close();}

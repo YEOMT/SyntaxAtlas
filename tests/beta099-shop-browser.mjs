@@ -62,6 +62,28 @@ try{
    assert.equal((await state()).status,'SHOP');
    const upgrade=before.reward.choices.at(-1);
    assert.equal((await state()).runes.instances[upgrade.runeInstanceId].level,upgrade.offeredLevel);
+   const service='[data-service-kind=RUNE_UPGRADE] button';
+   const target=id=>'dialog[open] .rune-upgrade-option[data-rune-id="rune.'+id+'"] button';
+   const offerCount=p.locator('[data-service-kind=RUNE_UPGRADE] strong');
+   await p.evaluate(()=>q.reset({gold:24,runes:{past:1,moonstone:1,pinkDiamond:1}}));
+   const initial=await state();
+   await act(service);await act(target('moonstone'));
+   assert.match(await p.locator('.shop-balance-preview').innerText(),/24골드 → 강화 후 10골드/);
+   await act('#confirm-rune-upgrade');
+   const paid=await state();
+   assert.equal(paid.economy.gold,10);
+   assert.equal(paid.shop.services.RUNE_UPGRADE.used,true);
+   assert.deepEqual(paid.rng,initial.rng);
+   await reload();assert.deepEqual(await state(),paid);
+   assert.match(await offerCount.innerText(),/자유 강화 0회 · 매물 강화 1개 가능/);
+   await shot('remaining');
+   await act(service);await act(target('past'));
+   assert.match(await p.locator('.shop-balance-preview').innerText(),/10골드 → 강화 후 0골드/);
+   await act('#confirm-rune-upgrade');
+   await reload();
+   const sold=await state();
+   assert.equal(sold.economy.gold,0);assert.equal(sold.shop.inventory[0].purchased,true);
+   assert.deepEqual(sold.rng,initial.rng);
    await p.evaluate(()=>q.reset({runes:{past:1,moonstone:2,pinkDiamond:1}}));
    const shop=await state();
    await shot('shop');
@@ -78,8 +100,6 @@ try{
     await p.locator('.shop-item:visible .operation-name').waitFor();
     await act(btn('이전 상품'));
    }
-   const service='[data-service-kind=RUNE_UPGRADE] button';
-   const target=id=>'dialog[open] .rune-upgrade-option[data-rune-id="rune.'+id+'"] button';
    await act('[data-item-kind=RUNE][data-upgrade=true] button');
    await act('#cancel-rune-upgrade');
    await act(service);

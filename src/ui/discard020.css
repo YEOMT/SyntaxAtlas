@@ -67,7 +67,12 @@ html body[data-stage-theme] #app .game-shell .core-actions #discard-selected{col
 html body[data-stage-theme] #app .game-shell .core-actions #discard-selected.discard-ready{background:var(--stage-button-surface);border:2px solid var(--stage-highlight);color:var(--stage-highlight)}
 html body[data-stage-theme] #app .game-shell .core-actions #attack-submit{font-size:17px}
 html:not([data-handheld=true][data-portrait=false]) #app .responsive-battle .board-heading{display:flex;align-items:center;justify-content:space-between;gap:5px}
-#app .responsive-battle #clear-sentence{display:block;position:static;padding:0 7px;min-height:0;height:100%;min-width:0;width:auto;line-height:1.1;font-size:12px;border:0;box-shadow:none;background:#10292788;color:#ede6c7;white-space:nowrap}
+#app .responsive-battle .board-edit-actions {display:flex;gap:4px;align-items:stretch;height:100%;min-height:0;}
+#app .responsive-battle :is(#clear-sentence,#undo-edit){display:block;position:static;padding:0 7px;min-height:0;height:100%;min-width:0;width:auto;line-height:1.1;font-size:12px;border:0;box-shadow:none;background:#10292788;color:#ede6c7;white-space:nowrap}
+html[data-handheld=true] #app .responsive-battle #undo-edit {font-size:16px;min-width:32px}
+html[data-handheld=true] #app .responsive-battle #undo-edit span{display:none}
+html[data-handheld=true][data-portrait=false] #app .responsive-battle .board-edit-actions {grid-column:1;grid-row:1;flex-direction:column}
+html[data-handheld=true][data-portrait=false] #app .responsive-battle #undo-edit{flex:0 0 32%;height:auto}
 #app .responsive-battle #clear-sentence[hidden],#app .responsive-battle .portrait-discard-cancel[hidden]{display:none}
 #app .responsive-battle .empty-board-grid{visibility:hidden;pointer-events:none}
 #app .responsive-battle .combat-sentence .board-placeholder{display:grid;place-content:center;pointer-events:none;text-align:center;word-break:keep-all}

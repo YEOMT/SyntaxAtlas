@@ -150,7 +150,7 @@ test('0.9.6 • all 178 earlier readings remain in their original registry',()=>
 
 test('0.9.8 • all 179 earlier verb readings plus intransitive finish',()=>{
  const current=registryForVersion(start().getState());
- assert.equal(current.gradingPolicy,'grading.098.v1');
+ assert.equal(current.gradingPolicy,'grading.0910.v1');
  const activeVerbs=current.lexemes.filter(l=>l.runtimeReady&&l.pos==='VERB');
  assert.equal(activeVerbs.length,65);
  let total=0;

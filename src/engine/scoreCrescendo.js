@@ -1,4 +1,5 @@
 import { meaningfulComboEvent } from './comboFeel.js';
+import { hasGrammar0910 } from '../data/betaPolicy.js';
 
 export const SCORE_BEAT_MS = 295;
 export const RUNE_TRAVEL_MS = 150;
@@ -26,14 +27,16 @@ function scoreBeat(event,runeIndex) {
 }
 
 /** Read the committed receipt once. No changes to its IDs, scores, RNG or ordering. */
-export function buildScoreCrescendoPlan({scoreTimeline}) {
+export function buildScoreCrescendoPlan({scoreTimeline,sentenceSnapshot}) {
+  const rhythm=hasGrammar0910(sentenceSnapshot?.gradingPolicy);
   const seen = new Set();
   let bonusCount = 0, runeIndex = 0;
   const events = scoreTimeline.map((event, eventIndex) => {
     const displayEventKey = event.eventId ? 'id:' + event.eventId : 'index:' + eventIndex;
     const duplicate = seen.has(displayEventKey);
     seen.add(displayEventKey);
-    const cueKind = duplicate ? 'NEUTRAL' : classify(event);
+    const pierce = rhythm && event.phase==='RESISTANCE' && event.breakthrough==='PIERCE' && event.before>event.after;
+    const cueKind = duplicate ? 'NEUTRAL' : pierce ? 'PIERCE' : classify(event);
     const bonus = cueKind === 'ADD' || cueKind === 'MULTIPLY';
     if (bonus) bonusCount++;
     if(!duplicate && event.sourceType==='RUNE' && event.after>event.before)runeIndex++;
@@ -41,7 +44,24 @@ export function buildScoreCrescendoPlan({scoreTimeline}) {
       baseDurationMs: duplicate ? 0 : scoreBeat(event,runeIndex)};
   });
 
-  return events.map(({bonus, ...cue}) => {
+  // Count displayed consecutive additions, not evidence cards. A skipped
+  // duplicate neither contributes a beat nor interrupts the visible chain.
+  if(rhythm){
+    let chain,instance;
+    for(const cue of events){
+      if(cue.duplicate)continue;
+      const e=scoreTimeline[cue.eventIndex];
+      const id=e.sourceType==='RUNE'&&cue.cueKind==='ADD'&&e.runeInstanceId;
+      if(!id||id!==instance)chain={length:0};
+      instance=id;
+      if(!id)continue;
+      chain.length++;
+      if(chain.length>1)cue.baseDurationMs=chain.length===2?260:chain.length===3?220:200;
+      cue.chain=chain;
+      cue.ordinal=chain.length;
+    }
+  }
+  return events.map(({bonus, chain, ordinal, ...cue}) => {
     const {cueKind, bonusOrdinal, eventIndex} = cue;
     const slot = bonusCount <= scale.length ? bonusOrdinal - 1
       : Math.round((bonusOrdinal - 1) * (scale.length - 1) / (bonusCount - 1));
@@ -52,6 +72,7 @@ export function buildScoreCrescendoPlan({scoreTimeline}) {
     const pulsePeak = cueKind === 'MULTIPLY' ? 1.10 + .06 * progress
       : cueKind === 'ADD' ? 1.07 + .02 * progress
       : cueKind === 'CARD' ? 1.035 : cueKind === 'REGION' ? 1.05 : 1;
-    return {...cue, bonus, bonusCount, isLastBonus: bonus && bonusOrdinal === bonusCount, pitchSlot, leadHz, pulsePeak};
+    return {...cue, ...(chain?.length>1&&{repeatIndex:ordinal,repeatTotal:chain.length}),
+      bonus, bonusCount, isLastBonus: bonus && bonusOrdinal === bonusCount, pitchSlot, leadHz, pulsePeak};
   });
 }

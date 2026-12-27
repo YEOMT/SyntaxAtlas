@@ -29,7 +29,7 @@ import {createFrostSupply,ensureFrostVisibility,addFrostSupportToHand,shatterSub
 import {grantStage5Entry,DESERT_PACKS} from './wishDesert.js';
 import {applyTurnHandSeal,isTurnSealed} from './turnHandSeal.js';
 import {TURN_HAND_SEAL_BLOCK} from '../data/stage5.js';
-import {BALANCE_099,BETA_POLICY,GRADING_POLICY,isBeta} from '../data/betaPolicy.js';
+import {BALANCE_099,BETA_POLICY,GRADING_POLICY,hasGrammar0910,isBeta} from '../data/betaPolicy.js';
 import {grantStage4Entry,getStage4EntryChoice,CLAUSE_LINK_PACK} from './skyIslands.js';
 import {campaignCards} from '../data/cardCatalog.js';
 import {operationAvailability,searchCandidates,useOperation} from './operations.js';
@@ -71,6 +71,7 @@ export class RunController {
   getState(){return clone(this._state);}
   // Live editor choices, like undo history; never alter card definitions or save policy.
   getHandSelection(id){return clone(this.returnedForms.get(id)??null);}
+  get canUndoEdit(){return this.undo.length>0;}
   getProfile(){return clone(this.profile);}
   setProfile(profile){if(this.busy||this.operationRequest||['PRESENTING','OPERATION_PRESENTING'].includes(this._state?.combat?.phase))return fail('공격 연출 후 프로필을 바꿀 수 있습니다.');if(!profile?.playerId)return fail('프로필 ID가 없습니다.');this.profile=clone(profile);return {ok:true};}
   _profileEvent(event){this.profile=applyProfileEvent(this.profile,event);try{this.onProfileEvent(clone(event),clone(this.profile));}catch(error){console.warn('Profile persistence callback',error);}}
@@ -335,9 +336,12 @@ export class RunController {
       }
       else {
         if(next.status!=='BATTLE'||!['EDIT','EXCHANGE_SELECT'].includes(nc?.phase))return fail('편집할 수 없는 상태입니다.');
+        const rememberForms=isBeta(next)&&hasGrammar0910(submissionRegistry(next).gradingPolicy);
+        const keepSelection=id=>rememberForms||(isBeta(next)&&next.cardInstances[id].cardDefId==='card.like');
         if(EDITS.has(type)||type==='UNDO'){
           if(nc.phase!=='EDIT')return fail('교환 선택을 끝낸 후 문장을 편집하세요.');
           undoCandidate={handIds:clone(nc.handIds),sentenceSlots:clone(nc.sentenceSlots),...(hasCommaPolicy(next)?{punctuation:clone(nc.punctuation)}:{})};
+          if(rememberForms)undoCandidate.returnedForms=clone(this.returnedForms);
         }
         if(['ADD_CARD','SET_FORM','SWAP_CARDS'].includes(type)&&cardKind(next.cardInstances[type==='SWAP_CARDS'?command.handCardId:command.cardId],next)==='OBSTACLE')return fail('검은 먼지는 조합하거나 사용할 수 없습니다. 교환할 수 있습니다.');
         if(['ADD_CARD','SET_FORM','SWAP_CARDS'].includes(type)&&cardKind(next.cardInstances[type==='SWAP_CARDS'?command.handCardId:command.cardId],next)==='OPERATION')return fail('운영 카드는 손패의 사용 버튼으로 사용하세요.');
@@ -366,9 +370,7 @@ export class RunController {
         }else if(type==='RETURN_CARD'){
           const at=nc.sentenceSlots.findIndex(s=>s.cardInstanceId===command.cardId);if(at<0)return fail('문장 카드를 선택하세요.');if(nc.handIds.length>=nc.rulesSnapshot.handLimit)return fail('손패가 가득 찼습니다. 손패 카드를 조합대로 옮기거나 맞교환하세요.');
           const [returned]=nc.sentenceSlots.splice(at,1);
-          // An explicit role must survive editing the sentence order. Ordinary
-          // inflections retain the existing reset-on-single-return behavior.
-          if(isBeta(next)&&next.cardInstances[command.cardId].cardDefId==='card.like')returnedSlots.push(returned);
+          if(keepSelection(command.cardId))returnedSlots.push(returned);
           nc.handIds.push(command.cardId);
         }else if(type==='REORDER_SENTENCE'){
           const at=nc.sentenceSlots.findIndex(s=>s.cardInstanceId===command.cardId);if(at<0||!Number.isInteger(command.index)||command.index<0||command.index>nc.sentenceSlots.length)return fail('이동 위치를 확인하세요.');const [slot]=nc.sentenceSlots.splice(at,1);nc.sentenceSlots.splice(Math.min(command.index,nc.sentenceSlots.length),0,slot);
@@ -378,8 +380,8 @@ export class RunController {
           next.tutorial.step=Math.max(next.tutorial.step,2);
         }else if(type==='SWAP_CARDS'){
           const hi=nc.handIds.indexOf(command.handCardId),si=nc.sentenceSlots.findIndex(s=>s.cardInstanceId===command.sentenceCardId);if(hi<0||si<0)return fail('손패와 문장 카드 하나씩을 선택하세요.');
-          if(isBeta(next)&&next.cardInstances[command.sentenceCardId].cardDefId==='card.like')returnedSlots.push(nc.sentenceSlots[si]);
-          const selection=isBeta(next)&&next.cardInstances[command.handCardId].cardDefId==='card.like'?this.getHandSelection(command.handCardId):null;
+          if(keepSelection(command.sentenceCardId))returnedSlots.push(nc.sentenceSlots[si]);
+          const selection=keepSelection(command.handCardId)?this.getHandSelection(command.handCardId):null;
           nc.handIds[hi]=command.sentenceCardId;
           nc.sentenceSlots[si]={cardInstanceId:command.handCardId,selection};
           if(nc.punctuation?.comma?.afterCardInstanceId===command.sentenceCardId)nc.punctuation.comma.afterCardInstanceId=command.handCardId;
@@ -444,7 +446,20 @@ export class RunController {
       const proposedProfile=profileEvents.reduce((p,e)=>applyProfileEvent(p,e),this.profile);
       if(hasCommaPolicy(next)&&next.combat?.commaUnlocked&&!next.commaIntroductionSeen){next.commaIntroductionSeen=true;result.commaUnlockedNow=true;}
       next.revision++;if(movements)result.cardMovement={actionKey:command.commandId??`${next.runId}:${nc.enemyState.id}:${type}:${next.revision}`,runId:next.runId,battleId:nc.enemyState.id,beforeRevision:current.revision,afterRevision:next.revision,events:movements};if(command.commandId)next.appliedCommandIds.push(command.commandId);this._commit(next);if(['START_BATTLE','NEXT_BATTLE','LEAVE_SHOP','ENTER_STAGE'].includes(type))clearSubmitUndo=true;if(type==='USE_OPERATION')this.operationRequest=null;
-      if(clearSubmitUndo){this.undo=[];this.returnedForms.clear();}else if(undoCandidate)this.undo.push(undoCandidate);else if(type==='UNDO')this.undo.pop();
+      if(clearSubmitUndo){
+        this.undo=[];
+        // A resource transaction invalidates undo. Within this turn, keep the
+        // other hand cards' choices, never a discarded and redrawn instance.
+        if(['EXCHANGE','USE_OPERATION','CALL_SUPPORT'].includes(type)&&isBeta(next)&&hasGrammar0910(submissionRegistry(next).gradingPolicy)){
+          for(const id of this.returnedForms.keys()){
+            if(!nc.handIds.includes(id)||type==='EXCHANGE'&&command.cardIds.includes(id))this.returnedForms.delete(id);
+          }
+        }else this.returnedForms.clear();
+      }else if(undoCandidate)this.undo.push(undoCandidate);
+      else if(type==='UNDO'){
+        const previous=this.undo.pop();
+        if(previous.returnedForms)this.returnedForms=previous.returnedForms;
+      }
       for(const slot of returnedSlots)this.returnedForms.set(slot.cardInstanceId,clone(slot.selection));
       if(type==='ADD_CARD')this.returnedForms.delete(command.cardId);
       if(type==='SWAP_CARDS'&&isBeta(next))this.returnedForms.delete(command.handCardId);

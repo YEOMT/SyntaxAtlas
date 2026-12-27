@@ -41,7 +41,13 @@ try{
     if(trails.length===1&&trails[0].dataset.runeId===e.sourceId&&a&&num()===e.before){
      const {delay,duration}=a.effect.getTiming();
      const prev=r.scoreTimeline[r.scoreTimeline.indexOf(e)-1];
-     const expectedDelay=prev.sourceType==='RUNE'?prev.eventId===expected[0]?85:105:Math.round(({COMPLETE_BONUS:280,MAIN_FRAME:320}[prev.phase]??295)/2)-75;
+     // The first SVO rune and the first polished card retain 320/360 ms.
+     // From the second polished card the previous dwell is 260/220/200 ms.
+     const prior=expected.indexOf(prev.eventId);
+     const runeDelay=r.sentenceSnapshot.gradingPolicy==='grading.0910.v1'&&prior>=2
+      ?prior===2?55:prior===3?35:25
+      :prev.eventId===expected[0]?85:105;
+     const expectedDelay=prev.sourceType==='RUNE'?runeDelay:Math.round(({COMPLETE_BONUS:280,MAIN_FRAME:320}[prev.phase]??295)/2)-75;
      if(delay===expectedDelay&&duration===75)shots.push(e.eventId);
     }
     peak=Math.max(peak,nodes());

@@ -63,6 +63,8 @@ export function renderShop(root,state,{command,onDictionary,onRecords,onSaves,on
   }
   const levelService=shop.services.RUNE_UPGRADE;
   const quoted=levelService?state.runes.orderedInstanceIds.map(id=>shopRuneQuote(state,id)):[];
+  const availableOffers=quoted.filter(q=>q.item&&!q.blocked).length;
+  const upgradeCounts=`자유 강화 ${levelService?.used?0:1}회 · 매물 강화 ${availableOffers}개 가능`;
   const sourceLabel=q=>q.item?'매물 강화 · 자유 강화 횟수 유지':'자유 강화 · 상점당 1회';
   function upgradeDetail(q){
     const {rune,definition:def}=q;
@@ -89,7 +91,7 @@ export function renderShop(root,state,{command,onDictionary,onRecords,onSaves,on
   function showUpgrades(){
     if(pending)return;
     modal('룬 강화',[
-      el('p',{class:'helper',text:`보유 ${gold}골드 · 자유 강화 ${levelService.used?0:1}회 남음`}),
+      el('p',{class:'helper',text:`보유 ${gold}골드 · ${upgradeCounts}`}),
       quoted.map(q=>el('section',{class:'rune-upgrade-option panel',dataset:{runeId:q.rune.runeId}},
         runeArt(q.definition,{size:'offer'}),upgradeDetail(q),
         el('div',{},q.blocked&&q.price&&el('small',{text:q.blocked}),
@@ -132,7 +134,7 @@ export function renderShop(root,state,{command,onDictionary,onRecords,onSaves,on
     button(entry.used?'사용 완료':gold<entry.price?'골드 부족':`${kind==='POLISH'?'연마':'제거'} · ${entry.price} 골드`,()=>targets(kind),'secondary',{disabled:entry.used||gold<entry.price,'aria-label':`${kind==='POLISH'?'연마':'제거'} 대상 선택`})));
   if(levelService){
     const summary=!quoted.length?'보유 룬 없음':quoted.every(q=>q.rune.level===3)?'모두 최고 레벨':
-      levelService.used?'자유 강화 사용 완료':quoted.some(q=>!q.blocked)?'자유 강화 1회 남음':
+      quoted.some(q=>!q.blocked)?upgradeCounts:
       quoted.some(q=>q.blocked?.includes('골드 부족'))?'골드 부족':'이번 상점 강화 완료';
     services.push(el('article',{class:'shop-service panel',dataset:{serviceKind:'RUNE_UPGRADE'}},
       el('div',{},el('h2',{text:'룬 강화'}),el('p',{text:'보유 룬 한 개를 한 단계 강화합니다.'}),el('strong',{text:summary})),

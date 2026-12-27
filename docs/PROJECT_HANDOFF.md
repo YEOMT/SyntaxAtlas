@@ -1,3 +1,9 @@
+# 0.9.10 베타
+
+기준판은 #89 병합본 `5191b74`다. [통합 검증 결과](beta0910/REPORT.md)와 [자동 원정 재현 명령](beta0910/ROUTE.md)을 참고한다. 신규 제출은 `grading.0910.v1`로 채점하고 확정 기록은 영수증에 기재된 정책을 사용한다. 0.9.9의 경제·공급·난이도·랭킹 정책과 원정의 기존 콘텐츠 목록을 유지한다.
+
+첨부 검사는 저장소 밖에 둔다. `tests/beta0910-grammar.test.js`와 `tests/beta0910-coordination.test.js`가 별도 변형을 생성한다. 브라우저 검증 절차는 [편집](beta0910/INPUT.md)과 [연출](beta0910/FX.md)에 있다. 병합과 배포는 사용자 담당이다.
+
 # 0.9.9 베타
 
 [패치 결과와 재현 명령](beta099/REPORT.md) · [룬 원화](RUNE_ASSET_MANIFEST_0.90.9.json)

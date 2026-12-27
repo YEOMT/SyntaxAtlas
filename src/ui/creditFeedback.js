@@ -1,4 +1,5 @@
-import {el,button,modal} from './dom.js';
+import {el,modal} from './dom.js';
+import {tapButton} from './inputGuard.js';
 import {learningRecord,studentStatus} from '../engine/learningRecords.js';
 import {hasGrammar098} from '../data/betaPolicy.js';
 import './creditFeedback.css';
@@ -94,5 +95,5 @@ export function lastFeedback(state,mode){
  const view=()=>modal(title,creditPanel(record),{size:'grammar'});
  return el('div',{class:'board-placeholder credit-board'},
   el('span',{text:title+' · 피해 '+number(record.actualHpLoss)}),
-  button('지난 문장 살펴보기',view,'secondary credit-review',{'aria-haspopup':'dialog'}));
+  tapButton('지난 문장 살펴보기',view,'secondary credit-review',{'aria-haspopup':'dialog'}));
 }
