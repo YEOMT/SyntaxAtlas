@@ -90,11 +90,11 @@ export function createRuneEffects(root,{score=()=>null,audio}={}){
  };
  const dispose=()=>{clear();listen(false);slots=[];cardsById.clear();};
  const hide=()=>{if(doc.hidden)clear();};
- function animate(n,frames,duration=300,{removeAfter=false,delay=0,actual=false}={}){
+ function animate(n,frames,duration=300,{removeAfter=false,delay=0,actual=false,limit=Infinity}={}){
   if(!n?.animate||staticMode()){if(removeAfter)remove(n);return;}
   let a;
   try{
-   a=n.animate(frames,{duration:actual?duration:Math.max(65,duration/(options.speed??1)),delay:actual?delay:delay/(options.speed??1),easing:actual?'linear':'ease-out',fill:actual?'both':removeAfter?'backwards':'none'});
+   a=n.animate(frames,{duration:actual?duration:Math.max(65,Math.min(limit,duration/(options.speed??1))),delay:actual?delay:delay/(options.speed??1),easing:actual?'linear':'ease-out',fill:actual?'both':removeAfter?'backwards':'none'});
    if(actual&&doc.timeline?.currentTime!=null)a.startTime=launch?.arrivalAt!=null?launch.arrivalAt-delay-duration:doc.timeline.currentTime;
   }catch{a?.cancel();if(removeAfter)remove(n);return;}
   // A late frame must still have a carrier to hand to the arrival wave.
@@ -286,7 +286,10 @@ export function createRuneEffects(root,{score=()=>null,audio}={}){
    }
    if(low)wave.style.filter='none';
    const end=add?`translateY(${-h*.88}px)`:'scaleX(1.36)';
-   animate(wave,[{opacity:.95,transform:'none'},{opacity:1,offset:.38},{opacity:0,transform:end}],300,{removeAfter:true});
+   // The flight is already in the previous beat. Fit each successive
+   // arrival to its own remaining dwell, including a live speed change.
+   const tail=cue?.repeatTotal?Math.min(cue.actualDurationMs,(cue.deadline??Infinity)-win.performance.now()):Infinity;
+   animate(wave,[{opacity:.95,transform:'none'},{opacity:1,offset:.38},{opacity:0,transform:end}],300,{removeAfter:true,limit:tail-20});
   },
   resource({runeId,instanceId,level,rarity,anchor,anchors=[anchor],property,delta}){
    const p=runeFxProfile(runeId,{runeRarity:rarity,runeLevel:level});if(!p?.resource)return;

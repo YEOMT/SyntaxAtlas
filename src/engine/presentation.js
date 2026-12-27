@@ -17,6 +17,14 @@ import {presentationClock} from './presentationClock.js';
 import {impactProfile} from './impactProfile.js';
 import {impactHaptics} from '../services/haptics.js';
 import {createCombatImpact} from '../ui/combatImpact.js';
+import {hasGrammar0910} from '../data/betaPolicy.js';
+
+export function chargeSigil(resolution){
+  if(!hasGrammar0910(resolution.sentenceSnapshot?.gradingPolicy)||
+    !(resolution.finalPower>=100000&&resolution.actualHpLoss>0))return null;
+  const last=resolution.scoreTimeline.findLast(isRuneScoreEvent);
+  return last?runeFxProfile(last.sourceId,last).color:'#ffe7a0';
+}
 /** Presentation consumes a committed AttackResolution and never calculates score or mutates run state. */
 export const PRESENTATION_VERSION = '0.18.6';
 /** Read-only feel classification. No damage, reward or RNG is calculated here. */
@@ -699,11 +707,15 @@ export function createDOMPresentation(root, { audio, hpMax } = {}) {
       // expression and full explanation also remain in the player's record.
       const creditLoss=feedback.kind==='grammar-loss'&&event.causeIds?.length&&feedback.delta<0;
       const token=event.phase==='CARD_BASE'&&current.sentenceSnapshot?.orderedTokens?.find(t=>t.cardInstanceId===event.sourceId);
-      const short=token?.surface?token.surface+(event.polishBonus>0?` · 연마 +${event.polishBonus} 포함`:'')
+      const evidence=cue?.repeatTotal&&event.highlightCardIds?.length===1&&
+        current.sentenceSnapshot.orderedTokens?.find(t=>t.cardInstanceId===event.highlightCardIds[0]);
+      const short=cue?.cueKind==='PIERCE'?`남은 저항 ${event.percent}%`
+        :cue?.repeatTotal?`${(runeFxProfile(event.sourceId)?.name??label).replace(/ 룬$/,'')} ${cue.repeatIndex}/${cue.repeatTotal}`+(evidence?.surface?' · '+evidence.surface:'')
+        :token?.surface?token.surface+(event.polishBonus>0?` · 연마 +${event.polishBonus} 포함`:'')
         :feedback.kind==='defense'?label:creditLoss?'✎ '+scoreFeedbackLabel(event,label):detail;
       overlay.score(event,cue,short);
       runeEffects.amplify(event,cue);
-      if(cue&&cue.cueKind!=='NEUTRAL'){
+      if(cue&&cue.cueKind!=='NEUTRAL'&&cue.cueKind!=='PIERCE'){
         const tone=event.sourceType==='RUNE'?{...cue,runeProfile:runeFxProfile(event.sourceId,event)}:cue;
         sound('playScoreCue',event,tone);
       }
@@ -773,7 +785,9 @@ export function createDOMPresentation(root, { audio, hpMax } = {}) {
       text('label', breach?.labelKo??'응축'); overlay.charge(duration);
       if(current.finalPower>0)sound('play','charge',{intensity,replaySessionId:settings.replaySessionId});
       if(breach)sound('playBreakthrough',breach.breakthrough,settings.replaySessionId,duration);
-      combatImpact?.charge(duration,breach?.breakthrough);
+      const sigil=chargeSigil(current);
+      combatImpact?.charge(duration,breach?.breakthrough,sigil);
+      if(sigil)sound('playChargeEcho',settings.replaySessionId,duration);
       if(settings.effectsOff||settings.reducedMotion){animateCore(overlay.number??find(root,'score'),[{opacity:1},{opacity:.7},{opacity:1}],duration);return;}
       drawCharge(duration);
       if(!attackLayer)animateCore(overlay.number,[{opacity:1},{opacity:.65},{opacity:1}],duration);

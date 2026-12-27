@@ -132,8 +132,20 @@ export function createCombatImpact(root,profile,settings={}){
  return {
   // The submitted cards already carry one light from the board. Do not
   // spawn a second charging projectile at the monster's feet.
-  charge(duration,breakthrough){
-   if(!start('charge')||!breakthrough||staticMode())return;
+  charge(duration,breakthrough,sigil){
+   if(!start('charge'))return;
+   if(sigil){
+    const ring=node('sigil',geometry.x,geometry.y,Math.min(204,geometry.height*.86));
+    const svg=doc.createElementNS(SVG,'svg'),path=doc.createElementNS(SVG,'path');
+    svg.setAttribute('viewBox','0 0 100 100');
+    path.setAttribute('d','M50 4a46 46 0 1 0 .01 0M50 13a37 37 0 1 0 .01 0M50 2L91 74H9ZM50 98L9 26H91ZM50 9L54 15L50 21L46 15ZM50 91L54 85L50 79L46 85Z');
+    path.setAttribute('stroke',sigil);path.setAttribute('stroke-width','1.6');path.setAttribute('fill','none');
+    svg.append(path);ring.append(svg);ring.style.opacity='.72';
+    const center='translate(-50%,-50%)';
+    animate(ring,[{opacity:.15,transform:center+' rotate(-18deg) scale(1.13)'},
+      {opacity:.82,offset:.42},{opacity:0,transform:center+' scale(.74)'}],duration,{remove:true});
+   }
+   if(!breakthrough||staticMode())return;
    // Two transparent facets open along a common fault. Reuse the live
    // monster anchor and the impact layer's existing HUD/score clip.
    const {x,y,height,bodyHeight}=geometry;

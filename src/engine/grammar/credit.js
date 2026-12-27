@@ -1,7 +1,7 @@
 // Linguistic evidence only. The scorer owns all amounts, floors and rounding.
 // A trial never touches the editor, RNG or inventory. Insertions are unowned
 // grammatical slots (null), used only to prove a reading, never to score one.
-import {hasGrammar097,hasGrammar098,hasPropositions} from '../../data/betaPolicy.js';
+import {hasGrammar097,hasGrammar098,hasGrammar0910,hasPropositions} from '../../data/betaPolicy.js';
 import {formsForCard} from '../../data/language/index.js';
 import {incompleteFeedback,parallelFeedback} from './correction.js';
 import {parseSupportedClause} from './parser.js';
@@ -42,6 +42,13 @@ function attribute(a,tokens,extra,removed){
   rows.push(extra);
   for(const cid of extra.members)owners.set(cid,extra);
   delete extra.members;
+ }
+ // A correction proof can omit the student's infinitive marker. Keep
+ // that card with its governing clause, never with an unrelated matrix.
+ for(const issue of a.issues){
+  if(!['GERUND_REQUIRED','BARE_COMPLEMENT_REQUIRED'].includes(issue.code))continue;
+  const owner=owners.get(issue.anchorId);
+  if(owner)for(const cid of issue.cardIds)if(!owners.has(cid))owners.set(cid,owner);
  }
  const main=rows.find(r=>r.id===a.mainClauseId)??rows[0];
  for(const t of tokens){
@@ -100,6 +107,15 @@ function trials(tokens,registry,punctuation){
   const forms=lex.formIds.map(k=>registry.formById[k]).filter(v=>v.runtimeReady&&word(v)===surface&&(!tense||v.id===f.id));
   return {position:at,lex,lexemeId:lex.id,sense:senses.find(s=>s.id.endsWith('.sense.basic'))??senses[0],senses,forms,surface:f.surface,selectionId:f.id,cardInstanceId:original?.cardInstanceId??null,cardDefId:original?.cardDefId??registry.cards.find(c=>c.lexemeId===lex.id)?.id};
  }
+ function singular(t){
+  // A shared spelling can also be a third-person verb. Inflect the
+  // noun selected by this NP, not the parser's default verb candidate.
+  const noun=t.forms.find(f=>f.allowedRoleCandidates.includes('NOUN_HEAD')&&f.grammaticalFeatures.number==='PLURAL');
+  if(!noun)return;
+  const lex=registry.lexemeById[noun.lexemeId];
+  if(!hasGrammar0910(registry.gradingPolicy)&&!pos(t,'NOUN'))return;
+  return form(lex.lemma,t.position,{...t,lex,lexemeId:lex.id});
+ }
  function superlative(t){
   const f=t.lex.formIds.map(k=>registry.formById[k]).find(f=>f.runtimeReady&&f.grammaticalFeatures.degree==='SUPERLATIVE');
   return f&&form(word(f),t.position,t);
@@ -108,7 +124,7 @@ function trials(tokens,registry,punctuation){
   const slot=form(surface,at-.5);
   return slot&&[...tokens.slice(0,at),slot,...tokens.slice(at)];
  }
- return {registry,parse,form,insert,superlative,example,attempts:()=>count,limited:()=>limited};
+ return {registry,parse,form,insert,singular,superlative,example,attempts:()=>count,limited:()=>limited};
 }
 
 // One noun edit can resolve both number checks. Verify against the same
@@ -126,8 +142,7 @@ function nounFeedback(a,ts,trial){
   if(issue.code!=='DETERMINER_NUMBER_AGREEMENT')continue;
   const nounId=issue.cardIds.at(-1),at=ts.findIndex(t=>id(t)===nounId);
   const noun=ts[at];
-  if(!pos(noun,'NOUN')||!noun.forms.some(f=>f.grammaticalFeatures.number==='PLURAL'))continue;
-  const singular=trial.form(noun.lex.lemma,at,noun);
+  const singular=noun&&trial.singular(noun);
   if(!singular)continue;
   const fixed=ts.slice();fixed[at]=singular;
   const proof=trial.parse(fixed);
@@ -144,6 +159,16 @@ function nounFeedback(a,ts,trial){
 
 // A corrected example has to pass the same parser without any recovery.
 function corrections(a,ts,trial){
+ const order=a.issues.find(i=>i.code==='DATIVE_ORDER');
+ if(order){
+  const {recipient,recipientEnd,start,preposition}=order;
+  const variants=[[...ts.slice(0,start),...ts.slice(recipient,recipientEnd),
+    ...ts.slice(start,recipient),...ts.slice(recipientEnd)]];
+  // Prefer the prepositional reading with a pronominal theme.
+  if(preposition&&word(ts[start])==='it')variants.length=0;
+  if(preposition)variants.push(trial.insert(recipient,preposition));
+  return variants.filter(list=>list&&trial.parse(list)?.status==='VALID').map(trial.example);
+ }
  const edits=[];
  for(const issue of a.issues){
   if(issue.punctuation)continue;
@@ -182,6 +207,13 @@ function corrections(a,ts,trial){
     }
    }
   }
+  if(hasGrammar0910(trial.registry.gradingPolicy)&&['ARTICLE_COUNTABILITY_MISMATCH','DETERMINER_NUMBER_AGREEMENT'].includes(issue.code)&&!expected){
+   const article=ts.findIndex(t=>id(t)===issue.cardIds[0]);
+   if(article>=0&&['a','an'].includes(word(ts[article]))&&trial.parse(omit(ts,article))?.status==='VALID'){
+    issue.messageKo=(article+1)+'번째 관사 '+ts[article].surface+'를 빼고 명사는 그대로 두세요.';
+    issue.position=article;issue.displayPosition=article+1;issue.cardIds=[id(ts[article])];edits.push({at:article,remove:true});continue;
+   }
+  }
   if(issue.code==='DETERMINER_REQUIRED'){
    const at=issue.phraseStart?ts.findIndex(w=>id(w)===issue.phraseStart):ts.indexOf(t);
    if(at<0)continue;
@@ -197,7 +229,8 @@ function corrections(a,ts,trial){
     }
    }
   }else if(expected){
-   const replacement=trial.form(expected,t.position,t,issue.requiredTense);
+   const replacement=issue.code==='DETERMINER_NUMBER_AGREEMENT'&&hasGrammar0910(trial.registry.gradingPolicy)?
+    trial.singular(t):trial.form(expected,t.position,t,issue.requiredTense);
    if(replacement){edits.push({at:t.position,replacement});issue.expected=replacement.surface;}
   }
  }
@@ -581,8 +614,21 @@ function recover(ts,raw,trial){
     {level:'LOCAL',gap})],examples:[sentence(fixed)]};
   }
  }
+ // A recipient plus a well-formed purpose still lacks the transferred
+ // object. Keep fragment credit only if both boundaries are proven.
+ if(hasGrammar0910(trial.registry.gradingPolicy)&&raw.issues.some(i=>i.code==='RECIPIENT_THEME_REQUIRED')&&
+    subjectOK&&finite(v)&&v.lex.lemma==='give'){
+  const at=ts.findIndex((t,i)=>i>gap+1&&word(t)==='to');
+  if(at>gap&&verb(ts[at+1])&&word(ts[at+1])===ts[at+1].lex.lemma&&
+     parse(ts.slice(0,at))?.issues.some(i=>i.code==='RECIPIENT_THEME_REQUIRED')&&
+     parse(ts.slice(at+1))?.status==='VALID'){
+   return {extra:row(ts.map(id),id(v)),issues:[mark('UNFINISHED_CLAUSE',ts[at],
+    '받는 사람 뒤에 무엇을 주는지 먼저 이어 보세요.',{level:'FRAGMENT',gap:at})]};
+  }
+ }
  const recipientOnly=raw.issues.some(i=>i.code==='RECIPIENT_THEME_REQUIRED')&&
-    ts.length===gap+2&&pos(ts.at(-1),'PRONOUN')&&ts.at(-1).forms.some(f=>f.grammaticalFeatures.case==='OBJECTIVE');
+    (ts.length===gap+2&&pos(ts.at(-1),'PRONOUN')&&ts.at(-1).forms.some(f=>f.grammaticalFeatures.case==='OBJECTIVE')||
+     hasGrammar0910(trial.registry.gradingPolicy)&&v?.lex.lemma==='give'&&ts.at(-1).senses.some(s=>s.referent==='PERSON'));
  if((start===0||leftOK)&&subjectOK&&finite(v)&&
     (accepts(v,'frame.svo')||accepts(v,'frame.svoo'))&&
     (recipientOnly||ts.length===gap+1&&raw.issues.some(i=>i.code==='MISSING_REQUIRED_COMPLEMENT'))){
@@ -614,12 +660,127 @@ function markInterrupted(a,issue,tokens){
  }
 }
 
+// A repair proves a single valency error only when the corrected form is
+// actually attached to the expected governor. Never forward the proof's
+// grammar hits, synthetic tokens, boss evidence or rune contributions.
+function placeRepair(ts,raw,trial){
+ if(raw.status==='VALID')return;
+ for(let i=2;i<ts.length;i++){
+  const t=ts[i],roles=t.sense.contextualBareRoles;
+  if(!roles?.some(r=>r.role==='PLACE_ADVERB'))continue;
+  const direction=word(ts[i-1])==='to',at=direction?i-1:i;
+  if(!direction&&!roles.some(r=>r.role==='PP_OBJECT'&&r.prepositions.includes('at')))continue;
+  const base=trial.parse(omit(ts,at));
+  if(base?.status!=='VALID')continue;
+  const fixed=direction?omit(ts,at):trial.insert(i,'at');
+  const proof=fixed&&trial.parse(fixed);
+  if(proof?.status!=='VALID')continue;
+  const issue=direction?mark('UNNECESSARY_DIRECTION_TO',ts[at],t.surface+' 자체가 방향을 나타내요. 앞의 to를 빼 보세요.'):
+   mark('MISSING_PLACE_PREPOSITION',t,'장소를 나타낼 때 '+t.surface+' 앞에 at을 넣어 보세요.',{gap:i,expected:'at'});
+  return {base,issues:[issue],removed:[id(ts[at])],examples:[trial.example(fixed)]};
+ }
+}
+function complementRepair(ts,raw,trial){
+ const omitted=raw.relativeClauses?.some(r=>r.markerOmitted);
+ const ambiguousPP=raw.nonfinitePhrases?.some(p=>p.function==='NOUN_MODIFIER');
+ if(raw.status==='VALID'&&!omitted&&!ambiguousPP)return;
+ const proofFor=(fixed,i,code,message,verify,extra={})=>{
+  const proof=fixed&&trial.parse(fixed);
+  if(proof?.status!=='VALID'||!verify(proof))return;
+  const issue=mark(code,ts[i],message,{level:'LOCAL',...extra});
+  // A complete, independent coordinate can still earn its original credit.
+  const split=ts.findLastIndex((t,k)=>k<i&&['and','but','or'].includes(word(t)));
+  const left=split>0&&trial.parse(ts.slice(0,split));
+  const base=left?.status==='VALID'&&proof.clauses.some(c=>c.role==='COORDINATE'&&
+    c.finiteVerbCardIds?.some(cid=>ts.slice(split+1,i+1).some(t=>id(t)===cid)))?left:null;
+  return {base,creditPartition:proof,issues:[issue],examples:[trial.example(fixed)]};
+ };
+ for(let i=1;i<ts.length;i++){
+  const v=ts[i],prev=ts[i-1],to=word(prev)==='to';
+  if(!complete(raw)){
+   // A modal or an infinitive marker may lose its copula. A clean
+   // reparse must assign that very marker and BE to the same predicate.
+   const modal=['will','can'].includes(prev.lex.lemma);
+   if((modal||to)&&!verb(v)&&(pos(v,'DETERMINER')||v.sense.adverbPolicy?.degree||
+      v.forms.some(f=>f.allowedRoleCandidates.includes('ADJECTIVE')))){
+    const p=proofFor(trial.insert(i,'be'),i,'MISSING_COPULA',
+     '상태나 신분을 말하려면 '+prev.surface+' 다음에 be를 넣어 보세요.',
+     a=>a.clauses.some(c=>c.verbCardId===null&&['frame.svc.adj','frame.svc.np'].includes(c.internalFrameId))&&
+      (modal?a.verbPhrases.some(vp=>vp.cardIds.includes(id(prev))&&vp.cardIds.includes(null)):
+       a.nonfinitePhrases.some(n=>n.cardIds[0]===id(prev)&&n.cardIds[1]===null&&
+        ['OBJECT','OBJECT_COMPLEMENT'].includes(n.function))),
+     {gap:i,anchorId:id(prev),expected:'be'});
+    if(p)return p;
+   }
+   // In an action reading, test the adverb in the exact modifier slot.
+   // WELL is a different card. Never give its modifier credit to GOOD.
+   if(v.lex.id==='lex.good.adjective'&&word(v)===v.lex.lemma){
+    const alternative=trial.form('well',i);
+    if(alternative){
+     const fixed=ts.slice();fixed[i]=alternative;
+     const p=proofFor(fixed,i,'MANNER_ADVERB_REQUIRED',
+      '동작을 잘한다는 뜻에는 형용사 good 대신 부사 well을 써요.',
+      a=>a.resolvedTokenRoles.some(r=>r.cardInstanceId===null&&r.role==='ADVERB')&&
+       a.clauses.some(c=>['frame.sv','frame.svo'].includes(c.frameId)),{expected:'well',level:'MINOR'});
+     if(p)return p;
+    }
+   }
+   // The same card can supply a bare action noun or a verb. Only
+   // suggest TO if the current governor actually licenses this object.
+   if(accepts(prev,'frame.svo.to')&&verb(v)&&word(v)===v.lex.lemma&&v.forms.some(f=>f.allowedRoleCandidates.includes('NOUN_HEAD'))){
+    const p=proofFor(trial.insert(i,'to'),i,'MISSING_INFINITIVE_TO',
+     '동작을 말하려면 '+v.surface+' 앞에 to를 넣어 보세요.',
+     a=>a.clauses.some(c=>c.verbCardId===id(prev)&&c.internalFrameId==='frame.svo.to')&&
+      a.nonfinitePhrases.some(n=>n.function==='OBJECT'&&n.cardIds[0]===null&&n.cardIds[1]===id(v)),
+     {gap:i,anchorId:id(prev),expected:'to'});
+    if(p)return p;
+   }
+  }
+  if(!verb(v)||word(v)!==v.lex.lemma)continue;
+  const head=ts[i-(to?2:1)];
+  if(!head)continue;
+  const gerund=accepts(head,'frame.svo.gerund')&&!accepts(head,'frame.svo.to')&&!accepts(head,'frame.svo.bare');
+  const prep=!to&&pos(head,'PREPOSITION');
+  if((gerund||prep)&&(raw.status!=='VALID'||gerund&&omitted||prep&&ambiguousPP)){
+   const ing=v.lex.formIds.map(k=>trial.registry.formById[k]).find(f=>f.runtimeReady&&f.grammaticalFeatures.tense==='PRESENT_PARTICIPLE');
+   const changed=ing&&trial.form(word(ing),i,v);
+   if(changed){
+    const at=to?i-1:i,fixed=[...ts.slice(0,at),changed,...ts.slice(i+1)];
+    const p=proofFor(fixed,at,'GERUND_REQUIRED',head.surface+' 뒤에는 동명사를 써요. '+ts.slice(at,i+1).map(t=>t.surface).join(' ')+' → '+changed.surface+' 형태로 바꿔 보세요.',
+     a=>a.nonfinitePhrases.some(n=>n.interpretation==='GERUND'&&n.cardIds[0]===id(v)&&
+       (prep?n.function==='PREPOSITION_OBJECT':n.function==='OBJECT'&&a.clauses.some(c=>
+         c.verbCardId===id(head)&&c.internalFrameId==='frame.svo.gerund'&&
+         (raw.status!=='VALID'||c.role==='CONTENT_OBJECT')))),
+     {anchorId:id(head),cardIds:ts.slice(at,i+1).map(id),expected:changed.surface});
+    if(p)return p;
+   }
+  }
+  if(raw.status==='VALID')continue;
+  // A diagnosed causative already has a one-card MINOR repair in intrusion().
+  if(to&&!raw.issues.some(e=>e.code==='CAUSATIVE_BASE_REQUIRED')&&ts.slice(0,i-1).some(t=>accepts(t,'frame.svoc.bare')&&!accepts(t,'frame.svoc.to'))){
+   const p=proofFor(omit(ts,i-1),i-1,'BARE_COMPLEMENT_REQUIRED','목적어 뒤에서 to를 빼고 '+v.surface+' 원형을 써요.',
+    a=>a.nonfinitePhrases.some(n=>n.function==='OBJECT_COMPLEMENT'&&n.formKind==='BARE'&&n.cardIds[0]===id(v)&&
+      a.clauses.some(c=>c.internalFrameId==='frame.svoc.bare'&&c.objectNodeId&&
+       a.nodes.find(node=>node.id===c.objectNodeId)?.cardIds.at(-1)===id(head))),{anchorId:id(head)});
+   if(p)return p;
+  }
+  if(!to&&accepts(prev,'frame.svoc.bare')){
+   const p=proofFor(trial.insert(i,'to'),i,'PASSIVE_TO_REQUIRED','수동태에서는 '+v.surface+' 앞에 to를 넣어요.',
+    a=>a.clauses.some(c=>c.verbCardId===id(prev)&&c.sourceFrameId==='frame.svoc.bare'&&c.internalFrameId==='frame.svc.to')&&
+     a.nonfinitePhrases.some(n=>n.function==='SUBJECT_COMPLEMENT'&&n.cardIds[0]===null&&n.cardIds[1]===id(v)),
+    {anchorId:id(prev),gap:i,expected:'to'});
+   if(p)return p;
+  }
+ }
+}
+
 export function gradeSubmission(base,tokens,registry,punctuation){
  if(!complete(base)&&base.status!=='INVALID_CORE'&&!['cap.svoc','cap.svoo'].includes(base.diagnostics?.capabilityId))return base;
  const trial=trials(tokens,registry,punctuation);
  const current=hasGrammar098(registry.gradingPolicy);
  const a={...base};
- const proposal=(complete(base)&&repeatedAdjuncts(tokens,base,trial))||
+ const proposal=(hasGrammar0910(registry.gradingPolicy)&&(placeRepair(tokens,base,trial)||complementRepair(tokens,base,trial)))||
+    (complete(base)&&repeatedAdjuncts(tokens,base,trial))||
     (current&&['INVALID_CORE','VALID_WITH_ISSUES'].includes(base.status)&&commandForm(tokens,trial,punctuation))||
     (base.status!=='VALID'&&intrusion(tokens,base,trial))||
     (base.status!=='VALID'&&objectInfinitiveGap(tokens,base,trial))||
@@ -630,6 +791,13 @@ export function gradeSubmission(base,tokens,registry,punctuation){
   const {base:structure,issues,removed=[]}=proposal;
   if(structure)Object.assign(a,structure);
   else Object.assign(a,{mainFrameId:null,mainClauseId:null,rootNodeId:null,nodes:[],clauses:[],grammarHits:[],resolvedTokenRoles:[],verbPhrases:[],coverage:{unlicensedCardIds:[]}});
+  if(!structure&&hasGrammar0910(registry.gradingPolicy)){
+   // The rejected reading may have parsed an apparent relative clause.
+   // Never expose that analysis to boss, codex or scoring consumers.
+   for(const key of ['nominalStructures','relativeClauses','questionClauses','embeddedQuestions',
+    'formUses','structures','nonfinitePhrases','evidenceMarks','corridorStructures','ambiguities'])
+    if(Array.isArray(a[key]))a[key]=[];
+  }
   a.issues=[...(structure?.issues??[]),...issues];
   a.status='VALID_WITH_ISSUES';
   extra=proposal.extra;examples=proposal.examples??[];ceiling=proposal.ceiling;

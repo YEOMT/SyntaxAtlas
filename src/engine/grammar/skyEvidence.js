@@ -1,4 +1,4 @@
-import {hasFairness,hasPropositions,hasGrammar095,hasGrammar097} from '../../data/betaPolicy.js';
+import {hasFairness,hasPropositions,hasGrammar095,hasGrammar097,hasGrammar0910} from '../../data/betaPolicy.js';
 import {addClausePunctuationEvidence} from './clausePunctuationEvidence.js';
 import {addCorridorEvidence} from './corridorEvidence.js';
 import {emberEvidence} from './emberEvidence.js';
@@ -112,6 +112,17 @@ export function skyEvidence(best,{tokens,registry,candidateCount,workUnits,limit
  }
  const formUses=ember?emberEvidence({tokens,nodes,clauses,clauseSources,vpRows,nonfiniteSources,grammarHits,issues,sourceNodes}):null;
  const result={...(library?{nominalStructures}:{}),...(waterways?{relativeClauses,questionClauses,embeddedQuestions}:{}),...(ember?{formUses}:{}),status:recovered?'VALID_WITH_ISSUES':'VALID',rootNodeId,mainClauseId:'clause.main',mainScoreClauseId:'clause.main',primaryScoringClauseId:'clause.main',mainFrameId:best.frameId,nodes,clauses,structures,...(desert?{nonfinitePhrases}:{}),resolvedTokenRoles:roles,grammarHits,issues,verbPhrases,evidenceMarks:grammarHits.map(h=>({evidenceKey:h.evidenceKey,cardIds:h.cardIds})),ambiguities:candidateCount>1?[{type:'EQUIVALENT_FULL_COVERAGE_ANALYSES',candidateCount,normalizedTo:best.frameId,selectionPolicy:'fewest-issues/outer-coordination/registered-content/fixed-school-frame',noteKo:'같은 카드를 모두 설명하는 문법 분석 중 고정된 구조 우선순위를 사용합니다.'}]:[],coverage:{consumedCardIds:tokens.map(t=>t.cardInstanceId),issueAffectedCardIds:[...new Set(issues.flatMap(i=>i.cardIds))],unlicensedCardIds:unlicensed},diagnostics:{workUnits,candidateCount,limits},messageKo:recovered?'문장 구조 확인':'완전한 문장!'};
- const analyzed=corridor?addCorridorEvidence(result,tokens,hasGrammar095(registry.gradingPolicy)):result;
+ // An attempted double object is useful for feedback but cannot be
+ // evidence for the frame, its unlock, a rune or the harbor shield.
+ for(const error of issues.filter(i=>i.code==='DATIVE_ORDER')){
+  const clause=clauses.find(c=>c.verbCardId===error.anchorId);
+  if(!clause)continue;
+  clause.frameId=null;
+  if(clause.id!==result.mainClauseId)continue;
+  result.mainFrameId=null;
+  result.grammarHits=grammarHits.filter(h=>h.id!=='hit.mainFrame');
+  result.evidenceMarks=result.grammarHits.map(h=>({evidenceKey:h.evidenceKey,cardIds:h.cardIds}));
+ }
+ const analyzed=corridor?addCorridorEvidence(result,tokens,hasGrammar095(registry.gradingPolicy),hasGrammar0910(registry.gradingPolicy)):result;
  return registry.participialAdjunctPolicy?addClausePunctuationEvidence(analyzed,{tokens,sourceNodes,best,punctuation,r2:hasFairness(registry.gradingPolicy)}):analyzed;
 }

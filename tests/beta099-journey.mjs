@@ -19,6 +19,9 @@ function pilot(deck,difficulty,seed){
  const c=start(deck,{difficulty,seed}),reg=submissionRegistry(c.getState());
  const commands=[],results=[],log=[],shops=[];
  const act=(type,args={})=>{commands.push({type,...args});return send(c,type,args);};
+ // use() dispatches both USE_OPERATION and FINISH_OPERATION. Record both
+ // commands with their original IDs so an archived controller can replay.
+ const operations={getState:()=>c.getState(),dispatch:cmd=>act(cmd.type,cmd)};
  const name=deck+difficulty;
  const info=(...args)=>{log.push(args.join(' '));if(process.env.VERBOSE)console.log(...args);};
  const save=()=>writeFileSync(out+'/'+name+'.json',JSON.stringify({deck,difficulty,seed,log,results,shops,commands}));
@@ -83,6 +86,9 @@ function pilot(deck,difficulty,seed){
   if(n!==previous){
    previous=n;if(n===48)finalStart=step;
    info('fight',n,owned.map(r=>r.runeId.slice(5)+r.level),b.enemyState.hp);
+   if(process.env.SB_CHECKPOINTS?.split(',').includes(String(n))){
+    writeFileSync(out+'/'+name+'-'+n+'.json',JSON.stringify({profile:c.getProfile(),state:s}));
+   }
    if([14,15,27,37,47,48,49,50].includes(n))resume(c);
    const order=owned.sort((a,b)=>Number(!['rune.roseQuartz','rune.perfectSentence','rune.adverbs'].includes(a.runeId))-Number(!['rune.roseQuartz','rune.perfectSentence','rune.adverbs'].includes(b.runeId))).map(r=>r.instanceId);
    if(order.join()!=s.runes.orderedInstanceIds.join()){act('REORDER_RUNES',{instanceIds:order});continue;}
@@ -93,7 +99,7 @@ function pilot(deck,difficulty,seed){
   info(n,remaining,b.exchangesRemaining,'hand',hand.map(key));
   if((trial%2===0||remaining<6)&&(remaining>=4||n===12&&remaining>=2&&m.activePhase===2)&&room>=2&&n>=3){act('PREPARE',{confirmed:true});continue;}
 
-  if((room>=2||n>=48||trial%3===2)&&hand.some(id=>key(id)==='operation.supply')){use(c,hand.find(id=>key(id)==='operation.supply'));continue;}
+  if((room>=2||n>=48||trial%3===2)&&hand.some(id=>key(id)==='operation.supply')){use(operations,hand.find(id=>key(id)==='operation.supply'));continue;}
   const locked=n===37&&!m.unlocked||n===47&&!Object.values(m.threads).every(Boolean)||n===48&&m.layersRemaining>0;
   const goal=locked||n===49&&m.activeTask||n===27&&m.crystalsRemaining||n===12;
   const paths=goal?buildBossPaths(s).paths:[];
@@ -120,7 +126,7 @@ function pilot(deck,difficulty,seed){
   if(goal&&search){
    const want=n===27?['twice','more','as','be','old','kind']:plan?.missing??[];
    const target=want.flatMap(k=>b.drawIds.filter(i=>key(i)===k))[0];
-   if(target){use(c,search,{targetCardIds:[target]});continue;}
+   if(target){use(operations,search,{targetCardIds:[target]});continue;}
   }
   const proposals=new Map();
   function candidate(slots,punctuation=[],priority=0){

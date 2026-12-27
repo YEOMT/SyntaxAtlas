@@ -443,7 +443,7 @@ function playDrawBonus(state,ids){
 function showCombat(state,{locked=false}={}){
  const previous=combatOwner===controller&&combatView?.matches(state)?combatView:null;
  if(previous)cleanupGuide();else cleanup();
- combatView=renderCombat(root,state,{previous,speed:settings().speed,command:runCommand,openOverlay,handSelection:id=>controller.getHandSelection(id),selected,locked,onTutorialSkip:()=>runCommand({type:'SKIP_GUIDE'})});combatOwner=controller;
+ combatView=renderCombat(root,state,{previous,speed:settings().speed,command:runCommand,openOverlay,canUndo:controller.canUndoEdit,handSelection:id=>controller.getHandSelection(id),selected,locked,onTutorialSkip:()=>runCommand({type:'SKIP_GUIDE'})});combatOwner=controller;
  cleanupGuide=locked?()=>{}:isGuided(state)?attachGuidedCoach(root,state,runCommand,{onInterrupt:interruptTutorial}):attachTutorial(root,state,runCommand);
  const view=combatView,guide=cleanupGuide;cleanup=()=>{view.cleanup();guide();};
 }

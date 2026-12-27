@@ -109,6 +109,7 @@ export function bindCardDrag(container, onDrop, { enabled = () => true, canDrop 
     const t=active.target;
     if(!t)return;
     t.zone.classList.remove('drop-zone-active','insert-full');
+    active.node.classList.remove('drop-replace');
     t.label?.remove();
     t.card?.classList.remove('drop-before','drop-after','drop-replace');
     t.left?.node.style.removeProperty('--preview-shift');
@@ -128,7 +129,9 @@ export function bindCardDrag(container, onDrop, { enabled = () => true, canDrop 
     const target = doc.elementFromPoint(x,y);
     const zone = target?.closest('[data-card-zone]');
     if (!zone || !container.contains(zone)) return null;
-    if(target.closest('.comma-marker')||target.closest('button')&&!target.closest('.word-card[data-zone=sentence]'))return null;
+    if(target.closest('.comma-marker'))return null;
+    const button=target.closest('button');
+    if(button&&!(button.matches('.credit-review')&&active.zone==='hand'&&zone.dataset.cardZone==='sentence'&&!zone.querySelector('.word-card')))return null;
     if(zone.dataset.cardZone==='sentence'){
       if(!active.rows){
         active.rows=dropRows([...zone.querySelectorAll('.word-card')].map(node=>{
@@ -142,13 +145,16 @@ export function bindCardDrag(container, onDrop, { enabled = () => true, canDrop 
       return {zone,targetZone:'sentence',...sentenceDrop(active.rows,x,y+zone.scrollTop,options)};
     }
     const card = target.closest('.word-card');
-    if(['OPERATION','OBSTACLE'].includes(card?.dataset.cardKind)&&active.zone==='sentence')return null;
+    if(card?.dataset.sealed==='true'||['OPERATION','OBSTACLE'].includes(card?.dataset.cardKind))return null;
     if (card && zone.contains(card)) {
       const rect = card.getBoundingClientRect(); const offset = (x - rect.left) / rect.width;
       const crossZone = active.zone !== zone.dataset.cardZone;
-      const mode = crossZone && offset > .2 && offset < .8 ? 'SWAP' : 'INSERT';
+      const hover = crossZone && offset > .2 && offset < .8 ?
+        {id:card.dataset.cardId,left:rect.left,right:rect.right,top:rect.top+zone.scrollTop,bottom:rect.bottom+zone.scrollTop}:null;
+      const hold=active.hold;
+      const armed=hover&&hold?.ready&&hold.id===hover.id&&hold.scroll===zone.scrollTop&&Math.hypot(x-hold.x,y-hold.y)<6;
       const cards = [...zone.querySelectorAll('.word-card')].filter(n=>!n.hidden);
-      return { zone, card, targetZone: zone.dataset.cardZone, targetCardId: card.dataset.cardId, index: Number(card.dataset.absoluteIndex??cards.indexOf(card)) + (offset > .5 ? 1 : 0), mode, after: offset > .5 };
+      return { zone, card, hover, targetZone: zone.dataset.cardZone, targetCardId: card.dataset.cardId, index: Number(card.dataset.absoluteIndex??cards.indexOf(card)) + (offset > .5 ? 1 : 0), mode:armed?'SWAP':'INSERT', after: offset > .5 };
     }
     const area=zone.getBoundingClientRect();
     const cards = [...zone.querySelectorAll('.word-card')].filter(n=>{const r=n.getBoundingClientRect();return !n.hidden&&r.bottom>area.top&&r.top<area.bottom&&r.right>area.left&&r.left<area.right;});
@@ -185,7 +191,7 @@ export function bindCardDrag(container, onDrop, { enabled = () => true, canDrop 
       },delay);
     }
     if(!permitted(next)){
-      if(next?.targetZone==='sentence'&&active.zone==='hand'&&next.mode==='INSERT')next={...next,mode:'FULL'};
+      if(next?.mode==='INSERT'&&next.targetZone!==active.zone)next={...next,mode:'FULL'};
       else {resetHold();next=null;}
     }
     const old=active.target;
@@ -195,7 +201,8 @@ export function bindCardDrag(container, onDrop, { enabled = () => true, canDrop 
     active.target=next;
     if(next.mode==='FULL'){next.zone.classList.add('insert-full');return;}
     next.zone.classList.add('drop-zone-active');
-    if(next.mode==='SWAP'&&next.targetZone==='sentence'){
+    if(next.mode==='SWAP'){
+      active.node.classList.add('drop-replace');
       next.label=active.hold.indicator;
       next.label.className='swap-confirm';
       next.label.textContent='↔ 교체';
@@ -236,8 +243,10 @@ export function bindCardDrag(container, onDrop, { enabled = () => true, canDrop 
     const portrait=doc.documentElement.dataset.portrait==='true';
     if(portrait&&active.touch&&active.zone==='sentence'&&!active.dragging){
       const dx=e.clientX-active.startX,dy=e.clientY-active.startY;
-      if(active.scrolling||Math.abs(dy)>=8&&Math.abs(dy)>Math.abs(dx)&&performance.now()-active.started<260){
-        active.scrolling=true;active.node.closest('.combat-sentence').scrollTop-=e.clientY-active.lastY;active.lastY=e.clientY;e.preventDefault();return;
+      const board=active.node.closest('.combat-sentence');
+      const canScroll=dy>0?board.scrollTop>0:board.scrollTop<board.scrollHeight-board.clientHeight-0.5;
+      if(active.scrolling||canScroll&&Math.abs(dy)>=8&&Math.abs(dy)>Math.abs(dx)&&performance.now()-active.started<260){
+        active.scrolling=true;board.scrollTop-=e.clientY-active.lastY;active.lastY=e.clientY;e.preventDefault();return;
       }
     }
     if (!active.dragging && Math.hypot(e.clientX-active.startX,e.clientY-active.startY) >= 8) {
@@ -273,7 +282,7 @@ export function bindCardDrag(container, onDrop, { enabled = () => true, canDrop 
     const near=saved.pointer&&Math.hypot(e.clientX-saved.pointer.x,e.clientY-saved.pointer.y)<(saved.coarse?12:7);
     const target=last&&last.mode!=='FULL'&&current?.zone===last.zone&&
       (last.mode==='SWAP'?current.mode==='SWAP'&&current.card===last.card&&
-        (last.targetZone==='hand'||last.label?.getClientRects().length):
+        last.label?.getClientRects().length:
         near||current.mode==='INSERT'&&current.index===last.index)&&permitted(last)?last:null;
     if (saved.dragging||saved.scrolling||touchTap) { e.preventDefault();guard.suppress(saved.pointerId); }
     const unchanged=saved.zone==='sentence'&&target?.targetZone==='sentence'&&

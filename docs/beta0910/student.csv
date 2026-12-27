@@ -1,0 +1,433 @@
+D,ID,battle,sentence,forms,expected,before.grade,before.issues,before.power,before.actual,before.region,before.release,before.suppressed,before.frames,before.grammarHits,before.pass,after.grade,after.issues,after.power,after.actual,after.region,after.release,after.suppressed,after.frames,after.grammarHits,after.pass
+1,Complement-1,42,I am a student and very happy.,,FULL,ZERO,MISSING_FINITE_VERB,0,0,0,,false,,,false,FULL,,191,191,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADVERB LINK.PHRASE,true
+1,Complement-2,42,My teacher is kind and a good friend.,,FULL,ZERO,MISSING_FINITE_VERB,0,0,0,,false,,,false,FULL,,207,207,0,,false,frame.svc.adj,FRAME.SVC MODIFIER.ADJECTIVE LINK.PHRASE,true
+1,Complement-3,42,My friends are students and ready to help.,,FULL,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,FULL,,236,236,0,,false,frame.svc.np,FRAME.SVC LINK.PHRASE PHRASE.PP,true
+1,Complement-4,42,We are friends but very different.,,FULL,ZERO,MISSING_FINITE_VERB,0,0,0,,false,,,false,FULL,,167,167,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADVERB LINK.PHRASE,true
+1,Complement-5,42,My friend is a student and always kind.,,FULL,ZERO,MISSING_FINITE_VERB,0,0,0,,false,,,false,FULL,,207,207,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADVERB LINK.PHRASE,true
+1,Complement-6,42,I know that he is kind and a good friend.,,FULL,ZERO,MISSING_FINITE_VERB,0,0,0,,false,,,false,FULL,,576,576,1,,true,frame.svo frame.svc.adj,FRAME.SVO MODIFIER.ADJECTIVE LINK.PHRASE LINK.CLAUSE,true
+1,Complement-7,42,I am a student and I work hard.,,FULL,FULL,,350,350,0,,false,frame.svc.np frame.sv,FRAME.SVC MODIFIER.ADVERB LINK.CLAUSE,true,FULL,,350,350,0,,false,frame.svc.np frame.sv,FRAME.SVC MODIFIER.ADVERB LINK.CLAUSE,true
+1,Complement-8,42,I am a student and play games.,,FULL,FULL,,186,186,0,,false,frame.svc.np,FRAME.SVC LINK.PHRASE,true,FULL,,186,186,0,,false,frame.svc.np,FRAME.SVC LINK.PHRASE,true
+1,Complement-9,42,My teacher is very like my friend.,,FULL,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,FULL,,207,207,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADVERB PHRASE.PP,true
+1,Complement-10,42,Their teacher is very like them.,,FULL,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,FULL,,175,175,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADVERB PHRASE.PP,true
+1,Complement-11,42,My teacher is a big help to me.,,FULL,MINOR,ARTICLE_COUNTABILITY_MISMATCH,191,191,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADJECTIVE PHRASE.PP,false,FULL,,239,239,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADJECTIVE PHRASE.PP,true
+1,Complement-12,42,Your plan is a big help.,,FULL,MINOR,ARTICLE_COUNTABILITY_MISMATCH,144,144,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADJECTIVE,false,FULL,,181,181,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADJECTIVE,true
+1,Complement-13,42,They need help with their homework.,,FULL,FULL,,181,181,0,,false,frame.svo,FRAME.SVO PHRASE.PP,true,FULL,,181,181,0,,false,frame.svo,FRAME.SVO PHRASE.PP,true
+1,Complement-14,42,I need a help.,,PART,MINOR,ARTICLE_COUNTABILITY_MISMATCH,115,115,0,,false,frame.svo,FRAME.SVO,true,MINOR,ARTICLE_COUNTABILITY_MISMATCH,115,115,0,,false,frame.svo,FRAME.SVO,true
+1,Complement-15,42,They are friends and.,,NOT_FULL,FRAGMENT,UNFINISHED_CLAUSE,104,104,0,,false,frame.svc.np,FRAME.SVC,true,FRAGMENT,UNFINISHED_CLAUSE,104,104,0,,false,frame.svc.np,FRAME.SVC,true
+1,Complement-16,42,He is happy and teacher.,,PART,ZERO,MISSING_FINITE_VERB,0,0,0,,false,,,false,MINOR,DETERMINER_REQUIRED,116,116,0,,false,frame.svc.adj,FRAME.SVC LINK.PHRASE,true
+1,Complement-17,42,I am teacher and kind.,,PART,ZERO,MISSING_FINITE_VERB,0,0,0,,false,,,false,MINOR,DETERMINER_REQUIRED,123,123,0,,false,frame.svc.np,FRAME.SVC LINK.PHRASE,true
+1,Verb-1,42,We clean at home.,,FULL,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,FULL,,107,107,0,,false,frame.sv,FRAME.SV PHRASE.PP,true
+1,Verb-2,42,I want to clean.,,FULL,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,FULL,,239,239,0,,false,frame.svo frame.sv,FRAME.SVO CLAUSE.INFINITIVE,true
+1,Verb-3,42,I enjoy cleaning.,,FULL,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,FULL,,176,176,0,,false,frame.svo frame.sv,FRAME.SVO CLAUSE.GERUND,true
+1,Verb-4,42,My friend is clean.,,FULL,FULL,,136,136,0,,false,frame.svc.adj,FRAME.SVC,true,FULL,,136,136,0,,false,frame.svc.adj,FRAME.SVC,true
+1,Verb-5,42,They clean the school.,,FULL,FULL,,135,135,0,,false,frame.svo,FRAME.SVO,true,FULL,,135,135,0,,false,frame.svo,FRAME.SVO,true
+1,Verb-6,42,My friends want to watch.,,FULL,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,FULL,,264,264,0,,false,frame.svo frame.sv,FRAME.SVO CLAUSE.INFINITIVE,true
+1,Verb-7,42,He watches at home.,,FULL,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,FULL,,107,107,0,,false,frame.sv,FRAME.SV PHRASE.PP,true
+1,Verb-8,42,They watched me play.,,FULL,FULL,,240,240,0,,false,frame.svoc frame.sv,FRAME.SVOC TIME.PAST CONSTRUCTION.PERCEPTION,true,FULL,,240,240,0,,false,frame.svoc frame.sv,FRAME.SVOC TIME.PAST CONSTRUCTION.PERCEPTION,true
+1,Verb-9,42,We plan on reading a book.,,FULL,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,FULL,,182,182,0,,false,frame.sv frame.svo,FRAME.SV CLAUSE.GERUND PHRASE.PP,true
+1,Verb-10,42,My friend plans on helping me.,,FULL,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,FULL,,210,210,0,,false,frame.sv frame.svo,FRAME.SV CLAUSE.GERUND PHRASE.PP,true
+1,Verb-11,42,We plan on play games.,,PART,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,LOCAL,GERUND_REQUIRED,67,67,0,,false,,,true
+1,Verb-12,42,My friend plans on help me.,,PART,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,LOCAL,GERUND_REQUIRED,84,84,0,,false,,,true
+1,Verb-13,42,I have a plan.,,FULL,FULL,,162,162,0,,false,frame.svo,FRAME.SVO,true,FULL,,162,162,0,,false,frame.svo,FRAME.SVO,true
+1,Verb-14,42,My watch works well.,,FULL,FULL,,122,122,0,,false,frame.sv,FRAME.SV MODIFIER.ADVERB,true,FULL,,122,122,0,,false,frame.sv,FRAME.SV MODIFIER.ADVERB,true
+1,Verb-15,42,I know the answer to the question.,,FULL,FULL,,235,235,0,,false,frame.svo,FRAME.SVO PHRASE.PP,true,FULL,,235,235,0,,false,frame.svo,FRAME.SVO PHRASE.PP,true
+1,Verb-16,42,I like her watch.,3=she.possessive,FULL,FULL,,153,153,0,,false,frame.svo,FRAME.SVO,true,FULL,,153,153,0,,false,frame.svo,FRAME.SVO,true
+1,Verb-17,7,She gave her friend a gift.,3=she.possessive,SVOO_OK,FULL,,312,312,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true,FULL,,312,312,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true
+1,Verb-18,42,I like her work.,3=she.possessive,FULL,FULL,,153,153,0,,false,frame.svo,FRAME.SVO,true,FULL,,153,153,0,,false,frame.svo,FRAME.SVO,true
+1,Verb-19,42,I like students like you.,2=like.present 4=like.preposition,FULL,FULL,,190,190,0,,false,frame.svo,FRAME.SVO PHRASE.PP,true,FULL,,190,190,0,,false,frame.svo,FRAME.SVO PHRASE.PP,true
+1,Verb-20,42,I saw my teacher work.,,FULL,FULL,,300,300,0,,false,frame.svoc frame.sv,FRAME.SVOC TIME.PAST CONSTRUCTION.PERCEPTION,true,FULL,,300,300,0,,false,frame.svoc frame.sv,FRAME.SVOC TIME.PAST CONSTRUCTION.PERCEPTION,true
+1,Verb-21,42,I made the teacher work.,,FULL,FULL,,300,300,0,,false,frame.svoc frame.sv,FRAME.SVOC TIME.PAST CONSTRUCTION.CAUSATIVE,true,FULL,,300,300,0,,false,frame.svoc frame.sv,FRAME.SVOC TIME.PAST CONSTRUCTION.CAUSATIVE,true
+1,Verb-22,42,I made my teacher work.,5=work.noun.singular,FULL,FULL,,277,277,0,,false,frame.svoo,FRAME.SVOO TIME.PAST,true,FULL,,314,314,0,,false,frame.svoc frame.sv,FRAME.SVOC TIME.PAST CONSTRUCTION.CAUSATIVE,true
+1,Verb-23,42,I know that the teacher made him work.,,FULL,FULL,,625,625,1,,true,frame.svo frame.svoo,FRAME.SVO LINK.CLAUSE TIME.PAST,true,FULL,,625,625,1,,true,frame.svo frame.svoc frame.sv,FRAME.SVO LINK.CLAUSE TIME.PAST CONSTRUCTION.CAUSATIVE,true
+1,Verb-24,42,I like the teacher who makes us work.,,FULL,FULL,,504,504,0,,false,frame.svo frame.svoo,FRAME.SVO CLAUSE.RELATIVE.SUBJECT,true,FULL,,504,504,0,,false,frame.svo frame.svoc frame.sv,FRAME.SVO CLAUSE.RELATIVE.SUBJECT CONSTRUCTION.CAUSATIVE,true
+1,Verb-25,42,He smiled because she made him change.,,FULL,FULL,,299,299,0,,false,frame.sv frame.svoo,FRAME.SV LINK.CLAUSE TIME.PAST TIME.PAST,true,FULL,,299,299,0,,false,frame.sv frame.svoc frame.sv,FRAME.SV LINK.CLAUSE TIME.PAST TIME.PAST CONSTRUCTION.CAUSATIVE,true
+1,Verb-26,7,My teacher made me a gift.,,SVOO_OK,FULL,,362,362,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true,FULL,,362,362,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true
+1,Verb-27,42,I work better than my friend.,3=well.comparative,FULL,FULL,,262,262,0,,false,frame.sv,FRAME.SV MODIFIER.ADVERB COMPARISON.COMPARATIVE,true,FULL,,262,262,0,,false,frame.sv,FRAME.SV MODIFIER.ADVERB COMPARISON.COMPARATIVE,true
+1,Verb-28,42,She plays games better than me.,4=well.comparative,FULL,FULL,,329,329,0,,false,frame.svo,FRAME.SVO MODIFIER.ADVERB COMPARISON.COMPARATIVE,true,FULL,,329,329,0,,false,frame.svo,FRAME.SVO MODIFIER.ADVERB COMPARISON.COMPARATIVE,true
+1,Person-1,42,I am work now.,,PART,FULL,,141,141,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADVERB,false,MINOR,AUXILIARY_FORM_REQUIRED,92,92,0,,false,frame.sv,FRAME.SV MODIFIER.ADVERB,true
+1,Person-2,42,We are work hard.,,PART,FULL,,141,141,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADVERB,false,MINOR,AUXILIARY_FORM_REQUIRED,92,92,0,,false,frame.sv,FRAME.SV MODIFIER.ADVERB,true
+1,Person-3,42,The teacher is work at school.,,PART,FULL,,170,170,0,,false,frame.svc.np,FRAME.SVC PHRASE.PP,false,MINOR,AUXILIARY_FORM_REQUIRED,112,112,0,,false,frame.sv,FRAME.SV PHRASE.PP,true
+1,Person-4,42,My friend is help.,,PART,FULL,,136,136,0,,false,frame.svc.np,FRAME.SVC,false,MINOR,AUXILIARY_FORM_REQUIRED,88,88,0,,false,frame.sv,FRAME.SV,true
+1,Person-5,42,I am change.,,PART,FULL,,120,120,0,,false,frame.svc.np,FRAME.SVC,false,MINOR,AUXILIARY_FORM_REQUIRED,77,77,0,,false,frame.sv,FRAME.SV,true
+1,Person-6,42,My friend was made work.,4=make.pp,PART,FULL,,361,361,0,,false,frame.svc.np,FRAME.SVC TIME.PAST VOICE.PASSIVE,false,LOCAL,PASSIVE_TO_REQUIRED,75,75,0,,false,,,true
+1,Person-7,42,They were made work hard.,3=make.pp,PART,FULL,,366,366,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADVERB TIME.PAST VOICE.PASSIVE,false,LOCAL,PASSIVE_TO_REQUIRED,75,75,0,,false,,,true
+1,Person-8,42,She was made change.,3=make.pp,PART,FULL,,309,309,0,,false,frame.svc.np,FRAME.SVC TIME.PAST VOICE.PASSIVE,false,LOCAL,PASSIVE_TO_REQUIRED,66,66,0,,false,,,true
+1,Person-9,42,We were made help.,3=make.pp,PART,FULL,,309,309,0,,false,frame.svc.np,FRAME.SVC TIME.PAST VOICE.PASSIVE,false,LOCAL,PASSIVE_TO_REQUIRED,66,66,0,,false,,,true
+1,Person-10,42,I know that he was made work.,6=make.pp,EMBED_ERROR,FULL,,1085,1085,1,,true,frame.svo frame.svc.np,FRAME.SVO LINK.CLAUSE TIME.PAST VOICE.PASSIVE,false,LOCAL,PASSIVE_TO_REQUIRED,115,115,0,,false,,,true
+1,Person-11,42,My friend was made to work.,4=make.pp,FULL,FULL,,604,604,0,,false,frame.svc.adj frame.sv,FRAME.SVC CLAUSE.INFINITIVE TIME.PAST VOICE.PASSIVE,true,FULL,,604,604,0,,false,frame.svc.adj frame.sv,FRAME.SVC CLAUSE.INFINITIVE TIME.PAST VOICE.PASSIVE,true
+1,Person-12,42,They were made friends.,3=make.pp,FULL,FULL,,293,293,0,,false,frame.svc.np,FRAME.SVC TIME.PAST VOICE.PASSIVE,true,FULL,,293,293,0,,false,frame.svc.np,FRAME.SVC TIME.PAST VOICE.PASSIVE,true
+1,Person-13,42,He was made a teacher.,3=make.pp,FULL,FULL,,327,327,0,,false,frame.svc.np,FRAME.SVC TIME.PAST VOICE.PASSIVE,true,FULL,,327,327,0,,false,frame.svc.np,FRAME.SVC TIME.PAST VOICE.PASSIVE,true
+1,Person-14,42,My friend was made happy.,4=make.pp,FULL,FULL,,345,345,0,,false,frame.svc.adj,FRAME.SVC TIME.PAST VOICE.PASSIVE,true,FULL,,345,345,0,,false,frame.svc.adj,FRAME.SVC TIME.PAST VOICE.PASSIVE,true
+1,Person-15,42,The students were made to help me.,4=make.pp,FULL,FULL,,652,652,0,,false,frame.svc.adj frame.svo,FRAME.SVC CLAUSE.INFINITIVE TIME.PAST VOICE.PASSIVE,true,FULL,,652,652,0,,false,frame.svc.adj frame.svo,FRAME.SVC CLAUSE.INFINITIVE TIME.PAST VOICE.PASSIVE,true
+1,Person-16,42,It is work.,,FULL,FULL,,112,112,0,,false,frame.svc.np,FRAME.SVC,true,FULL,,112,112,0,,false,frame.svc.np,FRAME.SVC,true
+1,Person-17,42,It is hard work.,,FULL,FULL,,141,141,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADJECTIVE,true,FULL,,141,141,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADJECTIVE,true
+1,Person-18,42,This is a big change.,,FULL,FULL,,149,149,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADJECTIVE,true,FULL,,149,149,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADJECTIVE,true
+1,Person-19,42,He is hard work.,,FULL,FULL,,141,141,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADJECTIVE,true,FULL,,141,141,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADJECTIVE,true
+1,Person-20,42,I am at work.,,FULL,FULL,,120,120,0,,false,frame.sv,FRAME.SV PHRASE.PP,true,FULL,,120,120,0,,false,frame.sv,FRAME.SV PHRASE.PP,true
+1,Person-21,42,The teacher is working at school.,,FULL,FULL,,179,179,0,,false,frame.sv,FRAME.SV PHRASE.PP TIME.PROGRESSIVE,true,FULL,,179,179,0,,false,frame.sv,FRAME.SV PHRASE.PP TIME.PROGRESSIVE,true
+1,Person-22,42,They are helping me.,,FULL,FULL,,198,198,0,,false,frame.svo,FRAME.SVO TIME.PROGRESSIVE,true,FULL,,198,198,0,,false,frame.svo,FRAME.SVO TIME.PROGRESSIVE,true
+1,Transfer-1,7,I gave a gift my friend.,,TRANSFER,FULL,,346,346,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,false,MINOR,DATIVE_ORDER,50,50,0,false,,,TIME.PAST,true
+1,Transfer-2,7,My teacher gives a book the student.,,TRANSFER,FULL,,302,302,1,true,,frame.svoo,FRAME.SVOO,false,MINOR,DATIVE_ORDER,44,44,0,false,,,,true
+1,Transfer-3,7,They sent the picture my teacher.,,TRANSFER,FULL,,346,346,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,false,MINOR,DATIVE_ORDER,50,50,0,false,,,TIME.PAST,true
+1,Transfer-4,7,He showed a watch my friend.,,TRANSFER,FULL,,346,346,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,false,MINOR,DATIVE_ORDER,50,50,0,false,,,TIME.PAST,true
+1,Transfer-5,7,I made a gift my friend.,,TRANSFER,FULL,,362,362,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,false,MINOR,DATIVE_ORDER,52,52,0,false,,,TIME.PAST,true
+1,Transfer-6,7,The teacher gave gifts my friends.,,TRANSFER,FULL,,330,330,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,false,MINOR,DATIVE_ORDER,48,48,0,false,,,TIME.PAST,true
+1,Transfer-7,7,I gave it my friend.,,TRANSFER,FULL,,312,312,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,false,MINOR,DATIVE_ORDER,45,45,0,false,,,TIME.PAST,true
+1,Transfer-8,7,They gave the book my friend and me.,,TRANSFER,FULL,,425,425,1,true,,frame.svoo,FRAME.SVOO LINK.PHRASE TIME.PAST,false,MINOR,DATIVE_ORDER,64,64,0,false,,,LINK.PHRASE TIME.PAST,true
+1,Transfer-9,7,I know that he sent a gift my teacher.,,TRANSFER,FULL,,259,259,0,false,,frame.svo frame.svoo,FRAME.SVO LINK.CLAUSE TIME.PAST,false,MINOR,DATIVE_ORDER,220,220,0,false,,frame.svo ,FRAME.SVO LINK.CLAUSE TIME.PAST,true
+1,Transfer-10,7,I gave my teacher my book.,,SVOO_OK,FULL,,362,362,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true,FULL,,362,362,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true
+1,Transfer-11,7,My family gave a teacher a book.,,SVOO_OK,FULL,,362,362,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true,FULL,,362,362,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true
+1,Transfer-12,7,My friend gave my family a gift.,,SVOO_OK,FULL,,378,378,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true,FULL,,378,378,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true
+1,Transfer-13,7,They sent their teacher a picture.,,SVOO_OK,FULL,,330,330,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true,FULL,,330,330,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true
+1,Transfer-14,7,The teacher gave the book to my friend.,,PREP_OK,FULL,,145,145,0,false,,frame.svo,FRAME.SVO PHRASE.PP TIME.PAST,true,FULL,,145,145,0,false,,frame.svo,FRAME.SVO PHRASE.PP TIME.PAST,true
+1,Transfer-15,7,I gave it to my friend.,,PREP_OK,FULL,,129,129,0,false,,frame.svo,FRAME.SVO PHRASE.PP TIME.PAST,true,FULL,,129,129,0,false,,frame.svo,FRAME.SVO PHRASE.PP TIME.PAST,true
+1,Transfer-16,7,I gave my friend and my teacher a gift.,,SVOO_OK,FULL,,473,473,1,true,,frame.svoo,FRAME.SVOO LINK.PHRASE TIME.PAST,true,FULL,,473,473,1,true,,frame.svoo,FRAME.SVOO LINK.PHRASE TIME.PAST,true
+1,Transfer-17,7,She made me a teacher.,,PREP_OK,FULL,,142,142,0,false,,frame.svoc,FRAME.SVOC TIME.PAST,true,FULL,,142,142,0,false,,frame.svoc,FRAME.SVOC TIME.PAST,true
+1,Transfer-18,7,I made my friend happy.,,PREP_OK,FULL,,150,150,0,false,,frame.svoc,FRAME.SVOC TIME.PAST,true,FULL,,150,150,0,false,,frame.svoc,FRAME.SVOC TIME.PAST,true
+1,Selection-1,42,The teacher watched him to work.,,PART,FULL,,247,247,0,,false,frame.svo,FRAME.SVO PHRASE.PP TIME.PAST,false,LOCAL,BARE_COMPLEMENT_REQUIRED,77,77,0,,false,,,true
+1,Selection-2,42,My friends noticed me to work hard.,,PART,FULL,,306,306,0,,false,frame.svo,FRAME.SVO PHRASE.PP MODIFIER.ADVERB TIME.PAST,false,LOCAL,BARE_COMPLEMENT_REQUIRED,94,94,0,,false,,,true
+1,Selection-3,42,I watched them to change.,,PART,FULL,,236,236,0,,false,frame.svo,FRAME.SVO PHRASE.PP TIME.PAST,false,LOCAL,BARE_COMPLEMENT_REQUIRED,75,75,0,,false,,,true
+1,Selection-4,42,She saw the students to work hard.,,PART,FULL,,285,285,0,,false,frame.svo,FRAME.SVO PHRASE.PP MODIFIER.ADVERB TIME.PAST,false,LOCAL,BARE_COMPLEMENT_REQUIRED,87,87,0,,false,,,true
+1,Selection-5,42,I saw my teacher to help.,,PART,FULL,,269,269,0,,false,frame.svo,FRAME.SVO PHRASE.PP TIME.PAST,false,LOCAL,BARE_COMPLEMENT_REQUIRED,85,85,0,,false,,,true
+1,Selection-6,42,I saw him to work.,,FULL,FULL,,236,236,0,,false,frame.svo,FRAME.SVO PHRASE.PP TIME.PAST,true,FULL,,236,236,0,,false,frame.svo,FRAME.SVO PHRASE.PP TIME.PAST,true
+1,Selection-7,42,My teacher watched him work.,,FULL,FULL,,284,284,0,,false,frame.svoc frame.sv,FRAME.SVOC TIME.PAST CONSTRUCTION.PERCEPTION,true,FULL,,284,284,0,,false,frame.svoc frame.sv,FRAME.SVOC TIME.PAST CONSTRUCTION.PERCEPTION,true
+1,Selection-8,42,I saw the students work hard.,,FULL,FULL,,335,335,0,,false,frame.svoc frame.sv,FRAME.SVOC MODIFIER.ADVERB TIME.PAST CONSTRUCTION.PERCEPTION,true,FULL,,335,335,0,,false,frame.svoc frame.sv,FRAME.SVOC MODIFIER.ADVERB TIME.PAST CONSTRUCTION.PERCEPTION,true
+1,Selection-9,42,He helped his friend to work.,,FULL,FULL,,462,462,0,,false,frame.svoc frame.sv,FRAME.SVOC CLAUSE.INFINITIVE TIME.PAST CONSTRUCTION.ASSISTANCE,true,FULL,,462,462,0,,false,frame.svoc frame.sv,FRAME.SVOC CLAUSE.INFINITIVE TIME.PAST CONSTRUCTION.ASSISTANCE,true
+1,Selection-10,42,We saw him change.,,FULL,FULL,,240,240,0,,false,frame.svoc frame.sv,FRAME.SVOC TIME.PAST CONSTRUCTION.PERCEPTION,true,FULL,,240,240,0,,false,frame.svoc frame.sv,FRAME.SVOC TIME.PAST CONSTRUCTION.PERCEPTION,true
+1,Selection-11,42,I enjoy work hard.,,PART,FULL,,158,158,0,,false,frame.svo,FRAME.SVO MODIFIER.ADVERB,false,LOCAL,GERUND_REQUIRED,62,62,0,,false,,,true
+1,Selection-12,42,She likes work hard.,,PART,FULL,,158,158,0,,false,frame.svo,FRAME.SVO MODIFIER.ADVERB,false,LOCAL,MISSING_INFINITIVE_TO,62,62,0,,false,,,true
+1,Selection-13,42,I want work hard.,,PART,FULL,,167,167,0,,false,frame.svo,FRAME.SVO MODIFIER.ADVERB,false,LOCAL,MISSING_INFINITIVE_TO,66,66,0,,false,,,true
+1,Selection-14,42,I enjoy hard work.,,FULL,FULL,,158,158,0,,false,frame.svo,FRAME.SVO MODIFIER.ADJECTIVE,true,FULL,,158,158,0,,false,frame.svo,FRAME.SVO MODIFIER.ADJECTIVE,true
+1,Selection-15,42,They enjoy work.,,FULL,FULL,,117,117,0,,false,frame.svo,FRAME.SVO,true,FULL,,117,117,0,,false,frame.svo,FRAME.SVO,true
+1,Selection-16,42,I want work.,,FULL,FULL,,135,135,0,,false,frame.svo,FRAME.SVO,true,FULL,,135,135,0,,false,frame.svo,FRAME.SVO,true
+1,Selection-17,42,He likes working hard.,,FULL,FULL,,219,219,0,,false,frame.svo frame.sv,FRAME.SVO CLAUSE.GERUND MODIFIER.ADVERB,true,FULL,,219,219,0,,false,frame.svo frame.sv,FRAME.SVO CLAUSE.GERUND MODIFIER.ADVERB,true
+1,Selection-18,42,I enjoy read books.,3=read.present,PART,LOCAL,GERUND_REQUIRED,61,61,0,,false,,,true,LOCAL,GERUND_REQUIRED,61,61,0,,false,,,true
+1,Selection-19,42,She likes read books.,3=read.present,PART,LOCAL,MISSING_INFINITIVE_TO,48,48,0,,false,,,true,LOCAL,MISSING_INFINITIVE_TO,48,48,0,,false,,,true
+1,Selection-20,42,My teacher enjoys reading books.,,FULL,FULL,,214,214,0,,false,frame.svo frame.svo,FRAME.SVO CLAUSE.GERUND,true,FULL,,214,214,0,,false,frame.svo frame.svo,FRAME.SVO CLAUSE.GERUND,true
+1,Selection-21,42,I enjoy to clean.,,PART,ZERO,GERUND_REQUIRED,0,0,0,,false,,,false,LOCAL,GERUND_REQUIRED,66,66,0,,false,,,true
+1,Selection-22,42,I watch him to play games.,,PART,LOCAL,BARE_COMPLEMENT_REQUIRED,84,84,0,,false,,,true,LOCAL,BARE_COMPLEMENT_REQUIRED,84,84,0,,false,,,true
+1,Local-1,42,He can happy.,,PART,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,LOCAL,MISSING_COPULA,42,42,0,,false,,,true
+1,Local-2,42,My friends will ready.,,PART,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,LOCAL,MISSING_COPULA,52,52,0,,false,,,true
+1,Local-3,42,You can a good teacher.,,PART,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,LOCAL,MISSING_COPULA,58,58,0,,false,,,true
+1,Local-4,42,I want to happy.,,PART,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,LOCAL,MISSING_COPULA,74,74,0,,false,,,true
+1,Local-5,42,She wants to a teacher.,,PART,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,LOCAL,MISSING_COPULA,75,75,0,,false,,,true
+1,Local-6,42,I will very happy.,,PART,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,LOCAL,MISSING_COPULA,52,52,0,,false,,,true
+1,Local-7,42,He can be happy.,,FULL,FULL,,128,128,0,,false,frame.svc.adj,FRAME.SVC,true,FULL,,128,128,0,,false,frame.svc.adj,FRAME.SVC,true
+1,Local-8,42,My friends will be ready.,,FULL,FULL,,182,182,0,,false,frame.svc.adj,FRAME.SVC TIME.FUTURE_WILL,true,FULL,,182,182,0,,false,frame.svc.adj,FRAME.SVC TIME.FUTURE_WILL,true
+1,Local-9,42,We want to be happy.,,FULL,FULL,,252,252,0,,false,frame.svo frame.svc.adj,FRAME.SVO CLAUSE.INFINITIVE,true,FULL,,252,252,0,,false,frame.svo frame.svc.adj,FRAME.SVO CLAUSE.INFINITIVE,true
+1,Local-10,42,I play games very good.,,PART,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,MINOR,MANNER_ADVERB_REQUIRED,68,68,0,,false,,,true
+1,Local-11,42,She runs very good.,,PART,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,MINOR,MANNER_ADVERB_REQUIRED,56,56,0,,false,,,true
+1,Local-12,42,He works good at school.,,PART,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,MINOR,MANNER_ADVERB_REQUIRED,68,68,0,,false,,,true
+1,Local-13,42,I can play games well.,,FULL,FULL,,176,176,0,,false,frame.svo,FRAME.SVO MODIFIER.ADVERB,true,FULL,,176,176,0,,false,frame.svo,FRAME.SVO MODIFIER.ADVERB,true
+1,Local-14,42,She runs very well.,,FULL,FULL,,107,107,0,,false,frame.sv,FRAME.SV MODIFIER.ADVERB MODIFIER.ADVERB,true,FULL,,107,107,0,,false,frame.sv,FRAME.SV MODIFIER.ADVERB MODIFIER.ADVERB,true
+1,Local-15,42,I work very hard.,,FULL,FULL,,120,120,0,,false,frame.sv,FRAME.SV MODIFIER.ADVERB MODIFIER.ADVERB,true,FULL,,120,120,0,,false,frame.sv,FRAME.SV MODIFIER.ADVERB MODIFIER.ADVERB,true
+1,Local-16,42,He is very good.,,FULL,FULL,,125,125,0,,false,frame.svc.adj,FRAME.SVC MODIFIER.ADVERB,true,FULL,,125,125,0,,false,frame.svc.adj,FRAME.SVC MODIFIER.ADVERB,true
+1,Local-17,42,He plays very good games.,,FULL,FULL,,154,154,0,,false,frame.svo,FRAME.SVO MODIFIER.ADVERB MODIFIER.ADJECTIVE,true,FULL,,154,154,0,,false,frame.svo,FRAME.SVO MODIFIER.ADVERB MODIFIER.ADJECTIVE,true
+1,Local-18,42,They are good friends.,,FULL,FULL,,125,125,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADJECTIVE,true,FULL,,125,125,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADJECTIVE,true
+1,Local-19,42,I can and.,,ZERO,ZERO,MISSING_FINITE_VERB,0,0,0,,false,,,true,ZERO,MISSING_FINITE_VERB,0,0,0,,false,,,true
+1,Local-20,42,A work the.,,ZERO,ZERO,CORE_WORD_ORDER,0,0,0,,false,,,true,ZERO,CORE_WORD_ORDER,0,0,0,,false,,,true
+1,Local-21,42,My very a.,,ZERO,ZERO,MISSING_FINITE_VERB,0,0,0,,false,,,true,ZERO,MISSING_FINITE_VERB,0,0,0,,false,,,true
+1,Local-22,42,The to and.,,ZERO,ZERO,MISSING_FINITE_VERB,0,0,0,,false,,,true,ZERO,MISSING_FINITE_VERB,0,0,0,,false,,,true
+1,Local-23,42,A teacher a book.,,ZERO,ZERO,MISSING_FINITE_VERB,0,0,0,,false,,,true,ZERO,MISSING_FINITE_VERB,0,0,0,,false,,,true
+1,Local-24,42,My teacher and a gift.,,ZERO,ZERO,MISSING_FINITE_VERB,0,0,0,,false,,,true,ZERO,MISSING_FINITE_VERB,0,0,0,,false,,,true
+1,Cross-1,42,We need help quickly.,,FULL,FULL,,140,140,0,,false,frame.svo,FRAME.SVO MODIFIER.ADVERB,true,FULL,,140,140,0,,false,frame.svo,FRAME.SVO MODIFIER.ADVERB,true
+1,Cross-2,42,My teacher needs help fast.,,FULL,FULL,,176,176,0,,false,frame.svo,FRAME.SVO MODIFIER.ADVERB,true,FULL,,176,176,0,,false,frame.svo,FRAME.SVO MODIFIER.ADVERB,true
+1,Cross-3,42,They finished work quickly.,,FULL,FULL,,167,167,0,,false,frame.svo,FRAME.SVO MODIFIER.ADVERB TIME.PAST,true,FULL,,167,167,0,,false,frame.svo,FRAME.SVO MODIFIER.ADVERB TIME.PAST,true
+1,Cross-4,42,I finished work well.,,FULL,FULL,,188,188,0,,false,frame.svo,FRAME.SVO MODIFIER.ADVERB TIME.PAST,true,FULL,,188,188,0,,false,frame.svo,FRAME.SVO MODIFIER.ADVERB TIME.PAST,true
+1,Cross-5,42,He is happy and work hard.,,PART,MINOR,SUBJECT_VERB_AGREEMENT,146,146,0,,false,frame.svc.adj,FRAME.SVC MODIFIER.ADVERB LINK.PHRASE,true,MINOR,SUBJECT_VERB_AGREEMENT,146,146,0,,false,frame.svc.adj,FRAME.SVC MODIFIER.ADVERB LINK.PHRASE,true
+1,Cross-6,42,She is a teacher and work hard.,,PART,FULL,,199,199,0,,false,frame.svc.np,FRAME.SVC LINK.PHRASE MODIFIER.ADVERB,false,MINOR,SUBJECT_VERB_AGREEMENT,159,159,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADVERB LINK.PHRASE,true
+1,Cross-7,42,I am happy and work hard.,,FULL,FULL,,191,191,0,,false,frame.svc.adj,FRAME.SVC MODIFIER.ADVERB LINK.PHRASE,true,FULL,,191,191,0,,false,frame.svc.adj,FRAME.SVC MODIFIER.ADVERB LINK.PHRASE,true
+1,Cross-8,42,My teacher is kind and works hard.,,FULL,FULL,,207,207,0,,false,frame.svc.adj,FRAME.SVC MODIFIER.ADVERB LINK.PHRASE,true,FULL,,207,207,0,,false,frame.svc.adj,FRAME.SVC MODIFIER.ADVERB LINK.PHRASE,true
+1,Cross-9,42,He is happy and helps me.,,FULL,FULL,,178,178,0,,false,frame.svc.adj,FRAME.SVC LINK.PHRASE,true,FULL,,178,178,0,,false,frame.svc.adj,FRAME.SVC LINK.PHRASE,true
+1,Cross-10,42,I know that he enjoys work hard.,,EMBED_ERROR,FULL,,473,473,1,,true,frame.svo frame.svo,FRAME.SVO LINK.CLAUSE MODIFIER.ADVERB,false,LOCAL,GERUND_REQUIRED,114,114,0,,false,,,true
+1,Cross-11,42,I know that she was made work hard.,6=make.pp,EMBED_ERROR,FULL,,1207,1207,1,,true,frame.svo frame.svc.np,FRAME.SVO LINK.CLAUSE MODIFIER.ADVERB TIME.PAST VOICE.PASSIVE,false,LOCAL,PASSIVE_TO_REQUIRED,131,131,0,,false,,,true
+1,Cross-12,42,I am happy and she can ready.,,PART,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,LOCAL,MISSING_COPULA,151,151,0,,false,frame.svc.adj,FRAME.SVC,true
+1,Cross-13,42,She is a teacher and I am a student.,,FULL,FULL,,345,345,0,,false,frame.svc.np frame.svc.np,FRAME.SVC LINK.CLAUSE,true,FULL,,345,345,0,,false,frame.svc.np frame.svc.np,FRAME.SVC LINK.CLAUSE,true
+1,Cross-14,42,They are friends and they work hard.,,FULL,FULL,,299,299,0,,false,frame.svc.np frame.sv,FRAME.SVC MODIFIER.ADVERB LINK.CLAUSE,true,FULL,,299,299,0,,false,frame.svc.np frame.sv,FRAME.SVC MODIFIER.ADVERB LINK.CLAUSE,true
+1,Cross-15,42,I gave my teacher.,,NOT_FULL,FULL,,183,183,0,,false,frame.svo,FRAME.SVO TIME.PAST,false,FRAGMENT,UNFINISHED_CLAUSE,22,22,0,,false,,,true
+1,Cross-16,42,They gave a student.,,NOT_FULL,FULL,,162,162,0,,false,frame.svo,FRAME.SVO TIME.PAST,false,FRAGMENT,UNFINISHED_CLAUSE,18,18,0,,false,,,true
+1,Cross-17,7,I gave a student my watch.,,SVOO_OK,FULL,,362,362,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true,FULL,,362,362,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true
+1,Cross-18,7,I gave the teacher my plan.,,SVOO_OK,FULL,,362,362,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true,FULL,,362,362,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true
+1,Cross-19,42,My friend saw me to work.,,FULL,FULL,,269,269,0,,false,frame.svo,FRAME.SVO PHRASE.PP TIME.PAST,true,FULL,,269,269,0,,false,frame.svo,FRAME.SVO PHRASE.PP TIME.PAST,true
+1,Cross-20,42,The teacher watched them to read books.,6=read.present,PART,LOCAL,BARE_COMPLEMENT_REQUIRED,86,86,0,,false,,,true,LOCAL,BARE_COMPLEMENT_REQUIRED,86,86,0,,false,,,true
+1,Cross-21,42,I have a watch and she has a plan.,,FULL,FULL,,446,446,0,,false,frame.svo frame.svo,FRAME.SVO LINK.CLAUSE,true,FULL,,446,446,0,,false,frame.svo frame.svo,FRAME.SVO LINK.CLAUSE,true
+1,Cross-22,7,My friends gave me an answer.,,SVOO_OK,FULL,,362,362,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true,FULL,,362,362,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true
+1,Cross-23,42,I like her answer.,3=she.possessive,FULL,FULL,,153,153,0,,false,frame.svo,FRAME.SVO,true,FULL,,153,153,0,,false,frame.svo,FRAME.SVO,true
+1,Cross-24,42,My friends have a dream.,,FULL,FULL,,180,180,0,,false,frame.svo,FRAME.SVO,true,FULL,,180,180,0,,false,frame.svo,FRAME.SVO,true
+1,Cross-25,42,I can change my plan.,,FULL,FULL,,189,189,0,,false,frame.svo,FRAME.SVO,true,FULL,,189,189,0,,false,frame.svo,FRAME.SVO,true
+1,Cross-26,42,He needs help with the plan.,,FULL,FULL,,190,190,0,,false,frame.svo,FRAME.SVO PHRASE.PP,true,FULL,,190,190,0,,false,frame.svo,FRAME.SVO PHRASE.PP,true
+1,Cross-27,42,She has a picture of her friend.,6=she.possessive,FULL,FULL,,217,217,0,,false,frame.svo,FRAME.SVO PHRASE.PP,true,FULL,,217,217,0,,false,frame.svo,FRAME.SVO PHRASE.PP,true
+1,Cross-28,42,My plan is to help my friends.,,FULL,FULL,,302,302,0,,false,frame.svc.np frame.svo,FRAME.SVC CLAUSE.INFINITIVE,true,FULL,,302,302,0,,false,frame.svc.np frame.svo,FRAME.SVC CLAUSE.INFINITIVE,true
+1,Cross-29,42,I want a big change.,,FULL,FULL,,176,176,0,,false,frame.svo,FRAME.SVO MODIFIER.ADJECTIVE,true,FULL,,176,176,0,,false,frame.svo,FRAME.SVO MODIFIER.ADJECTIVE,true
+1,Cross-30,42,It is a good plan.,,FULL,FULL,,149,149,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADJECTIVE,true,FULL,,149,149,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADJECTIVE,true
+1,Cross-31,42,I want my work to be good.,,FULL,FULL,,471,471,0,,false,frame.svoc frame.svc.adj,FRAME.SVOC CLAUSE.INFINITIVE,true,FULL,,471,471,0,,false,frame.svoc frame.svc.adj,FRAME.SVOC CLAUSE.INFINITIVE,true
+1,Cross-32,42,My friend is a teacher and I work at home.,,FULL,FULL,,394,394,0,,false,frame.svc.np frame.sv,FRAME.SVC PHRASE.PP LINK.CLAUSE,true,FULL,,394,394,0,,false,frame.svc.np frame.sv,FRAME.SVC PHRASE.PP LINK.CLAUSE,true
+1,Number-1,42,A watches is good.,,PART,LOCAL,DETERMINER_NUMBER_AGREEMENT SUBJECT_VERB_AGREEMENT,83,83,0,,false,frame.svc.adj,FRAME.SVC,true,MINOR,DETERMINER_NUMBER_AGREEMENT,102,102,0,,false,frame.svc.adj,FRAME.SVC,true
+1,Number-2,42,A plans is good.,,PART,LOCAL,DETERMINER_NUMBER_AGREEMENT SUBJECT_VERB_AGREEMENT,83,83,0,,false,frame.svc.adj,FRAME.SVC,true,MINOR,DETERMINER_NUMBER_AGREEMENT,102,102,0,,false,frame.svc.adj,FRAME.SVC,true
+1,Number-3,42,An answers is simple.,,PART,LOCAL,DETERMINER_NUMBER_AGREEMENT SUBJECT_VERB_AGREEMENT,83,83,0,,false,frame.svc.adj,FRAME.SVC,true,MINOR,DETERMINER_NUMBER_AGREEMENT,102,102,0,,false,frame.svc.adj,FRAME.SVC,true
+1,Number-4,42,A pictures is good.,,PART,LOCAL,DETERMINER_NUMBER_AGREEMENT SUBJECT_VERB_AGREEMENT,83,83,0,,false,frame.svc.adj,FRAME.SVC,true,MINOR,DETERMINER_NUMBER_AGREEMENT,102,102,0,,false,frame.svc.adj,FRAME.SVC,true
+1,Number-5,42,A dreams is good.,,PART,LOCAL,DETERMINER_NUMBER_AGREEMENT SUBJECT_VERB_AGREEMENT,83,83,0,,false,frame.svc.adj,FRAME.SVC,true,MINOR,DETERMINER_NUMBER_AGREEMENT,102,102,0,,false,frame.svc.adj,FRAME.SVC,true
+1,Number-6,42,A shows is good.,,PART,LOCAL,DETERMINER_NUMBER_AGREEMENT SUBJECT_VERB_AGREEMENT,83,83,0,,false,frame.svc.adj,FRAME.SVC,true,MINOR,DETERMINER_NUMBER_AGREEMENT,102,102,0,,false,frame.svc.adj,FRAME.SVC,true
+1,Number-7,42,She has a watches.,,PART,MINOR,DETERMINER_NUMBER_AGREEMENT,122,122,0,,false,frame.svo,FRAME.SVO,true,MINOR,DETERMINER_NUMBER_AGREEMENT,122,122,0,,false,frame.svo,FRAME.SVO,true
+1,Number-8,42,They want a plans.,,PART,MINOR,DETERMINER_NUMBER_AGREEMENT,115,115,0,,false,frame.svo,FRAME.SVO,true,MINOR,DETERMINER_NUMBER_AGREEMENT,115,115,0,,false,frame.svo,FRAME.SVO,true
+1,Number-9,42,She gave a student an answers.,,PART,MINOR,DETERMINER_NUMBER_AGREEMENT,211,211,0,,false,frame.svoo,FRAME.SVOO TIME.PAST,true,MINOR,DETERMINER_NUMBER_AGREEMENT,211,211,0,,false,frame.svoo,FRAME.SVOO TIME.PAST,true
+1,Number-10,42,My friend has a pictures.,,PART,MINOR,DETERMINER_NUMBER_AGREEMENT,144,144,0,,false,frame.svo,FRAME.SVO,true,MINOR,DETERMINER_NUMBER_AGREEMENT,144,144,0,,false,frame.svo,FRAME.SVO,true
+1,Number-11,42,I have a dreams.,,PART,MINOR,DETERMINER_NUMBER_AGREEMENT,129,129,0,,false,frame.svo,FRAME.SVO,true,MINOR,DETERMINER_NUMBER_AGREEMENT,129,129,0,,false,frame.svo,FRAME.SVO,true
+1,Number-12,42,I like a shows.,,PART,MINOR,DETERMINER_NUMBER_AGREEMENT,122,122,0,,false,frame.svo,FRAME.SVO,true,MINOR,DETERMINER_NUMBER_AGREEMENT,122,122,0,,false,frame.svo,FRAME.SVO,true
+1,Number-13,42,The watches are good.,,FULL,FULL,,128,128,0,,false,frame.svc.adj,FRAME.SVC,true,FULL,,128,128,0,,false,frame.svc.adj,FRAME.SVC,true
+1,Number-14,42,A plan is good.,,FULL,FULL,,128,128,0,,false,frame.svc.adj,FRAME.SVC,true,FULL,,128,128,0,,false,frame.svc.adj,FRAME.SVC,true
+1,Number-15,42,My answers are simple.,,FULL,FULL,,136,136,0,,false,frame.svc.adj,FRAME.SVC,true,FULL,,136,136,0,,false,frame.svc.adj,FRAME.SVC,true
+1,Number-16,42,I have a picture.,,FULL,FULL,,162,162,0,,false,frame.svo,FRAME.SVO,true,FULL,,162,162,0,,false,frame.svo,FRAME.SVO,true
+1,Number-17,42,My dream is to be a teacher.,,FULL,FULL,,291,291,0,,false,frame.svc.np frame.svc.np,FRAME.SVC CLAUSE.INFINITIVE,true,FULL,,291,291,0,,false,frame.svc.np frame.svc.np,FRAME.SVC CLAUSE.INFINITIVE,true
+1,Number-18,42,My friend watches shows.,,FULL,FULL,,153,153,0,,false,frame.svo,FRAME.SVO,true,FULL,,153,153,0,,false,frame.svo,FRAME.SVO,true
+1,Number-19,42,My watch works.,,FULL,FULL,,97,97,0,,false,frame.sv,FRAME.SV,true,FULL,,97,97,0,,false,frame.sv,FRAME.SV,true
+1,Number-20,42,I answer questions.,,FULL,FULL,,126,126,0,,false,frame.svo,FRAME.SVO,true,FULL,,126,126,0,,false,frame.svo,FRAME.SVO,true
+1,Number-21,42,I have a good answer.,,FULL,FULL,,185,185,0,,false,frame.svo,FRAME.SVO MODIFIER.ADJECTIVE,true,FULL,,185,185,0,,false,frame.svo,FRAME.SVO MODIFIER.ADJECTIVE,true
+1,Number-22,42,I plan to work hard.,,FULL,FULL,,282,282,0,,false,frame.svo frame.sv,FRAME.SVO CLAUSE.INFINITIVE MODIFIER.ADVERB,true,FULL,,282,282,0,,false,frame.svo frame.sv,FRAME.SVO CLAUSE.INFINITIVE MODIFIER.ADVERB,true
+1,Number-23,42,My friends plan to watch games.,,FULL,FULL,,289,289,0,,false,frame.svo frame.svo,FRAME.SVO CLAUSE.INFINITIVE,true,FULL,,289,289,0,,false,frame.svo frame.svo,FRAME.SVO CLAUSE.INFINITIVE,true
+1,Number-24,7,My teacher shows me a picture.,,SVOO_OK,FULL,,302,302,1,true,,frame.svoo,FRAME.SVOO,true,FULL,,302,302,1,true,,frame.svoo,FRAME.SVOO,true
+1,Number-25,42,My plans is good.,,PART,MINOR,SUBJECT_VERB_AGREEMENT,108,108,0,,false,frame.svc.adj,FRAME.SVC,true,MINOR,SUBJECT_VERB_AGREEMENT,108,108,0,,false,frame.svc.adj,FRAME.SVC,true
+1,Number-26,42,A watches are good.,,PART,MINOR,DETERMINER_NUMBER_AGREEMENT,102,102,0,,false,frame.svc.adj,FRAME.SVC,true,MINOR,DETERMINER_NUMBER_AGREEMENT,102,102,0,,false,frame.svc.adj,FRAME.SVC,true
+1,Number-27,42,They plays a games.,,NOT_FULL,LOCAL,DETERMINER_NUMBER_AGREEMENT SUBJECT_VERB_AGREEMENT,81,81,0,,false,frame.svo,FRAME.SVO,true,LOCAL,DETERMINER_NUMBER_AGREEMENT SUBJECT_VERB_AGREEMENT,81,81,0,,false,frame.svo,FRAME.SVO,true
+1,Ambiguity-1,42,I saw my friend read.,5=read.present,FULL,FULL,,284,284,0,,false,frame.svoc frame.sv,FRAME.SVOC TIME.PAST CONSTRUCTION.PERCEPTION,true,FULL,,284,284,0,,false,frame.svoc frame.sv,FRAME.SVOC TIME.PAST CONSTRUCTION.PERCEPTION,true
+1,Ambiguity-2,42,My teacher watched me read.,5=read.present,FULL,FULL,,284,284,0,,false,frame.svoc frame.sv,FRAME.SVOC TIME.PAST CONSTRUCTION.PERCEPTION,true,FULL,,284,284,0,,false,frame.svoc frame.sv,FRAME.SVOC TIME.PAST CONSTRUCTION.PERCEPTION,true
+1,Ambiguity-3,42,I saw him to read.,5=read.present,PART,LOCAL,BARE_COMPLEMENT_REQUIRED,72,72,0,,false,,,true,LOCAL,BARE_COMPLEMENT_REQUIRED,72,72,0,,false,,,true
+1,Ambiguity-4,42,She watched the teacher to read.,6=read.present,PART,FULL,,316,316,0,,false,frame.svo frame.svo,FRAME.SVO CLAUSE.INFINITIVE TIME.PAST,false,LOCAL,BARE_COMPLEMENT_REQUIRED,74,74,0,,false,,,true
+1,Ambiguity-5,42,I have read books.,3=read.pp,FULL,FULL,,214,214,0,,false,frame.svo,FRAME.SVO TIME.PERFECT,true,FULL,,214,214,0,,false,frame.svo,FRAME.SVO TIME.PERFECT,true
+1,Ambiguity-6,42,She read my book.,2=read.past,FULL,FULL,,162,162,0,,false,frame.svo,FRAME.SVO TIME.PAST,true,FULL,,162,162,0,,false,frame.svo,FRAME.SVO TIME.PAST,true
+1,Ambiguity-7,42,I am read books.,3=read.present,PART,MINOR,AUXILIARY_FORM_REQUIRED,115,115,0,,false,frame.svo,FRAME.SVO,true,MINOR,AUXILIARY_FORM_REQUIRED,115,115,0,,false,frame.svo,FRAME.SVO,true
+1,Ambiguity-8,42,I gave the student to read.,6=read.present,NOT_FULL,FULL,,331,331,0,,false,frame.svo frame.svo,FRAME.SVO CLAUSE.INFINITIVE TIME.PAST,false,FRAGMENT,UNFINISHED_CLAUSE,32,32,0,,false,,,true
+1,Ambiguity-9,7,She gave me a book to read.,7=read.present,SVOO_OK,FULL,,552,552,1,true,,frame.svoo frame.svo,FRAME.SVOO CLAUSE.INFINITIVE TIME.PAST,true,FULL,,552,552,1,true,,frame.svoo frame.svo,FRAME.SVOO CLAUSE.INFINITIVE TIME.PAST,true
+1,Ambiguity-10,42,I gave him to read.,5=read.present,NOT_FULL,FULL,,302,302,0,,false,frame.svo frame.sv,FRAME.SVO CLAUSE.INFINITIVE TIME.PAST,false,FRAGMENT,UNFINISHED_CLAUSE,28,28,0,,false,,,true
+1,Ambiguity-11,7,I gave him my watch.,,SVOO_OK,FULL,,330,330,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true,FULL,,330,330,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true
+1,Ambiguity-12,42,I watched my teacher work hard.,,FULL,FULL,,349,349,0,,false,frame.svoc frame.sv,FRAME.SVOC MODIFIER.ADVERB TIME.PAST CONSTRUCTION.PERCEPTION,true,FULL,,349,349,0,,false,frame.svoc frame.sv,FRAME.SVOC MODIFIER.ADVERB TIME.PAST CONSTRUCTION.PERCEPTION,true
+1,Ambiguity-13,42,She was made work.,3=make.pp,PART,FULL,,309,309,0,,false,frame.svc.np,FRAME.SVC TIME.PAST VOICE.PASSIVE,false,LOCAL,PASSIVE_TO_REQUIRED,66,66,0,,false,,,true
+1,Ambiguity-14,42,She was made to work.,3=make.pp,FULL,FULL,,530,530,0,,false,frame.svc.adj frame.sv,FRAME.SVC CLAUSE.INFINITIVE TIME.PAST VOICE.PASSIVE,true,FULL,,530,530,0,,false,frame.svc.adj frame.sv,FRAME.SVC CLAUSE.INFINITIVE TIME.PAST VOICE.PASSIVE,true
+1,Ambiguity-15,42,I have to work at home.,,FULL,FULL,,166,166,0,,false,frame.sv,FRAME.SV PHRASE.PP,true,FULL,,166,166,0,,false,frame.sv,FRAME.SV PHRASE.PP,true
+1,Ambiguity-16,42,She likes my work.,,FULL,FULL,,153,153,0,,false,frame.svo,FRAME.SVO,true,FULL,,153,153,0,,false,frame.svo,FRAME.SVO,true
+1,Ambiguity-17,42,I want to work with my friends.,,FULL,FULL,,337,337,0,,false,frame.svo frame.sv,FRAME.SVO CLAUSE.INFINITIVE PHRASE.PP,true,FULL,,337,337,0,,false,frame.svo frame.sv,FRAME.SVO CLAUSE.INFINITIVE PHRASE.PP,true
+1,Ambiguity-18,42,I enjoy watching games.,,FULL,FULL,,201,201,0,,false,frame.svo frame.svo,FRAME.SVO CLAUSE.GERUND,true,FULL,,201,201,0,,false,frame.svo frame.svo,FRAME.SVO CLAUSE.GERUND,true
+1,Ambiguity-19,42,My teacher made me clean the school.,,FULL,FULL,,374,374,0,,false,frame.svoc frame.svo,FRAME.SVOC TIME.PAST CONSTRUCTION.CAUSATIVE,true,FULL,,374,374,0,,false,frame.svoc frame.svo,FRAME.SVOC TIME.PAST CONSTRUCTION.CAUSATIVE,true
+1,Ambiguity-20,42,My friends like reading books.,,FULL,FULL,,226,226,0,,false,frame.svo frame.svo,FRAME.SVO CLAUSE.GERUND,true,FULL,,226,226,0,,false,frame.svo frame.svo,FRAME.SVO CLAUSE.GERUND,true
+1,Ambiguity-21,42,We work and they work.,,FULL,FULL,,187,187,0,,false,frame.sv frame.sv,FRAME.SV LINK.CLAUSE,true,FULL,,187,187,0,,false,frame.sv frame.sv,FRAME.SV LINK.CLAUSE,true
+1,Ambiguity-22,42,I like the teacher who helped me.,,FULL,FULL,,540,540,0,,false,frame.svo frame.svo,FRAME.SVO TIME.PAST CLAUSE.RELATIVE.SUBJECT,true,FULL,,540,540,0,,false,frame.svo frame.svo,FRAME.SVO TIME.PAST CLAUSE.RELATIVE.SUBJECT,true
+1,Ambiguity-23,42,I know that you can work hard.,,FULL,FULL,,510,510,1,,true,frame.svo frame.sv,FRAME.SVO LINK.CLAUSE MODIFIER.ADVERB,true,FULL,,510,510,1,,true,frame.svo frame.sv,FRAME.SVO LINK.CLAUSE MODIFIER.ADVERB,true
+1,Ambiguity-24,42,The watch is a gift.,,FULL,FULL,,144,144,0,,false,frame.svc.np,FRAME.SVC,true,FULL,,144,144,0,,false,frame.svc.np,FRAME.SVC,true
+1,Ambiguity-25,42,My watch work.,,PART,MINOR,SUBJECT_VERB_AGREEMENT,77,77,0,,false,frame.sv,FRAME.SV,true,MINOR,SUBJECT_VERB_AGREEMENT,77,77,0,,false,frame.sv,FRAME.SV,true
+1,Ambiguity-26,42,The watch and the book are gifts.,,FULL,FULL,,186,186,0,,false,frame.svc.np,FRAME.SVC LINK.PHRASE,true,FULL,,186,186,0,,false,frame.svc.np,FRAME.SVC LINK.PHRASE,true
+2,Complement-1,42,I am a student and very happy.,,FULL,ZERO,MISSING_FINITE_VERB,0,0,0,,false,,,false,FULL,,191,191,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADVERB LINK.PHRASE,true
+2,Complement-2,42,My teacher is kind and a good friend.,,FULL,ZERO,MISSING_FINITE_VERB,0,0,0,,false,,,false,FULL,,207,207,0,,false,frame.svc.adj,FRAME.SVC MODIFIER.ADJECTIVE LINK.PHRASE,true
+2,Complement-3,42,My friends are students and ready to help.,,FULL,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,FULL,,236,236,0,,false,frame.svc.np,FRAME.SVC LINK.PHRASE PHRASE.PP,true
+2,Complement-4,42,We are friends but very different.,,FULL,ZERO,MISSING_FINITE_VERB,0,0,0,,false,,,false,FULL,,167,167,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADVERB LINK.PHRASE,true
+2,Complement-5,42,My friend is a student and always kind.,,FULL,ZERO,MISSING_FINITE_VERB,0,0,0,,false,,,false,FULL,,207,207,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADVERB LINK.PHRASE,true
+2,Complement-6,42,I know that he is kind and a good friend.,,FULL,ZERO,MISSING_FINITE_VERB,0,0,0,,false,,,false,FULL,,576,576,1,,true,frame.svo frame.svc.adj,FRAME.SVO MODIFIER.ADJECTIVE LINK.PHRASE LINK.CLAUSE,true
+2,Complement-7,42,I am a student and I work hard.,,FULL,FULL,,350,350,0,,false,frame.svc.np frame.sv,FRAME.SVC MODIFIER.ADVERB LINK.CLAUSE,true,FULL,,350,350,0,,false,frame.svc.np frame.sv,FRAME.SVC MODIFIER.ADVERB LINK.CLAUSE,true
+2,Complement-8,42,I am a student and play games.,,FULL,FULL,,186,186,0,,false,frame.svc.np,FRAME.SVC LINK.PHRASE,true,FULL,,186,186,0,,false,frame.svc.np,FRAME.SVC LINK.PHRASE,true
+2,Complement-9,42,My teacher is very like my friend.,,FULL,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,FULL,,207,207,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADVERB PHRASE.PP,true
+2,Complement-10,42,Their teacher is very like them.,,FULL,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,FULL,,175,175,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADVERB PHRASE.PP,true
+2,Complement-11,42,My teacher is a big help to me.,,FULL,MINOR,ARTICLE_COUNTABILITY_MISMATCH,191,191,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADJECTIVE PHRASE.PP,false,FULL,,239,239,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADJECTIVE PHRASE.PP,true
+2,Complement-12,42,Your plan is a big help.,,FULL,MINOR,ARTICLE_COUNTABILITY_MISMATCH,144,144,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADJECTIVE,false,FULL,,181,181,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADJECTIVE,true
+2,Complement-13,42,They need help with their homework.,,FULL,FULL,,181,181,0,,false,frame.svo,FRAME.SVO PHRASE.PP,true,FULL,,181,181,0,,false,frame.svo,FRAME.SVO PHRASE.PP,true
+2,Complement-14,42,I need a help.,,PART,MINOR,ARTICLE_COUNTABILITY_MISMATCH,115,115,0,,false,frame.svo,FRAME.SVO,true,MINOR,ARTICLE_COUNTABILITY_MISMATCH,115,115,0,,false,frame.svo,FRAME.SVO,true
+2,Complement-15,42,They are friends and.,,NOT_FULL,FRAGMENT,UNFINISHED_CLAUSE,104,104,0,,false,frame.svc.np,FRAME.SVC,true,FRAGMENT,UNFINISHED_CLAUSE,104,104,0,,false,frame.svc.np,FRAME.SVC,true
+2,Complement-16,42,He is happy and teacher.,,PART,ZERO,MISSING_FINITE_VERB,0,0,0,,false,,,false,MINOR,DETERMINER_REQUIRED,116,116,0,,false,frame.svc.adj,FRAME.SVC LINK.PHRASE,true
+2,Complement-17,42,I am teacher and kind.,,PART,ZERO,MISSING_FINITE_VERB,0,0,0,,false,,,false,MINOR,DETERMINER_REQUIRED,123,123,0,,false,frame.svc.np,FRAME.SVC LINK.PHRASE,true
+2,Verb-1,42,We clean at home.,,FULL,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,FULL,,107,107,0,,false,frame.sv,FRAME.SV PHRASE.PP,true
+2,Verb-2,42,I want to clean.,,FULL,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,FULL,,239,239,0,,false,frame.svo frame.sv,FRAME.SVO CLAUSE.INFINITIVE,true
+2,Verb-3,42,I enjoy cleaning.,,FULL,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,FULL,,176,176,0,,false,frame.svo frame.sv,FRAME.SVO CLAUSE.GERUND,true
+2,Verb-4,42,My friend is clean.,,FULL,FULL,,136,136,0,,false,frame.svc.adj,FRAME.SVC,true,FULL,,136,136,0,,false,frame.svc.adj,FRAME.SVC,true
+2,Verb-5,42,They clean the school.,,FULL,FULL,,135,135,0,,false,frame.svo,FRAME.SVO,true,FULL,,135,135,0,,false,frame.svo,FRAME.SVO,true
+2,Verb-6,42,My friends want to watch.,,FULL,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,FULL,,264,264,0,,false,frame.svo frame.sv,FRAME.SVO CLAUSE.INFINITIVE,true
+2,Verb-7,42,He watches at home.,,FULL,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,FULL,,107,107,0,,false,frame.sv,FRAME.SV PHRASE.PP,true
+2,Verb-8,42,They watched me play.,,FULL,FULL,,240,240,0,,false,frame.svoc frame.sv,FRAME.SVOC TIME.PAST CONSTRUCTION.PERCEPTION,true,FULL,,240,240,0,,false,frame.svoc frame.sv,FRAME.SVOC TIME.PAST CONSTRUCTION.PERCEPTION,true
+2,Verb-9,42,We plan on reading a book.,,FULL,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,FULL,,182,182,0,,false,frame.sv frame.svo,FRAME.SV CLAUSE.GERUND PHRASE.PP,true
+2,Verb-10,42,My friend plans on helping me.,,FULL,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,FULL,,210,210,0,,false,frame.sv frame.svo,FRAME.SV CLAUSE.GERUND PHRASE.PP,true
+2,Verb-11,42,We plan on play games.,,PART,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,LOCAL,GERUND_REQUIRED,67,67,0,,false,,,true
+2,Verb-12,42,My friend plans on help me.,,PART,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,LOCAL,GERUND_REQUIRED,84,84,0,,false,,,true
+2,Verb-13,42,I have a plan.,,FULL,FULL,,162,162,0,,false,frame.svo,FRAME.SVO,true,FULL,,162,162,0,,false,frame.svo,FRAME.SVO,true
+2,Verb-14,42,My watch works well.,,FULL,FULL,,122,122,0,,false,frame.sv,FRAME.SV MODIFIER.ADVERB,true,FULL,,122,122,0,,false,frame.sv,FRAME.SV MODIFIER.ADVERB,true
+2,Verb-15,42,I know the answer to the question.,,FULL,FULL,,235,235,0,,false,frame.svo,FRAME.SVO PHRASE.PP,true,FULL,,235,235,0,,false,frame.svo,FRAME.SVO PHRASE.PP,true
+2,Verb-16,42,I like her watch.,3=she.possessive,FULL,FULL,,153,153,0,,false,frame.svo,FRAME.SVO,true,FULL,,153,153,0,,false,frame.svo,FRAME.SVO,true
+2,Verb-17,7,She gave her friend a gift.,3=she.possessive,SVOO_OK,FULL,,312,312,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true,FULL,,312,312,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true
+2,Verb-18,42,I like her work.,3=she.possessive,FULL,FULL,,153,153,0,,false,frame.svo,FRAME.SVO,true,FULL,,153,153,0,,false,frame.svo,FRAME.SVO,true
+2,Verb-19,42,I like students like you.,2=like.present 4=like.preposition,FULL,FULL,,190,190,0,,false,frame.svo,FRAME.SVO PHRASE.PP,true,FULL,,190,190,0,,false,frame.svo,FRAME.SVO PHRASE.PP,true
+2,Verb-20,42,I saw my teacher work.,,FULL,FULL,,300,300,0,,false,frame.svoc frame.sv,FRAME.SVOC TIME.PAST CONSTRUCTION.PERCEPTION,true,FULL,,300,300,0,,false,frame.svoc frame.sv,FRAME.SVOC TIME.PAST CONSTRUCTION.PERCEPTION,true
+2,Verb-21,42,I made the teacher work.,,FULL,FULL,,300,300,0,,false,frame.svoc frame.sv,FRAME.SVOC TIME.PAST CONSTRUCTION.CAUSATIVE,true,FULL,,300,300,0,,false,frame.svoc frame.sv,FRAME.SVOC TIME.PAST CONSTRUCTION.CAUSATIVE,true
+2,Verb-22,42,I made my teacher work.,5=work.noun.singular,FULL,FULL,,277,277,0,,false,frame.svoo,FRAME.SVOO TIME.PAST,true,FULL,,314,314,0,,false,frame.svoc frame.sv,FRAME.SVOC TIME.PAST CONSTRUCTION.CAUSATIVE,true
+2,Verb-23,42,I know that the teacher made him work.,,FULL,FULL,,625,625,1,,true,frame.svo frame.svoo,FRAME.SVO LINK.CLAUSE TIME.PAST,true,FULL,,625,625,1,,true,frame.svo frame.svoc frame.sv,FRAME.SVO LINK.CLAUSE TIME.PAST CONSTRUCTION.CAUSATIVE,true
+2,Verb-24,42,I like the teacher who makes us work.,,FULL,FULL,,504,504,0,,false,frame.svo frame.svoo,FRAME.SVO CLAUSE.RELATIVE.SUBJECT,true,FULL,,504,504,0,,false,frame.svo frame.svoc frame.sv,FRAME.SVO CLAUSE.RELATIVE.SUBJECT CONSTRUCTION.CAUSATIVE,true
+2,Verb-25,42,He smiled because she made him change.,,FULL,FULL,,299,299,0,,false,frame.sv frame.svoo,FRAME.SV LINK.CLAUSE TIME.PAST TIME.PAST,true,FULL,,299,299,0,,false,frame.sv frame.svoc frame.sv,FRAME.SV LINK.CLAUSE TIME.PAST TIME.PAST CONSTRUCTION.CAUSATIVE,true
+2,Verb-26,7,My teacher made me a gift.,,SVOO_OK,FULL,,362,362,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true,FULL,,362,362,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true
+2,Verb-27,42,I work better than my friend.,3=well.comparative,FULL,FULL,,262,262,0,,false,frame.sv,FRAME.SV MODIFIER.ADVERB COMPARISON.COMPARATIVE,true,FULL,,262,262,0,,false,frame.sv,FRAME.SV MODIFIER.ADVERB COMPARISON.COMPARATIVE,true
+2,Verb-28,42,She plays games better than me.,4=well.comparative,FULL,FULL,,329,329,0,,false,frame.svo,FRAME.SVO MODIFIER.ADVERB COMPARISON.COMPARATIVE,true,FULL,,329,329,0,,false,frame.svo,FRAME.SVO MODIFIER.ADVERB COMPARISON.COMPARATIVE,true
+2,Person-1,42,I am work now.,,PART,FULL,,141,141,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADVERB,false,MINOR,AUXILIARY_FORM_REQUIRED,92,92,0,,false,frame.sv,FRAME.SV MODIFIER.ADVERB,true
+2,Person-2,42,We are work hard.,,PART,FULL,,141,141,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADVERB,false,MINOR,AUXILIARY_FORM_REQUIRED,92,92,0,,false,frame.sv,FRAME.SV MODIFIER.ADVERB,true
+2,Person-3,42,The teacher is work at school.,,PART,FULL,,170,170,0,,false,frame.svc.np,FRAME.SVC PHRASE.PP,false,MINOR,AUXILIARY_FORM_REQUIRED,112,112,0,,false,frame.sv,FRAME.SV PHRASE.PP,true
+2,Person-4,42,My friend is help.,,PART,FULL,,136,136,0,,false,frame.svc.np,FRAME.SVC,false,MINOR,AUXILIARY_FORM_REQUIRED,88,88,0,,false,frame.sv,FRAME.SV,true
+2,Person-5,42,I am change.,,PART,FULL,,120,120,0,,false,frame.svc.np,FRAME.SVC,false,MINOR,AUXILIARY_FORM_REQUIRED,77,77,0,,false,frame.sv,FRAME.SV,true
+2,Person-6,42,My friend was made work.,4=make.pp,PART,FULL,,361,361,0,,false,frame.svc.np,FRAME.SVC TIME.PAST VOICE.PASSIVE,false,LOCAL,PASSIVE_TO_REQUIRED,75,75,0,,false,,,true
+2,Person-7,42,They were made work hard.,3=make.pp,PART,FULL,,366,366,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADVERB TIME.PAST VOICE.PASSIVE,false,LOCAL,PASSIVE_TO_REQUIRED,75,75,0,,false,,,true
+2,Person-8,42,She was made change.,3=make.pp,PART,FULL,,309,309,0,,false,frame.svc.np,FRAME.SVC TIME.PAST VOICE.PASSIVE,false,LOCAL,PASSIVE_TO_REQUIRED,66,66,0,,false,,,true
+2,Person-9,42,We were made help.,3=make.pp,PART,FULL,,309,309,0,,false,frame.svc.np,FRAME.SVC TIME.PAST VOICE.PASSIVE,false,LOCAL,PASSIVE_TO_REQUIRED,66,66,0,,false,,,true
+2,Person-10,42,I know that he was made work.,6=make.pp,EMBED_ERROR,FULL,,1085,1085,1,,true,frame.svo frame.svc.np,FRAME.SVO LINK.CLAUSE TIME.PAST VOICE.PASSIVE,false,LOCAL,PASSIVE_TO_REQUIRED,115,115,0,,false,,,true
+2,Person-11,42,My friend was made to work.,4=make.pp,FULL,FULL,,604,604,0,,false,frame.svc.adj frame.sv,FRAME.SVC CLAUSE.INFINITIVE TIME.PAST VOICE.PASSIVE,true,FULL,,604,604,0,,false,frame.svc.adj frame.sv,FRAME.SVC CLAUSE.INFINITIVE TIME.PAST VOICE.PASSIVE,true
+2,Person-12,42,They were made friends.,3=make.pp,FULL,FULL,,293,293,0,,false,frame.svc.np,FRAME.SVC TIME.PAST VOICE.PASSIVE,true,FULL,,293,293,0,,false,frame.svc.np,FRAME.SVC TIME.PAST VOICE.PASSIVE,true
+2,Person-13,42,He was made a teacher.,3=make.pp,FULL,FULL,,327,327,0,,false,frame.svc.np,FRAME.SVC TIME.PAST VOICE.PASSIVE,true,FULL,,327,327,0,,false,frame.svc.np,FRAME.SVC TIME.PAST VOICE.PASSIVE,true
+2,Person-14,42,My friend was made happy.,4=make.pp,FULL,FULL,,345,345,0,,false,frame.svc.adj,FRAME.SVC TIME.PAST VOICE.PASSIVE,true,FULL,,345,345,0,,false,frame.svc.adj,FRAME.SVC TIME.PAST VOICE.PASSIVE,true
+2,Person-15,42,The students were made to help me.,4=make.pp,FULL,FULL,,652,652,0,,false,frame.svc.adj frame.svo,FRAME.SVC CLAUSE.INFINITIVE TIME.PAST VOICE.PASSIVE,true,FULL,,652,652,0,,false,frame.svc.adj frame.svo,FRAME.SVC CLAUSE.INFINITIVE TIME.PAST VOICE.PASSIVE,true
+2,Person-16,42,It is work.,,FULL,FULL,,112,112,0,,false,frame.svc.np,FRAME.SVC,true,FULL,,112,112,0,,false,frame.svc.np,FRAME.SVC,true
+2,Person-17,42,It is hard work.,,FULL,FULL,,141,141,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADJECTIVE,true,FULL,,141,141,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADJECTIVE,true
+2,Person-18,42,This is a big change.,,FULL,FULL,,149,149,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADJECTIVE,true,FULL,,149,149,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADJECTIVE,true
+2,Person-19,42,He is hard work.,,FULL,FULL,,141,141,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADJECTIVE,true,FULL,,141,141,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADJECTIVE,true
+2,Person-20,42,I am at work.,,FULL,FULL,,120,120,0,,false,frame.sv,FRAME.SV PHRASE.PP,true,FULL,,120,120,0,,false,frame.sv,FRAME.SV PHRASE.PP,true
+2,Person-21,42,The teacher is working at school.,,FULL,FULL,,179,179,0,,false,frame.sv,FRAME.SV PHRASE.PP TIME.PROGRESSIVE,true,FULL,,179,179,0,,false,frame.sv,FRAME.SV PHRASE.PP TIME.PROGRESSIVE,true
+2,Person-22,42,They are helping me.,,FULL,FULL,,198,198,0,,false,frame.svo,FRAME.SVO TIME.PROGRESSIVE,true,FULL,,198,198,0,,false,frame.svo,FRAME.SVO TIME.PROGRESSIVE,true
+2,Transfer-1,7,I gave a gift my friend.,,TRANSFER,FULL,,346,346,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,false,MINOR,DATIVE_ORDER,25,25,0,false,,,TIME.PAST,true
+2,Transfer-2,7,My teacher gives a book the student.,,TRANSFER,FULL,,302,302,1,true,,frame.svoo,FRAME.SVOO,false,MINOR,DATIVE_ORDER,22,22,0,false,,,,true
+2,Transfer-3,7,They sent the picture my teacher.,,TRANSFER,FULL,,346,346,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,false,MINOR,DATIVE_ORDER,25,25,0,false,,,TIME.PAST,true
+2,Transfer-4,7,He showed a watch my friend.,,TRANSFER,FULL,,346,346,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,false,MINOR,DATIVE_ORDER,25,25,0,false,,,TIME.PAST,true
+2,Transfer-5,7,I made a gift my friend.,,TRANSFER,FULL,,362,362,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,false,MINOR,DATIVE_ORDER,26,26,0,false,,,TIME.PAST,true
+2,Transfer-6,7,The teacher gave gifts my friends.,,TRANSFER,FULL,,330,330,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,false,MINOR,DATIVE_ORDER,24,24,0,false,,,TIME.PAST,true
+2,Transfer-7,7,I gave it my friend.,,TRANSFER,FULL,,312,312,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,false,MINOR,DATIVE_ORDER,22,22,0,false,,,TIME.PAST,true
+2,Transfer-8,7,They gave the book my friend and me.,,TRANSFER,FULL,,425,425,1,true,,frame.svoo,FRAME.SVOO LINK.PHRASE TIME.PAST,false,MINOR,DATIVE_ORDER,32,32,0,false,,,LINK.PHRASE TIME.PAST,true
+2,Transfer-9,7,I know that he sent a gift my teacher.,,TRANSFER,FULL,,129,129,0,false,,frame.svo frame.svoo,FRAME.SVO LINK.CLAUSE TIME.PAST,false,MINOR,DATIVE_ORDER,110,110,0,false,,frame.svo ,FRAME.SVO LINK.CLAUSE TIME.PAST,true
+2,Transfer-10,7,I gave my teacher my book.,,SVOO_OK,FULL,,362,362,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true,FULL,,362,362,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true
+2,Transfer-11,7,My family gave a teacher a book.,,SVOO_OK,FULL,,362,362,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true,FULL,,362,362,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true
+2,Transfer-12,7,My friend gave my family a gift.,,SVOO_OK,FULL,,378,378,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true,FULL,,378,378,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true
+2,Transfer-13,7,They sent their teacher a picture.,,SVOO_OK,FULL,,330,330,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true,FULL,,330,330,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true
+2,Transfer-14,7,The teacher gave the book to my friend.,,PREP_OK,FULL,,72,72,0,false,,frame.svo,FRAME.SVO PHRASE.PP TIME.PAST,true,FULL,,72,72,0,false,,frame.svo,FRAME.SVO PHRASE.PP TIME.PAST,true
+2,Transfer-15,7,I gave it to my friend.,,PREP_OK,FULL,,64,64,0,false,,frame.svo,FRAME.SVO PHRASE.PP TIME.PAST,true,FULL,,64,64,0,false,,frame.svo,FRAME.SVO PHRASE.PP TIME.PAST,true
+2,Transfer-16,7,I gave my friend and my teacher a gift.,,SVOO_OK,FULL,,473,473,1,true,,frame.svoo,FRAME.SVOO LINK.PHRASE TIME.PAST,true,FULL,,473,473,1,true,,frame.svoo,FRAME.SVOO LINK.PHRASE TIME.PAST,true
+2,Transfer-17,7,She made me a teacher.,,PREP_OK,FULL,,71,71,0,false,,frame.svoc,FRAME.SVOC TIME.PAST,true,FULL,,71,71,0,false,,frame.svoc,FRAME.SVOC TIME.PAST,true
+2,Transfer-18,7,I made my friend happy.,,PREP_OK,FULL,,75,75,0,false,,frame.svoc,FRAME.SVOC TIME.PAST,true,FULL,,75,75,0,false,,frame.svoc,FRAME.SVOC TIME.PAST,true
+2,Selection-1,42,The teacher watched him to work.,,PART,FULL,,247,247,0,,false,frame.svo,FRAME.SVO PHRASE.PP TIME.PAST,false,LOCAL,BARE_COMPLEMENT_REQUIRED,77,77,0,,false,,,true
+2,Selection-2,42,My friends noticed me to work hard.,,PART,FULL,,306,306,0,,false,frame.svo,FRAME.SVO PHRASE.PP MODIFIER.ADVERB TIME.PAST,false,LOCAL,BARE_COMPLEMENT_REQUIRED,94,94,0,,false,,,true
+2,Selection-3,42,I watched them to change.,,PART,FULL,,236,236,0,,false,frame.svo,FRAME.SVO PHRASE.PP TIME.PAST,false,LOCAL,BARE_COMPLEMENT_REQUIRED,75,75,0,,false,,,true
+2,Selection-4,42,She saw the students to work hard.,,PART,FULL,,285,285,0,,false,frame.svo,FRAME.SVO PHRASE.PP MODIFIER.ADVERB TIME.PAST,false,LOCAL,BARE_COMPLEMENT_REQUIRED,87,87,0,,false,,,true
+2,Selection-5,42,I saw my teacher to help.,,PART,FULL,,269,269,0,,false,frame.svo,FRAME.SVO PHRASE.PP TIME.PAST,false,LOCAL,BARE_COMPLEMENT_REQUIRED,85,85,0,,false,,,true
+2,Selection-6,42,I saw him to work.,,FULL,FULL,,236,236,0,,false,frame.svo,FRAME.SVO PHRASE.PP TIME.PAST,true,FULL,,236,236,0,,false,frame.svo,FRAME.SVO PHRASE.PP TIME.PAST,true
+2,Selection-7,42,My teacher watched him work.,,FULL,FULL,,284,284,0,,false,frame.svoc frame.sv,FRAME.SVOC TIME.PAST CONSTRUCTION.PERCEPTION,true,FULL,,284,284,0,,false,frame.svoc frame.sv,FRAME.SVOC TIME.PAST CONSTRUCTION.PERCEPTION,true
+2,Selection-8,42,I saw the students work hard.,,FULL,FULL,,335,335,0,,false,frame.svoc frame.sv,FRAME.SVOC MODIFIER.ADVERB TIME.PAST CONSTRUCTION.PERCEPTION,true,FULL,,335,335,0,,false,frame.svoc frame.sv,FRAME.SVOC MODIFIER.ADVERB TIME.PAST CONSTRUCTION.PERCEPTION,true
+2,Selection-9,42,He helped his friend to work.,,FULL,FULL,,462,462,0,,false,frame.svoc frame.sv,FRAME.SVOC CLAUSE.INFINITIVE TIME.PAST CONSTRUCTION.ASSISTANCE,true,FULL,,462,462,0,,false,frame.svoc frame.sv,FRAME.SVOC CLAUSE.INFINITIVE TIME.PAST CONSTRUCTION.ASSISTANCE,true
+2,Selection-10,42,We saw him change.,,FULL,FULL,,240,240,0,,false,frame.svoc frame.sv,FRAME.SVOC TIME.PAST CONSTRUCTION.PERCEPTION,true,FULL,,240,240,0,,false,frame.svoc frame.sv,FRAME.SVOC TIME.PAST CONSTRUCTION.PERCEPTION,true
+2,Selection-11,42,I enjoy work hard.,,PART,FULL,,158,158,0,,false,frame.svo,FRAME.SVO MODIFIER.ADVERB,false,LOCAL,GERUND_REQUIRED,62,62,0,,false,,,true
+2,Selection-12,42,She likes work hard.,,PART,FULL,,158,158,0,,false,frame.svo,FRAME.SVO MODIFIER.ADVERB,false,LOCAL,MISSING_INFINITIVE_TO,62,62,0,,false,,,true
+2,Selection-13,42,I want work hard.,,PART,FULL,,167,167,0,,false,frame.svo,FRAME.SVO MODIFIER.ADVERB,false,LOCAL,MISSING_INFINITIVE_TO,66,66,0,,false,,,true
+2,Selection-14,42,I enjoy hard work.,,FULL,FULL,,158,158,0,,false,frame.svo,FRAME.SVO MODIFIER.ADJECTIVE,true,FULL,,158,158,0,,false,frame.svo,FRAME.SVO MODIFIER.ADJECTIVE,true
+2,Selection-15,42,They enjoy work.,,FULL,FULL,,117,117,0,,false,frame.svo,FRAME.SVO,true,FULL,,117,117,0,,false,frame.svo,FRAME.SVO,true
+2,Selection-16,42,I want work.,,FULL,FULL,,135,135,0,,false,frame.svo,FRAME.SVO,true,FULL,,135,135,0,,false,frame.svo,FRAME.SVO,true
+2,Selection-17,42,He likes working hard.,,FULL,FULL,,219,219,0,,false,frame.svo frame.sv,FRAME.SVO CLAUSE.GERUND MODIFIER.ADVERB,true,FULL,,219,219,0,,false,frame.svo frame.sv,FRAME.SVO CLAUSE.GERUND MODIFIER.ADVERB,true
+2,Selection-18,42,I enjoy read books.,3=read.present,PART,LOCAL,GERUND_REQUIRED,61,61,0,,false,,,true,LOCAL,GERUND_REQUIRED,61,61,0,,false,,,true
+2,Selection-19,42,She likes read books.,3=read.present,PART,LOCAL,MISSING_INFINITIVE_TO,48,48,0,,false,,,true,LOCAL,MISSING_INFINITIVE_TO,48,48,0,,false,,,true
+2,Selection-20,42,My teacher enjoys reading books.,,FULL,FULL,,214,214,0,,false,frame.svo frame.svo,FRAME.SVO CLAUSE.GERUND,true,FULL,,214,214,0,,false,frame.svo frame.svo,FRAME.SVO CLAUSE.GERUND,true
+2,Selection-21,42,I enjoy to clean.,,PART,ZERO,GERUND_REQUIRED,0,0,0,,false,,,false,LOCAL,GERUND_REQUIRED,66,66,0,,false,,,true
+2,Selection-22,42,I watch him to play games.,,PART,LOCAL,BARE_COMPLEMENT_REQUIRED,84,84,0,,false,,,true,LOCAL,BARE_COMPLEMENT_REQUIRED,84,84,0,,false,,,true
+2,Local-1,42,He can happy.,,PART,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,LOCAL,MISSING_COPULA,42,42,0,,false,,,true
+2,Local-2,42,My friends will ready.,,PART,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,LOCAL,MISSING_COPULA,52,52,0,,false,,,true
+2,Local-3,42,You can a good teacher.,,PART,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,LOCAL,MISSING_COPULA,58,58,0,,false,,,true
+2,Local-4,42,I want to happy.,,PART,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,LOCAL,MISSING_COPULA,74,74,0,,false,,,true
+2,Local-5,42,She wants to a teacher.,,PART,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,LOCAL,MISSING_COPULA,75,75,0,,false,,,true
+2,Local-6,42,I will very happy.,,PART,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,LOCAL,MISSING_COPULA,52,52,0,,false,,,true
+2,Local-7,42,He can be happy.,,FULL,FULL,,128,128,0,,false,frame.svc.adj,FRAME.SVC,true,FULL,,128,128,0,,false,frame.svc.adj,FRAME.SVC,true
+2,Local-8,42,My friends will be ready.,,FULL,FULL,,182,182,0,,false,frame.svc.adj,FRAME.SVC TIME.FUTURE_WILL,true,FULL,,182,182,0,,false,frame.svc.adj,FRAME.SVC TIME.FUTURE_WILL,true
+2,Local-9,42,We want to be happy.,,FULL,FULL,,252,252,0,,false,frame.svo frame.svc.adj,FRAME.SVO CLAUSE.INFINITIVE,true,FULL,,252,252,0,,false,frame.svo frame.svc.adj,FRAME.SVO CLAUSE.INFINITIVE,true
+2,Local-10,42,I play games very good.,,PART,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,MINOR,MANNER_ADVERB_REQUIRED,68,68,0,,false,,,true
+2,Local-11,42,She runs very good.,,PART,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,MINOR,MANNER_ADVERB_REQUIRED,56,56,0,,false,,,true
+2,Local-12,42,He works good at school.,,PART,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,MINOR,MANNER_ADVERB_REQUIRED,68,68,0,,false,,,true
+2,Local-13,42,I can play games well.,,FULL,FULL,,176,176,0,,false,frame.svo,FRAME.SVO MODIFIER.ADVERB,true,FULL,,176,176,0,,false,frame.svo,FRAME.SVO MODIFIER.ADVERB,true
+2,Local-14,42,She runs very well.,,FULL,FULL,,107,107,0,,false,frame.sv,FRAME.SV MODIFIER.ADVERB MODIFIER.ADVERB,true,FULL,,107,107,0,,false,frame.sv,FRAME.SV MODIFIER.ADVERB MODIFIER.ADVERB,true
+2,Local-15,42,I work very hard.,,FULL,FULL,,120,120,0,,false,frame.sv,FRAME.SV MODIFIER.ADVERB MODIFIER.ADVERB,true,FULL,,120,120,0,,false,frame.sv,FRAME.SV MODIFIER.ADVERB MODIFIER.ADVERB,true
+2,Local-16,42,He is very good.,,FULL,FULL,,125,125,0,,false,frame.svc.adj,FRAME.SVC MODIFIER.ADVERB,true,FULL,,125,125,0,,false,frame.svc.adj,FRAME.SVC MODIFIER.ADVERB,true
+2,Local-17,42,He plays very good games.,,FULL,FULL,,154,154,0,,false,frame.svo,FRAME.SVO MODIFIER.ADVERB MODIFIER.ADJECTIVE,true,FULL,,154,154,0,,false,frame.svo,FRAME.SVO MODIFIER.ADVERB MODIFIER.ADJECTIVE,true
+2,Local-18,42,They are good friends.,,FULL,FULL,,125,125,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADJECTIVE,true,FULL,,125,125,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADJECTIVE,true
+2,Local-19,42,I can and.,,ZERO,ZERO,MISSING_FINITE_VERB,0,0,0,,false,,,true,ZERO,MISSING_FINITE_VERB,0,0,0,,false,,,true
+2,Local-20,42,A work the.,,ZERO,ZERO,CORE_WORD_ORDER,0,0,0,,false,,,true,ZERO,CORE_WORD_ORDER,0,0,0,,false,,,true
+2,Local-21,42,My very a.,,ZERO,ZERO,MISSING_FINITE_VERB,0,0,0,,false,,,true,ZERO,MISSING_FINITE_VERB,0,0,0,,false,,,true
+2,Local-22,42,The to and.,,ZERO,ZERO,MISSING_FINITE_VERB,0,0,0,,false,,,true,ZERO,MISSING_FINITE_VERB,0,0,0,,false,,,true
+2,Local-23,42,A teacher a book.,,ZERO,ZERO,MISSING_FINITE_VERB,0,0,0,,false,,,true,ZERO,MISSING_FINITE_VERB,0,0,0,,false,,,true
+2,Local-24,42,My teacher and a gift.,,ZERO,ZERO,MISSING_FINITE_VERB,0,0,0,,false,,,true,ZERO,MISSING_FINITE_VERB,0,0,0,,false,,,true
+2,Cross-1,42,We need help quickly.,,FULL,FULL,,140,140,0,,false,frame.svo,FRAME.SVO MODIFIER.ADVERB,true,FULL,,140,140,0,,false,frame.svo,FRAME.SVO MODIFIER.ADVERB,true
+2,Cross-2,42,My teacher needs help fast.,,FULL,FULL,,176,176,0,,false,frame.svo,FRAME.SVO MODIFIER.ADVERB,true,FULL,,176,176,0,,false,frame.svo,FRAME.SVO MODIFIER.ADVERB,true
+2,Cross-3,42,They finished work quickly.,,FULL,FULL,,167,167,0,,false,frame.svo,FRAME.SVO MODIFIER.ADVERB TIME.PAST,true,FULL,,167,167,0,,false,frame.svo,FRAME.SVO MODIFIER.ADVERB TIME.PAST,true
+2,Cross-4,42,I finished work well.,,FULL,FULL,,188,188,0,,false,frame.svo,FRAME.SVO MODIFIER.ADVERB TIME.PAST,true,FULL,,188,188,0,,false,frame.svo,FRAME.SVO MODIFIER.ADVERB TIME.PAST,true
+2,Cross-5,42,He is happy and work hard.,,PART,MINOR,SUBJECT_VERB_AGREEMENT,146,146,0,,false,frame.svc.adj,FRAME.SVC MODIFIER.ADVERB LINK.PHRASE,true,MINOR,SUBJECT_VERB_AGREEMENT,146,146,0,,false,frame.svc.adj,FRAME.SVC MODIFIER.ADVERB LINK.PHRASE,true
+2,Cross-6,42,She is a teacher and work hard.,,PART,FULL,,199,199,0,,false,frame.svc.np,FRAME.SVC LINK.PHRASE MODIFIER.ADVERB,false,MINOR,SUBJECT_VERB_AGREEMENT,159,159,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADVERB LINK.PHRASE,true
+2,Cross-7,42,I am happy and work hard.,,FULL,FULL,,191,191,0,,false,frame.svc.adj,FRAME.SVC MODIFIER.ADVERB LINK.PHRASE,true,FULL,,191,191,0,,false,frame.svc.adj,FRAME.SVC MODIFIER.ADVERB LINK.PHRASE,true
+2,Cross-8,42,My teacher is kind and works hard.,,FULL,FULL,,207,207,0,,false,frame.svc.adj,FRAME.SVC MODIFIER.ADVERB LINK.PHRASE,true,FULL,,207,207,0,,false,frame.svc.adj,FRAME.SVC MODIFIER.ADVERB LINK.PHRASE,true
+2,Cross-9,42,He is happy and helps me.,,FULL,FULL,,178,178,0,,false,frame.svc.adj,FRAME.SVC LINK.PHRASE,true,FULL,,178,178,0,,false,frame.svc.adj,FRAME.SVC LINK.PHRASE,true
+2,Cross-10,42,I know that he enjoys work hard.,,EMBED_ERROR,FULL,,473,473,1,,true,frame.svo frame.svo,FRAME.SVO LINK.CLAUSE MODIFIER.ADVERB,false,LOCAL,GERUND_REQUIRED,114,114,0,,false,,,true
+2,Cross-11,42,I know that she was made work hard.,6=make.pp,EMBED_ERROR,FULL,,1207,1207,1,,true,frame.svo frame.svc.np,FRAME.SVO LINK.CLAUSE MODIFIER.ADVERB TIME.PAST VOICE.PASSIVE,false,LOCAL,PASSIVE_TO_REQUIRED,131,131,0,,false,,,true
+2,Cross-12,42,I am happy and she can ready.,,PART,ZERO,MISSING_REQUIRED_COMPLEMENT,0,0,0,,false,,,false,LOCAL,MISSING_COPULA,151,151,0,,false,frame.svc.adj,FRAME.SVC,true
+2,Cross-13,42,She is a teacher and I am a student.,,FULL,FULL,,345,345,0,,false,frame.svc.np frame.svc.np,FRAME.SVC LINK.CLAUSE,true,FULL,,345,345,0,,false,frame.svc.np frame.svc.np,FRAME.SVC LINK.CLAUSE,true
+2,Cross-14,42,They are friends and they work hard.,,FULL,FULL,,299,299,0,,false,frame.svc.np frame.sv,FRAME.SVC MODIFIER.ADVERB LINK.CLAUSE,true,FULL,,299,299,0,,false,frame.svc.np frame.sv,FRAME.SVC MODIFIER.ADVERB LINK.CLAUSE,true
+2,Cross-15,42,I gave my teacher.,,NOT_FULL,FULL,,183,183,0,,false,frame.svo,FRAME.SVO TIME.PAST,false,FRAGMENT,UNFINISHED_CLAUSE,22,22,0,,false,,,true
+2,Cross-16,42,They gave a student.,,NOT_FULL,FULL,,162,162,0,,false,frame.svo,FRAME.SVO TIME.PAST,false,FRAGMENT,UNFINISHED_CLAUSE,18,18,0,,false,,,true
+2,Cross-17,7,I gave a student my watch.,,SVOO_OK,FULL,,362,362,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true,FULL,,362,362,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true
+2,Cross-18,7,I gave the teacher my plan.,,SVOO_OK,FULL,,362,362,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true,FULL,,362,362,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true
+2,Cross-19,42,My friend saw me to work.,,FULL,FULL,,269,269,0,,false,frame.svo,FRAME.SVO PHRASE.PP TIME.PAST,true,FULL,,269,269,0,,false,frame.svo,FRAME.SVO PHRASE.PP TIME.PAST,true
+2,Cross-20,42,The teacher watched them to read books.,6=read.present,PART,LOCAL,BARE_COMPLEMENT_REQUIRED,86,86,0,,false,,,true,LOCAL,BARE_COMPLEMENT_REQUIRED,86,86,0,,false,,,true
+2,Cross-21,42,I have a watch and she has a plan.,,FULL,FULL,,446,446,0,,false,frame.svo frame.svo,FRAME.SVO LINK.CLAUSE,true,FULL,,446,446,0,,false,frame.svo frame.svo,FRAME.SVO LINK.CLAUSE,true
+2,Cross-22,7,My friends gave me an answer.,,SVOO_OK,FULL,,362,362,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true,FULL,,362,362,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true
+2,Cross-23,42,I like her answer.,3=she.possessive,FULL,FULL,,153,153,0,,false,frame.svo,FRAME.SVO,true,FULL,,153,153,0,,false,frame.svo,FRAME.SVO,true
+2,Cross-24,42,My friends have a dream.,,FULL,FULL,,180,180,0,,false,frame.svo,FRAME.SVO,true,FULL,,180,180,0,,false,frame.svo,FRAME.SVO,true
+2,Cross-25,42,I can change my plan.,,FULL,FULL,,189,189,0,,false,frame.svo,FRAME.SVO,true,FULL,,189,189,0,,false,frame.svo,FRAME.SVO,true
+2,Cross-26,42,He needs help with the plan.,,FULL,FULL,,190,190,0,,false,frame.svo,FRAME.SVO PHRASE.PP,true,FULL,,190,190,0,,false,frame.svo,FRAME.SVO PHRASE.PP,true
+2,Cross-27,42,She has a picture of her friend.,6=she.possessive,FULL,FULL,,217,217,0,,false,frame.svo,FRAME.SVO PHRASE.PP,true,FULL,,217,217,0,,false,frame.svo,FRAME.SVO PHRASE.PP,true
+2,Cross-28,42,My plan is to help my friends.,,FULL,FULL,,302,302,0,,false,frame.svc.np frame.svo,FRAME.SVC CLAUSE.INFINITIVE,true,FULL,,302,302,0,,false,frame.svc.np frame.svo,FRAME.SVC CLAUSE.INFINITIVE,true
+2,Cross-29,42,I want a big change.,,FULL,FULL,,176,176,0,,false,frame.svo,FRAME.SVO MODIFIER.ADJECTIVE,true,FULL,,176,176,0,,false,frame.svo,FRAME.SVO MODIFIER.ADJECTIVE,true
+2,Cross-30,42,It is a good plan.,,FULL,FULL,,149,149,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADJECTIVE,true,FULL,,149,149,0,,false,frame.svc.np,FRAME.SVC MODIFIER.ADJECTIVE,true
+2,Cross-31,42,I want my work to be good.,,FULL,FULL,,471,471,0,,false,frame.svoc frame.svc.adj,FRAME.SVOC CLAUSE.INFINITIVE,true,FULL,,471,471,0,,false,frame.svoc frame.svc.adj,FRAME.SVOC CLAUSE.INFINITIVE,true
+2,Cross-32,42,My friend is a teacher and I work at home.,,FULL,FULL,,394,394,0,,false,frame.svc.np frame.sv,FRAME.SVC PHRASE.PP LINK.CLAUSE,true,FULL,,394,394,0,,false,frame.svc.np frame.sv,FRAME.SVC PHRASE.PP LINK.CLAUSE,true
+2,Number-1,42,A watches is good.,,PART,LOCAL,DETERMINER_NUMBER_AGREEMENT SUBJECT_VERB_AGREEMENT,83,83,0,,false,frame.svc.adj,FRAME.SVC,true,MINOR,DETERMINER_NUMBER_AGREEMENT,102,102,0,,false,frame.svc.adj,FRAME.SVC,true
+2,Number-2,42,A plans is good.,,PART,LOCAL,DETERMINER_NUMBER_AGREEMENT SUBJECT_VERB_AGREEMENT,83,83,0,,false,frame.svc.adj,FRAME.SVC,true,MINOR,DETERMINER_NUMBER_AGREEMENT,102,102,0,,false,frame.svc.adj,FRAME.SVC,true
+2,Number-3,42,An answers is simple.,,PART,LOCAL,DETERMINER_NUMBER_AGREEMENT SUBJECT_VERB_AGREEMENT,83,83,0,,false,frame.svc.adj,FRAME.SVC,true,MINOR,DETERMINER_NUMBER_AGREEMENT,102,102,0,,false,frame.svc.adj,FRAME.SVC,true
+2,Number-4,42,A pictures is good.,,PART,LOCAL,DETERMINER_NUMBER_AGREEMENT SUBJECT_VERB_AGREEMENT,83,83,0,,false,frame.svc.adj,FRAME.SVC,true,MINOR,DETERMINER_NUMBER_AGREEMENT,102,102,0,,false,frame.svc.adj,FRAME.SVC,true
+2,Number-5,42,A dreams is good.,,PART,LOCAL,DETERMINER_NUMBER_AGREEMENT SUBJECT_VERB_AGREEMENT,83,83,0,,false,frame.svc.adj,FRAME.SVC,true,MINOR,DETERMINER_NUMBER_AGREEMENT,102,102,0,,false,frame.svc.adj,FRAME.SVC,true
+2,Number-6,42,A shows is good.,,PART,LOCAL,DETERMINER_NUMBER_AGREEMENT SUBJECT_VERB_AGREEMENT,83,83,0,,false,frame.svc.adj,FRAME.SVC,true,MINOR,DETERMINER_NUMBER_AGREEMENT,102,102,0,,false,frame.svc.adj,FRAME.SVC,true
+2,Number-7,42,She has a watches.,,PART,MINOR,DETERMINER_NUMBER_AGREEMENT,122,122,0,,false,frame.svo,FRAME.SVO,true,MINOR,DETERMINER_NUMBER_AGREEMENT,122,122,0,,false,frame.svo,FRAME.SVO,true
+2,Number-8,42,They want a plans.,,PART,MINOR,DETERMINER_NUMBER_AGREEMENT,115,115,0,,false,frame.svo,FRAME.SVO,true,MINOR,DETERMINER_NUMBER_AGREEMENT,115,115,0,,false,frame.svo,FRAME.SVO,true
+2,Number-9,42,She gave a student an answers.,,PART,MINOR,DETERMINER_NUMBER_AGREEMENT,211,211,0,,false,frame.svoo,FRAME.SVOO TIME.PAST,true,MINOR,DETERMINER_NUMBER_AGREEMENT,211,211,0,,false,frame.svoo,FRAME.SVOO TIME.PAST,true
+2,Number-10,42,My friend has a pictures.,,PART,MINOR,DETERMINER_NUMBER_AGREEMENT,144,144,0,,false,frame.svo,FRAME.SVO,true,MINOR,DETERMINER_NUMBER_AGREEMENT,144,144,0,,false,frame.svo,FRAME.SVO,true
+2,Number-11,42,I have a dreams.,,PART,MINOR,DETERMINER_NUMBER_AGREEMENT,129,129,0,,false,frame.svo,FRAME.SVO,true,MINOR,DETERMINER_NUMBER_AGREEMENT,129,129,0,,false,frame.svo,FRAME.SVO,true
+2,Number-12,42,I like a shows.,,PART,MINOR,DETERMINER_NUMBER_AGREEMENT,122,122,0,,false,frame.svo,FRAME.SVO,true,MINOR,DETERMINER_NUMBER_AGREEMENT,122,122,0,,false,frame.svo,FRAME.SVO,true
+2,Number-13,42,The watches are good.,,FULL,FULL,,128,128,0,,false,frame.svc.adj,FRAME.SVC,true,FULL,,128,128,0,,false,frame.svc.adj,FRAME.SVC,true
+2,Number-14,42,A plan is good.,,FULL,FULL,,128,128,0,,false,frame.svc.adj,FRAME.SVC,true,FULL,,128,128,0,,false,frame.svc.adj,FRAME.SVC,true
+2,Number-15,42,My answers are simple.,,FULL,FULL,,136,136,0,,false,frame.svc.adj,FRAME.SVC,true,FULL,,136,136,0,,false,frame.svc.adj,FRAME.SVC,true
+2,Number-16,42,I have a picture.,,FULL,FULL,,162,162,0,,false,frame.svo,FRAME.SVO,true,FULL,,162,162,0,,false,frame.svo,FRAME.SVO,true
+2,Number-17,42,My dream is to be a teacher.,,FULL,FULL,,291,291,0,,false,frame.svc.np frame.svc.np,FRAME.SVC CLAUSE.INFINITIVE,true,FULL,,291,291,0,,false,frame.svc.np frame.svc.np,FRAME.SVC CLAUSE.INFINITIVE,true
+2,Number-18,42,My friend watches shows.,,FULL,FULL,,153,153,0,,false,frame.svo,FRAME.SVO,true,FULL,,153,153,0,,false,frame.svo,FRAME.SVO,true
+2,Number-19,42,My watch works.,,FULL,FULL,,97,97,0,,false,frame.sv,FRAME.SV,true,FULL,,97,97,0,,false,frame.sv,FRAME.SV,true
+2,Number-20,42,I answer questions.,,FULL,FULL,,126,126,0,,false,frame.svo,FRAME.SVO,true,FULL,,126,126,0,,false,frame.svo,FRAME.SVO,true
+2,Number-21,42,I have a good answer.,,FULL,FULL,,185,185,0,,false,frame.svo,FRAME.SVO MODIFIER.ADJECTIVE,true,FULL,,185,185,0,,false,frame.svo,FRAME.SVO MODIFIER.ADJECTIVE,true
+2,Number-22,42,I plan to work hard.,,FULL,FULL,,282,282,0,,false,frame.svo frame.sv,FRAME.SVO CLAUSE.INFINITIVE MODIFIER.ADVERB,true,FULL,,282,282,0,,false,frame.svo frame.sv,FRAME.SVO CLAUSE.INFINITIVE MODIFIER.ADVERB,true
+2,Number-23,42,My friends plan to watch games.,,FULL,FULL,,289,289,0,,false,frame.svo frame.svo,FRAME.SVO CLAUSE.INFINITIVE,true,FULL,,289,289,0,,false,frame.svo frame.svo,FRAME.SVO CLAUSE.INFINITIVE,true
+2,Number-24,7,My teacher shows me a picture.,,SVOO_OK,FULL,,302,302,1,true,,frame.svoo,FRAME.SVOO,true,FULL,,302,302,1,true,,frame.svoo,FRAME.SVOO,true
+2,Number-25,42,My plans is good.,,PART,MINOR,SUBJECT_VERB_AGREEMENT,108,108,0,,false,frame.svc.adj,FRAME.SVC,true,MINOR,SUBJECT_VERB_AGREEMENT,108,108,0,,false,frame.svc.adj,FRAME.SVC,true
+2,Number-26,42,A watches are good.,,PART,MINOR,DETERMINER_NUMBER_AGREEMENT,102,102,0,,false,frame.svc.adj,FRAME.SVC,true,MINOR,DETERMINER_NUMBER_AGREEMENT,102,102,0,,false,frame.svc.adj,FRAME.SVC,true
+2,Number-27,42,They plays a games.,,NOT_FULL,LOCAL,DETERMINER_NUMBER_AGREEMENT SUBJECT_VERB_AGREEMENT,81,81,0,,false,frame.svo,FRAME.SVO,true,LOCAL,DETERMINER_NUMBER_AGREEMENT SUBJECT_VERB_AGREEMENT,81,81,0,,false,frame.svo,FRAME.SVO,true
+2,Ambiguity-1,42,I saw my friend read.,5=read.present,FULL,FULL,,284,284,0,,false,frame.svoc frame.sv,FRAME.SVOC TIME.PAST CONSTRUCTION.PERCEPTION,true,FULL,,284,284,0,,false,frame.svoc frame.sv,FRAME.SVOC TIME.PAST CONSTRUCTION.PERCEPTION,true
+2,Ambiguity-2,42,My teacher watched me read.,5=read.present,FULL,FULL,,284,284,0,,false,frame.svoc frame.sv,FRAME.SVOC TIME.PAST CONSTRUCTION.PERCEPTION,true,FULL,,284,284,0,,false,frame.svoc frame.sv,FRAME.SVOC TIME.PAST CONSTRUCTION.PERCEPTION,true
+2,Ambiguity-3,42,I saw him to read.,5=read.present,PART,LOCAL,BARE_COMPLEMENT_REQUIRED,72,72,0,,false,,,true,LOCAL,BARE_COMPLEMENT_REQUIRED,72,72,0,,false,,,true
+2,Ambiguity-4,42,She watched the teacher to read.,6=read.present,PART,FULL,,316,316,0,,false,frame.svo frame.svo,FRAME.SVO CLAUSE.INFINITIVE TIME.PAST,false,LOCAL,BARE_COMPLEMENT_REQUIRED,74,74,0,,false,,,true
+2,Ambiguity-5,42,I have read books.,3=read.pp,FULL,FULL,,214,214,0,,false,frame.svo,FRAME.SVO TIME.PERFECT,true,FULL,,214,214,0,,false,frame.svo,FRAME.SVO TIME.PERFECT,true
+2,Ambiguity-6,42,She read my book.,2=read.past,FULL,FULL,,162,162,0,,false,frame.svo,FRAME.SVO TIME.PAST,true,FULL,,162,162,0,,false,frame.svo,FRAME.SVO TIME.PAST,true
+2,Ambiguity-7,42,I am read books.,3=read.present,PART,MINOR,AUXILIARY_FORM_REQUIRED,115,115,0,,false,frame.svo,FRAME.SVO,true,MINOR,AUXILIARY_FORM_REQUIRED,115,115,0,,false,frame.svo,FRAME.SVO,true
+2,Ambiguity-8,42,I gave the student to read.,6=read.present,NOT_FULL,FULL,,331,331,0,,false,frame.svo frame.svo,FRAME.SVO CLAUSE.INFINITIVE TIME.PAST,false,FRAGMENT,UNFINISHED_CLAUSE,32,32,0,,false,,,true
+2,Ambiguity-9,7,She gave me a book to read.,7=read.present,SVOO_OK,FULL,,552,552,1,true,,frame.svoo frame.svo,FRAME.SVOO CLAUSE.INFINITIVE TIME.PAST,true,FULL,,552,552,1,true,,frame.svoo frame.svo,FRAME.SVOO CLAUSE.INFINITIVE TIME.PAST,true
+2,Ambiguity-10,42,I gave him to read.,5=read.present,NOT_FULL,FULL,,302,302,0,,false,frame.svo frame.sv,FRAME.SVO CLAUSE.INFINITIVE TIME.PAST,false,FRAGMENT,UNFINISHED_CLAUSE,28,28,0,,false,,,true
+2,Ambiguity-11,7,I gave him my watch.,,SVOO_OK,FULL,,330,330,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true,FULL,,330,330,1,true,,frame.svoo,FRAME.SVOO TIME.PAST,true
+2,Ambiguity-12,42,I watched my teacher work hard.,,FULL,FULL,,349,349,0,,false,frame.svoc frame.sv,FRAME.SVOC MODIFIER.ADVERB TIME.PAST CONSTRUCTION.PERCEPTION,true,FULL,,349,349,0,,false,frame.svoc frame.sv,FRAME.SVOC MODIFIER.ADVERB TIME.PAST CONSTRUCTION.PERCEPTION,true
+2,Ambiguity-13,42,She was made work.,3=make.pp,PART,FULL,,309,309,0,,false,frame.svc.np,FRAME.SVC TIME.PAST VOICE.PASSIVE,false,LOCAL,PASSIVE_TO_REQUIRED,66,66,0,,false,,,true
+2,Ambiguity-14,42,She was made to work.,3=make.pp,FULL,FULL,,530,530,0,,false,frame.svc.adj frame.sv,FRAME.SVC CLAUSE.INFINITIVE TIME.PAST VOICE.PASSIVE,true,FULL,,530,530,0,,false,frame.svc.adj frame.sv,FRAME.SVC CLAUSE.INFINITIVE TIME.PAST VOICE.PASSIVE,true
+2,Ambiguity-15,42,I have to work at home.,,FULL,FULL,,166,166,0,,false,frame.sv,FRAME.SV PHRASE.PP,true,FULL,,166,166,0,,false,frame.sv,FRAME.SV PHRASE.PP,true
+2,Ambiguity-16,42,She likes my work.,,FULL,FULL,,153,153,0,,false,frame.svo,FRAME.SVO,true,FULL,,153,153,0,,false,frame.svo,FRAME.SVO,true
+2,Ambiguity-17,42,I want to work with my friends.,,FULL,FULL,,337,337,0,,false,frame.svo frame.sv,FRAME.SVO CLAUSE.INFINITIVE PHRASE.PP,true,FULL,,337,337,0,,false,frame.svo frame.sv,FRAME.SVO CLAUSE.INFINITIVE PHRASE.PP,true
+2,Ambiguity-18,42,I enjoy watching games.,,FULL,FULL,,201,201,0,,false,frame.svo frame.svo,FRAME.SVO CLAUSE.GERUND,true,FULL,,201,201,0,,false,frame.svo frame.svo,FRAME.SVO CLAUSE.GERUND,true
+2,Ambiguity-19,42,My teacher made me clean the school.,,FULL,FULL,,374,374,0,,false,frame.svoc frame.svo,FRAME.SVOC TIME.PAST CONSTRUCTION.CAUSATIVE,true,FULL,,374,374,0,,false,frame.svoc frame.svo,FRAME.SVOC TIME.PAST CONSTRUCTION.CAUSATIVE,true
+2,Ambiguity-20,42,My friends like reading books.,,FULL,FULL,,226,226,0,,false,frame.svo frame.svo,FRAME.SVO CLAUSE.GERUND,true,FULL,,226,226,0,,false,frame.svo frame.svo,FRAME.SVO CLAUSE.GERUND,true
+2,Ambiguity-21,42,We work and they work.,,FULL,FULL,,187,187,0,,false,frame.sv frame.sv,FRAME.SV LINK.CLAUSE,true,FULL,,187,187,0,,false,frame.sv frame.sv,FRAME.SV LINK.CLAUSE,true
+2,Ambiguity-22,42,I like the teacher who helped me.,,FULL,FULL,,540,540,0,,false,frame.svo frame.svo,FRAME.SVO TIME.PAST CLAUSE.RELATIVE.SUBJECT,true,FULL,,540,540,0,,false,frame.svo frame.svo,FRAME.SVO TIME.PAST CLAUSE.RELATIVE.SUBJECT,true
+2,Ambiguity-23,42,I know that you can work hard.,,FULL,FULL,,510,510,1,,true,frame.svo frame.sv,FRAME.SVO LINK.CLAUSE MODIFIER.ADVERB,true,FULL,,510,510,1,,true,frame.svo frame.sv,FRAME.SVO LINK.CLAUSE MODIFIER.ADVERB,true
+2,Ambiguity-24,42,The watch is a gift.,,FULL,FULL,,144,144,0,,false,frame.svc.np,FRAME.SVC,true,FULL,,144,144,0,,false,frame.svc.np,FRAME.SVC,true
+2,Ambiguity-25,42,My watch work.,,PART,MINOR,SUBJECT_VERB_AGREEMENT,77,77,0,,false,frame.sv,FRAME.SV,true,MINOR,SUBJECT_VERB_AGREEMENT,77,77,0,,false,frame.sv,FRAME.SV,true
+2,Ambiguity-26,42,The watch and the book are gifts.,,FULL,FULL,,186,186,0,,false,frame.svc.np,FRAME.SVC LINK.PHRASE,true,FULL,,186,186,0,,false,frame.svc.np,FRAME.SVC LINK.PHRASE,true

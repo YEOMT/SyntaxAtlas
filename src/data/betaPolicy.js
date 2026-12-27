@@ -8,14 +8,16 @@ export const GRADING_093 = 'grading.093.v1';
 export const GRADING_094 = 'grading.094.v1';
 export const GRADING_095 = 'grading.095.v1';
 export const GRADING_097 = 'grading.097.v1';
-export const GRADING_POLICY = 'grading.098.v1';
-export const hasGrammar098 = policy => policy===GRADING_POLICY;
+export const GRADING_098 = 'grading.098.v1';
+export const GRADING_POLICY = 'grading.0910.v1';
+export const hasGrammar0910 = policy => policy===GRADING_POLICY;
+export const hasGrammar098 = policy => policy===GRADING_098 || hasGrammar0910(policy);
 export const hasGrammar097 = policy => policy===GRADING_097 || hasGrammar098(policy);
 export const hasGrammar095 = policy => policy===GRADING_095 || hasGrammar097(policy);
 export const hasFairness = policy => policy===GRADING_094 || hasGrammar095(policy);
 export const hasPropositions = policy => policy===GRADING_093 || hasFairness(policy);
 // Economic rules follow the expedition. A later submission never changes them.
-const submissions = [GRADING_092,GRADING_093,GRADING_094,GRADING_095,GRADING_097,GRADING_POLICY];
+const submissions = [GRADING_092,GRADING_093,GRADING_094,GRADING_095,GRADING_097,GRADING_098,GRADING_POLICY];
 export const isSubmissionPolicy = policy => submissions.includes(policy);
 export const hasRegionalRewards = run => isSubmissionPolicy(run.gradingPolicy);
 export const hasPartialCredit = run => run.gradingPolicy===PREVIOUS_GRADING || hasRegionalRewards(run);
@@ -26,7 +28,7 @@ export const isBeta = value => value?.betaPolicy === BETA_POLICY;
 export function validateBetaPolicy(run) {
   const m = run.contentManifest;
   if ((run.balancePolicy !== undefined || m?.balancePolicy !== undefined) &&
-      (!hasBalance099(run) || !hasBalance099(m) || run.gradingPolicy !== GRADING_POLICY || !isBeta(run)))
+      (!hasBalance099(run) || !hasBalance099(m) || !hasGrammar098(run.gradingPolicy) || !isBeta(run)))
     throw new TypeError('원정의 룬·저항 정책과 콘텐츠 목록이 다릅니다.');
   if ((run.gradingPolicy !== undefined || m?.gradingPolicy !== undefined) &&
       (!hasPartialCredit(run) || m?.gradingPolicy !== run.gradingPolicy || !isBeta(run)))
