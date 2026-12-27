@@ -20,6 +20,10 @@ const examples=[
  ...(latest?[
   ['dative','My friend will give a gift him',['a','gift','him'],'My friend will give him a gift.'],
   ['embed','We know that he enjoys to write stories',['to','write'],'We know that he enjoys writing stories.'],
+  ['recipient','I gave a gift my friend',['a','gift','my','friend'],'I gave my friend a gift.'],
+  ['number','A watches is good','watches','A watch is good.'],
+  ['passive','She was made work',[],'She was made to work.'],
+  ['modal','My friends will ready',[],'My friends will be ready.'],
  ]:[]),
 ];
 const engine=process.argv.includes('--webkit')?webkit:chromium;
@@ -47,7 +51,7 @@ try{
      const {attack}=await import('/tests/helpers/attack098.js');
      const {openRecentAttack}=await import('/src/ui/overlays.js');
      const {resolution:r,controller}=attack(1,42,text,{returnController:true,
-      selections:key==='full'?{2:'form.finish.pp'}:{},expectedZero:before||key==='unfinished'});
+      selections:key==='full'?{2:'form.finish.pp'}:key==='passive'?{2:'form.make.pp'}:{},expectedZero:before||key==='unfinished'});
      q.c=controller;q.show();
      if(key==='full')openRecentAttack(controller.getState(),controller.getProfile());
      return {grade:r.analysis.credit.grade,policy:r.sentenceSnapshot.gradingPolicy,power:r.finalPower,
@@ -62,7 +66,8 @@ try{
     const detail=await panel.evaluate(n=>{
      const r=n.getBoundingClientRect();
      const b=n.closest('dialog').querySelector('.dialog-header button').getBoundingClientRect();
-     return {original:n.querySelector('.credit-original')?.textContent,underline:[...n.querySelectorAll('u')].map(e=>e.textContent),
+     return {gapCount:n.querySelectorAll('.credit-original .credit-missing').length,
+      original:n.querySelector('.credit-original')?.textContent,underline:[...n.querySelectorAll('u')].map(e=>e.textContent),
       message:n.querySelector('.credit-cause')?.textContent,example:n.querySelector('.credit-examples p')?.textContent,
       over:n.scrollWidth-n.clientWidth,visible:r.left>=-1&&r.right<=innerWidth+1&&b.right<=innerWidth+1&&b.top>=-1&&b.bottom<=innerHeight+1};
     });
@@ -74,6 +79,12 @@ try{
      assert(detail.over<=1&&detail.visible,JSON.stringify(detail));
      if(underline){
       assert.deepEqual(detail.underline,[underline].flat());
+      if(['passive','modal'].includes(key)){
+       assert.equal(detail.gapCount,1);
+       assert.match(detail.message,/3번째와 4번째 사이/);
+       assert.equal(result.grade,'LOCAL');
+      }
+      if(key==='number')assert.equal(result.grade,'MINOR');
       assert(['MINOR','LOCAL'].includes(result.grade));
       assert.equal(detail.example,correction??(key==='command'?'If she is tired, take her home.':'I know who she is and where she lives and what she likes.'));
      }
@@ -93,6 +104,6 @@ try{
   assert.deepEqual(errors,[]);
   await page.close();
  }
- assert.equal(rows.length,latest?30:20);
+ assert.equal(rows.length,latest?50:20);
  await writeFile(folder+'/'+engine.name()+'.json',JSON.stringify(rows,null,2));
 }finally{await browser.close();}

@@ -1,4 +1,4 @@
-import {gradingRegistry} from '../../src/data/language/index.js';
+import {gradingRegistry,makeToken} from '../../src/data/language/index.js';
 import {snapshotFromText} from '../../src/engine/grammar/index.js';
 import {RunController} from '../../src/game/runController.js';
 import {newProfile} from '../../src/services/localStore.js';
@@ -11,7 +11,7 @@ function check(condition,message){
 // Assigned battle fixture. Supply one physical copy at a time, leaving
 // form selection, punctuation, scoring, enemy HP and settlement to the game.
 export function attack(difficulty,battleNumber,text,{
- registry=gradingRegistry,seed='grammar-policy-097',prefix='fixture',returnController=false,expectedZero=false,selections={},runes=[]
+ registry=gradingRegistry,seed='grammar-policy-097',prefix='fixture',returnController=false,expectedZero=false,selections={},runes=[],cardChoices={}
 }={}){
  const c=new RunController({profile:{...newProfile('Grammar QA'),guidedTutorialCompletedVersion:GUIDED_VERSION,
   firstRuneIntroSeen:true,storyClearCount:1,difficulty2Unlocked:true,finalClearIds:['qa.final']}});
@@ -31,6 +31,8 @@ export function attack(difficulty,battleNumber,text,{
  const orderedTokens=input.map((t,i)=>{
   if(!selections[i])return t;
   check(registry.formById[selections[i]]?.surface===t.surface,'Alternate form must keep its spelling');
+  // Distinct physical cards may share a spelling (e.g. a comparative).
+  if(cardChoices[i])return makeToken(t.cardInstanceId,cardChoices[i],selections[i],i,registry,true);
   return {...t,selectionId:selections[i]};
  });
  for(const {cardInstanceId,cardDefId} of orderedTokens){

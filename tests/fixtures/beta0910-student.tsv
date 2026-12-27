@@ -1,0 +1,217 @@
+id	battle	expected	sentence	forms	family
+Complement-1	42	FULL	I am a student and very happy.		Complement
+Complement-2	42	FULL	My teacher is kind and a good friend.		Complement
+Complement-3	42	FULL	My friends are students and ready to help.		Complement
+Complement-4	42	FULL	We are friends but very different.		Complement
+Complement-5	42	FULL	My friend is a student and always kind.		Complement
+Complement-6	42	FULL	I know that he is kind and a good friend.		Complement
+Complement-7	42	FULL	I am a student and I work hard.		Complement
+Complement-8	42	FULL	I am a student and play games.		Complement
+Complement-9	42	FULL	My teacher is very like my friend.		Complement
+Complement-10	42	FULL	Their teacher is very like them.		Complement
+Complement-11	42	FULL	My teacher is a big help to me.		Complement
+Complement-12	42	FULL	Your plan is a big help.		Complement
+Complement-13	42	FULL	They need help with their homework.		Complement
+Complement-14	42	PART	I need a help.		Complement
+Complement-15	42	NOT_FULL	They are friends and.		Complement
+Complement-16	42	PART	He is happy and teacher.		Complement
+Complement-17	42	PART	I am teacher and kind.		Complement
+Verb-1	42	FULL	We clean at home.		Verb
+Verb-2	42	FULL	I want to clean.		Verb
+Verb-3	42	FULL	I enjoy cleaning.		Verb
+Verb-4	42	FULL	My friend is clean.		Verb
+Verb-5	42	FULL	They clean the school.		Verb
+Verb-6	42	FULL	My friends want to watch.		Verb
+Verb-7	42	FULL	He watches at home.		Verb
+Verb-8	42	FULL	They watched me play.		Verb
+Verb-9	42	FULL	We plan on reading a book.		Verb
+Verb-10	42	FULL	My friend plans on helping me.		Verb
+Verb-11	42	PART	We plan on play games.		Verb
+Verb-12	42	PART	My friend plans on help me.		Verb
+Verb-13	42	FULL	I have a plan.		Verb
+Verb-14	42	FULL	My watch works well.		Verb
+Verb-15	42	FULL	I know the answer to the question.		Verb
+Verb-16	42	FULL	I like her watch.	3=she.possessive	Verb
+Verb-17	7	SVOO_OK	She gave her friend a gift.	3=she.possessive	Verb
+Verb-18	42	FULL	I like her work.	3=she.possessive	Verb
+Verb-19	42	FULL	I like students like you.	2=like.present 4=like.preposition	Verb
+Verb-20	42	FULL	I saw my teacher work.		Verb
+Verb-21	42	FULL	I made the teacher work.		Verb
+Verb-22	42	FULL	I made my teacher work.	5=work.noun.singular	Verb
+Verb-23	42	FULL	I know that the teacher made him work.		Verb
+Verb-24	42	FULL	I like the teacher who makes us work.		Verb
+Verb-25	42	FULL	He smiled because she made him change.		Verb
+Verb-26	7	SVOO_OK	My teacher made me a gift.		Verb
+Verb-27	42	FULL	I work better than my friend.	3=well.comparative	Verb
+Verb-28	42	FULL	She plays games better than me.	4=well.comparative	Verb
+Person-1	42	PART	I am work now.		Person
+Person-2	42	PART	We are work hard.		Person
+Person-3	42	PART	The teacher is work at school.		Person
+Person-4	42	PART	My friend is help.		Person
+Person-5	42	PART	I am change.		Person
+Person-6	42	PART	My friend was made work.	4=make.pp	Person
+Person-7	42	PART	They were made work hard.	3=make.pp	Person
+Person-8	42	PART	She was made change.	3=make.pp	Person
+Person-9	42	PART	We were made help.	3=make.pp	Person
+Person-10	42	EMBED_ERROR	I know that he was made work.	6=make.pp	Person
+Person-11	42	FULL	My friend was made to work.	4=make.pp	Person
+Person-12	42	FULL	They were made friends.	3=make.pp	Person
+Person-13	42	FULL	He was made a teacher.	3=make.pp	Person
+Person-14	42	FULL	My friend was made happy.	4=make.pp	Person
+Person-15	42	FULL	The students were made to help me.	4=make.pp	Person
+Person-16	42	FULL	It is work.		Person
+Person-17	42	FULL	It is hard work.		Person
+Person-18	42	FULL	This is a big change.		Person
+Person-19	42	FULL	He is hard work.		Person
+Person-20	42	FULL	I am at work.		Person
+Person-21	42	FULL	The teacher is working at school.		Person
+Person-22	42	FULL	They are helping me.		Person
+Transfer-1	7	TRANSFER	I gave a gift my friend.		Transfer
+Transfer-2	7	TRANSFER	My teacher gives a book the student.		Transfer
+Transfer-3	7	TRANSFER	They sent the picture my teacher.		Transfer
+Transfer-4	7	TRANSFER	He showed a watch my friend.		Transfer
+Transfer-5	7	TRANSFER	I made a gift my friend.		Transfer
+Transfer-6	7	TRANSFER	The teacher gave gifts my friends.		Transfer
+Transfer-7	7	TRANSFER	I gave it my friend.		Transfer
+Transfer-8	7	TRANSFER	They gave the book my friend and me.		Transfer
+Transfer-9	7	TRANSFER	I know that he sent a gift my teacher.		Transfer
+Transfer-10	7	SVOO_OK	I gave my teacher my book.		Transfer
+Transfer-11	7	SVOO_OK	My family gave a teacher a book.		Transfer
+Transfer-12	7	SVOO_OK	My friend gave my family a gift.		Transfer
+Transfer-13	7	SVOO_OK	They sent their teacher a picture.		Transfer
+Transfer-14	7	PREP_OK	The teacher gave the book to my friend.		Transfer
+Transfer-15	7	PREP_OK	I gave it to my friend.		Transfer
+Transfer-16	7	SVOO_OK	I gave my friend and my teacher a gift.		Transfer
+Transfer-17	7	PREP_OK	She made me a teacher.		Transfer
+Transfer-18	7	PREP_OK	I made my friend happy.		Transfer
+Selection-1	42	PART	The teacher watched him to work.		Selection
+Selection-2	42	PART	My friends noticed me to work hard.		Selection
+Selection-3	42	PART	I watched them to change.		Selection
+Selection-4	42	PART	She saw the students to work hard.		Selection
+Selection-5	42	PART	I saw my teacher to help.		Selection
+Selection-6	42	FULL	I saw him to work.		Selection
+Selection-7	42	FULL	My teacher watched him work.		Selection
+Selection-8	42	FULL	I saw the students work hard.		Selection
+Selection-9	42	FULL	He helped his friend to work.		Selection
+Selection-10	42	FULL	We saw him change.		Selection
+Selection-11	42	PART	I enjoy work hard.		Selection
+Selection-12	42	PART	She likes work hard.		Selection
+Selection-13	42	PART	I want work hard.		Selection
+Selection-14	42	FULL	I enjoy hard work.		Selection
+Selection-15	42	FULL	They enjoy work.		Selection
+Selection-16	42	FULL	I want work.		Selection
+Selection-17	42	FULL	He likes working hard.		Selection
+Selection-18	42	PART	I enjoy read books.	3=read.present	Selection
+Selection-19	42	PART	She likes read books.	3=read.present	Selection
+Selection-20	42	FULL	My teacher enjoys reading books.		Selection
+Selection-21	42	PART	I enjoy to clean.		Selection
+Selection-22	42	PART	I watch him to play games.		Selection
+Local-1	42	PART	He can happy.		Local
+Local-2	42	PART	My friends will ready.		Local
+Local-3	42	PART	You can a good teacher.		Local
+Local-4	42	PART	I want to happy.		Local
+Local-5	42	PART	She wants to a teacher.		Local
+Local-6	42	PART	I will very happy.		Local
+Local-7	42	FULL	He can be happy.		Local
+Local-8	42	FULL	My friends will be ready.		Local
+Local-9	42	FULL	We want to be happy.		Local
+Local-10	42	PART	I play games very good.		Local
+Local-11	42	PART	She runs very good.		Local
+Local-12	42	PART	He works good at school.		Local
+Local-13	42	FULL	I can play games well.		Local
+Local-14	42	FULL	She runs very well.		Local
+Local-15	42	FULL	I work very hard.		Local
+Local-16	42	FULL	He is very good.		Local
+Local-17	42	FULL	He plays very good games.		Local
+Local-18	42	FULL	They are good friends.		Local
+Local-19	42	ZERO	I can and.		Local
+Local-20	42	ZERO	A work the.		Local
+Local-21	42	ZERO	My very a.		Local
+Local-22	42	ZERO	The to and.		Local
+Local-23	42	ZERO	A teacher a book.		Local
+Local-24	42	ZERO	My teacher and a gift.		Local
+Cross-1	42	FULL	We need help quickly.		Cross
+Cross-2	42	FULL	My teacher needs help fast.		Cross
+Cross-3	42	FULL	They finished work quickly.		Cross
+Cross-4	42	FULL	I finished work well.		Cross
+Cross-5	42	PART	He is happy and work hard.		Cross
+Cross-6	42	PART	She is a teacher and work hard.		Cross
+Cross-7	42	FULL	I am happy and work hard.		Cross
+Cross-8	42	FULL	My teacher is kind and works hard.		Cross
+Cross-9	42	FULL	He is happy and helps me.		Cross
+Cross-10	42	EMBED_ERROR	I know that he enjoys work hard.		Cross
+Cross-11	42	EMBED_ERROR	I know that she was made work hard.	6=make.pp	Cross
+Cross-12	42	PART	I am happy and she can ready.		Cross
+Cross-13	42	FULL	She is a teacher and I am a student.		Cross
+Cross-14	42	FULL	They are friends and they work hard.		Cross
+Cross-15	42	NOT_FULL	I gave my teacher.		Cross
+Cross-16	42	NOT_FULL	They gave a student.		Cross
+Cross-17	7	SVOO_OK	I gave a student my watch.		Cross
+Cross-18	7	SVOO_OK	I gave the teacher my plan.		Cross
+Cross-19	42	FULL	My friend saw me to work.		Cross
+Cross-20	42	PART	The teacher watched them to read books.	6=read.present	Cross
+Cross-21	42	FULL	I have a watch and she has a plan.		Cross
+Cross-22	7	SVOO_OK	My friends gave me an answer.		Cross
+Cross-23	42	FULL	I like her answer.	3=she.possessive	Cross
+Cross-24	42	FULL	My friends have a dream.		Cross
+Cross-25	42	FULL	I can change my plan.		Cross
+Cross-26	42	FULL	He needs help with the plan.		Cross
+Cross-27	42	FULL	She has a picture of her friend.	6=she.possessive	Cross
+Cross-28	42	FULL	My plan is to help my friends.		Cross
+Cross-29	42	FULL	I want a big change.		Cross
+Cross-30	42	FULL	It is a good plan.		Cross
+Cross-31	42	FULL	I want my work to be good.		Cross
+Cross-32	42	FULL	My friend is a teacher and I work at home.		Cross
+Number-1	42	PART	A watches is good.		Number
+Number-2	42	PART	A plans is good.		Number
+Number-3	42	PART	An answers is simple.		Number
+Number-4	42	PART	A pictures is good.		Number
+Number-5	42	PART	A dreams is good.		Number
+Number-6	42	PART	A shows is good.		Number
+Number-7	42	PART	She has a watches.		Number
+Number-8	42	PART	They want a plans.		Number
+Number-9	42	PART	She gave a student an answers.		Number
+Number-10	42	PART	My friend has a pictures.		Number
+Number-11	42	PART	I have a dreams.		Number
+Number-12	42	PART	I like a shows.		Number
+Number-13	42	FULL	The watches are good.		Number
+Number-14	42	FULL	A plan is good.		Number
+Number-15	42	FULL	My answers are simple.		Number
+Number-16	42	FULL	I have a picture.		Number
+Number-17	42	FULL	My dream is to be a teacher.		Number
+Number-18	42	FULL	My friend watches shows.		Number
+Number-19	42	FULL	My watch works.		Number
+Number-20	42	FULL	I answer questions.		Number
+Number-21	42	FULL	I have a good answer.		Number
+Number-22	42	FULL	I plan to work hard.		Number
+Number-23	42	FULL	My friends plan to watch games.		Number
+Number-24	7	SVOO_OK	My teacher shows me a picture.		Number
+Number-25	42	PART	My plans is good.		Number
+Number-26	42	PART	A watches are good.		Number
+Number-27	42	NOT_FULL	They plays a games.		Number
+Ambiguity-1	42	FULL	I saw my friend read.	5=read.present	Ambiguity
+Ambiguity-2	42	FULL	My teacher watched me read.	5=read.present	Ambiguity
+Ambiguity-3	42	PART	I saw him to read.	5=read.present	Ambiguity
+Ambiguity-4	42	PART	She watched the teacher to read.	6=read.present	Ambiguity
+Ambiguity-5	42	FULL	I have read books.	3=read.pp	Ambiguity
+Ambiguity-6	42	FULL	She read my book.	2=read.past	Ambiguity
+Ambiguity-7	42	PART	I am read books.	3=read.present	Ambiguity
+Ambiguity-8	42	NOT_FULL	I gave the student to read.	6=read.present	Ambiguity
+Ambiguity-9	7	SVOO_OK	She gave me a book to read.	7=read.present	Ambiguity
+Ambiguity-10	42	NOT_FULL	I gave him to read.	5=read.present	Ambiguity
+Ambiguity-11	7	SVOO_OK	I gave him my watch.		Ambiguity
+Ambiguity-12	42	FULL	I watched my teacher work hard.		Ambiguity
+Ambiguity-13	42	PART	She was made work.	3=make.pp	Ambiguity
+Ambiguity-14	42	FULL	She was made to work.	3=make.pp	Ambiguity
+Ambiguity-15	42	FULL	I have to work at home.		Ambiguity
+Ambiguity-16	42	FULL	She likes my work.		Ambiguity
+Ambiguity-17	42	FULL	I want to work with my friends.		Ambiguity
+Ambiguity-18	42	FULL	I enjoy watching games.		Ambiguity
+Ambiguity-19	42	FULL	My teacher made me clean the school.		Ambiguity
+Ambiguity-20	42	FULL	My friends like reading books.		Ambiguity
+Ambiguity-21	42	FULL	We work and they work.		Ambiguity
+Ambiguity-22	42	FULL	I like the teacher who helped me.		Ambiguity
+Ambiguity-23	42	FULL	I know that you can work hard.		Ambiguity
+Ambiguity-24	42	FULL	The watch is a gift.		Ambiguity
+Ambiguity-25	42	PART	My watch work.		Ambiguity
+Ambiguity-26	42	FULL	The watch and the book are gifts.		Ambiguity

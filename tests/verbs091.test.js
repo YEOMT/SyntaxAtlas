@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {writeFileSync} from 'node:fs';
 import {analyzeSentence,snapshotFromText} from '../src/engine/grammar/index.js';
-import {grading095,grading097,registryForVersion,makeToken} from '../src/data/language/index.js';
+import {grading095,grading097,grading098,registryForVersion,makeToken} from '../src/data/language/index.js';
 import {start,choose} from './helpers/grammar0244.js';
 
 // Each entry names a registered binding and an independent, constructible example.
@@ -148,14 +148,13 @@ test('0.9.6 • all 178 earlier readings remain in their original registry',()=>
  assert.equal(total,178);
 });
 
-test('0.9.8 • all 179 earlier verb readings plus intransitive finish',()=>{
- const current=registryForVersion(start().getState());
- assert.equal(current.gradingPolicy,'grading.0910.v1');
+function verifyVerbReadings(current, additions={}){
  const activeVerbs=current.lexemes.filter(l=>l.runtimeReady&&l.pos==='VERB');
  assert.equal(activeVerbs.length,65);
  let total=0;
  for(const l of activeVerbs){
-  const frames=l.lemma==='finish'?{...byLemma.finish,sv:'The students have finished'}:byLemma[l.lemma];
+  const old=l.lemma==='finish'?{...byLemma.finish,sv:'The students have finished'}:byLemma[l.lemma];
+  const frames={...old,...additions[l.lemma]};
   const active=new Set(bindings(l,current).map(b=>b.frameId.slice(6)));
   if(auxiliary[l.lemma])active.add('modal');
   assert.deepEqual(active,new Set(Object.keys(frames)),l.id);
@@ -172,7 +171,22 @@ test('0.9.8 • all 179 earlier verb readings plus intransitive finish',()=>{
   const a=analyzeSentence(snapshotFromText(negative,{registry:current}),current);
   assert.ok(['VALID_WITH_ISSUES','INVALID_CORE'].includes(a.status)&&a.issues.length,negative);
  }
- assert.equal(total,180);
+ return total;
+}
+
+test('0.9.8 • all 179 earlier verb readings plus intransitive finish',()=>{
+ assert.equal(verifyVerbReadings(grading098),180);
+});
+
+test('0.9.10 • all 180 earlier readings plus watch, clean and plan with on',()=>{
+ const current=registryForVersion(start().getState());
+ assert.equal(current.gradingPolicy,'grading.0910.v1');
+ const additions={
+  watch:{sv:'My friends watched at home'},
+  clean:{sv:'The students clean at school'},
+  plan:{sv:'We plan on playing games'}
+ };
+ assert.equal(verifyVerbReadings(current,additions),183);
 });
 
 test('0.9.1 • runtime primary bindings per lexical verb and auxiliaries',()=>{

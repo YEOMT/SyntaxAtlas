@@ -107,6 +107,15 @@ function trials(tokens,registry,punctuation){
   const forms=lex.formIds.map(k=>registry.formById[k]).filter(v=>v.runtimeReady&&word(v)===surface&&(!tense||v.id===f.id));
   return {position:at,lex,lexemeId:lex.id,sense:senses.find(s=>s.id.endsWith('.sense.basic'))??senses[0],senses,forms,surface:f.surface,selectionId:f.id,cardInstanceId:original?.cardInstanceId??null,cardDefId:original?.cardDefId??registry.cards.find(c=>c.lexemeId===lex.id)?.id};
  }
+ function singular(t){
+  // A shared spelling can also be a third-person verb. Inflect the
+  // noun selected by this NP, not the parser's default verb candidate.
+  const noun=t.forms.find(f=>f.allowedRoleCandidates.includes('NOUN_HEAD')&&f.grammaticalFeatures.number==='PLURAL');
+  if(!noun)return;
+  const lex=registry.lexemeById[noun.lexemeId];
+  if(!hasGrammar0910(registry.gradingPolicy)&&!pos(t,'NOUN'))return;
+  return form(lex.lemma,t.position,{...t,lex,lexemeId:lex.id});
+ }
  function superlative(t){
   const f=t.lex.formIds.map(k=>registry.formById[k]).find(f=>f.runtimeReady&&f.grammaticalFeatures.degree==='SUPERLATIVE');
   return f&&form(word(f),t.position,t);
@@ -115,7 +124,7 @@ function trials(tokens,registry,punctuation){
   const slot=form(surface,at-.5);
   return slot&&[...tokens.slice(0,at),slot,...tokens.slice(at)];
  }
- return {registry,parse,form,insert,superlative,example,attempts:()=>count,limited:()=>limited};
+ return {registry,parse,form,insert,singular,superlative,example,attempts:()=>count,limited:()=>limited};
 }
 
 // One noun edit can resolve both number checks. Verify against the same
@@ -133,8 +142,7 @@ function nounFeedback(a,ts,trial){
   if(issue.code!=='DETERMINER_NUMBER_AGREEMENT')continue;
   const nounId=issue.cardIds.at(-1),at=ts.findIndex(t=>id(t)===nounId);
   const noun=ts[at];
-  if(!pos(noun,'NOUN')||!noun.forms.some(f=>f.grammaticalFeatures.number==='PLURAL'))continue;
-  const singular=trial.form(noun.lex.lemma,at,noun);
+  const singular=noun&&trial.singular(noun);
   if(!singular)continue;
   const fixed=ts.slice();fixed[at]=singular;
   const proof=trial.parse(fixed);
@@ -156,6 +164,8 @@ function corrections(a,ts,trial){
   const {recipient,recipientEnd,start,preposition}=order;
   const variants=[[...ts.slice(0,start),...ts.slice(recipient,recipientEnd),
     ...ts.slice(start,recipient),...ts.slice(recipientEnd)]];
+  // Prefer the prepositional reading with a pronominal theme.
+  if(preposition&&word(ts[start])==='it')variants.length=0;
   if(preposition)variants.push(trial.insert(recipient,preposition));
   return variants.filter(list=>list&&trial.parse(list)?.status==='VALID').map(trial.example);
  }
@@ -197,6 +207,13 @@ function corrections(a,ts,trial){
     }
    }
   }
+  if(hasGrammar0910(trial.registry.gradingPolicy)&&['ARTICLE_COUNTABILITY_MISMATCH','DETERMINER_NUMBER_AGREEMENT'].includes(issue.code)&&!expected){
+   const article=ts.findIndex(t=>id(t)===issue.cardIds[0]);
+   if(article>=0&&['a','an'].includes(word(ts[article]))&&trial.parse(omit(ts,article))?.status==='VALID'){
+    issue.messageKo=(article+1)+'번째 관사 '+ts[article].surface+'를 빼고 명사는 그대로 두세요.';
+    issue.position=article;issue.displayPosition=article+1;issue.cardIds=[id(ts[article])];edits.push({at:article,remove:true});continue;
+   }
+  }
   if(issue.code==='DETERMINER_REQUIRED'){
    const at=issue.phraseStart?ts.findIndex(w=>id(w)===issue.phraseStart):ts.indexOf(t);
    if(at<0)continue;
@@ -212,7 +229,8 @@ function corrections(a,ts,trial){
     }
    }
   }else if(expected){
-   const replacement=trial.form(expected,t.position,t,issue.requiredTense);
+   const replacement=issue.code==='DETERMINER_NUMBER_AGREEMENT'&&hasGrammar0910(trial.registry.gradingPolicy)?
+    trial.singular(t):trial.form(expected,t.position,t,issue.requiredTense);
    if(replacement){edits.push({at:t.position,replacement});issue.expected=replacement.surface;}
   }
  }
@@ -596,8 +614,21 @@ function recover(ts,raw,trial){
     {level:'LOCAL',gap})],examples:[sentence(fixed)]};
   }
  }
+ // A recipient plus a well-formed purpose still lacks the transferred
+ // object. Keep fragment credit only if both boundaries are proven.
+ if(hasGrammar0910(trial.registry.gradingPolicy)&&raw.issues.some(i=>i.code==='RECIPIENT_THEME_REQUIRED')&&
+    subjectOK&&finite(v)&&v.lex.lemma==='give'){
+  const at=ts.findIndex((t,i)=>i>gap+1&&word(t)==='to');
+  if(at>gap&&verb(ts[at+1])&&word(ts[at+1])===ts[at+1].lex.lemma&&
+     parse(ts.slice(0,at))?.issues.some(i=>i.code==='RECIPIENT_THEME_REQUIRED')&&
+     parse(ts.slice(at+1))?.status==='VALID'){
+   return {extra:row(ts.map(id),id(v)),issues:[mark('UNFINISHED_CLAUSE',ts[at],
+    '받는 사람 뒤에 무엇을 주는지 먼저 이어 보세요.',{level:'FRAGMENT',gap:at})]};
+  }
+ }
  const recipientOnly=raw.issues.some(i=>i.code==='RECIPIENT_THEME_REQUIRED')&&
-    ts.length===gap+2&&pos(ts.at(-1),'PRONOUN')&&ts.at(-1).forms.some(f=>f.grammaticalFeatures.case==='OBJECTIVE');
+    (ts.length===gap+2&&pos(ts.at(-1),'PRONOUN')&&ts.at(-1).forms.some(f=>f.grammaticalFeatures.case==='OBJECTIVE')||
+     hasGrammar0910(trial.registry.gradingPolicy)&&v?.lex.lemma==='give'&&ts.at(-1).senses.some(s=>s.referent==='PERSON'));
  if((start===0||leftOK)&&subjectOK&&finite(v)&&
     (accepts(v,'frame.svo')||accepts(v,'frame.svoo'))&&
     (recipientOnly||ts.length===gap+1&&raw.issues.some(i=>i.code==='MISSING_REQUIRED_COMPLEMENT'))){
@@ -666,6 +697,45 @@ function complementRepair(ts,raw,trial){
  };
  for(let i=1;i<ts.length;i++){
   const v=ts[i],prev=ts[i-1],to=word(prev)==='to';
+  if(!complete(raw)){
+   // A modal or an infinitive marker may lose its copula. A clean
+   // reparse must assign that very marker and BE to the same predicate.
+   const modal=['will','can'].includes(prev.lex.lemma);
+   if((modal||to)&&!verb(v)&&(pos(v,'DETERMINER')||v.sense.adverbPolicy?.degree||
+      v.forms.some(f=>f.allowedRoleCandidates.includes('ADJECTIVE')))){
+    const p=proofFor(trial.insert(i,'be'),i,'MISSING_COPULA',
+     '상태나 신분을 말하려면 '+prev.surface+' 다음에 be를 넣어 보세요.',
+     a=>a.clauses.some(c=>c.verbCardId===null&&['frame.svc.adj','frame.svc.np'].includes(c.internalFrameId))&&
+      (modal?a.verbPhrases.some(vp=>vp.cardIds.includes(id(prev))&&vp.cardIds.includes(null)):
+       a.nonfinitePhrases.some(n=>n.cardIds[0]===id(prev)&&n.cardIds[1]===null&&
+        ['OBJECT','OBJECT_COMPLEMENT'].includes(n.function))),
+     {gap:i,anchorId:id(prev),expected:'be'});
+    if(p)return p;
+   }
+   // In an action reading, test the adverb in the exact modifier slot.
+   // WELL is a different card. Never give its modifier credit to GOOD.
+   if(v.lex.id==='lex.good.adjective'&&word(v)===v.lex.lemma){
+    const alternative=trial.form('well',i);
+    if(alternative){
+     const fixed=ts.slice();fixed[i]=alternative;
+     const p=proofFor(fixed,i,'MANNER_ADVERB_REQUIRED',
+      '동작을 잘한다는 뜻에는 형용사 good 대신 부사 well을 써요.',
+      a=>a.resolvedTokenRoles.some(r=>r.cardInstanceId===null&&r.role==='ADVERB')&&
+       a.clauses.some(c=>['frame.sv','frame.svo'].includes(c.frameId)),{expected:'well',level:'MINOR'});
+     if(p)return p;
+    }
+   }
+   // The same card can supply a bare action noun or a verb. Only
+   // suggest TO if the current governor actually licenses this object.
+   if(accepts(prev,'frame.svo.to')&&verb(v)&&word(v)===v.lex.lemma&&v.forms.some(f=>f.allowedRoleCandidates.includes('NOUN_HEAD'))){
+    const p=proofFor(trial.insert(i,'to'),i,'MISSING_INFINITIVE_TO',
+     '동작을 말하려면 '+v.surface+' 앞에 to를 넣어 보세요.',
+     a=>a.clauses.some(c=>c.verbCardId===id(prev)&&c.internalFrameId==='frame.svo.to')&&
+      a.nonfinitePhrases.some(n=>n.function==='OBJECT'&&n.cardIds[0]===null&&n.cardIds[1]===id(v)),
+     {gap:i,anchorId:id(prev),expected:'to'});
+    if(p)return p;
+   }
+  }
   if(!verb(v)||word(v)!==v.lex.lemma)continue;
   const head=ts[i-(to?2:1)];
   if(!head)continue;
