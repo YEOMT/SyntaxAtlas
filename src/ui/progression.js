@@ -1,4 +1,5 @@
 import {revealOffer} from './rewardMotion.js';
+import {entryResources} from './entryResources.js';
 import {victoryLine} from './sentenceCelebration.js';
 import {lastFeedback} from './creditFeedback.js';
 import {runBadge} from './starterDeckArt.js';
@@ -172,7 +173,7 @@ export function renderBetween(root, state, { viewer, onNext, onSaves, onDictiona
       el('div',{class:'preparation-links'},
         button('목표 문법',()=>openTargetGrammar(preview,{preview:true}),'secondary preparation-target'),
         describeBoss(next,{run:preview,preview:true})&&button('보스 공략',()=>openBossGuide(next,{run:preview,preview:true}),'secondary preparation-boss'))),
-      el('p',{class:'preparation-resources',text:`덱 ${state.activeCardIds.length}장 · 룬 ${state.runes.orderedInstanceIds.length}개 · ${state.economy.gold} 골드`},runBadge(state,viewer))),
+      el('p',{class:'preparation-resources'},entryResources(state,first),runBadge(state,viewer))),
     el('div',{class:'reward-footer preparation-actions flow-actions'},onBack&&button('지역 입장으로',onBack,'secondary',{id:'preparation-back'}),
       saveAction(saveState,onSaves),button(first?'전투 시작':'다음 전투',onNext,'primary',{id:first?'first-battle-start':'next-battle'}))));
   const cleanup=()=>{panorama.cleanup();if(preparationViews.get(root)===cleanup)preparationViews.delete(root);};
