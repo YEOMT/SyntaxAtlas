@@ -24,6 +24,10 @@ export function bossFeedback(r){
   case 'DUAL_RELATIVE_SEAL':
    dedicated=!before.unlocked;
    if(!before.unlocked&&after.unlocked)progress='이중 인장 해제';
+   else if(!after.unlocked&&after.roleEvidence){
+    if(!before.roleEvidence?.SUBJECT&&after.roleEvidence.SUBJECT)progress='주격 인장 해제';
+    else if(!before.roleEvidence?.OBJECT&&after.roleEvidence.OBJECT)progress='목적격 인장 해제';
+   }
    if(!after.unlocked)guard='이중 인장';
    break;
   case 'FATE_FORESIGHT':

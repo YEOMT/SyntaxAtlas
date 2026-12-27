@@ -1,0 +1,1853 @@
+{
+  "rows": [
+    {
+      "w": 844,
+      "h": 390,
+      "n": 1,
+      "id": [
+        "offer.run.42a59da8-e5ae-4be2-9572-811863c02bc1.1.choice.0",
+        "offer.run.42a59da8-e5ae-4be2-9572-811863c02bc1.1.choice.1",
+        "offer.run.42a59da8-e5ae-4be2-9572-811863c02bc1.1.choice.2"
+      ],
+      "digest": [
+        "card.need",
+        "card.widely",
+        "card.but"
+      ],
+      "elapsed": 487.2999999821186,
+      "render": 164.59999999403954,
+      "sfx": [
+        [
+          "pack_fan",
+          0,
+          false
+        ],
+        [
+          "deal_1",
+          0,
+          false
+        ],
+        [
+          "face_1",
+          264,
+          false
+        ],
+        [
+          "deal_2",
+          78,
+          false
+        ],
+        [
+          "face_2",
+          342,
+          false
+        ],
+        [
+          "deal_3",
+          156,
+          false
+        ],
+        [
+          "face_3",
+          420,
+          false
+        ]
+      ],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            42,
+            247.421875,
+            241.328125,
+            40
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            301.328125,
+            247.421875,
+            241.328125,
+            40
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            560.65625,
+            247.421875,
+            241.328125,
+            40
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 844,
+      "h": 390,
+      "n": 2,
+      "id": [
+        "offer.run.dc951aa3-9ce3-4c08-af4a-908d9708ff3d.2.choice.0",
+        "offer.run.dc951aa3-9ce3-4c08-af4a-908d9708ff3d.2.choice.1",
+        "offer.run.dc951aa3-9ce3-4c08-af4a-908d9708ff3d.2.choice.2"
+      ],
+      "digest": [
+        "rune.perfectSentence",
+        "rune.short",
+        "rune.discards"
+      ],
+      "elapsed": 477.90000000596046,
+      "render": 108.09999999403954,
+      "sfx": [
+        [
+          "rune_offer_1",
+          0,
+          true
+        ],
+        [
+          "rune_offer_2",
+          93,
+          true
+        ],
+        [
+          "rune_offer_3",
+          186,
+          true
+        ],
+        [
+          "rune_shimmer",
+          431,
+          true
+        ]
+      ],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            42,
+            243.390625,
+            241.328125,
+            40
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            301.328125,
+            243.390625,
+            241.328125,
+            40
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            560.65625,
+            243.390625,
+            241.328125,
+            40
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 844,
+      "h": 390,
+      "n": 3,
+      "id": [
+        "offer.run.8a6905fe-8d69-4684-a4b1-21f522444447.3.choice.0",
+        "offer.run.8a6905fe-8d69-4684-a4b1-21f522444447.3.choice.1",
+        "offer.run.8a6905fe-8d69-4684-a4b1-21f522444447.3.choice.2"
+      ],
+      "digest": [
+        "rune.malachite",
+        "rune.svoc",
+        "rune.discards"
+      ],
+      "elapsed": 481.59999999403954,
+      "render": 111,
+      "sfx": [
+        [
+          "rune_offer_1",
+          0,
+          true
+        ],
+        [
+          "rune_offer_2",
+          93,
+          true
+        ],
+        [
+          "rune_offer_3",
+          186,
+          true
+        ],
+        [
+          "rune_shimmer",
+          431,
+          true
+        ]
+      ],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            42,
+            250.890625,
+            241.328125,
+            40
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            301.328125,
+            250.890625,
+            241.328125,
+            40
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            560.65625,
+            250.890625,
+            241.328125,
+            40
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 740,
+      "h": 360,
+      "n": 1,
+      "id": [
+        "offer.run.76b1d750-39ed-4e1b-8816-583f61b59918.1.choice.0",
+        "offer.run.76b1d750-39ed-4e1b-8816-583f61b59918.1.choice.1",
+        "offer.run.76b1d750-39ed-4e1b-8816-583f61b59918.1.choice.2"
+      ],
+      "digest": [
+        "card.need",
+        "card.widely",
+        "card.but"
+      ],
+      "elapsed": 484.09999999403954,
+      "render": 98.90000000596046,
+      "sfx": [
+        [
+          "pack_fan",
+          0,
+          true
+        ],
+        [
+          "deal_1",
+          0,
+          true
+        ],
+        [
+          "face_1",
+          264,
+          true
+        ],
+        [
+          "deal_2",
+          78,
+          true
+        ],
+        [
+          "face_2",
+          342,
+          true
+        ],
+        [
+          "deal_3",
+          156,
+          true
+        ],
+        [
+          "face_3",
+          420,
+          true
+        ]
+      ],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            31,
+            232.421875,
+            214,
+            40
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            263,
+            232.421875,
+            214,
+            40
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            495,
+            232.421875,
+            214,
+            40
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 740,
+      "h": 360,
+      "n": 2,
+      "id": [
+        "offer.run.60a34d42-2e5e-49f7-838f-9ca4d7848449.2.choice.0",
+        "offer.run.60a34d42-2e5e-49f7-838f-9ca4d7848449.2.choice.1",
+        "offer.run.60a34d42-2e5e-49f7-838f-9ca4d7848449.2.choice.2"
+      ],
+      "digest": [
+        "rune.perfectSentence",
+        "rune.short",
+        "rune.discards"
+      ],
+      "elapsed": 483.09999999403954,
+      "render": 93.90000000596046,
+      "sfx": [
+        [
+          "rune_offer_1",
+          0,
+          true
+        ],
+        [
+          "rune_offer_2",
+          93,
+          true
+        ],
+        [
+          "rune_offer_3",
+          186,
+          true
+        ],
+        [
+          "rune_shimmer",
+          431,
+          true
+        ]
+      ],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            31,
+            228.390625,
+            214,
+            40
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            263,
+            228.390625,
+            214,
+            40
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            495,
+            228.390625,
+            214,
+            40
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 740,
+      "h": 360,
+      "n": 3,
+      "id": [
+        "offer.run.c753fa33-3813-4df0-979f-110ea3f6a7b4.3.choice.0",
+        "offer.run.c753fa33-3813-4df0-979f-110ea3f6a7b4.3.choice.1",
+        "offer.run.c753fa33-3813-4df0-979f-110ea3f6a7b4.3.choice.2"
+      ],
+      "digest": [
+        "rune.malachite",
+        "rune.svoc",
+        "rune.discards"
+      ],
+      "elapsed": 480.7999999821186,
+      "render": 104.40000000596046,
+      "sfx": [
+        [
+          "rune_offer_1",
+          0,
+          true
+        ],
+        [
+          "rune_offer_2",
+          93,
+          true
+        ],
+        [
+          "rune_offer_3",
+          186,
+          true
+        ],
+        [
+          "rune_shimmer",
+          431,
+          true
+        ]
+      ],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            31,
+            235.890625,
+            214,
+            40
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            263,
+            235.890625,
+            214,
+            40
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            495,
+            235.890625,
+            214,
+            40
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 360,
+      "h": 800,
+      "n": 1,
+      "id": [
+        "offer.run.eb44881a-f757-4abe-942a-25076a3771df.1.choice.0",
+        "offer.run.eb44881a-f757-4abe-942a-25076a3771df.1.choice.1",
+        "offer.run.eb44881a-f757-4abe-942a-25076a3771df.1.choice.2"
+      ],
+      "digest": [
+        "card.need",
+        "card.widely",
+        "card.but"
+      ],
+      "elapsed": 483.30000001192093,
+      "render": 92,
+      "sfx": [
+        [
+          "pack_fan",
+          0,
+          true
+        ],
+        [
+          "deal_1",
+          0,
+          true
+        ],
+        [
+          "face_1",
+          264,
+          true
+        ],
+        [
+          "deal_2",
+          78,
+          true
+        ],
+        [
+          "face_2",
+          342,
+          true
+        ],
+        [
+          "deal_3",
+          156,
+          true
+        ],
+        [
+          "face_3",
+          420,
+          true
+        ]
+      ],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            155,
+            258.6875,
+            178,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            155,
+            396.6875,
+            178,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            155,
+            534.6875,
+            178,
+            44
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 360,
+      "h": 800,
+      "n": 2,
+      "id": [
+        "offer.run.5fbcee3c-7626-4001-9997-aa060278fe99.2.choice.0",
+        "offer.run.5fbcee3c-7626-4001-9997-aa060278fe99.2.choice.1",
+        "offer.run.5fbcee3c-7626-4001-9997-aa060278fe99.2.choice.2"
+      ],
+      "digest": [
+        "rune.perfectSentence",
+        "rune.short",
+        "rune.discards"
+      ],
+      "elapsed": 479,
+      "render": 83.39999997615814,
+      "sfx": [
+        [
+          "rune_offer_1",
+          0,
+          true
+        ],
+        [
+          "rune_offer_2",
+          93,
+          true
+        ],
+        [
+          "rune_offer_3",
+          186,
+          true
+        ],
+        [
+          "rune_shimmer",
+          431,
+          true
+        ]
+      ],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            155,
+            304.5078125,
+            178,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            155,
+            453.5234375,
+            178,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            155,
+            584.3515625,
+            178,
+            44
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 360,
+      "h": 800,
+      "n": 3,
+      "id": [
+        "offer.run.ff7f031a-19e1-4f73-bc45-96a21c50f9eb.3.choice.0",
+        "offer.run.ff7f031a-19e1-4f73-bc45-96a21c50f9eb.3.choice.1",
+        "offer.run.ff7f031a-19e1-4f73-bc45-96a21c50f9eb.3.choice.2"
+      ],
+      "digest": [
+        "rune.malachite",
+        "rune.svoc",
+        "rune.discards"
+      ],
+      "elapsed": 481.69999998807907,
+      "render": 98,
+      "sfx": [
+        [
+          "rune_offer_1",
+          0,
+          true
+        ],
+        [
+          "rune_offer_2",
+          93,
+          true
+        ],
+        [
+          "rune_offer_3",
+          186,
+          true
+        ],
+        [
+          "rune_shimmer",
+          431,
+          true
+        ]
+      ],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            155,
+            270.1796875,
+            178,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            155,
+            401.0078125,
+            178,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            155,
+            564.8359375,
+            178,
+            44
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "n": 1,
+      "id": [
+        "offer.run.4c40620b-e57f-4e13-924b-b95d7842c424.1.choice.0",
+        "offer.run.4c40620b-e57f-4e13-924b-b95d7842c424.1.choice.1",
+        "offer.run.4c40620b-e57f-4e13-924b-b95d7842c424.1.choice.2"
+      ],
+      "digest": [
+        "card.need",
+        "card.widely",
+        "card.but"
+      ],
+      "elapsed": 486.90000000596046,
+      "render": 96.5,
+      "sfx": [
+        [
+          "pack_fan",
+          0,
+          true
+        ],
+        [
+          "deal_1",
+          0,
+          true
+        ],
+        [
+          "face_1",
+          264,
+          true
+        ],
+        [
+          "deal_2",
+          78,
+          true
+        ],
+        [
+          "face_2",
+          342,
+          true
+        ],
+        [
+          "deal_3",
+          156,
+          true
+        ],
+        [
+          "face_3",
+          420,
+          true
+        ]
+      ],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            155,
+            280.6875,
+            208,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            155,
+            418.6875,
+            208,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            155,
+            556.6875,
+            208,
+            44
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "n": 2,
+      "id": [
+        "offer.run.b6a48377-2aa1-445d-9ced-42abed0fcba5.2.choice.0",
+        "offer.run.b6a48377-2aa1-445d-9ced-42abed0fcba5.2.choice.1",
+        "offer.run.b6a48377-2aa1-445d-9ced-42abed0fcba5.2.choice.2"
+      ],
+      "digest": [
+        "rune.perfectSentence",
+        "rune.short",
+        "rune.discards"
+      ],
+      "elapsed": 478.09999999403954,
+      "render": 89.40000000596046,
+      "sfx": [
+        [
+          "rune_offer_1",
+          0,
+          true
+        ],
+        [
+          "rune_offer_2",
+          93,
+          true
+        ],
+        [
+          "rune_offer_3",
+          186,
+          true
+        ],
+        [
+          "rune_shimmer",
+          431,
+          true
+        ]
+      ],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            155,
+            318.59375,
+            208,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            155,
+            467.609375,
+            208,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            155,
+            598.4375,
+            208,
+            44
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "n": 3,
+      "id": [
+        "offer.run.e2b25940-4ea6-454b-be66-862ad4bafc34.3.choice.0",
+        "offer.run.e2b25940-4ea6-454b-be66-862ad4bafc34.3.choice.1",
+        "offer.run.e2b25940-4ea6-454b-be66-862ad4bafc34.3.choice.2"
+      ],
+      "digest": [
+        "rune.malachite",
+        "rune.svoc",
+        "rune.discards"
+      ],
+      "elapsed": 492.40000000596046,
+      "render": 93.90000000596046,
+      "sfx": [
+        [
+          "rune_offer_1",
+          0,
+          true
+        ],
+        [
+          "rune_offer_2",
+          93,
+          true
+        ],
+        [
+          "rune_offer_3",
+          186,
+          true
+        ],
+        [
+          "rune_shimmer",
+          431,
+          true
+        ]
+      ],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            155,
+            292.1796875,
+            208,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            155,
+            423.0078125,
+            208,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            155,
+            586.8359375,
+            208,
+            44
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 768,
+      "h": 1024,
+      "n": 1,
+      "id": [
+        "offer.run.f8c160fe-3eae-42e2-9ee1-9aadc0eb0563.1.choice.0",
+        "offer.run.f8c160fe-3eae-42e2-9ee1-9aadc0eb0563.1.choice.1",
+        "offer.run.f8c160fe-3eae-42e2-9ee1-9aadc0eb0563.1.choice.2"
+      ],
+      "digest": [
+        "card.need",
+        "card.widely",
+        "card.but"
+      ],
+      "elapsed": 490.90000000596046,
+      "render": 89.09999999403954,
+      "sfx": [
+        [
+          "pack_fan",
+          0,
+          true
+        ],
+        [
+          "deal_1",
+          0,
+          true
+        ],
+        [
+          "face_1",
+          264,
+          true
+        ],
+        [
+          "deal_2",
+          78,
+          true
+        ],
+        [
+          "face_2",
+          342,
+          true
+        ],
+        [
+          "deal_3",
+          156,
+          true
+        ],
+        [
+          "face_3",
+          420,
+          true
+        ]
+      ],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            162,
+            368.140625,
+            576,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            162,
+            512.140625,
+            576,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            162,
+            656.140625,
+            576,
+            44
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 768,
+      "h": 1024,
+      "n": 2,
+      "id": [
+        "offer.run.5e36ee75-2762-415b-97b1-f2df4303529e.2.choice.0",
+        "offer.run.5e36ee75-2762-415b-97b1-f2df4303529e.2.choice.1",
+        "offer.run.5e36ee75-2762-415b-97b1-f2df4303529e.2.choice.2"
+      ],
+      "digest": [
+        "rune.perfectSentence",
+        "rune.short",
+        "rune.discards"
+      ],
+      "elapsed": 478.7999999821186,
+      "render": 79.90000000596046,
+      "sfx": [
+        [
+          "rune_offer_1",
+          0,
+          true
+        ],
+        [
+          "rune_offer_2",
+          93,
+          true
+        ],
+        [
+          "rune_offer_3",
+          186,
+          true
+        ],
+        [
+          "rune_shimmer",
+          431,
+          true
+        ]
+      ],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            162,
+            403.8828125,
+            576,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            162,
+            543.7109375,
+            576,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            162,
+            683.5390625,
+            576,
+            44
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 768,
+      "h": 1024,
+      "n": 3,
+      "id": [
+        "offer.run.1ae6728a-0eb0-465d-ab5a-36603c52b0a2.3.choice.0",
+        "offer.run.1ae6728a-0eb0-465d-ab5a-36603c52b0a2.3.choice.1",
+        "offer.run.1ae6728a-0eb0-465d-ab5a-36603c52b0a2.3.choice.2"
+      ],
+      "digest": [
+        "rune.malachite",
+        "rune.svoc",
+        "rune.discards"
+      ],
+      "elapsed": 490.80000001192093,
+      "render": 110.90000000596046,
+      "sfx": [
+        [
+          "rune_offer_1",
+          0,
+          true
+        ],
+        [
+          "rune_offer_2",
+          93,
+          true
+        ],
+        [
+          "rune_offer_3",
+          186,
+          true
+        ],
+        [
+          "rune_shimmer",
+          431,
+          true
+        ]
+      ],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            162,
+            377.1328125,
+            576,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            162,
+            516.9609375,
+            576,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            162,
+            690.7890625,
+            576,
+            44
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "n": 1,
+      "id": [
+        "offer.run.34a0de07-dda0-44e5-bfbf-c626ac746b30.1.choice.0",
+        "offer.run.34a0de07-dda0-44e5-bfbf-c626ac746b30.1.choice.1",
+        "offer.run.34a0de07-dda0-44e5-bfbf-c626ac746b30.1.choice.2"
+      ],
+      "digest": [
+        "card.need",
+        "card.widely",
+        "card.but"
+      ],
+      "elapsed": 483.40000000596046,
+      "render": 130.09999999403954,
+      "sfx": [
+        [
+          "pack_fan",
+          0,
+          true
+        ],
+        [
+          "deal_1",
+          0,
+          true
+        ],
+        [
+          "face_1",
+          264,
+          true
+        ],
+        [
+          "deal_2",
+          78,
+          true
+        ],
+        [
+          "face_2",
+          342,
+          true
+        ],
+        [
+          "deal_3",
+          156,
+          true
+        ],
+        [
+          "face_3",
+          420,
+          true
+        ]
+      ],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            65,
+            457.546875,
+            270,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            377,
+            457.546875,
+            270,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            689,
+            457.546875,
+            270,
+            44
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "n": 2,
+      "id": [
+        "offer.run.26ffca91-b941-4ab3-acca-e05bca1f9d21.2.choice.0",
+        "offer.run.26ffca91-b941-4ab3-acca-e05bca1f9d21.2.choice.1",
+        "offer.run.26ffca91-b941-4ab3-acca-e05bca1f9d21.2.choice.2"
+      ],
+      "digest": [
+        "rune.perfectSentence",
+        "rune.short",
+        "rune.discards"
+      ],
+      "elapsed": 490.2999999821186,
+      "render": 123.10000002384186,
+      "sfx": [
+        [
+          "rune_offer_1",
+          0,
+          true
+        ],
+        [
+          "rune_offer_2",
+          93,
+          true
+        ],
+        [
+          "rune_offer_3",
+          186,
+          true
+        ],
+        [
+          "rune_shimmer",
+          431,
+          true
+        ]
+      ],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            65,
+            472.6875,
+            270,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            377,
+            472.6875,
+            270,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            689,
+            472.6875,
+            270,
+            44
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "n": 3,
+      "id": [
+        "offer.run.395f7330-d040-400b-8fe7-db6945d9911e.3.choice.0",
+        "offer.run.395f7330-d040-400b-8fe7-db6945d9911e.3.choice.1",
+        "offer.run.395f7330-d040-400b-8fe7-db6945d9911e.3.choice.2"
+      ],
+      "digest": [
+        "rune.malachite",
+        "rune.svoc",
+        "rune.discards"
+      ],
+      "elapsed": 480.7999999821186,
+      "render": 123.60000002384186,
+      "sfx": [
+        [
+          "rune_offer_1",
+          0,
+          true
+        ],
+        [
+          "rune_offer_2",
+          93,
+          true
+        ],
+        [
+          "rune_offer_3",
+          186,
+          true
+        ],
+        [
+          "rune_shimmer",
+          431,
+          true
+        ]
+      ],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            65,
+            482.4375,
+            270,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            377,
+            482.4375,
+            270,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            689,
+            482.4375,
+            270,
+            44
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 1366,
+      "h": 768,
+      "n": 1,
+      "id": [
+        "offer.run.614bf99f-34f3-4aec-8cb2-b2008321e93b.1.choice.0",
+        "offer.run.614bf99f-34f3-4aec-8cb2-b2008321e93b.1.choice.1",
+        "offer.run.614bf99f-34f3-4aec-8cb2-b2008321e93b.1.choice.2"
+      ],
+      "digest": [
+        "card.need",
+        "card.widely",
+        "card.but"
+      ],
+      "elapsed": 482.10000002384186,
+      "render": 184,
+      "sfx": [
+        [
+          "pack_fan",
+          0,
+          false
+        ],
+        [
+          "deal_1",
+          0,
+          false
+        ],
+        [
+          "face_1",
+          264,
+          false
+        ],
+        [
+          "deal_2",
+          78,
+          false
+        ],
+        [
+          "face_2",
+          342,
+          false
+        ],
+        [
+          "deal_3",
+          156,
+          false
+        ],
+        [
+          "face_3",
+          420,
+          false
+        ]
+      ],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            208,
+            457.546875,
+            288.65625,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            538.65625,
+            457.546875,
+            288.671875,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            869.328125,
+            457.546875,
+            288.65625,
+            44
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 1366,
+      "h": 768,
+      "n": 2,
+      "id": [
+        "offer.run.c2d6ceda-ce41-482a-a237-ecc63ce3f2c0.2.choice.0",
+        "offer.run.c2d6ceda-ce41-482a-a237-ecc63ce3f2c0.2.choice.1",
+        "offer.run.c2d6ceda-ce41-482a-a237-ecc63ce3f2c0.2.choice.2"
+      ],
+      "digest": [
+        "rune.perfectSentence",
+        "rune.short",
+        "rune.discards"
+      ],
+      "elapsed": 480.39999997615814,
+      "render": 115.90000000596046,
+      "sfx": [
+        [
+          "rune_offer_1",
+          0,
+          true
+        ],
+        [
+          "rune_offer_2",
+          93,
+          true
+        ],
+        [
+          "rune_offer_3",
+          186,
+          true
+        ],
+        [
+          "rune_shimmer",
+          431,
+          true
+        ]
+      ],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            208,
+            476.6875,
+            288.65625,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            538.65625,
+            476.6875,
+            288.671875,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            869.328125,
+            476.6875,
+            288.65625,
+            44
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 1366,
+      "h": 768,
+      "n": 3,
+      "id": [
+        "offer.run.4dc29f62-21a4-4403-8ae0-470dfd18f1cc.3.choice.0",
+        "offer.run.4dc29f62-21a4-4403-8ae0-470dfd18f1cc.3.choice.1",
+        "offer.run.4dc29f62-21a4-4403-8ae0-470dfd18f1cc.3.choice.2"
+      ],
+      "digest": [
+        "rune.malachite",
+        "rune.svoc",
+        "rune.discards"
+      ],
+      "elapsed": 485.5,
+      "render": 127.40000000596046,
+      "sfx": [
+        [
+          "rune_offer_1",
+          0,
+          true
+        ],
+        [
+          "rune_offer_2",
+          93,
+          true
+        ],
+        [
+          "rune_offer_3",
+          186,
+          true
+        ],
+        [
+          "rune_shimmer",
+          431,
+          true
+        ]
+      ],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            208,
+            486.4375,
+            288.65625,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            538.65625,
+            486.4375,
+            288.671875,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            869.328125,
+            486.4375,
+            288.65625,
+            44
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "n": 1,
+      "id": [
+        "offer.run.934d4a89-1bfa-4af3-a09b-ba3cc2e649d9.1.choice.0",
+        "offer.run.934d4a89-1bfa-4af3-a09b-ba3cc2e649d9.1.choice.1",
+        "offer.run.934d4a89-1bfa-4af3-a09b-ba3cc2e649d9.1.choice.2"
+      ],
+      "digest": [
+        "card.need",
+        "card.widely",
+        "card.but"
+      ],
+      "elapsed": 495.09999999403954,
+      "render": 129.90000000596046,
+      "sfx": [
+        [
+          "pack_fan",
+          0,
+          true
+        ],
+        [
+          "deal_1",
+          0,
+          true
+        ],
+        [
+          "face_1",
+          264,
+          true
+        ],
+        [
+          "deal_2",
+          78,
+          true
+        ],
+        [
+          "face_2",
+          342,
+          true
+        ],
+        [
+          "deal_3",
+          156,
+          true
+        ],
+        [
+          "face_3",
+          420,
+          true
+        ]
+      ],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            485,
+            613.546875,
+            288.65625,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            815.65625,
+            613.546875,
+            288.671875,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            1146.328125,
+            613.546875,
+            288.65625,
+            44
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "n": 2,
+      "id": [
+        "offer.run.072f1fc6-586f-4f30-a4a4-007a79f86d3b.2.choice.0",
+        "offer.run.072f1fc6-586f-4f30-a4a4-007a79f86d3b.2.choice.1",
+        "offer.run.072f1fc6-586f-4f30-a4a4-007a79f86d3b.2.choice.2"
+      ],
+      "digest": [
+        "rune.perfectSentence",
+        "rune.short",
+        "rune.discards"
+      ],
+      "elapsed": 494.60000002384186,
+      "render": 121.59999999403954,
+      "sfx": [
+        [
+          "rune_offer_1",
+          0,
+          true
+        ],
+        [
+          "rune_offer_2",
+          93,
+          true
+        ],
+        [
+          "rune_offer_3",
+          186,
+          true
+        ],
+        [
+          "rune_shimmer",
+          431,
+          true
+        ]
+      ],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            485,
+            632.6875,
+            288.65625,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            815.65625,
+            632.6875,
+            288.671875,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            1146.328125,
+            632.6875,
+            288.65625,
+            44
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "n": 3,
+      "id": [
+        "offer.run.c06c15ff-284a-4fed-a3a6-a3ec6ae8bed6.3.choice.0",
+        "offer.run.c06c15ff-284a-4fed-a3a6-a3ec6ae8bed6.3.choice.1",
+        "offer.run.c06c15ff-284a-4fed-a3a6-a3ec6ae8bed6.3.choice.2"
+      ],
+      "digest": [
+        "rune.malachite",
+        "rune.svoc",
+        "rune.discards"
+      ],
+      "elapsed": 492.5,
+      "render": 127.19999998807907,
+      "sfx": [
+        [
+          "rune_offer_1",
+          0,
+          true
+        ],
+        [
+          "rune_offer_2",
+          93,
+          true
+        ],
+        [
+          "rune_offer_3",
+          186,
+          true
+        ],
+        [
+          "rune_shimmer",
+          431,
+          true
+        ]
+      ],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            485,
+            642.4375,
+            288.65625,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            815.65625,
+            642.4375,
+            288.671875,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            1146.328125,
+            642.4375,
+            288.65625,
+            44
+          ],
+          "hit": true
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

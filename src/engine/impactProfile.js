@@ -15,7 +15,9 @@ export function impactProfile(receipt,options={}){
  const tier=IMPACT_THRESHOLDS.filter(n=>power>=n).length;
  const [,,,,,layers]=tuning[tier];
  const grammar=['INCOMPLETE_SENTENCE','ACCURACY_ZERO'].includes(receipt.zeroReason);
- const protection=receipt.preventedDamage>0||(!actualHpLoss&&power>0&&receipt.enemyHpAfter===1);
+ const protection=receipt.preventedDamage>0;
+ const transition=!!(actualHpLoss&&receipt.killed&&['FINALE_SURFACE','FINALE_DEEP'].includes(receipt.bossStateBefore?.id));
+ const surplus=actualHpLoss&&receipt.killed&&!transition?Math.min(1,Math.log2(1+nonnegative(receipt.overkill)/actualHpLoss)/3):0;
  const kind=!actualHpLoss?(grammar?'grammar':protection?'protected':'blocked'):receipt.killed?'kill':receipt.phaseBreak?'phase':'hit';
  const mobile=Boolean(options.mobile),short=Boolean(options.shortLandscape);
  const quiet=Boolean(options.effectsOff||options.reducedMotion),hit=actualHpLoss>0;
@@ -27,7 +29,7 @@ export function impactProfile(receipt,options={}){
  // Power drives the travelling energy; real HP loss drives bodily reaction.
  const recoil=hit?Math.min(short?2:mobile?3:10,1+ratio*9):0;
  const shake=hit&&!quiet?Math.min(Math.max(baseShake,Math.round(ratio*5)),short?2:mobile?4:8):0;
- return Object.freeze({power,actualHpLoss,maxHp,tier,bodyTier,kind,killed:hit&&Boolean(receipt.killed),
+ return Object.freeze({transition,surplus,power,actualHpLoss,maxHp,tier,bodyTier,kind,killed:hit&&Boolean(receipt.killed),
   phaseBreak:hit&&!receipt.killed&&Boolean(receipt.phaseBreak),overkill:nonnegative(receipt.overkill),
   damageRatio:ratio,recoil:quiet?0:recoil,shake,hitStop:hit&&!quiet?stop:0,
   flash:hit?flash:30,compression:quiet||!hit?0:compression+(.095-compression)*.8*ratio,

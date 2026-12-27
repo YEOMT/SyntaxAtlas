@@ -1,6 +1,8 @@
 // A run keeps its own ordering, even across app upgrades. No marker = historical entry-first flow.
 export const SHOP_FLOW_POLICY = 'BOSS_REWARD_FIRST_V1';
 export const SHOP_BEFORE_ENTRY_POLICY = 'SHOP_BEFORE_ENTRY_V2';
+// Absent on pre-0.9.12 expeditions, even for shops they haven't visited yet.
+export const ENTRY_STOCK_POLICY = 'shop.entry-aware.v1';
 export const SHOP_BOUNDARIES = Object.freeze({
   'stage.02':'STAGE1_CLEAR', 'stage.04':'STAGE3_CLEAR', 'stage.06':'STAGE5_CLEAR',
   'stage.08':'STAGE7_CLEAR', 'stage.10':'STAGE9_CLEAR', 'stage.final':'STAGE10_CLEAR',

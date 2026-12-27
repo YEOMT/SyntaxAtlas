@@ -3,7 +3,7 @@ import {WORD_RARITY_POLICY} from '../data/wordPolishPolicy.js';
 import {PLAY_FEEDBACK_POLICY} from '../data/playFeedbackPolicy.js';
 import {clauseThreadReceipt} from './clauseThreadsState.js';
 import {hasCommaPolicy,initializeCommaTool,reconcileComma} from './commaTool.js';
-import {SHOP_BEFORE_ENTRY_POLICY, SHOP_BOUNDARIES, usesShopBeforeEntry, usesPostBossShop, isPreparedShopIntro} from './shopFlow.js';
+import {ENTRY_STOCK_POLICY, SHOP_BEFORE_ENTRY_POLICY, SHOP_BOUNDARIES, usesShopBeforeEntry, usesPostBossShop, isPreparedShopIntro} from './shopFlow.js';
 import {prepareFinaleBattle,issueActiveFinaleFrost,beginNextFinaleTurn,settleSurfaceTurnEnd,recordFinaleAttack} from './finaleState.js';
 import {createFinaleDustSupply,limitFinaleOpeningDust} from './finaleCards.js';
 import {buildClearRecord,isRecordEligibleRun,rulesetForRun} from '../services/clearLeaderboard.js';
@@ -243,6 +243,7 @@ export class RunController {
       try{
         const config={starterDeckId:'traveler',character:'traveler',vocabularyMode:'BEGINNER',difficulty:1,seed:String(Date.now()),...command.config};
         config.starterDeckPolicy=STARTER_DECK_POLICY;
+        config.shopStockPolicy=ENTRY_STOCK_POLICY;
         if(!unlockedStarterDeckIds(this.profile).includes(config.starterDeckId)||
            (command.playerId!==undefined&&command.playerId!==this.profile.playerId)||
            (config.playerId!==undefined&&config.playerId!==this.profile.playerId)||

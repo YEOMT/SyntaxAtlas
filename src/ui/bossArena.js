@@ -167,6 +167,16 @@ export function createBossArena(stage,mechanic,{onCompact}={}){
   const icons=new Map();
   const defense=bodyPoints[key]?createBodyDefense(reaction,key,animate):null;
   let active=activeSlots(mechanic),compact=false,disposed=false,speed=1,sources=[];
+  // On the two-turn variant each retained evidence entry has already
+  // released its half. The same-turn variant owns the whole seal until success.
+  let seal=mechanic;
+  function paintSeal(){
+    if(key!=='dual_seal')return;
+    const evidence=seal?.roleEvidence;
+    const clip=evidence?.SUBJECT?'inset(-15% -15% -15% 50%)':evidence?.OBJECT?'inset(-15% 50% -15% -15%)':'';
+    const art=compact?stage.querySelector('[data-boss-asset="dual_seal"]'):nodes[0];
+    if(art)art.style.clipPath=clip;
+  }
   function paint(){
     defense?.paint(active.length>0);
     nodes.forEach((n,i)=>{
@@ -174,6 +184,7 @@ export function createBossArena(stage,mechanic,{onCompact}={}){
       else if(!n.parentNode)host.append(n);
     });
     onCompact?.(compact?[...new Set(active.map(i=>keys[i]))]:[]);
+    paintSeal();
   }
   function clear(){
     for(const a of animations)a.cancel();
@@ -190,7 +201,7 @@ export function createBossArena(stage,mechanic,{onCompact}={}){
     clear();
     // An incomplete sentence carries no boss delta. Keep the last committed slots.
     if(killed)active=[];
-    else if(m?.id===mechanic.id)active=activeSlots(m);
+    else if(m?.id===mechanic.id){active=activeSlots(m);seal=m;}
     paint();
   }
   function animate(node,frames,ms,delay=0,temporary=false){
@@ -207,7 +218,7 @@ export function createBossArena(stage,mechanic,{onCompact}={}){
     const d=Math.hypot(to.x-from.x,to.y-from.y),n=shell('boss-arena-fx frost-trail');
     Object.assign(n.style,{left:px(from.x),top:px(from.y),width:px(d),rotate:Math.atan2(to.y-from.y,to.x-from.x)+'rad'});
     (document.fullscreenElement??document.body).append(n);
-    animate(n,[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 28%)'},{clipPath:'inset(0 0 0 100%)'}],145,delay,true);
+    animate(n,[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 28%)'},{clipPath:'inset(0 0 0 100%)'}],(96+delay)*2,0,true);
   }
   function begin(r){
     if(disposed)return;
@@ -218,7 +229,7 @@ export function createBossArena(stage,mechanic,{onCompact}={}){
       if(rect.width)icons.set(icon.dataset.bossAsset,rect);
     }
   }
-  function release(i,ordinal){
+  function release(i,ordinal,halves=[-1,1]){
     const asset=keys[i];
     let copy;
     if(compact){
@@ -235,9 +246,9 @@ export function createBossArena(stage,mechanic,{onCompact}={}){
     const glow={filter:'brightness(1.85)',offset:.25},end={opacity:0};
     if(['dual_seal','tide_veil','sky_link'].includes(asset)){
       // Cut the complete, undistorted artwork at the vertical midpoint.
-      for(const dir of [-1,1]){
-        const part=dir<0?copy:copy.cloneNode(true);
-        if(dir>0)copy.after(part);
+      for(const [index,dir] of halves.entries()){
+        const part=index===0?copy:copy.cloneNode(true);
+        if(index)copy.after(part);
         part.style.clipPath=dir<0?'inset(-15% 50% -15% -15%)':'inset(-15% -15% -15% 50%)';
         const travel=asset==='dual_seal'?43:9;
         animate(part,[{opacity:1},glow,{...end,translate:dir*travel+'% '+(asset==='tide_veil'?'11%':'0')}],270,0,true);
@@ -245,7 +256,7 @@ export function createBossArena(stage,mechanic,{onCompact}={}){
     }else if(asset==='ember_scale'){
       animate(copy,[{opacity:1},{...glow,translate:'0 -16%'},{...end,translate:'0 82%',rotate:'17deg'}],300,0,true);
     }else if(asset==='frost_core'){
-      const delay=ordinal*48;
+      const delay=ordinal*44;
       trail(sources[ordinal],center(copy.getBoundingClientRect()),delay);
       animate(copy,[{opacity:compact?0:1},{...glow,scale:'1.24',opacity:1,offset:.42},{...end,scale:'.48'}],230,delay,true);
     }else{
@@ -261,7 +272,13 @@ export function createBossArena(stage,mechanic,{onCompact}={}){
     if(!reduced&&!document.hidden){
       const lost=active.filter(i=>!next.includes(i));
       if(active.length)defense?.impact(r,lost.length>0);
-      if(key!=='frost_core'||lost.length===r.frostCrystalResult?.brokenCrystalCount)lost.forEach(release);
+      if(key==='dual_seal'&&r.bossStateAfter.roleEvidence){
+        const halves=['SUBJECT','OBJECT'].flatMap((role,i)=>
+          !r.bossStateBefore?.roleEvidence?.[role]&&r.bossStateAfter.roleEvidence[role]?[i?1:-1]:[]);
+        if(halves.length)release(0,0,halves);
+      }else if(key!=='frost_core'||lost.length===r.frostCrystalResult?.brokenCrystalCount){
+        lost.forEach((i,ordinal)=>release(i,ordinal));
+      }
       if(!lost.length&&active.length&&r.actualHpLoss>0&&!compact){
         const n=nodes[0];
         if(key==='tide_veil'){
@@ -283,8 +300,13 @@ export function createBossArena(stage,mechanic,{onCompact}={}){
         if(key==='ember_scale')animate(n.querySelector('img'),[{filter:'brightness(1.7) saturate(2)'},{filter:'brightness(1)'}],100);
       }
     }
+    seal=r.bossStateAfter;
     active=r.killed?[]:next;
     paint();
+    if(key==='frost_core'&&active.length&&r.preventedDamage>0&&!reduced&&!document.hidden){
+      const remaining=compact?[...stage.querySelectorAll('[data-boss-asset="frost_core"]')].filter(n=>n.offsetWidth).slice(-active.length):active.map(i=>nodes[i]);
+      for(const n of remaining)if(n)animate(n,[{filter:'brightness(1)'},{filter:'brightness(1.9) drop-shadow(0 0 5px #8fefff)'},{filter:'brightness(1)'}],220,96);
+    }
   }
   function cleanup(){
     disposed=true;clear();defense?.cleanup();

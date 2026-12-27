@@ -157,12 +157,16 @@ export function attachMonster(element,enemy,name,prepared,settings){
       const press=Math.min(.13,profile.compression*1.37);
       const compress=`translate(${x}px,0) scale(${1+c},${1-press})`;
       const rim=`brightness(1.36) drop-shadow(0 0 ${Math.min(14,4/scale)}px #fff0c0)`;
-      const frames=p.killed?[
+      const frames=p.killed&&profile.transition?[
+        {opacity:1,transform:compress,filter:flash},
+        {offset:.28,opacity:1,transform:'scale(1.025)',filter:'brightness(1.4) drop-shadow(0 0 6px #a5f6ff)'},
+        {opacity:0,transform:'scale(.96) translateY(-3%)',filter:'brightness(1.2)'}
+      ]:p.killed?[
         {opacity:1,transform:'translate(0,0)',filter:flash},
         {offset:.12,opacity:1,transform:compress,filter:'brightness(1.05)'},
         {offset:.26,opacity:1,transform:compress,filter:'brightness(1.05)'},
-        {offset:.47,opacity:.86,transform:'translate(0,0)',filter:rim},
-        {offset:.81,opacity:0,transform:'translate(0,0)',filter:rim+' blur(4px)'},
+        {offset:.47,clipPath:'ellipse(80% 80% at 50% 50%)',opacity:.86,transform:'translate(0,0)',filter:rim},
+        {offset:.81,clipPath:'ellipse(8% 12% at 50% 50%)',opacity:0,transform:'translate(0,0)',filter:rim+' blur(4px)'},
         {opacity:0,transform:'translate(0,0)',filter:rim}
       ]:
        [{transform:'translate(0,0)',filter:flash},

@@ -1,3 +1,4 @@
+import {CueBank, battleSounds, runeSound, runeTexture} from './cueBank.js';
 import { assetUrl } from './assets.js';
 import { scoreFeedback } from '../engine/scoreFeedback.js';
 
@@ -140,6 +141,7 @@ export class AudioManager {
     this.bgmBus=null;this.bgmVolume=1;this.bgmSources=new Set();this.currentBgm=null;
     this.bgmEpoch=0;this.bgmLoad=null;this.bgmLoadingEpoch=null;this.fetchAudio=fetchAudio;this.fadeSeconds=fadeSeconds;
     this.bgmStatus='IDLE';this.bgmWarnings=new Set();this.listeners=new Set();this.resumeOffsets=new Map();
+    this.samples=new CueBank(this);
     this.attackSounds=new Set();this.impactDuck=null;this.attackSession=null;
   }
 
@@ -154,7 +156,7 @@ export class AudioManager {
           const context = this.contextFactory();
           if (!context) return false;
           this.context = context;
-          context.onstatechange=()=>{if(this.context===context){if(context.state==='closed'&&this.currentBgm)this.resumeOffsets.set(this.currentBgm.assetId,(context.currentTime-this.currentBgm.startedAt)%this.currentBgm.duration);this.notify();}};
+          context.onstatechange=()=>{if(this.context===context){if(context.state!=='running')this.cancelCues();if(context.state==='closed'&&this.currentBgm)this.resumeOffsets.set(this.currentBgm.assetId,(context.currentTime-this.currentBgm.startedAt)%this.currentBgm.duration);this.notify();}};
           this.master = context.createGain(); this.sfx = context.createGain();
           this.master.gain.value = this.muted ? 0 : .7;
           this.sfx.gain.value = this.volume;
@@ -193,15 +195,21 @@ export class AudioManager {
     this.notify();
   }
 
+  prepareCues(ids){return this.samples.prepare(ids);}
+  prepareBattle(state){return this.prepareCues(battleSounds(state));}
+  cue(id,options){return this.samples.play(id,options);}
+  cancelCues(owner){this.samples.cancel(owner);}
+
   /** Synchronous and best effort; no audio failure can hold up a presentation. */
   play(name, { step = 0, intensity = 1, replaySessionId } = {}) {
     const spec = TYPES[name];
-    if (!spec || this.muted || this.volume === 0 || !this.context || this.context.state !== 'running' || !this.sfx) return false;
+    if (globalThis.document?.hidden || !spec || this.muted || this.volume === 0 || !this.context || this.context.state !== 'running' || !this.sfx) return false;
     try {
       const note = clamp(Number.isFinite(step) ? step : 0, 0, 12);
       const strength = clamp(Number.isFinite(intensity) ? intensity : 1, .5, 2);
       const frequency = spec.frequency * Math.pow(2, note / 24);
       if(name==='charge'&&replaySessionId!=null){
+        if(this.cue('compress',{owner:replaySessionId,priority:4}))return true;
         return Boolean(this.playAttackTones([{...spec,frequency,gain:Math.min(.22,spec.gain*strength),delay:0,endRatio:2,attack:.009}],replaySessionId));
       }
       while (this.voices.size >= this.maxVoices) this.stopVoice(this.voices.values().next().value);
@@ -252,7 +260,7 @@ export class AudioManager {
   beginAttack(replaySessionId) {
     if(this.attackSession?.id===replaySessionId)return;
     if(this.attackSession)this.endAttack(this.attackSession.id);
-    this.attackSession={id:replaySessionId,seen:new Set()};
+    this.attackSession={id:replaySessionId,seen:new Set(),primed:new Set(),words:0};
   }
 
   endAttack(replaySessionId) {
@@ -261,9 +269,33 @@ export class AudioManager {
     this.attackSession=null;
   }
 
+  primeRune(event,{cue,duration,delay}){
+    const id=runeSound(event.sourceId),owner=cue?.replaySessionId,session=this.attackSession;
+    if(!session||session.id!==owner||!id||!(event.after>event.before))return;
+    const key='SCORE:'+(cue.displayEventKey??event.eventId);
+    if(session.seen.has(key)||session.primed.has(key))return;
+    const delayMs=cue.arrivalAt!=null?cue.arrivalAt-performance.now():delay+duration;
+    if(this.cue(id,{owner,key,delayMs}))session.primed.add(key);
+  }
+
   playScoreCue(event,cue={}) {
-    const key=cue.displayEventKey??event.eventId;
-    const played=this.playCue(cue.replaySessionId,'SCORE:'+key,scoreVoicePlan(event,cue));
+    const key='SCORE:'+(cue.displayEventKey??event.eventId),owner=cue.replaySessionId,session=this.attackSession;
+    if(owner!=null&&(session?.id!==owner||session.seen.has(key)))return false;
+    const up=event.after>event.before;
+    let id,rate=1;
+    if(up&&event.phase==='CARD_BASE'){
+      const n=session?++session.words:1;
+      id='word_'+Math.min(n,5);rate=2**(Math.min(7,Math.max(0,n-5))/24);
+    }else if(cue.fullLock)id='full_lock';
+    else if(cue.partialNotice)id='partial';
+    else if(up&&event.phase==='MAIN_FRAME')id='frame_land';
+    else if(up&&event.phase==='REGION')id='target';
+    else if(up&&event.sourceType==='RUNE')id=runeSound(event.sourceId);
+    const sample=session?.primed.delete(key)||(id&&this.cue(id,{owner,key,rate,delayMs:cue.lockDelayMs,lengthMs:Math.max(130,(cue.actualDurationMs??320)+105)}));
+    if(sample)session?.seen.add(key);
+    const played=sample||this.playCue(owner,key,scoreVoicePlan(event,cue));
+    const texture=up&&event.sourceType==='RUNE'&&runeTexture(event.sourceId);
+    if(played&&texture)this.cue(texture,{owner,gain:.13,priority:1});
     if(played&&event.sourceType==='RUNE'&&event.after>event.before)this.duckImpact({kind:'rune'},cue.replaySessionId);
     return played;
   }
@@ -296,7 +328,7 @@ export class AudioManager {
       session.seen.add(key);
     }
     // Reserve the lead first. Drop harmonies before displacing other sounds.
-    const room=Math.max(1,this.maxVoices-this.voices.size);
+    const room=Math.max(1,this.maxVoices-this.voices.size-this.samples.voices.size);
     return Boolean(this.playAttackTones(tones.slice(0,room),replaySessionId));
   }
 
@@ -310,16 +342,27 @@ export class AudioManager {
   }
 
   /** Called once at IMPACT; all layers share the existing voice budget/SFX bus. */
-  playImpact(profile={},replaySessionId) {
+  playImpact(profile={},replaySessionId,detail={}) {
     if(replaySessionId!=null&&this.attackSession?.id!==replaySessionId)return ()=>{};
-    const cancelSound=this.playAttackTones(impactVoicePlan(profile),replaySessionId);
+    const owner=replaySessionId;
+    const id=profile.actualHpLoss>0?(profile.actualHpLoss>=600?'strike':profile.actualHpLoss>=100?'heavy':'light')
+      :profile.kind==='grammar'?null:'shield';
+    const sampled=id&&this.cue(id,{owner,priority:5});
+    const cancelSound=sampled?()=>this.cancelCues(owner):this.playAttackTones(impactVoicePlan(profile),owner);
+    if(detail.crystals)this.cue('crystal',{owner,delayMs:detail.crystalDelay});
+    if(detail.protection)this.cue('core_remain',{owner,gain:.36,delayMs:95});
+    if(detail.phase||detail.unlock)this.cue('veil_crack',{owner,lengthMs:detail.phase?210:undefined,gain:.35});
+    if(profile.killed&&profile.actualHpLoss>0&&!detail.phase){
+      if(profile.overkill>0)this.cue('overkill',{owner,gain:.17,priority:2});
+      this.cue('dissolve',{owner,gain:.38,delayMs:detail.dissolveDelay??140});
+    }
     const duck=cancelSound&&this.duckImpact(profile,replaySessionId);
     return ()=>{cancelSound?.();this.resetImpactDuck(duck);};
   }
 
   playAttackTones(tones,replaySessionId) {
     if(replaySessionId!=null&&this.attackSession?.id!==replaySessionId)return null;
-    if(!tones.length||this.muted||this.volume===0||!this.context||this.context.state!=='running'||!this.sfx)return null;
+    if(globalThis.document?.hidden||!tones.length||this.muted||this.volume===0||!this.context||this.context.state!=='running'||!this.sfx)return null;
     const voices=new Set(),group={voices,replaySessionId};
     const cleanup=()=>{for(const voice of [...voices])this.stopVoice(voice,true);};
     try {
@@ -371,6 +414,7 @@ export class AudioManager {
 
   /** Attack completion/cancel/visibility cleanup; persistent BGM keeps playing. */
   resetImpact(replaySessionId) {
+    if(replaySessionId!=null)this.cancelCues(replaySessionId);
     for(const group of [...this.attackSounds]){
       if(replaySessionId!=null&&group.replaySessionId!==replaySessionId)continue;
       for(const voice of [...group.voices])this.stopVoice(voice,true);
@@ -405,7 +449,7 @@ export class AudioManager {
     disconnect();
   }
 
-  stopAll() { this.resetImpact();for (const voice of [...this.voices]) this.stopVoice(voice); }
+  stopAll() { this.cancelCues();this.resetImpact();for (const voice of [...this.voices]) this.stopVoice(voice); }
 
   /** Idempotent scene request; resolves immediately and never gates a game transition. */
   setBgmAsset(assetId, manifest = {},{sequential=false}={}) {
@@ -494,6 +538,7 @@ export class AudioManager {
   subscribe(listener){this.listeners.add(listener);return()=>this.listeners.delete(listener);}
   notify(){for(const listener of this.listeners)listener();}
   disposeClosedContext(){
+    this.samples.pending.clear();this.samples.buffers.clear();
     this.cancelBgmTransition();
     this.bgmEpoch++;this.bgmLoad?.abort();this.bgmLoad=null;this.bgmLoadingEpoch=null;this.stopAll();
     for(const voice of [...this.bgmSources])this.releaseBgm(voice);
@@ -509,10 +554,11 @@ export class AudioManager {
   /** Install once. Real gestures start/resume directly; visibility recovery is one best-effort attempt. */
   installLifecycle(doc=globalThis.document,win=globalThis.window){
     const gesture=e=>{if(e.isTrusted&&!(e.type==='pointerdown'&&e.pointerType!=='mouse')&&!(e.type==='pointerup'&&e.pointerType==='mouse')&&!e.repeat)void this.unlock();};
-    const recover=()=>{if(!doc.hidden&&!this.muted&&this.context&&['suspended','interrupted'].includes(this.context.state))void this.unlock();};
+    const silence=()=>this.stopAll();
+    const recover=()=>{if(doc.hidden)return silence();if(!doc.hidden&&!this.muted&&this.context&&['suspended','interrupted'].includes(this.context.state))void this.unlock();};
     for(const type of ['pointerdown','pointerup','touchend','keydown'])doc.addEventListener(type,gesture,{capture:true,passive:true});
-    doc.addEventListener('visibilitychange',recover);win.addEventListener('pageshow',recover);
-    return()=>{for(const type of ['pointerdown','pointerup','touchend','keydown'])doc.removeEventListener(type,gesture,true);doc.removeEventListener('visibilitychange',recover);win.removeEventListener('pageshow',recover);};
+    doc.addEventListener('visibilitychange',recover);win.addEventListener('pageshow',recover);win.addEventListener('pagehide',silence);
+    return()=>{for(const type of ['pointerdown','pointerup','touchend','keydown'])doc.removeEventListener(type,gesture,true);doc.removeEventListener('visibilitychange',recover);win.removeEventListener('pageshow',recover);win.removeEventListener('pagehide',silence);};
   }
 
   bgmSnapshot(){return {requested:this.bgm?.assetId??null,status:this.bgmStatus,context:this.context?.state??'locked',gain:this.bgmBus?.gain.value??(this.muted?0:.8*this.bgmVolume),sources:[...this.bgmSources].map(v=>({assetId:v.assetId,url:v.url,startedAt:v.startedAt,position:(this.context.currentTime-v.startedAt)%v.duration,duration:v.duration,loop:v.source.loop}))};}

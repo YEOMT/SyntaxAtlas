@@ -1,7 +1,7 @@
 import {el} from './dom.js';
-import {runeArt} from './runeArt.js';
-import {runeForVersion} from '../data/runes.js';
-import {cardModel,cardDisplayScore,operationText,runeDescription} from './models.js';
+import {runeReceipt} from './runeReceipt.js';
+import {presentRune,cueOnce} from './runePromotion.js';
+import {cardModel,cardDisplayScore,operationText} from './models.js';
 import {wordCard} from './cards.js';
 
 const receipts=new WeakMap(),active=new WeakMap();
@@ -16,38 +16,53 @@ export function polishFeedbackReceipt(before,after,result){
  return {before:old,after:next,effect:e};
 }
 
+export function cancelTransactionFeedback(root){active.get(root)?.();}
+
 /** Newly committed commands only; temporary copies never issue game commands. */
 export function showTransactionFeedback(root,before,after,result,command,options={}){
- if(!result.ok)return()=>{};
- const key=`${after.runId}:${after.revision}:${command.type}`,seen=receipts.get(root)??new Set();
+ if(!result?.ok||before?.runId!==after?.runId||after?.revision!==before?.revision+1)return()=>{};
+ const offer=command.type==='CHOOSE_REWARD'&&before.reward?.choices.find(c=>c.choiceId===command.choiceId);
+ const item=command.type==='SHOP_BUY'&&before.shop?.inventory.find(i=>i.itemId===command.itemId);
+ const rune=runeReceipt(before,after,result,command);
+ if((offer?.runeId||item?.kind==='RUNE'||command.serviceKind==='RUNE_UPGRADE'||result.runeUpgrade)&&!rune)return()=>{};
+ const spent=before.economy.gold-after.economy.gold;
+ if(command.type==='SHOP_BUY'&&!rune){
+  const updated=after.shop?.inventory.find(i=>i.itemId===command.itemId);
+  const id=updated?.resolution?.cardInstanceId;
+  if(!id||item?.kind!=='CARD'||item.purchased||!updated.purchased||item.price!==spent||
+     before.cardInstances[id]||after.cardInstances[id]?.cardDefId!==item.cardDefId||!after.activeCardIds.includes(id))return()=>{};
+ }
+ const key=JSON.stringify([after.runId,after.revision,command.type,command.commandId,command.offerId,
+  command.shopId,command.itemId,command.choiceId,rune?.instanceId,rune?.level]),seen=receipts.get(root)??new Set();
  if(seen.has(key))return()=>{};
  seen.add(key);if(seen.size>128)seen.delete(seen.values().next().value);receipts.set(root,seen);active.get(root)?.();
  const doc=root.ownerDocument,win=doc.defaultView,timers=new Set(),animations=new Set(),nodes=new Set(),restore=[];
  const quiet=options.effectsOff||options.reducedMotion||win.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
  const speed=Math.max(.25,options.speed??1),later=(fn,ms)=>{const t=setTimeout(()=>{timers.delete(t);fn();},ms/speed);timers.add(t);};
  const animate=(node,frames,duration)=>{if(quiet||!node?.animate)return;const a=node.animate(frames,{duration:duration/speed,easing:'ease-out'});animations.add(a);a.finished.catch(()=>{}).finally(()=>{animations.delete(a);a.cancel();});};
- const cleanup=()=>{for(const t of timers)clearTimeout(t);timers.clear();for(const a of animations)a.cancel();animations.clear();nodes.forEach(n=>n.remove());nodes.clear();restore.forEach(f=>f());doc.removeEventListener('atlas:viewport',cleanup);doc.removeEventListener('visibilitychange',hide);doc.removeEventListener('fullscreenchange',cleanup);if(active.get(root)===cleanup)active.delete(root);};
+ let done=false;
+ const cleanup=()=>{if(done)return;done=true;win.removeEventListener('pagehide',cleanup);for(const t of timers)clearTimeout(t);timers.clear();for(const a of animations)a.cancel();animations.clear();nodes.forEach(n=>n.remove());nodes.clear();restore.forEach(f=>f());doc.removeEventListener('atlas:viewport',cleanup);doc.removeEventListener('visibilitychange',hide);doc.removeEventListener('fullscreenchange',cleanup);if(active.get(root)===cleanup)active.delete(root);};
  const hide=()=>{if(doc.hidden)cleanup();};
- active.set(root,cleanup);doc.addEventListener('atlas:viewport',cleanup);doc.addEventListener('visibilitychange',hide);doc.addEventListener('fullscreenchange',cleanup);
+ win.addEventListener('pagehide',cleanup);active.set(root,cleanup);doc.addEventListener('atlas:viewport',cleanup);doc.addEventListener('visibilitychange',hide);doc.addEventListener('fullscreenchange',cleanup);
  const flash=node=>{if(!node)return;node.classList.add('purchase-feedback');if(quiet)node.style.animation='none';restore.push(()=>{node.classList.remove('purchase-feedback');if(quiet)node.style.animation='';});later(()=>node.classList.remove('purchase-feedback'),700);};
- const spent=before.economy.gold-after.economy.gold;
+ restore.push(()=>options.audio?.cancelCues?.(key));
  if(spent>0){const gold=root.querySelector('[data-shop-gold]');if(gold){gold.textContent=`${after.economy.gold} 골드`;gold.setAttribute('aria-live','polite');flash(gold);}}
- if(command.type==='SHOP_BUY')flash([...root.querySelectorAll('[data-item-id]')].find(n=>n.dataset.itemId===command.itemId));
- const raised=result.runeUpgrade;
- if(raised&&raised.shopId===before.shop?.shopId&&before.runes.instances[raised.runeInstanceId]?.level===raised.beforeLevel&&
-    after.runes.instances[raised.runeInstanceId]?.level===raised.level&&spent===raised.price){
-  const def=runeForVersion(raised.runeId,after),icon=runeArt(def,{size:'offer'});
-  const value=el('small',{text:runeDescription(def,quiet?raised.level:raised.beforeLevel,after)});
-  const note=el('div',{class:'polish-feedback polish-success rune-shop-success',role:'status'},icon,
-    el('div',{class:'polish-success-text'},el('strong',{text:def.nameKo+' Lv.'+raised.beforeLevel+' → Lv.'+raised.level}),value));
-  (doc.fullscreenElement??doc.body).append(note);nodes.add(note);
-  const v=win.visualViewport;
-  note.style.maxWidth=Math.max(150,(v?.width??win.innerWidth)-16)+'px';
-  note.style.left=((v?.offsetLeft??0)+(v?.width??win.innerWidth)/2)+'px';
-  note.style.top=Math.max(v?.offsetTop??0,(v?.offsetTop??0)+(v?.height??win.innerHeight)-note.getBoundingClientRect().height-12)+'px';
-  animate(icon,[{transform:'none'},{transform:'translateY(-10px)',filter:'brightness(1.35)',offset:.45},{transform:'none'}],520);
-  if(!quiet)later(()=>{value.textContent=runeDescription(def,raised.level,after);},220);
-  note.addEventListener('click',cleanup,{once:true});later(cleanup,2200);
+ const sold=item&&[...root.querySelectorAll('[data-item-id]')].find(n=>n.dataset.itemId===command.itemId);
+ if(sold)flash(sold);
+ if(rune){
+  restore.push(presentRune(root,rune,command,{...options,quiet,speed,owner:key,flash}));
+ }else if(item?.kind==='CARD'){
+  const delta=after.activeCardIds.length-before.activeCardIds.length;
+  const price=sold?.querySelector('.shop-price');
+  if(price&&delta>0){
+   const original=price.textContent;
+   price.setAttribute('role','status');
+   price.textContent='덱 +'+delta+'장 · −'+spent+'골드';
+   const reset=()=>{price.textContent=original;price.removeAttribute('role');};
+   restore.push(reset);
+   later(reset,1900*speed);
+  }
+  cueOnce(options.audio,'shop_buy',key);
  }
  const receipt=polishFeedbackReceipt(before,after,result);
  if(receipt){

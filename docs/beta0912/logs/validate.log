@@ -1,0 +1,25 @@
+
+> syntax-atlas@0.90.12 validate:data
+> node tools/validate-data.js
+
+{
+  "status": "PASS",
+  "checks": 4705,
+  "lexemes": 222,
+  "runtimeLexemes": 221,
+  "forms": 591,
+  "activeForms": 590,
+  "frames": 21,
+  "rarityCounts": {
+    "COMMON": 157,
+    "UNCOMMON": 48,
+    "RARE": 3
+  },
+  "excluded": [
+    {
+      "lexemeId": "lex.recently.adverb",
+      "reasonKo": "현재형 초급 대표 용법으로 부적합. 과거/완료 pack 검증 전 덱·보상에서 제외."
+    }
+  ],
+  "languagePolicyVersion": "0.19.0"
+}

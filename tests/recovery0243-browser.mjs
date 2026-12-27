@@ -7,6 +7,7 @@ import {SHOP_BEFORE_ENTRY_POLICY} from '../src/game/shopFlow.js';
 import {bossReward} from './helpers/shop-flow-state.js';
 
 const [width,height]=(process.env.SB_RECOVERY_SIZE||'390x844').split('x').map(Number);
+const liveRewards=process.argv.includes('--reward');
 const classroom=process.argv.includes('--classroom');
 const out=(process.env.SB_REVIEW_DIR||'.local-validation/v0243')+'/recovery-'+width;
 await mkdir(out,{recursive:true});
@@ -52,6 +53,15 @@ async function resume(){
   assert.deepEqual(await state(),before);
 }
 try{
+  if(liveRewards)await page.addInitScript(()=>{
+    window.liveRewards={events:[],max:0};
+    new MutationObserver(records=>{
+      liveRewards.max=Math.max(liveRewards.max,document.querySelectorAll('dialog[open]').length);
+      for(const r of records)for(const n of r.addedNodes){
+        if(n.matches?.('.reward-ink,.reward-receipt'))liveRewards.events.push(n.className+':'+n.textContent);
+      }
+    }).observe(document,{subtree:true,childList:true});
+  });
   await page.goto(base+'?debug=1#lobby');
   if(!process.argv.includes('--shop')){
     await page.fill('#player-name','첫 원정!');
@@ -88,6 +98,10 @@ try{
     await tap('#attack-submit');await loc('[data-tutorial-step="31"]').waitFor();await tap('#guided-confirm');
     await expect(loc('.recovery-tip')).toContainText('수업을 멈출');
     const before=await waitCheckpoint();
+    if(liveRewards){
+      assert.equal(await page.evaluate(()=>liveRewards.events.filter(s=>s.startsWith('reward-ink:')).length),1);
+      assert.equal(await page.evaluate(()=>liveRewards.max),1);
+    }
     await shot('first-reward');
     await page.reload();
     await expect(loc('.recent-notice')).toBeVisible();
@@ -98,6 +112,7 @@ try{
     await shot('recent');
     await button('이어하기').tap();await loc('#skip-reward').waitFor();
     assert.deepEqual(await state(),before);
+    if(liveRewards)assert.equal(await page.evaluate(()=>liveRewards.events.length),0,'no reveal on checkpoint restore');
     if(classroom){
       const choices=loc('.mixed-rewards > [data-choice-id] > button');
       await expect(choices).toHaveCount(3);
@@ -107,6 +122,10 @@ try{
       await choices.nth(2).tap();
       await loc('#next-battle').waitFor();
       const picked=await state();
+      if(liveRewards&&choice.kind==='CARD'){
+        const shown=await page.evaluate(()=>liveRewards.events);
+        assert.equal(shown.filter(s=>s.includes('획득')&&s.includes('29장')).length,1);
+      }
       if(choice.kind==='RUNE')assert.ok(Object.values(picked.runes.instances).some(r=>r.runeId===choice.runeId));
       else assert.ok(picked.activeCardIds.some(id=>!before.activeCardIds.includes(id)&&picked.cardInstances[id].cardDefId===choice.cardDefId));
     }else await tap('#skip-reward');
@@ -153,7 +172,14 @@ try{
             await loc('.presentation-locked').waitFor({state:'detached'});
             if((await state()).status==='REWARD')break;
           }
-          await loc('#skip-reward').waitFor();await shot('real-victory-'+n);
+          await loc('#skip-reward').waitFor();
+          if(liveRewards){
+            await loc('dialog[open] .mixed-rewards:not([data-opening])').waitFor();
+            const {events,max}=await page.evaluate(()=>liveRewards);
+            assert.equal(events.filter(s=>s.startsWith('reward-ink:')).length,n-1);
+            assert.equal(max,1);
+          }
+          await shot('real-victory-'+n);
           if(n===2){
             await loc('.reward-choice[data-rune-id] button').first().tap();
             await tap('#next-battle');
@@ -165,6 +191,18 @@ try{
             await page.waitForFunction(()=>__SB_DEV__.getState().shop?.services.POLISH.used);
             await resume();assert.equal((await state()).shop.services.POLISH.used,true);
             console.log('PASS actual first region, polish, exact reload');
+            if(liveRewards){
+              await tap('#leave-shop');await button('다음 지역으로').tap();await loc('#enter-stage').waitFor();
+              await tap('#enter-stage');
+              await tap('#first-battle-start');await loc('#attack-submit').waitFor();
+              const entered=await state(),ids=entered.entryGrants['stage.02'].cardInstanceIds;
+              const events=await page.evaluate(()=>liveRewards.events.filter(e=>e.includes('입장 보충')));
+              assert.equal(events.length,ids.length?1:0);
+              for(const id of ids)assert.ok(events[0].includes(entered.cardInstances[id].cardDefId.substring(5)));
+              await resume();
+              assert.equal(await page.evaluate(()=>liveRewards.events.length),0);
+              console.log('PASS entry grant and restore',events);
+            }
           }
         }
       }

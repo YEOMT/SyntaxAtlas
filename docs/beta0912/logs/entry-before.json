@@ -1,0 +1,37 @@
+{
+  "app": "0.90.11",
+  "seed": "review-28",
+  "commands": 45,
+  "stock": [
+    "rune.infinitive",
+    "card.for",
+    "card.operation.recycle"
+  ],
+  "skip": {
+    "afterShop": [
+      28,
+      24
+    ],
+    "afterEntry": [
+      29,
+      24
+    ],
+    "grant": [
+      "card.for"
+    ]
+  },
+  "buy": {
+    "afterShop": [
+      29,
+      18
+    ],
+    "afterEntry": [
+      29,
+      18
+    ],
+    "grant": []
+  },
+  "sameDeck": true,
+  "sameHand": true,
+  "sameDraw": true
+}

@@ -48,7 +48,14 @@ function trackTap(doc,row,e){
 export function installInputGuard(doc=document,win=window){
  if(guards.has(doc))return guards.get(doc);
  const active=new Map(),ended=new Map(),heldKeys=new Set();let multiple=false,lastEnd=null;
- const remember=(id,row)=>{row.disconnect?.();delete row.disconnect;ended.set(id,row);lastEnd=row;if(ended.size>32)ended.delete(ended.keys().next().value);};
+ const remember=(id,row)=>{
+  row.disconnect?.();
+  // A late compatibility click needs identity, never the old battle or dialog.
+  row.origin=new WeakSet([row.target]);
+  delete row.disconnect;delete row.target;delete row.tap;
+  ended.set(id,row);lastEnd=row;
+  if(ended.size>32)ended.delete(ended.keys().next().value);
+ };
  const suppress=id=>{const row=active.get(id)??ended.get(id);if(row)row.blocked=true;};
  const block=()=>{for(const row of active.values())row.blocked=true;};
  const cancel=()=>{block();doc.dispatchEvent(new Event('atlas:cancel-drag'));};
@@ -93,15 +100,16 @@ export function installInputGuard(doc=document,win=window){
   move(e);
   if(!row.target.isConnected)row.blocked=true;
   if(row.touch){row.x=e.clientX;row.y=e.clientY;}
+  const {tap,target}=row;
   active.delete(e.pointerId);remember(e.pointerId,row);
   if(![...active.values()].some(r=>r.touch))multiple=false;
   if(row.blocked&&!editable(e.target)){stop(e);return;}
-  if(row.tap){
+  if(tap){
    // Claim this pointer's click before the action can replace the screen.
    row.blocked=true;
-   if(e.pointerType==='touch'&&row.target===action(e.target)&&
-    row.tap.revision===inputRevision(row.target)&&row.tap.modal===doc.querySelector('dialog[open]')&&
-    validHit(doc,row.target,e))completed.set(e,row.target);
+   if(e.pointerType==='touch'&&target===action(e.target)&&
+    tap.revision===inputRevision(target)&&tap.modal===doc.querySelector('dialog[open]')&&
+    validHit(doc,target,e))completed.set(e,target);
   }
  };
  const click=e=>{
@@ -113,7 +121,8 @@ export function installInputGuard(doc=document,win=window){
   const compatibility=e.pointerType==='mouse'&&e.detail>0&&lastEnd?.touch&&
     Math.abs(e.clientX-lastEnd.x)<=1&&Math.abs(e.clientY-lastEnd.y)<=1;
   const row=e.pointerId==null||compatibility?lastEnd:ended.get(e.pointerId);
-  if(row&&(row.blocked||!row.target.isConnected||row.target!==action(e.target)))stop(e);
+  const target=action(e.target);
+  if(row&&(row.blocked||!target.isConnected||!row.origin.has(target)))stop(e);
   if(row)row.blocked=true; // A repeated compatibility click is still this gesture.
  };
  const nativeSelection=e=>{

@@ -306,7 +306,7 @@ export function createScoreOverlay(root){
     animate(spark,[{opacity:0,transform:`translate(${Math.cos(a)*(r.width*.6+12)}px,${Math.sin(a)*r.height*.5}px)`},{opacity:1,offset:.25},{opacity:0,transform:'translate(0,0)'}],duration,true);
    }
   },
-  damage(loss,{killed,overkill,prevented,mechanic}){
+  damage(loss,{killed,overkill,prevented,mechanic,transition}){
    if(!host)return;
    host.dataset.damage=String(loss);delete host.dataset.charging;
    const power=value;
@@ -315,7 +315,7 @@ export function createScoreOverlay(root){
    if(loss||power){
     // The shield break has already had its own full beat. Keep the hit caption
     // short on phones and distinguish the receipt's real loss from overkill.
-    label.textContent=[`실제 피해 ${loss}`,!loss&&mechanic,protection,overkill>0?'초과 '+overkill:killed?'격파':''].filter(Boolean).join(' · ');
+    label.textContent=[`실제 피해 ${loss}`,(!loss||prevented>0)&&mechanic,protection,transition?'페이즈 돌파':killed&&loss&&overkill>0?'초과 '+overkill:killed?'격파':''].filter(Boolean).join(' · ');
     label.setAttribute('data-hit','');
    }
    position();

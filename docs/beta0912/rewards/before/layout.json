@@ -1,0 +1,1181 @@
+{
+  "rows": [
+    {
+      "w": 844,
+      "h": 390,
+      "n": 1,
+      "id": [
+        "offer.run.8d12b11c-e9af-4563-8d2d-fd569e31d80d.1.choice.0",
+        "offer.run.8d12b11c-e9af-4563-8d2d-fd569e31d80d.1.choice.1",
+        "offer.run.8d12b11c-e9af-4563-8d2d-fd569e31d80d.1.choice.2"
+      ],
+      "digest": [
+        "card.need",
+        "card.widely",
+        "card.but"
+      ],
+      "sfx": [],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            47,
+            245.859375,
+            232.65625,
+            32
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            305.65625,
+            245.859375,
+            232.671875,
+            32
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            564.328125,
+            245.859375,
+            232.671875,
+            32
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 844,
+      "h": 390,
+      "n": 2,
+      "id": [
+        "offer.run.050ac837-2855-4db6-bad1-d64b5f250ef6.2.choice.0",
+        "offer.run.050ac837-2855-4db6-bad1-d64b5f250ef6.2.choice.1",
+        "offer.run.050ac837-2855-4db6-bad1-d64b5f250ef6.2.choice.2"
+      ],
+      "digest": [
+        "rune.perfectSentence",
+        "rune.short",
+        "rune.discards"
+      ],
+      "sfx": [],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            47,
+            261.015625,
+            232.65625,
+            32
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            305.65625,
+            261.015625,
+            232.671875,
+            32
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            564.328125,
+            261.015625,
+            232.671875,
+            32
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 844,
+      "h": 390,
+      "n": 3,
+      "id": [
+        "offer.run.7909c7ae-42f0-49fc-a910-d83e8824cc14.3.choice.0",
+        "offer.run.7909c7ae-42f0-49fc-a910-d83e8824cc14.3.choice.1",
+        "offer.run.7909c7ae-42f0-49fc-a910-d83e8824cc14.3.choice.2"
+      ],
+      "digest": [
+        "rune.malachite",
+        "rune.svoc",
+        "rune.discards"
+      ],
+      "sfx": [],
+      "overflow": [
+        0,
+        5
+      ],
+      "buttons": [
+        {
+          "shape": [
+            47,
+            271.53125,
+            232.65625,
+            32
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            305.65625,
+            271.53125,
+            232.671875,
+            32
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            564.328125,
+            271.53125,
+            232.671875,
+            32
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 740,
+      "h": 360,
+      "n": 1,
+      "id": [
+        "offer.run.0ced5967-ebce-4f94-92d0-baea5696ae3d.1.choice.0",
+        "offer.run.0ced5967-ebce-4f94-92d0-baea5696ae3d.1.choice.1",
+        "offer.run.0ced5967-ebce-4f94-92d0-baea5696ae3d.1.choice.2"
+      ],
+      "digest": [
+        "card.need",
+        "card.widely",
+        "card.but"
+      ],
+      "sfx": [],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            36,
+            230.859375,
+            205.328125,
+            32
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            267.328125,
+            230.859375,
+            205.328125,
+            32
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            498.65625,
+            230.859375,
+            205.328125,
+            32
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 740,
+      "h": 360,
+      "n": 2,
+      "id": [
+        "offer.run.7b8fef03-c51f-4767-ae74-77c5aa87a1f7.2.choice.0",
+        "offer.run.7b8fef03-c51f-4767-ae74-77c5aa87a1f7.2.choice.1",
+        "offer.run.7b8fef03-c51f-4767-ae74-77c5aa87a1f7.2.choice.2"
+      ],
+      "digest": [
+        "rune.perfectSentence",
+        "rune.short",
+        "rune.discards"
+      ],
+      "sfx": [],
+      "overflow": [
+        0,
+        18
+      ],
+      "buttons": [
+        {
+          "shape": [
+            36,
+            255.03125,
+            205.328125,
+            32
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            267.328125,
+            255.03125,
+            205.328125,
+            32
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            498.65625,
+            255.03125,
+            205.328125,
+            32
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 740,
+      "h": 360,
+      "n": 3,
+      "id": [
+        "offer.run.d09c8d88-497c-4f23-a5d9-49bb17da959e.3.choice.0",
+        "offer.run.d09c8d88-497c-4f23-a5d9-49bb17da959e.3.choice.1",
+        "offer.run.d09c8d88-497c-4f23-a5d9-49bb17da959e.3.choice.2"
+      ],
+      "digest": [
+        "rune.malachite",
+        "rune.svoc",
+        "rune.discards"
+      ],
+      "sfx": [],
+      "overflow": [
+        0,
+        35
+      ],
+      "buttons": [
+        {
+          "shape": [
+            36,
+            271.53125,
+            205.328125,
+            32
+          ],
+          "hit": false
+        },
+        {
+          "shape": [
+            267.328125,
+            271.53125,
+            205.328125,
+            32
+          ],
+          "hit": false
+        },
+        {
+          "shape": [
+            498.65625,
+            271.53125,
+            205.328125,
+            32
+          ],
+          "hit": false
+        }
+      ]
+    },
+    {
+      "w": 360,
+      "h": 800,
+      "n": 1,
+      "id": [
+        "offer.run.ac0cc427-b768-4e2c-be79-98a1ab0d6b1c.1.choice.0",
+        "offer.run.ac0cc427-b768-4e2c-be79-98a1ab0d6b1c.1.choice.1",
+        "offer.run.ac0cc427-b768-4e2c-be79-98a1ab0d6b1c.1.choice.2"
+      ],
+      "digest": [
+        "card.need",
+        "card.widely",
+        "card.but"
+      ],
+      "sfx": [],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            162,
+            256.140625,
+            168,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            162,
+            400.140625,
+            168,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            162,
+            544.140625,
+            168,
+            44
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 360,
+      "h": 800,
+      "n": 2,
+      "id": [
+        "offer.run.1afe1422-33f4-4402-bcad-1b89cb36b362.2.choice.0",
+        "offer.run.1afe1422-33f4-4402-bcad-1b89cb36b362.2.choice.1",
+        "offer.run.1afe1422-33f4-4402-bcad-1b89cb36b362.2.choice.2"
+      ],
+      "digest": [
+        "rune.perfectSentence",
+        "rune.short",
+        "rune.discards"
+      ],
+      "sfx": [],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            162,
+            301.6328125,
+            168,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            162,
+            459.6484375,
+            168,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            162,
+            599.4765625,
+            168,
+            44
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 360,
+      "h": 800,
+      "n": 3,
+      "id": [
+        "offer.run.7edec9e2-868c-4250-b884-0351949ec490.3.choice.0",
+        "offer.run.7edec9e2-868c-4250-b884-0351949ec490.3.choice.1",
+        "offer.run.7edec9e2-868c-4250-b884-0351949ec490.3.choice.2"
+      ],
+      "digest": [
+        "rune.malachite",
+        "rune.svoc",
+        "rune.discards"
+      ],
+      "sfx": [],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            162,
+            265.1328125,
+            168,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            162,
+            404.9609375,
+            168,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            162,
+            578.7890625,
+            168,
+            44
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "n": 1,
+      "id": [
+        "offer.run.4d43b92a-7cb4-4456-9e47-5111d69f6e44.1.choice.0",
+        "offer.run.4d43b92a-7cb4-4456-9e47-5111d69f6e44.1.choice.1",
+        "offer.run.4d43b92a-7cb4-4456-9e47-5111d69f6e44.1.choice.2"
+      ],
+      "digest": [
+        "card.need",
+        "card.widely",
+        "card.but"
+      ],
+      "sfx": [],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            162,
+            278.140625,
+            198,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            162,
+            422.140625,
+            198,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            162,
+            566.140625,
+            198,
+            44
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "n": 2,
+      "id": [
+        "offer.run.12a26f4b-13ec-4c2f-afca-fd8e1b5ab37f.2.choice.0",
+        "offer.run.12a26f4b-13ec-4c2f-afca-fd8e1b5ab37f.2.choice.1",
+        "offer.run.12a26f4b-13ec-4c2f-afca-fd8e1b5ab37f.2.choice.2"
+      ],
+      "digest": [
+        "rune.perfectSentence",
+        "rune.short",
+        "rune.discards"
+      ],
+      "sfx": [],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            162,
+            323.6328125,
+            198,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            162,
+            481.6484375,
+            198,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            162,
+            621.4765625,
+            198,
+            44
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "n": 3,
+      "id": [
+        "offer.run.bbd74fa5-cd10-4da8-899c-caafbd3f488f.3.choice.0",
+        "offer.run.bbd74fa5-cd10-4da8-899c-caafbd3f488f.3.choice.1",
+        "offer.run.bbd74fa5-cd10-4da8-899c-caafbd3f488f.3.choice.2"
+      ],
+      "digest": [
+        "rune.malachite",
+        "rune.svoc",
+        "rune.discards"
+      ],
+      "sfx": [],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            162,
+            287.1328125,
+            198,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            162,
+            426.9609375,
+            198,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            162,
+            600.7890625,
+            198,
+            44
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 768,
+      "h": 1024,
+      "n": 1,
+      "id": [
+        "offer.run.eb1829b2-699c-4cf1-b059-53583b1539aa.1.choice.0",
+        "offer.run.eb1829b2-699c-4cf1-b059-53583b1539aa.1.choice.1",
+        "offer.run.eb1829b2-699c-4cf1-b059-53583b1539aa.1.choice.2"
+      ],
+      "digest": [
+        "card.need",
+        "card.widely",
+        "card.but"
+      ],
+      "sfx": [],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            162,
+            368.140625,
+            576,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            162,
+            512.140625,
+            576,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            162,
+            656.140625,
+            576,
+            44
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 768,
+      "h": 1024,
+      "n": 2,
+      "id": [
+        "offer.run.61ef089b-a627-4905-a284-dbc7e535a716.2.choice.0",
+        "offer.run.61ef089b-a627-4905-a284-dbc7e535a716.2.choice.1",
+        "offer.run.61ef089b-a627-4905-a284-dbc7e535a716.2.choice.2"
+      ],
+      "digest": [
+        "rune.perfectSentence",
+        "rune.short",
+        "rune.discards"
+      ],
+      "sfx": [],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            162,
+            403.8828125,
+            576,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            162,
+            543.7109375,
+            576,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            162,
+            683.5390625,
+            576,
+            44
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 768,
+      "h": 1024,
+      "n": 3,
+      "id": [
+        "offer.run.5ab3c193-5ff3-41b7-b0df-23cdfa7571e3.3.choice.0",
+        "offer.run.5ab3c193-5ff3-41b7-b0df-23cdfa7571e3.3.choice.1",
+        "offer.run.5ab3c193-5ff3-41b7-b0df-23cdfa7571e3.3.choice.2"
+      ],
+      "digest": [
+        "rune.malachite",
+        "rune.svoc",
+        "rune.discards"
+      ],
+      "sfx": [],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            162,
+            377.1328125,
+            576,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            162,
+            516.9609375,
+            576,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            162,
+            690.7890625,
+            576,
+            44
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "n": 1,
+      "id": [
+        "offer.run.ff86746b-8535-4952-b796-e7545bb4699f.1.choice.0",
+        "offer.run.ff86746b-8535-4952-b796-e7545bb4699f.1.choice.1",
+        "offer.run.ff86746b-8535-4952-b796-e7545bb4699f.1.choice.2"
+      ],
+      "digest": [
+        "card.need",
+        "card.widely",
+        "card.but"
+      ],
+      "sfx": [],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            65,
+            457.546875,
+            270,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            377,
+            457.546875,
+            270,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            689,
+            457.546875,
+            270,
+            44
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "n": 2,
+      "id": [
+        "offer.run.8f19261d-f86b-4ad0-ad5d-f61eacb30550.2.choice.0",
+        "offer.run.8f19261d-f86b-4ad0-ad5d-f61eacb30550.2.choice.1",
+        "offer.run.8f19261d-f86b-4ad0-ad5d-f61eacb30550.2.choice.2"
+      ],
+      "digest": [
+        "rune.perfectSentence",
+        "rune.short",
+        "rune.discards"
+      ],
+      "sfx": [],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            65,
+            472.6875,
+            270,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            377,
+            472.6875,
+            270,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            689,
+            472.6875,
+            270,
+            44
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "n": 3,
+      "id": [
+        "offer.run.1717e22d-e2c4-4eec-9320-a298ff76ddb6.3.choice.0",
+        "offer.run.1717e22d-e2c4-4eec-9320-a298ff76ddb6.3.choice.1",
+        "offer.run.1717e22d-e2c4-4eec-9320-a298ff76ddb6.3.choice.2"
+      ],
+      "digest": [
+        "rune.malachite",
+        "rune.svoc",
+        "rune.discards"
+      ],
+      "sfx": [],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            65,
+            482.4375,
+            270,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            377,
+            482.4375,
+            270,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            689,
+            482.4375,
+            270,
+            44
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 1366,
+      "h": 768,
+      "n": 1,
+      "id": [
+        "offer.run.92ea1752-6992-4d07-9b22-3b8d760ae5c9.1.choice.0",
+        "offer.run.92ea1752-6992-4d07-9b22-3b8d760ae5c9.1.choice.1",
+        "offer.run.92ea1752-6992-4d07-9b22-3b8d760ae5c9.1.choice.2"
+      ],
+      "digest": [
+        "card.need",
+        "card.widely",
+        "card.but"
+      ],
+      "sfx": [],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            208,
+            457.546875,
+            288.65625,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            538.65625,
+            457.546875,
+            288.671875,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            869.328125,
+            457.546875,
+            288.65625,
+            44
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 1366,
+      "h": 768,
+      "n": 2,
+      "id": [
+        "offer.run.78567486-acd1-4d14-848d-87f559c9ca27.2.choice.0",
+        "offer.run.78567486-acd1-4d14-848d-87f559c9ca27.2.choice.1",
+        "offer.run.78567486-acd1-4d14-848d-87f559c9ca27.2.choice.2"
+      ],
+      "digest": [
+        "rune.perfectSentence",
+        "rune.short",
+        "rune.discards"
+      ],
+      "sfx": [],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            208,
+            476.6875,
+            288.65625,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            538.65625,
+            476.6875,
+            288.671875,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            869.328125,
+            476.6875,
+            288.65625,
+            44
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 1366,
+      "h": 768,
+      "n": 3,
+      "id": [
+        "offer.run.79ebd3b0-6402-410e-b493-073a5762e850.3.choice.0",
+        "offer.run.79ebd3b0-6402-410e-b493-073a5762e850.3.choice.1",
+        "offer.run.79ebd3b0-6402-410e-b493-073a5762e850.3.choice.2"
+      ],
+      "digest": [
+        "rune.malachite",
+        "rune.svoc",
+        "rune.discards"
+      ],
+      "sfx": [],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            208,
+            486.4375,
+            288.65625,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            538.65625,
+            486.4375,
+            288.671875,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            869.328125,
+            486.4375,
+            288.65625,
+            44
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "n": 1,
+      "id": [
+        "offer.run.8ef2cd40-0ec1-4010-bb7d-dc053a410759.1.choice.0",
+        "offer.run.8ef2cd40-0ec1-4010-bb7d-dc053a410759.1.choice.1",
+        "offer.run.8ef2cd40-0ec1-4010-bb7d-dc053a410759.1.choice.2"
+      ],
+      "digest": [
+        "card.need",
+        "card.widely",
+        "card.but"
+      ],
+      "sfx": [],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            485,
+            613.546875,
+            288.65625,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            815.65625,
+            613.546875,
+            288.671875,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            1146.328125,
+            613.546875,
+            288.65625,
+            44
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "n": 2,
+      "id": [
+        "offer.run.833848e8-cbfc-49dd-9da5-558576715d6a.2.choice.0",
+        "offer.run.833848e8-cbfc-49dd-9da5-558576715d6a.2.choice.1",
+        "offer.run.833848e8-cbfc-49dd-9da5-558576715d6a.2.choice.2"
+      ],
+      "digest": [
+        "rune.perfectSentence",
+        "rune.short",
+        "rune.discards"
+      ],
+      "sfx": [],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            485,
+            632.6875,
+            288.65625,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            815.65625,
+            632.6875,
+            288.671875,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            1146.328125,
+            632.6875,
+            288.65625,
+            44
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "n": 3,
+      "id": [
+        "offer.run.004d48c4-58af-4b37-a821-b3b7dd94af1d.3.choice.0",
+        "offer.run.004d48c4-58af-4b37-a821-b3b7dd94af1d.3.choice.1",
+        "offer.run.004d48c4-58af-4b37-a821-b3b7dd94af1d.3.choice.2"
+      ],
+      "digest": [
+        "rune.malachite",
+        "rune.svoc",
+        "rune.discards"
+      ],
+      "sfx": [],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            485,
+            642.4375,
+            288.65625,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            815.65625,
+            642.4375,
+            288.671875,
+            44
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            1146.328125,
+            642.4375,
+            288.65625,
+            44
+          ],
+          "hit": true
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

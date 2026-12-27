@@ -1,0 +1,4 @@
+{"word":"that","needsChoice":true,"choices":["card.and","card.but","card.because"]}
+{"word":"but","needsChoice":false,"choices":[]}
+{"word":"because","needsChoice":false,"choices":[]}
+{"word":"and","needsChoice":false,"choices":[]}

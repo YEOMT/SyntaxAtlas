@@ -273,6 +273,16 @@ export function createRuneEffects(root,{score=()=>null,audio}={}){
      return `M${x} 0q${-side*reach*1.85} ${h*.35} 0 ${h*.31}`;
     }).join(''));
    }
+   if(!low&&!add&&(p.motif==='fork'||p.motif==='crystal')){
+    // The two gold streams close on the digits. A diamond fractures on the rim.
+    const reach=Math.max(6,Math.min(16,h*.33));
+    path.setAttribute('d',[-1,1].map(side=>{
+     const x=(side<0?0:w)+side*(reach+4),y=h*.5,r=reach*.72;
+     if(p.motif==='fork')return `M${x} ${y}l${side*r} -${r} M${x} ${y}l${side*r} ${r} M${x} ${y}h${-side*r}`;
+     return `M${x} ${y-reach}l${r} ${reach}l${-r} ${reach}l${-r} ${-reach}Z M${x-r} ${y}h${2*r}`;
+    }).join(' '));
+    path.style.strokeWidth=String(1.35+p.level*.35);
+   }
    wave.append(path);
    if(p.motif==='prism'){
     const tier=Math.max(2,Math.min(4,event.runeCount??2));

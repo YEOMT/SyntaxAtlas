@@ -48,7 +48,8 @@ export function createCombatImpact(root,profile,settings={}){
   if(!valid()||profile.kind==='grammar')return false;
   if(host)return true;
   host=doc.createElement('div');host.className='combat-impact-stage';host.setAttribute('aria-hidden','true');
-  host.dataset.kind=profile.kind;host.dataset.tier=String(profile.tier);host.dataset.static=String(staticMode());host.dataset.phase=phase;
+  if(profile.transition)host.dataset.transition='phase';
+   host.dataset.kind=profile.kind;host.dataset.tier=String(profile.tier);host.dataset.static=String(staticMode());host.dataset.phase=phase;
   host.style.setProperty('--impact-color',defended()?'#a9cddd':profile.color??'#ffe9ad');
   const defs=doc.createElementNS(SVG,'svg');defs.setAttribute('class','combat-impact-clip');defs.setAttribute('width','0');defs.setAttribute('height','0');
   const definitions=doc.createElementNS(SVG,'defs');clip=doc.createElementNS(SVG,'clipPath');clip.id=`combat-impact-clip-${++nextClip}`;clip.setAttribute('clipPathUnits','userSpaceOnUse');definitions.append(clip);defs.append(definitions);
@@ -195,7 +196,7 @@ export function createCombatImpact(root,profile,settings={}){
    const count=Math.min(budget(),Math.max(0,profile.particles??0));host.dataset.particles=String(count);
    // Spend part of the existing particle budget on the trailing dissolve.
    // Deterministic offsets are independent of the expedition RNG.
-   const motes=profile.killed?Math.min(mobile()?8:14,Math.ceil(count/3)):0;
+   const motes=profile.killed&&!profile.transition?Math.min(mobile()?8:14,Math.ceil(count/3)):0;
    for(let i=0;i<motes;i++){
     const angle=i*2.3999632297,dx=Math.cos(angle)*geometry.bodyWidth*.32,dy=Math.sin(angle)*geometry.bodyHeight*.33;
     const mote=node('particle',geometry.x+dx,geometry.y+dy,2.5+i%3);
@@ -209,7 +210,7 @@ export function createCombatImpact(root,profile,settings={}){
     ],duration,{remove:true,easing:'linear'});
    }
    const spread=Math.min(geometry.radius*(2.1+profile.bodyTier*.1),geometry.height*.56,mobile()?86:150);
-   const streaks=profile.bodyTier>=5?Math.floor((count-motes)/3):0;
+   const streaks=profile.bodyTier>=5||profile.surplus||profile.transition?Math.floor((count-motes)/3):0;
    for(let i=0;i<count-motes;i++){
     // Golden-angle sampling is deterministic and never consumes game RNG.
     const angle=i*2.3999632297,speed=.5+(i%7)/12,dx=Math.cos(angle)*spread*speed,dy=Math.sin(angle)*spread*speed;
@@ -219,7 +220,9 @@ export function createCombatImpact(root,profile,settings={}){
      const delay=duration*(.18+(i%4)*.025);
      const ray=t=>`translate(-50%,-50%) translate(${dx*t}px,${dy*t}px) rotate(${angle}rad)`;
      p.classList.add('combat-impact-streak');
-     animate(p,[{opacity:0,transform:ray(.1)},{opacity:.95,offset:.24,transform:ray(.65)+' scale(3,.48)'},{opacity:0,transform:ray(1.24)+' scale(1.4,.25)'}],Math.min(tail,duration-delay),{delay,remove:true,easing:'ease-out'});
+     if(profile.surplus)p.style.filter='brightness('+(1+profile.surplus*.8)+')';
+     if(profile.transition)p.style.background='#a6ecff';
+     animate(p,[{opacity:0,transform:ray(.1)},{opacity:.95,offset:.24,transform:ray(.65)+' scale('+(3+3.4*(profile.surplus||0))+',.48)'},{opacity:0,transform:ray(1.24)+' scale(1.4,.25)'}],Math.min(tail,duration-delay),{delay,remove:true,easing:'ease-out'});
      continue;
     }
     animate(p,[{opacity:1,transform:'translate(-50%,-50%) scale(1)'},{opacity:.8,offset:.25},{opacity:0,transform:`translate(-50%,-50%) translate(${dx}px,${dy}px) rotate(${i*31}deg) scale(.25)`}],tail*(.7+(i%4)*.1),{remove:true});

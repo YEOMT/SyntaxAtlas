@@ -1,0 +1,62 @@
+.shop-page .shop-advice{color:#ffe19b;font-weight:600;word-break:keep-all}
+.shop-page .shop-item .shop-advice{line-height:1.32;font-size:13px}
+.shop-page .shop-item:focus-visible{outline:2px solid #ffe19b;outline-offset:-3px}
+
+/* Restoring an expanded notice before layout used to grow the flex root
+   and place the entire footer below the visual viewport. Scroll shelves only. */
+@media(max-width:960px),(max-height:540px){
+ #app:has(> .shop-page.responsive-shop){
+  min-height:0;height:var(--viewport-height);max-height:var(--viewport-height)
+ }
+ #app .responsive-shop .shop-shelves{overflow-anchor:none}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #app .responsive-shop :is(.shop-item,.shop-service,.shop-pager)>button{min-height:40px}
+}
+/* The host starts below the top bar and ends above the shop actions. */
+.rune-promotion-area,.rune-promotion-area *{pointer-events:none!important;user-select:none}
+.rune-promotion-area{position:fixed;overflow:hidden;z-index:120;isolation:isolate;contain:strict}
+.rune-promotion-area canvas,.promotion-panel{position:absolute;transform:translate(-50%,-50%)}
+.rune-promotion-area canvas{z-index:1}
+.promotion-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.promotion-panel{
+ display:flex;align-items:center;justify-content:center;gap:12px;max-width:calc(100% - 12px);width:max-content;
+ padding:10px 15px 10px 12px;border-radius:14px;line-height:1.24;word-break:keep-all;
+ color:#fffae7;border:1px solid #e5c986;
+ background:radial-gradient(ellipse at 12% 50%,color-mix(in srgb,var(--promotion-color) 23%,transparent),transparent 73%),#061927f7;
+ box-shadow:0 4px 22px #0009,inset 0 0 0 3px #011423,inset 0 0 0 4px #f4dda326
+}
+.promotion-gem{position:relative;display:flex;flex:none;margin-bottom:6px}
+.promotion-gem .rune-art.rune-art-offer{--rune-art-size:58px}
+.promotion-rank{
+ position:absolute;bottom:-8px;left:0;right:0;width:max-content;margin:auto;padding:1px 6px;border-radius:6px;
+ font-size:12px;color:var(--promotion-core);font-weight:800;background:#081920;border:1px solid var(--promotion-color)
+}
+.promotion-copy{display:grid;gap:3px;color:#e2e6ed;text-shadow:0 1px 3px #000;font-size:14px}
+.promotion-copy strong{font-size:15px;color:#fff8df}
+.promotion-copy small{font-size:13px}
+.promotion-copy,.promotion-rank{z-index:2}
+.promotion-values{font-weight:600}
+.promotion-values b{font-size:17px;color:var(--promotion-core);display:inline-block}
+.promotion-diamonds{display:flex;gap:7px;margin:2px 0}
+.promotion-diamonds i{width:7px;height:7px;rotate:45deg;border:1px solid #a89d87}
+.promotion-diamonds .lit{background:var(--promotion-core);border-color:var(--promotion-color);box-shadow:0 0 7px var(--promotion-color)}
+.promotion-panel.promotion-hero{
+ flex-direction:column;text-align:center;gap:clamp(16px,4vh,32px);padding:clamp(26px,6vh,48px) 14px 20px;
+ width:450px;background:radial-gradient(ellipse at 50% 31%,color-mix(in srgb,var(--promotion-color) 24%,transparent),transparent 62%),#031528f7
+}
+.promotion-hero .promotion-gem .rune-art.rune-art-offer{--rune-art-size:clamp(92px,17vh,164px)}
+.promotion-hero .promotion-copy{font-size:19px;gap:7px}
+.promotion-hero .promotion-copy strong,.promotion-hero .promotion-values b{font-size:24px}
+.promotion-hero .promotion-copy small,.promotion-hero .promotion-rank{font-size:16px}
+.promotion-hero .promotion-diamonds{justify-content:center;gap:14px}
+.promotion-hero .promotion-diamonds i{width:11px;height:11px}
+.promotion-hero.in-shop{gap:14px;padding:18px 14px}
+.promotion-hero.in-shop .promotion-gem .rune-art.rune-art-offer{--rune-art-size:clamp(80px,12vh,115px)}
+.promotion-hero.in-shop .promotion-copy{gap:4px}
+@media (max-width:375px),(max-height:430px){
+ .promotion-panel:not(.promotion-hero){padding:7px 10px;gap:8px}
+ .promotion-gem .rune-art.rune-art-offer{--rune-art-size:46px}
+ .promotion-copy strong{font-size:13px}
+ .promotion-copy small{font-size:12px}
+}

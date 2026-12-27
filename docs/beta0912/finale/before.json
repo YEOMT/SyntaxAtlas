@@ -1,0 +1,63 @@
+[
+  {
+    "n": 48,
+    "turn": 2,
+    "status": "FINISHED",
+    "fail": [],
+    "contact": 1,
+    "total": 18,
+    "events": 18,
+    "kill": true,
+    "power": 9978,
+    "loss": 4500,
+    "next": "BETWEEN_BATTLES",
+    "receipts": 1,
+    "clear": false,
+    "feedback": "방어막 모두 해제",
+    "sounds": [],
+    "parts": [
+      "monster-art-motion",
+      "combat-impact-stage"
+    ]
+  },
+  {
+    "n": 49,
+    "turn": 4,
+    "status": "FINISHED",
+    "fail": [],
+    "contact": 1,
+    "total": 15,
+    "events": 15,
+    "kill": true,
+    "power": 5389,
+    "loss": 2824,
+    "next": "BETWEEN_BATTLES",
+    "receipts": 2,
+    "clear": false,
+    "sounds": [],
+    "parts": [
+      "monster-art-motion",
+      "combat-impact-stage"
+    ]
+  },
+  {
+    "n": 50,
+    "turn": 5,
+    "status": "FINISHED",
+    "fail": [],
+    "contact": 1,
+    "total": 17,
+    "events": 17,
+    "kill": true,
+    "power": 3720,
+    "loss": 1612,
+    "next": "CONTENT_COMPLETE",
+    "receipts": 3,
+    "clear": true,
+    "sounds": [],
+    "parts": [
+      "monster-art-motion",
+      "combat-impact-stage"
+    ]
+  }
+]

@@ -1,3 +1,4 @@
+import {sentenceCue,impactCues} from '../ui/sentenceCelebration.js';
 import {veilLabel,relativeSealLabel,crystalLabel} from '../ui/bossLabels.js';
 import {effectLabel} from '../ui/displayText.js';
 import {fateStatusText} from './fateThreads.js';
@@ -330,10 +331,10 @@ export function createDOMPresentation(root, { audio, hpMax } = {}) {
   const applied=new Set();
   const currentCue=cue=>active&&!powerPlayed&&(!cue||cue.replaySessionId===settings.replaySessionId);
   const sound=(method,...args)=>{
-    if(!root.ownerDocument.hidden)try{audio?.[method]?.(...args);}catch{/* Optional SFX never interrupt the visual timeline. */}
+    if(!root.ownerDocument.hidden)try{return audio?.[method]?.(...args);}catch{/* Optional SFX never interrupt the visual timeline. */}
   };
   const pausedAnimations=new Set();
-  let coreAnimations=[],viewportKey=null,viewportHost=null,errorTimer=null,gatherPoint=null,combatImpact=null,profile=null;
+  let celebration={},coreAnimations=[],viewportKey=null,viewportHost=null,errorTimer=null,gatherPoint=null,combatImpact=null,profile=null;
   const viewportSignature=()=>{const s=find(root,'sentence')?.getBoundingClientRect(),v=root.ownerDocument.defaultView?.visualViewport;return [s?.x,s?.y,s?.width,s?.height,v?.width,v?.height,v?.offsetLeft,v?.offsetTop].join('|');};
   const text = (name,value,updateOverlay=true)=>{
     if(updateOverlay)overlay.text(name,value);
@@ -648,7 +649,7 @@ export function createDOMPresentation(root, { audio, hpMax } = {}) {
       if(active)adapter.cancel();
       active=true;applied.clear();lastIndex=-1;powerPlayed=false;
       if(!options.replaySessionId)options={...options,replaySessionId:newReplayId()};
-      current = resolution; settings = options;pausedAnimations.clear();scoreEffects.begin(options);root.ownerDocument.addEventListener('atlas:viewport',resizeEffects);
+      celebration={};current = resolution; settings = options;pausedAnimations.clear();scoreEffects.begin(options);root.ownerDocument.addEventListener('atlas:viewport',resizeEffects);
       root.ownerDocument.addEventListener('fullscreenchange',resizeEffects);
       combatImpact?.cleanup();audio?.beginAttack?.(settings.replaySessionId);
       const mobile=root.ownerDocument.documentElement.dataset.handheld==='true';
@@ -715,6 +716,7 @@ export function createDOMPresentation(root, { audio, hpMax } = {}) {
         :feedback.kind==='defense'?label:creditLoss?'✎ '+scoreFeedbackLabel(event,label):detail;
       overlay.score(event,cue,short);
       runeEffects.amplify(event,cue);
+      cue=sentenceCue(current,event,cue,celebration);
       if(cue&&cue.cueKind!=='NEUTRAL'&&cue.cueKind!=='PIERCE'){
         const tone=event.sourceType==='RUNE'?{...cue,runeProfile:runeFxProfile(event.sourceId,event)}:cue;
         sound('playScoreCue',event,tone);
@@ -766,9 +768,25 @@ export function createDOMPresentation(root, { audio, hpMax } = {}) {
     },
     flyRune(event,details){
       const cue=details?.cue;
-      if(currentCue(cue)&&(!cue||cue.eventIndex>lastIndex))runeEffects.transfer(event,details);
+      if(currentCue(cue)&&(!cue||cue.eventIndex>lastIndex)){
+        sound('primeRune',event,details);
+        runeEffects.transfer(event,details);
+      }
     },
-    turnEnd(receipt){showHp(receipt.hpAfterTurnEnd);syncBossStatus(find(root,'boss-status'),{turnEnd:receipt,...bossMotion()});const hp=find(root,'hp');if(hp&&receipt.actualHeal>0)hp.style.color='#a4e8a1';const label=receipt.suppressed?'명사절 · 가주어 적중 — 이번 턴 회복 저지':receipt.actualHeal?`${receipt.bossId==='FINALE_SURFACE'?'서피스 스트럭처':'꿈의 도서관장'} 회복 +${receipt.actualHeal}`:`${receipt.bossId==='FINALE_SURFACE'?'서피스 스트럭처':'꿈의 도서관장'} 회복 0 · 최대 체력`;text('label',label);text('library-turn-end',label);root.dataset.corePhase='TURN_END';},
+    turnEnd(receipt){showHp(receipt.hpAfterTurnEnd);syncBossStatus(find(root,'boss-status'),{turnEnd:receipt,...bossMotion()});if(receipt.suppressed&&!receipt.killed&&receipt.actualDamage>0&&receipt.actionType==='ATTACK'){
+       const ids=current.scoreTimeline.find(e=>e.phase==='REGION')?.highlightCardIds;
+       const source=ids?.map(id=>findCard(root,id)).find(n=>n&&!n.hidden);
+       const book=root.querySelector('.boss-book');
+       if(source&&book&&!settings.effectsOff&&!settings.reducedMotion){
+         const a=source.getBoundingClientRect(),b=book.getBoundingClientRect();
+         const ray=root.ownerDocument.createElement('i');
+         ray.setAttribute('aria-hidden','true');ray.className='combo-particle';
+         Object.assign(ray.style,{left:a.left+a.width/2+'px',top:a.top+'px',background:'#bbffce',pointerEvents:'none'});
+         (root.ownerDocument.fullscreenElement??root.ownerDocument.body).append(ray);effectNodes.push(ray);
+         animate(ray,[{opacity:1,transform:'none'},{opacity:0,transform:`translate(${b.left+b.width/2-a.left-a.width/2}px,${b.top+b.height/2-a.top}px)`}],160/(settings.speed??1));
+       }
+     }
+     const hp=find(root,'hp');if(hp&&receipt.actualHeal>0)hp.style.color='#a4e8a1';const label=receipt.suppressed?'명사절 · 가주어 적중 — 이번 턴 회복 저지':receipt.actualHeal?`${receipt.bossId==='FINALE_SURFACE'?'서피스 스트럭처':'꿈의 도서관장'} 회복 +${receipt.actualHeal}`:`${receipt.bossId==='FINALE_SURFACE'?'서피스 스트럭처':'꿈의 도서관장'} 회복 0 · 최대 체력`;text('label',label);text('library-turn-end',label);root.dataset.corePhase='TURN_END';},
     setPower(power) { overlay.restoreHeat();text('power', `${power} 위력`); text('score', power); },
     powerCue(cue) {
       if(!currentCue(cue)||!current?.finalPower)return;
@@ -817,9 +835,13 @@ export function createDOMPresentation(root, { audio, hpMax } = {}) {
         if(current.phaseBreak){const layer=root.querySelector(`[data-phase-id="${current.phaseId}"]`);animate(layer,[{filter:'brightness(2)',transform:'scale(1.03)'},{filter:'brightness(.6)',transform:'scale(1)'}],800);}
       }
       if(current?.foresightResult?.blocked)text('label',effectLabel(current.foresightResult.labelKo));
-      if(killed&&overkill>0&&actualHpLoss>0){text('label',`격파! · ${actualHpLoss} 피해 · 초과 피해 +${overkill}`,false);find(root,'label')?.setAttribute('data-overkill-tier',feel.tier);}
+      if(killed&&profile.transition)text('label',`페이즈 돌파 · ${actualHpLoss} 피해`,false);
+      else if(killed&&overkill>0&&actualHpLoss>0){text('label',`격파! · ${actualHpLoss} 피해 · 초과 피해 +${overkill}`,false);find(root,'label')?.setAttribute('data-overkill-tier',feel.tier);}
       root.dataset.impactTier=feel.tier;
-      overlay.damage(actualHpLoss,{killed,overkill,prevented:current.preventedDamage,mechanic:feedback?.progress});
+      const remaining=current.bossStateAfter?.crystalsRemaining;
+      const guard=current.preventedDamage>0&&remaining>0?`빙결핵 ${remaining}개 남음`:null;
+      if(guard)text('label',guard+' · HP 1 보호');
+      overlay.damage(actualHpLoss,{killed,overkill,prevented:current.preventedDamage,transition:profile.transition,mechanic:guard||feedback?.progress});
       if(zeroReason==='INCOMPLETE_SENTENCE'){animate(attackBody,[{opacity:1},{opacity:.4},{opacity:1}],500);return;}
       const enemy=find(root,'enemy');monsterViewFor(enemy)?.impact({attackId:current.attackId,actualHpLoss,killed,bossStateAfter:current.bossStateAfter,phaseBreak:current.phaseBreak,staticMotion:settings.effectsOff||settings.reducedMotion,coordinated:true,profile});if(enemy)enemy.dataset.defeated=String(killed);
       if(current.phaseId==='PAST'&&actualHpLoss>0&&attackBody&&lungeAnimation){
@@ -827,7 +849,7 @@ export function createDOMPresentation(root, { audio, hpMax } = {}) {
       }
       bossViewFor(root)?.impact(current,feedback,bossMotion());
       if(!silent){
-        sound('playImpact',profile,settings.replaySessionId);
+        sound('playImpact',profile,settings.replaySessionId,impactCues(current,profile,settings.speed));
         if(active)impactHaptics.hit(current,profile,settings);
       }
     },

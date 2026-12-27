@@ -1,6 +1,6 @@
 import {hasBalance099} from '../data/betaPolicy.js';
 import {upgradePrice,validateShopRunes} from './shopRuneUpgrades.js';
-import {isPreparedShopIntro,usesShopBeforeEntry,shopBeforeGrant,SHOP_BOUNDARIES} from './shopFlow.js';
+import {isPreparedShopIntro,usesShopBeforeEntry,shopBeforeGrant,SHOP_BOUNDARIES,ENTRY_STOCK_POLICY} from './shopFlow.js';
 import {hasFinaleCampaign} from '../data/campaignFeatures.js';
 import {hasCorridorCampaign,hasWaterwaysCampaign,hasSnowCampaign,hasPolishCampaign} from '../data/campaignFeatures.js';
 import {cardDefinition,maxPolish} from '../data/cardCatalog.js';
@@ -8,6 +8,7 @@ import {runeForVersion} from '../data/runes.js';
 const integer=n=>Number.isSafeInteger(n)&&n>=0;
 export function validateSkyShops(run){
  const fail=()=>{throw Error('0.4 상점 방문·상품·서비스 기록이 잘못되었습니다.');};
+ if(run.config?.shopStockPolicy!==undefined&&run.config.shopStockPolicy!==ENTRY_STOCK_POLICY)fail();
  if(!Array.isArray(run.shopHistory)||run.shopHistory.length>(hasFinaleCampaign(run)?5:hasCorridorCampaign(run)?4:hasWaterwaysCampaign(run)?3:hasSnowCampaign(run)?2:1))fail();
  const history=run.shopHistory,current=run.shop;
  const stage=run.progress.stageId;

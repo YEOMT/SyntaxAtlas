@@ -1,0 +1,245 @@
+{
+  "rows": [
+    {
+      "clip": "ordinary",
+      "id": [
+        "offer.run.1bd8958f-693a-4c8e-9d99-dab9960de0e2.1.choice.0",
+        "offer.run.1bd8958f-693a-4c8e-9d99-dab9960de0e2.1.choice.1",
+        "offer.run.1bd8958f-693a-4c8e-9d99-dab9960de0e2.1.choice.2"
+      ],
+      "digest": [
+        "card.need",
+        "card.widely",
+        "card.but"
+      ],
+      "render": 640.0999999940395,
+      "sfx": [],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            47,
+            245.859375,
+            232.65625,
+            32
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            305.65625,
+            245.859375,
+            232.671875,
+            32
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            564.328125,
+            245.859375,
+            232.671875,
+            32
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "clip": "grades",
+      "id": [
+        "offer.run.75c670f6-6271-4ee0-b0a1-8ec6cd7599c6.4.choice.0",
+        "offer.run.75c670f6-6271-4ee0-b0a1-8ec6cd7599c6.4.choice.1",
+        "offer.run.75c670f6-6271-4ee0-b0a1-8ec6cd7599c6.4.choice.2"
+      ],
+      "digest": [
+        "card.make",
+        "card.easy",
+        "card.be"
+      ],
+      "render": 646.5,
+      "sfx": [],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            47,
+            245.859375,
+            232.65625,
+            32
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            305.65625,
+            245.859375,
+            232.671875,
+            32
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            564.328125,
+            245.859375,
+            232.671875,
+            32
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "clip": "mixed",
+      "id": [
+        "offer.run.971b4b0b-708d-44da-8600-f636e281c2df.4.choice.0",
+        "offer.run.971b4b0b-708d-44da-8600-f636e281c2df.4.choice.1",
+        "offer.run.971b4b0b-708d-44da-8600-f636e281c2df.4.choice.2"
+      ],
+      "digest": [
+        "card.day",
+        "rune.polished",
+        "card.really"
+      ],
+      "render": 517,
+      "sfx": [],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            47,
+            251.265625,
+            232.65625,
+            32
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            305.65625,
+            251.265625,
+            232.671875,
+            32
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            564.328125,
+            251.265625,
+            232.671875,
+            32
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "clip": "first-rune",
+      "id": [
+        "offer.run.75722378-0f80-43cd-b7ef-c14a393fe430.2.choice.0",
+        "offer.run.75722378-0f80-43cd-b7ef-c14a393fe430.2.choice.1",
+        "offer.run.75722378-0f80-43cd-b7ef-c14a393fe430.2.choice.2"
+      ],
+      "digest": [
+        "rune.perfectSentence",
+        "rune.short",
+        "rune.discards"
+      ],
+      "render": 322.59999999403954,
+      "sfx": [],
+      "overflow": [
+        0,
+        0
+      ],
+      "buttons": [
+        {
+          "shape": [
+            47,
+            261.015625,
+            232.65625,
+            32
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            305.65625,
+            261.015625,
+            232.671875,
+            32
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            564.328125,
+            261.015625,
+            232.671875,
+            32
+          ],
+          "hit": true
+        }
+      ]
+    },
+    {
+      "clip": "boss",
+      "id": [
+        "offer.run.dec047c1-2d84-4c91-86cf-abbcc8aa74cd.3.choice.0",
+        "offer.run.dec047c1-2d84-4c91-86cf-abbcc8aa74cd.3.choice.1",
+        "offer.run.dec047c1-2d84-4c91-86cf-abbcc8aa74cd.3.choice.2"
+      ],
+      "digest": [
+        "rune.malachite",
+        "rune.svoc",
+        "rune.discards"
+      ],
+      "render": 643.5999999940395,
+      "sfx": [],
+      "overflow": [
+        0,
+        5
+      ],
+      "buttons": [
+        {
+          "shape": [
+            47,
+            271.53125,
+            232.65625,
+            32
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            305.65625,
+            271.53125,
+            232.671875,
+            32
+          ],
+          "hit": true
+        },
+        {
+          "shape": [
+            564.328125,
+            271.53125,
+            232.671875,
+            32
+          ],
+          "hit": true
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -1,6 +1,6 @@
 import {cancelWarmImages} from './services/imagePreparation.js';
 import {captureCardMovement,presentCardMovement} from './ui/cardMovement.js';
-import {showTransactionFeedback} from './ui/transactionFeedback.js';
+import {showTransactionFeedback,cancelTransactionFeedback} from './ui/transactionFeedback.js';
 import './ui/playFeedback.css';
 import {openClearLeaderboard,renderFinalClear} from './ui/finale.js';
 import {canSelectDifficulty} from './game/difficulty.js';
@@ -69,7 +69,7 @@ import './ui/starterDecks.css';
 import './ui/starterReveal.css';
 import {resourceRuneCues,entryRuneTargets,handAnchor,drawRuneCue,victoryRuneCue} from './ui/resourceRuneCues.js';
 import {playResourceRune} from './ui/runeFX.js';
-import {usesShopBeforeEntry} from './game/shopFlow.js';
+import {captureReward, showRewardResult, stopRewardMotion, prepareReward} from './ui/rewardMotion.js';
 import {createFirstPreparationGate,firstPreparationContext} from './ui/firstPreparation.js';
 import {installInputGuard} from './ui/inputGuard.js';
 import { renderLobby } from './ui/lobby.js';
@@ -111,9 +111,13 @@ let sessionSettings={...defaultSettings};
 const settings=()=>profile?.settings||sessionSettings;
 function applySettings(){const s=settings();audio.configure({muted:s.muted,volume:s.sfxVolume/100,bgmVolume:(s.bgmVolume??100)/100});document.body.classList.toggle('effects-off',s.effectsOff);}
 function updateSettings(patch,persist=true){
+ const silent=audio.muted||!audio.volume;
+ stopRewardMotion();cancelTransactionFeedback(root);
  sessionSettings={...settings(),...patch};
  if(profile){profile={...profile,settings:{...profile.settings,...patch}};if(controller?.setProfile)controller.setProfile(profile);else if(controller)controller.profile=structuredClone(profile);}
- applySettings();if(persist&&profile)return persistProfile(profile);
+ applySettings();
+ if(silent&&!audio.muted&&audio.volume&&combatView&&controller)audio.prepareBattle(controller.getState());
+ if(persist&&profile)return persistProfile(profile);
 }
 configureSoundControls(settings,updateSettings);
 let revealAbort=null;
@@ -395,7 +399,7 @@ function savePoint(state){
 }
 async function runCommand(command){
   if(presenting)return{ok:false,message:'공격 연출 중입니다.'};
-  void audio.unlock();const before=controller.getState();const movementBefore=['EXCHANGE','PREPARE'].includes(command.type)?captureCardMovement(root):null;if(['CHOOSE_STAGE4_CONNECTOR','CHOOSE_STAGE8_WORD'].includes(command.type))command={...command,expectedRevision:before.revision,commandId:`entry.choice.${before.runId}.${before.revision}`};const result=continueJourney(controller,command.sessionId?command:tutorialCommand(before,command));
+  void audio.unlock();const before=controller.getState();const capture=captureReward(command,before);const movementBefore=['EXCHANGE','PREPARE'].includes(command.type)?captureCardMovement(root):null;if(['CHOOSE_STAGE4_CONNECTOR','CHOOSE_STAGE8_WORD'].includes(command.type))command={...command,expectedRevision:before.revision,commandId:`entry.choice.${before.runId}.${before.revision}`};const result=continueJourney(controller,command.sessionId?command:tutorialCommand(before,command));
   if(!result.ok){
     if(result.refreshBoard)showCombat(controller.getState());
     // The generic rejection toast can cover the lesson's only menu on short screens.
@@ -415,24 +419,18 @@ async function runCommand(command){
   const after=controller.getState();
   void persistRunResult(before,after);
   if(after.status==='STAGE_INTRO'&&['CHOOSE_STAGE4_CONNECTOR','CHOOSE_STAGE8_WORD'].includes(command.type))firstPreparation.open(controller,after);
-  const grantStages=usesShopBeforeEntry(after)?['stage.02','stage.03','stage.04','stage.05','stage.08']:['stage.03','stage.05'];
-  for(const stageId of grantStages)if(!before.entryGrants?.[stageId]&&after.entryGrants?.[stageId]){
-    const granted=after.entryGrants[stageId].cardInstanceIds;
-    const words=granted.map(id=>after.cardInstances[id].cardDefId).map(id=>registry.lexemeById[registry.cardById[id]?.lexemeId]?.lemma??id);
-    if(stageId==='stage.08'&&!words.length)continue;
-    toast(words.length?'입장 준비 · '+words.join(' · ')+' 획득':'입장 준비 · 필요한 재료를 이미 보유하고 있습니다.');
-  }
+  const showResults=()=>showRewardResult(capture,command,before,after,result,{audio,settings:settings()});
   if(result.operationEffect){await presentOperationResult(before,result.operationEffect);return result;}
-  if(['CLEAR_SENTENCE','ADD_CARD','RETURN_CARD','SET_FORM','SWAP_CARDS','REORDER_SENTENCE','EXCHANGE','UNDO'].includes(command.type))audio.play('card');
-  if(result.rewardEffect||['SHOP_BUY','SHOP_SERVICE'].includes(command.type)){
+  if(['CLEAR_SENTENCE','ADD_CARD','RETURN_CARD','SET_FORM','SWAP_CARDS','REORDER_SENTENCE','UNDO'].includes(command.type))audio.play('card');
+  if(result.rewardEffect||['CHOOSE_REWARD','SHOP_BUY','SHOP_SERVICE'].includes(command.type)){
     document.querySelectorAll('dialog.app-dialog').forEach(d=>d.close());
-    render();const feedback=showTransactionFeedback(root,before,after,result,command,{...settings(),audio,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches});const prior=cleanup;cleanup=()=>{feedback();prior();};return result;
+    render();showResults();const feedback=showTransactionFeedback(root,before,after,result,command,{...settings(),sourceRect:capture?.sourceRect,audio,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches});const prior=cleanup;cleanup=()=>{feedback();prior();};return result;
   }
   if(result.cardMovement){
     const epoch=++presentationEpoch,owner=controller;presenting=true;presentationAbort=new AbortController();
     selected.clear();showCombat(after,{locked:true});
     playDrawBonus(after,result.bonusDrawIds);
-    try{await presentCardMovement(root,result.cardMovement,movementBefore,{signal:presentationAbort.signal,speed:settings().speed,effectsOff:settings().effectsOff,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches});}
+    try{await presentCardMovement(root,result.cardMovement,movementBefore,{audio,signal:presentationAbort.signal,speed:settings().speed,effectsOff:settings().effectsOff,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches});}
     finally{if(epoch===presentationEpoch&&owner===controller){presentationAbort=null;presenting=false;render();}}
     if(epoch===presentationEpoch&&owner===controller){
       const notices=[];
@@ -444,7 +442,7 @@ async function runCommand(command){
   }
   if(result.resolution){
     await presentResolution(before,result.resolution,true);
-  }else{if(['EXCHANGE','PREPARE','NEXT_BATTLE','START_BATTLE'].includes(command.type))selected.clear();else for(const id of selected)if(!controller.getState().combat?.handIds.includes(id))selected.delete(id);render();if(result.turnEndReceipt){const r=result.turnEndReceipt;toast(r.actualHeal?`${r.bossId==='FINALE_SURFACE'?'서피스 스트럭처':'꿈의 도서관장'} 회복 +${r.actualHeal}`:`${r.bossId==='FINALE_SURFACE'?'서피스 스트럭처':'꿈의 도서관장'} 회복 0 · 최대 체력`);}}
+  }else{if(['EXCHANGE','PREPARE','NEXT_BATTLE','START_BATTLE'].includes(command.type))selected.clear();else for(const id of selected)if(!controller.getState().combat?.handIds.includes(id))selected.delete(id);render(before.status==='BATTLE'&&after.status==='REWARD');showResults();if(result.turnEndReceipt){const r=result.turnEndReceipt;toast(r.actualHeal?`${r.bossId==='FINALE_SURFACE'?'서피스 스트럭처':'꿈의 도서관장'} 회복 +${r.actualHeal}`:`${r.bossId==='FINALE_SURFACE'?'서피스 스트럭처':'꿈의 도서관장'} 회복 0 · 최대 체력`);}}
   if(result.commaUnlockedNow)announceComma(root);
   const cues=resourceRuneCues(before,after,command.type);
   if(combatView&&after.status==='BATTLE'&&before.status!=='BATTLE'){
@@ -469,7 +467,7 @@ function playDrawBonus(state,ids){
 }
 function showCombat(state,{locked=false}={}){
  const previous=combatOwner===controller&&combatView?.matches(state)?combatView:null;
- if(previous)cleanupGuide();else cleanup();
+ if(previous)cleanupGuide();else {cleanup();audio.prepareBattle?.(state);}
  combatView=renderCombat(root,state,{previous,speed:settings().speed,command:runCommand,openOverlay,canUndo:controller.canUndoEdit,handSelection:id=>controller.getHandSelection(id),selected,locked,onTutorialSkip:()=>runCommand({type:'SKIP_GUIDE'})});combatOwner=controller;
  cleanupGuide=locked?()=>{}:isGuided(state)?attachGuidedCoach(root,state,runCommand,{onInterrupt:interruptTutorial}):attachTutorial(root,state,runCommand);
  const view=combatView,guide=cleanupGuide;cleanup=()=>{view.cleanup();guide();};
@@ -487,6 +485,7 @@ async function interruptTutorial(mode){
  if(mode==='exit'){rememberProgress(controller.getState(),true);changeRoute('lobby');}else render();
 }
 async function presentResolution(before,resolution,liveAttack=false){
+ if(resolution.killed)prepareReward(audio);
  selected.clear();presenting=true;showCombat(before,{locked:true});combatView.beginPresentation();
  const epoch=++presentationEpoch,owner=controller,guided=isGuided(before);
  presentationAbort?.abort();
@@ -527,7 +526,7 @@ async function presentResolution(before,resolution,liveAttack=false){
  const settled=controller.getState(),persisted=await persistRunResult(before,settled);
  if(epoch!==presentationEpoch||owner!==controller)return;
  presenting=false;if(persisted&&finalClear(settled)&&showEnding(settled))return;
- render();
+ render(liveAttack&&settled.status==='REWARD');
  playDrawBonus(settled,finish?.bonusDrawIds);
  const victory=victoryRuneCue(document,settled);
  if(victory)resourceEffect(root,victory);
@@ -590,6 +589,7 @@ function showSaves(leaveAfterSave=false,quick=null){
  return openSaves(options);
 }
 function openOverlay(kind){
+  stopRewardMotion();cancelTransactionFeedback(root);
   if(presenting)return;const state=controller?.getState();
   if(kind==='dictionary'&&isGuided(state)&&!isCombatFirst(state)&&tutorialPanel(state.tutorialSession.step)==='deck')kind='deck';
   if(isGuided(state)&&!isCombatFirst(state)&&['dictionary','deck','draw','discard'].includes(kind)){
@@ -625,9 +625,10 @@ function openOverlay(kind){
   if(kind==='saves')return showSaves();
   if(kind==='lobby')return leaveToLobby();
 }
-function render(){
+function render(fresh=false){
   if(presenting){if(location.hash!=='#game')location.hash='game';return;}
   if(endingOwner&&endingOwner===controller&&location.hash==='#game')return;
+  stopRewardMotion();
   if(revealAbort){revealAbort.abort();revealAbort=null;root.inert=false;}
   if(controller?.operationRequest)controller.dispatch({type:'CANCEL_OPERATION'});
   const state=controller?.getState();
@@ -650,9 +651,9 @@ function render(){
     if(state.status==='STAGE_INTRO'){
       const owner=controller,valid=()=>owner===controller&&location.hash==='#game'&&controller.getState().runId===state.runId&&controller.getState().revision===state.revision;
       if(preparation){cleanup=renderBetween(root,state,{viewer:profile,first:true,saveState:savePoint(state),encounterIndex:preparation.encounterIndex,onNext:()=>{if(!valid())return;const cmd=firstPreparation.take(owner,controller.getState());if(cmd)runCommand(cmd);},onBack:()=>{if(valid()){firstPreparation.clear();render();}},onDictionary:()=>openOverlay('dictionary'),onSettings:()=>openOverlay('settings'),onSaves:()=>openOverlay('saves'),onLobby:leaveToLobby});return;}
-      cleanup=renderIntro(root,state,{viewer:profile,saveState:savePoint(state),onStart:()=>{if(!valid())return;if(firstPreparationContext(state)){firstPreparation.open(owner,state);render();}else runCommand({type:state.progress.stageId==='stage.01'?'START_BATTLE':'ENTER_STAGE'});},onLobby:leaveToLobby,onDictionary:()=>openOverlay('dictionary'),onSaves:()=>openOverlay('saves'),onChooseConnector:payload=>runCommand({type:'CHOOSE_STAGE4_CONNECTOR',...payload}),onChooseWaterways:payload=>runCommand({type:'CHOOSE_STAGE8_WORD',...payload})});return;
+      audio.prepareCues?.(['grant']);cleanup=renderIntro(root,state,{viewer:profile,saveState:savePoint(state),onStart:()=>{if(!valid())return;if(firstPreparationContext(state)){firstPreparation.open(owner,state);render();}else runCommand({type:state.progress.stageId==='stage.01'?'START_BATTLE':'ENTER_STAGE'});},onLobby:leaveToLobby,onDictionary:()=>openOverlay('dictionary'),onSaves:()=>openOverlay('saves'),onChooseConnector:payload=>runCommand({type:'CHOOSE_STAGE4_CONNECTOR',...payload}),onChooseWaterways:payload=>runCommand({type:'CHOOSE_STAGE8_WORD',...payload})});return;
     }
-    if(state.status==='SHOP'){cleanup=renderShop(root,state,{command:runCommand,onSaves:()=>openOverlay('saves'),onDictionary:()=>openOverlay('dictionary'),onRecords:()=>openOverlay('records'),onLobby:leaveToLobby});return;}
+    if(state.status==='SHOP'){cleanup=renderShop(root,state,{audio,settings:settings(),command:runCommand,onSaves:()=>openOverlay('saves'),onDictionary:()=>openOverlay('dictionary'),onRecords:()=>openOverlay('records'),onLobby:leaveToLobby});return;}
     if(state.status==='BATTLE'){showCombat(state);return;}
     if(state.status==='REWARD'){
       const owner=controller,playerId=profile?.playerId;
@@ -669,7 +670,7 @@ function render(){
       };
       const saveHint=state.progress.battleNumber===1&&!shownSaveHint.has(controller);
       shownSaveHint.add(controller);
-      cleanup=renderReward(root,state,{reveals,command:runCommand,onSaves:restore=>auxiliary('saves',restore),
+      cleanup=renderReward(root,state,{reveals,fresh:fresh===true,audio,settings:settings(),command:runCommand,onSaves:restore=>auxiliary('saves',restore),
         saveHint:saveHint&&(store.available&&canSaveRun(state)?'수업을 멈출 땐 여기에 저장하세요. 같은 기기와 브라우저에서 이어 할 수 있어요.':'지금은 저장할 수 없습니다. 창을 닫으면 진행이 사라질 수 있습니다.'),
         onDictionary:restore=>auxiliary('dictionary',restore),onLobby:leaveToLobby});
       return;
