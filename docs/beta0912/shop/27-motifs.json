@@ -1,0 +1,815 @@
+[
+  {
+    "id": "rune.short",
+    "motif": "square",
+    "name": "Lv.3\n호박 룬 Lv.2 → Lv.3 · −16골드\n단어 카드 4장 이하로 문장을 만들면\n×1.80 → ×2.40",
+    "locked": "true",
+    "rank": "Lv.3",
+    "art": "rune.short.png",
+    "color": "#FF912E",
+    "calls": [
+      {
+        "id": "upgrade_draw",
+        "success": true,
+        "delay": 0
+      },
+      {
+        "id": "upgrade_lock",
+        "success": true,
+        "delay": 341.6
+      },
+      {
+        "id": "max_wave",
+        "success": true,
+        "delay": 411.6
+      }
+    ],
+    "clipped": false,
+    "count": 1,
+    "expected": "square"
+  },
+  {
+    "id": "rune.sv",
+    "motif": "line",
+    "name": "Lv.3\n루비 룬 Lv.2 → Lv.3 · −16골드\n주절이 1형식이면\n×2.20 → ×2.80",
+    "locked": "true",
+    "rank": "Lv.3",
+    "art": "rune.sv.png",
+    "color": "#FF3E59",
+    "calls": [
+      {
+        "id": "upgrade_draw",
+        "success": true,
+        "delay": 0
+      },
+      {
+        "id": "upgrade_lock",
+        "success": true,
+        "delay": 341.6
+      },
+      {
+        "id": "max_wave",
+        "success": true,
+        "delay": 411.6
+      }
+    ],
+    "clipped": false,
+    "count": 1,
+    "expected": "line"
+  },
+  {
+    "id": "rune.svc",
+    "motif": "triangle",
+    "name": "Lv.3\n사파이어 룬 Lv.2 → Lv.3 · −16골드\n주절이 2형식이면\n×2.20 → ×2.80",
+    "locked": "true",
+    "rank": "Lv.3",
+    "art": "rune.svc.png",
+    "color": "#3879FF",
+    "calls": [
+      {
+        "id": "upgrade_draw",
+        "success": true,
+        "delay": 0
+      },
+      {
+        "id": "upgrade_lock",
+        "success": true,
+        "delay": 341.6
+      },
+      {
+        "id": "max_wave",
+        "success": true,
+        "delay": 411.6
+      }
+    ],
+    "clipped": false,
+    "count": 1,
+    "expected": "triangle"
+  },
+  {
+    "id": "rune.svo",
+    "motif": "arrow",
+    "name": "Lv.3\n에메랄드 룬 Lv.2 → Lv.3 · −16골드\n주절이 3형식이면\n×2.20 → ×2.80",
+    "locked": "true",
+    "rank": "Lv.3",
+    "art": "rune.svo.png",
+    "color": "#0CDE8A",
+    "calls": [
+      {
+        "id": "upgrade_draw",
+        "success": true,
+        "delay": 0
+      },
+      {
+        "id": "upgrade_lock",
+        "success": true,
+        "delay": 341.6
+      },
+      {
+        "id": "max_wave",
+        "success": true,
+        "delay": 411.6
+      }
+    ],
+    "clipped": false,
+    "count": 1,
+    "expected": "arrow"
+  },
+  {
+    "id": "rune.perfectSentence",
+    "motif": "check",
+    "name": "Lv.3\n수정 룬 Lv.2 → Lv.3 · −16골드\n단어를 빠짐없이 문법에 맞게 쓰면\n+60점 → +110점",
+    "locked": "true",
+    "rank": "Lv.3",
+    "art": "rune.perfectSentence.png",
+    "color": "#B7FDFF",
+    "calls": [
+      {
+        "id": "upgrade_draw",
+        "success": true,
+        "delay": 0
+      },
+      {
+        "id": "upgrade_lock",
+        "success": true,
+        "delay": 341.6
+      },
+      {
+        "id": "max_wave",
+        "success": true,
+        "delay": 411.6
+      }
+    ],
+    "clipped": false,
+    "count": 1,
+    "expected": "check"
+  },
+  {
+    "id": "rune.adverbs",
+    "motif": "wind",
+    "name": "Lv.3\n비취 룬 Lv.2 → Lv.3 · −16골드\n수식에 사용한 부사 카드 한 장마다\n+35점 → +80점",
+    "locked": "true",
+    "rank": "Lv.3",
+    "art": "rune.adverbs.png",
+    "color": "#8BDE73",
+    "calls": [
+      {
+        "id": "upgrade_draw",
+        "success": true,
+        "delay": 0
+      },
+      {
+        "id": "upgrade_lock",
+        "success": true,
+        "delay": 341.6
+      },
+      {
+        "id": "max_wave",
+        "success": true,
+        "delay": 411.6
+      },
+      {
+        "id": "wind",
+        "success": true,
+        "delay": 341.6
+      }
+    ],
+    "clipped": false,
+    "count": 1,
+    "expected": "wind"
+  },
+  {
+    "id": "rune.polished",
+    "motif": "spark",
+    "name": "Lv.3\n철 룬 Lv.2 → Lv.3 · −16골드\n문장에 쓰인 연마 카드 한 장마다\n+8점 → +12점",
+    "locked": "true",
+    "rank": "Lv.3",
+    "art": "rune.polished.png",
+    "color": "#99B2D0",
+    "calls": [
+      {
+        "id": "upgrade_draw",
+        "success": true,
+        "delay": 0
+      },
+      {
+        "id": "upgrade_lock",
+        "success": true,
+        "delay": 341.6
+      },
+      {
+        "id": "max_wave",
+        "success": true,
+        "delay": 411.6
+      }
+    ],
+    "clipped": false,
+    "count": 1,
+    "expected": "spark"
+  },
+  {
+    "id": "rune.openingHand",
+    "motif": "cards",
+    "name": "Lv.3\n금빛 룬 Lv.2 → Lv.3 · −16골드\n전투 시작 시 첫 손패\n+3장 → +4장",
+    "locked": "true",
+    "rank": "Lv.3",
+    "art": "rune.openingHand.png",
+    "color": "#FFDC45",
+    "calls": [
+      {
+        "id": "upgrade_draw",
+        "success": true,
+        "delay": 0
+      },
+      {
+        "id": "upgrade_lock",
+        "success": true,
+        "delay": 341.6
+      },
+      {
+        "id": "max_wave",
+        "success": true,
+        "delay": 411.6
+      }
+    ],
+    "clipped": false,
+    "count": 1,
+    "expected": "cards"
+  },
+  {
+    "id": "rune.handSize",
+    "motif": "expand",
+    "name": "Lv.3\n옥 룬 Lv.2 → Lv.3 · −16골드\n손패 한도\n+3장 → +4장",
+    "locked": "true",
+    "rank": "Lv.3",
+    "art": "rune.handSize.png",
+    "color": "#A1E64C",
+    "calls": [
+      {
+        "id": "upgrade_draw",
+        "success": true,
+        "delay": 0
+      },
+      {
+        "id": "upgrade_lock",
+        "success": true,
+        "delay": 341.6
+      },
+      {
+        "id": "max_wave",
+        "success": true,
+        "delay": 411.6
+      }
+    ],
+    "clipped": false,
+    "count": 1,
+    "expected": "expand"
+  },
+  {
+    "id": "rune.discards",
+    "motif": "rotate",
+    "name": "Lv.3\n구리 룬 Lv.2 → Lv.3 · −22골드\n전투마다 버리기\n+2회 → +3회",
+    "locked": "true",
+    "rank": "Lv.3",
+    "art": "rune.discards.png",
+    "color": "#E7834A",
+    "calls": [
+      {
+        "id": "upgrade_draw",
+        "success": true,
+        "delay": 0
+      },
+      {
+        "id": "upgrade_lock",
+        "success": true,
+        "delay": 341.6
+      },
+      {
+        "id": "max_wave",
+        "success": true,
+        "delay": 411.6
+      }
+    ],
+    "clipped": false,
+    "count": 1,
+    "expected": "rotate"
+  },
+  {
+    "id": "rune.svoo",
+    "motif": "fork",
+    "name": "Lv.3\n토파즈 룬 Lv.2 → Lv.3 · −22골드\n주절이 4형식이면\n×2.40 → ×3.60",
+    "locked": "true",
+    "rank": "Lv.3",
+    "art": "rune.svoo.png",
+    "color": "#FFB21E",
+    "calls": [
+      {
+        "id": "upgrade_draw",
+        "success": true,
+        "delay": 0
+      },
+      {
+        "id": "upgrade_lock",
+        "success": true,
+        "delay": 341.6
+      },
+      {
+        "id": "max_wave",
+        "success": true,
+        "delay": 411.6
+      },
+      {
+        "id": "split",
+        "success": true,
+        "delay": 341.6
+      }
+    ],
+    "clipped": false,
+    "count": 1,
+    "expected": "fork"
+  },
+  {
+    "id": "rune.longSentence",
+    "motif": "crystal",
+    "name": "Lv.3\n다이아몬드 룬 Lv.2 → Lv.3 · −28골드\n문장에 쓰인 카드\n5~9장 ×2.20 · 10~24장 ×2.80 → 5~9장 ×2.60 · 10~24장 ×3.20",
+    "locked": "true",
+    "rank": "Lv.3",
+    "art": "rune.longSentence.png",
+    "color": "#51DBFF",
+    "calls": [
+      {
+        "id": "upgrade_draw",
+        "success": true,
+        "delay": 0
+      },
+      {
+        "id": "upgrade_lock",
+        "success": true,
+        "delay": 341.6
+      },
+      {
+        "id": "max_wave",
+        "success": true,
+        "delay": 411.6
+      },
+      {
+        "id": "diamond",
+        "success": true,
+        "delay": 341.6
+      }
+    ],
+    "clipped": false,
+    "count": 1,
+    "expected": "crystal"
+  },
+  {
+    "id": "rune.past",
+    "motif": "spiral",
+    "name": "Lv.3\n화석 룬 Lv.2 → Lv.3 · −16골드\n과거 시제를 사용하면\n+50점 → +70점",
+    "locked": "true",
+    "rank": "Lv.3",
+    "art": "rune.past.png",
+    "color": "#D19B5C",
+    "calls": [
+      {
+        "id": "upgrade_draw",
+        "success": true,
+        "delay": 0
+      },
+      {
+        "id": "upgrade_lock",
+        "success": true,
+        "delay": 341.6
+      },
+      {
+        "id": "max_wave",
+        "success": true,
+        "delay": 411.6
+      }
+    ],
+    "clipped": false,
+    "count": 1,
+    "expected": "spiral"
+  },
+  {
+    "id": "rune.progressive",
+    "motif": "flow",
+    "name": "Lv.3\n석영 룬 Lv.2 → Lv.3 · −16골드\n진행형을 사용하면\n+50점 → +70점",
+    "locked": "true",
+    "rank": "Lv.3",
+    "art": "rune.progressive.png",
+    "color": "#C399FF",
+    "calls": [
+      {
+        "id": "upgrade_draw",
+        "success": true,
+        "delay": 0
+      },
+      {
+        "id": "upgrade_lock",
+        "success": true,
+        "delay": 341.6
+      },
+      {
+        "id": "max_wave",
+        "success": true,
+        "delay": 411.6
+      }
+    ],
+    "clipped": false,
+    "count": 1,
+    "expected": "flow"
+  },
+  {
+    "id": "rune.svoc",
+    "motif": "diamond",
+    "name": "Lv.3\n가넷 룬 Lv.2 → Lv.3 · −22골드\n주절이 5형식이면\n×2.40 → ×3.60",
+    "locked": "true",
+    "rank": "Lv.3",
+    "art": "rune.svoc.png",
+    "color": "#ED316D",
+    "calls": [
+      {
+        "id": "upgrade_draw",
+        "success": true,
+        "delay": 0
+      },
+      {
+        "id": "upgrade_lock",
+        "success": true,
+        "delay": 341.6
+      },
+      {
+        "id": "max_wave",
+        "success": true,
+        "delay": 411.6
+      }
+    ],
+    "clipped": false,
+    "count": 1,
+    "expected": "diamond"
+  },
+  {
+    "id": "rune.presentPerfect",
+    "motif": "timeline",
+    "name": "Lv.3\n백금 룬 Lv.2 → Lv.3 · −22골드\n현재완료 또는 현재완료진행을 사용하면\n×2.10 → ×2.70",
+    "locked": "true",
+    "rank": "Lv.3",
+    "art": "rune.presentPerfect.png",
+    "color": "#D9DEFF",
+    "calls": [
+      {
+        "id": "upgrade_draw",
+        "success": true,
+        "delay": 0
+      },
+      {
+        "id": "upgrade_lock",
+        "success": true,
+        "delay": 341.6
+      },
+      {
+        "id": "max_wave",
+        "success": true,
+        "delay": 411.6
+      }
+    ],
+    "clipped": false,
+    "count": 1,
+    "expected": "timeline"
+  },
+  {
+    "id": "rune.clauseLink",
+    "motif": "chain",
+    "name": "Lv.3\n라피스 룬 Lv.2 → Lv.3 · −22골드\n주어와 동사가 있는 절을 연결하면\n2절 ×2.00 · 3절 ×2.30 · 4절 이상 ×2.60 → 2절 ×2.50 · 3절 ×2.80 · 4절 이상 ×3.10",
+    "locked": "true",
+    "rank": "Lv.3",
+    "art": "rune.clauseLink.png",
+    "color": "#5868FF",
+    "calls": [
+      {
+        "id": "upgrade_draw",
+        "success": true,
+        "delay": 0
+      },
+      {
+        "id": "upgrade_lock",
+        "success": true,
+        "delay": 341.6
+      },
+      {
+        "id": "max_wave",
+        "success": true,
+        "delay": 411.6
+      }
+    ],
+    "clipped": false,
+    "count": 1,
+    "expected": "chain"
+  },
+  {
+    "id": "rune.infinitive",
+    "motif": "rise",
+    "name": "Lv.3\n아쿠아마린 룬 Lv.2 → Lv.3 · −22골드\nto부정사를 사용하면\n×2.10 → ×2.90",
+    "locked": "true",
+    "rank": "Lv.3",
+    "art": "rune.infinitive.png",
+    "color": "#29D6DC",
+    "calls": [
+      {
+        "id": "upgrade_draw",
+        "success": true,
+        "delay": 0
+      },
+      {
+        "id": "upgrade_lock",
+        "success": true,
+        "delay": 341.6
+      },
+      {
+        "id": "max_wave",
+        "success": true,
+        "delay": 411.6
+      }
+    ],
+    "clipped": false,
+    "count": 1,
+    "expected": "rise"
+  },
+  {
+    "id": "rune.gerund",
+    "motif": "bolt",
+    "name": "Lv.3\n자수정 룬 Lv.2 → Lv.3 · −22골드\n동명사를 사용하면\n×1.90 → ×2.25",
+    "locked": "true",
+    "rank": "Lv.3",
+    "art": "rune.gerund.png",
+    "color": "#AB58FF",
+    "calls": [
+      {
+        "id": "upgrade_draw",
+        "success": true,
+        "delay": 0
+      },
+      {
+        "id": "upgrade_lock",
+        "success": true,
+        "delay": 341.6
+      },
+      {
+        "id": "max_wave",
+        "success": true,
+        "delay": 411.6
+      }
+    ],
+    "clipped": false,
+    "count": 1,
+    "expected": "bolt"
+  },
+  {
+    "id": "rune.passive",
+    "motif": "shield",
+    "name": "Lv.3\n흑요석 룬 Lv.2 → Lv.3 · −28골드\n수동태를 사용하면\n×2.55 → ×3.20",
+    "locked": "true",
+    "rank": "Lv.3",
+    "art": "rune.passive.png",
+    "color": "#8154CB",
+    "calls": [
+      {
+        "id": "upgrade_draw",
+        "success": true,
+        "delay": 0
+      },
+      {
+        "id": "upgrade_lock",
+        "success": true,
+        "delay": 341.6
+      },
+      {
+        "id": "max_wave",
+        "success": true,
+        "delay": 411.6
+      }
+    ],
+    "clipped": false,
+    "count": 1,
+    "expected": "shield"
+  },
+  {
+    "id": "rune.relative",
+    "motif": "orbit",
+    "name": "Lv.3\n아다만티움 룬 Lv.2 → Lv.3 · −28골드\n관계대명사나 관계부사로 명사를 꾸미면\n×2.80 → ×3.60",
+    "locked": "true",
+    "rank": "Lv.3",
+    "art": "rune.relative.png",
+    "color": "#21DEBE",
+    "calls": [
+      {
+        "id": "upgrade_draw",
+        "success": true,
+        "delay": 0
+      },
+      {
+        "id": "upgrade_lock",
+        "success": true,
+        "delay": 341.6
+      },
+      {
+        "id": "max_wave",
+        "success": true,
+        "delay": 411.6
+      }
+    ],
+    "clipped": false,
+    "count": 1,
+    "expected": "orbit"
+  },
+  {
+    "id": "rune.unrealPresent",
+    "motif": "converge",
+    "name": "Lv.3\n미스릴 룬 Lv.2 → Lv.3 · −28골드\n가정법·과거완료·분사구문 중 하나를 사용하면\n×2.70 → ×3.50",
+    "locked": "true",
+    "rank": "Lv.3",
+    "art": "rune.unrealPresent.png",
+    "color": "#759FFF",
+    "calls": [
+      {
+        "id": "upgrade_draw",
+        "success": true,
+        "delay": 0
+      },
+      {
+        "id": "upgrade_lock",
+        "success": true,
+        "delay": 341.6
+      },
+      {
+        "id": "max_wave",
+        "success": true,
+        "delay": 411.6
+      }
+    ],
+    "clipped": false,
+    "count": 1,
+    "expected": "converge"
+  },
+  {
+    "id": "rune.taaffeite",
+    "motif": "hourglass",
+    "name": "Lv.3\n타파이트 룬 Lv.2 → Lv.3 · −28골드\n전투의 최대 턴\n+1턴 → +2턴",
+    "locked": "true",
+    "rank": "Lv.3",
+    "art": "rune.taaffeite.png",
+    "color": "#EA83FF",
+    "calls": [
+      {
+        "id": "upgrade_draw",
+        "success": true,
+        "delay": 0
+      },
+      {
+        "id": "upgrade_lock",
+        "success": true,
+        "delay": 341.6
+      },
+      {
+        "id": "max_wave",
+        "success": true,
+        "delay": 411.6
+      }
+    ],
+    "clipped": false,
+    "count": 1,
+    "expected": "hourglass"
+  },
+  {
+    "id": "rune.malachite",
+    "motif": "draw",
+    "name": "Lv.3\n공작석 룬 Lv.2 → Lv.3 · −22골드\n다음 턴부터 매 턴 뽑기\n+2장 → +3장",
+    "locked": "true",
+    "rank": "Lv.3",
+    "art": "rune.malachite.png",
+    "color": "#00EAAB",
+    "calls": [
+      {
+        "id": "upgrade_draw",
+        "success": true,
+        "delay": 0
+      },
+      {
+        "id": "upgrade_lock",
+        "success": true,
+        "delay": 341.6
+      },
+      {
+        "id": "max_wave",
+        "success": true,
+        "delay": 411.6
+      }
+    ],
+    "clipped": false,
+    "count": 1,
+    "expected": "draw"
+  },
+  {
+    "id": "rune.roseQuartz",
+    "motif": "petals",
+    "name": "Lv.3\n장미석 룬 Lv.2 → Lv.3 · −16골드\n형용사로 사용한 카드 한 장마다\n+28점 → +60점",
+    "locked": "true",
+    "rank": "Lv.3",
+    "art": "rune.roseQuartz.png",
+    "color": "#F09A96",
+    "calls": [
+      {
+        "id": "upgrade_draw",
+        "success": true,
+        "delay": 0
+      },
+      {
+        "id": "upgrade_lock",
+        "success": true,
+        "delay": 341.6
+      },
+      {
+        "id": "max_wave",
+        "success": true,
+        "delay": 411.6
+      },
+      {
+        "id": "petals",
+        "success": true,
+        "delay": 341.6
+      }
+    ],
+    "clipped": false,
+    "count": 1,
+    "expected": "petals"
+  },
+  {
+    "id": "rune.moonstone",
+    "motif": "crescent",
+    "name": "Lv.3\n월장석 룬 Lv.2 → Lv.3 · −22골드\n분사구문을 사용하면\n×1.90 → ×2.35",
+    "locked": "true",
+    "rank": "Lv.3",
+    "art": "rune.moonstone.png",
+    "color": "#91B8FF",
+    "calls": [
+      {
+        "id": "upgrade_draw",
+        "success": true,
+        "delay": 0
+      },
+      {
+        "id": "upgrade_lock",
+        "success": true,
+        "delay": 341.6
+      },
+      {
+        "id": "max_wave",
+        "success": true,
+        "delay": 411.6
+      },
+      {
+        "id": "crescent",
+        "success": true,
+        "delay": 341.6
+      }
+    ],
+    "clipped": false,
+    "count": 1,
+    "expected": "crescent"
+  },
+  {
+    "id": "rune.pinkDiamond",
+    "motif": "prism",
+    "name": "Lv.3\n핑크다이아몬드 룬 Lv.2 → Lv.3 · −28골드\n서로 다른 고급 문법을 조합하면\n2종 ×1.90 · 3종 ×2.45 · 4종 이상 ×2.95 → 2종 ×2.40 · 3종 ×3.00 · 4종 이상 ×3.50",
+    "locked": "true",
+    "rank": "Lv.3",
+    "art": "rune.pinkDiamond.png",
+    "color": "#FE429D",
+    "calls": [
+      {
+        "id": "upgrade_draw",
+        "success": true,
+        "delay": 0
+      },
+      {
+        "id": "upgrade_lock",
+        "success": true,
+        "delay": 341.6
+      },
+      {
+        "id": "max_wave",
+        "success": true,
+        "delay": 411.6
+      },
+      {
+        "id": "prism",
+        "success": true,
+        "delay": 341.6
+      }
+    ],
+    "clipped": false,
+    "count": 1,
+    "expected": "prism"
+  }
+]

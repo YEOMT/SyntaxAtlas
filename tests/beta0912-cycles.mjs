@@ -111,6 +111,7 @@ try{
       leaks:document.querySelectorAll('.completion-stitch,.sentence-spark,.combat-impact-stage,.combo-particle,.reward-flight,.rune-fx-node,dialog[open]').length};
    }
   };
+  q.nextShop=()=>{q.stop=renderShop(root,structuredClone(shop),{command:()=>{},audio,onDictionary:()=>{q.dictionary=true;}});};
   q.closeAudio=()=>{clean();release();audio.stopAll();};
  });
  const cdp=await p.context().newCDPSession(p);
@@ -141,16 +142,18 @@ try{
    counts.push(await cdp.send('Memory.getDOMCounters'));
   }
  }
- await p.evaluate(()=>q.closeAudio());
  console.log(counts);
- // Blink holds the last touch hit target in a native input record, even
- // when JS has released it. Send the next real tap into the empty root.
- await p.touchscreen.tap(30,30);
+ // Blink's last actionable tap target survives until a different control
+ // is tapped. Keep the new shop mounted while probing all previous views.
+ await p.evaluate(()=>q.nextShop());
+ await p.getByRole('button',{name:'사전',exact:true}).tap();
+ assert.equal(await p.evaluate(()=>q.dictionary),true);
  await p.waitForTimeout(700);
  await cdp.send('HeapProfiler.collectGarbage');
  const remaining=await p.evaluate(()=>q.closed.map(r=>r.deref()?.className).filter(n=>n!=null));
  console.log('remaining',remaining,await cdp.send('Memory.getDOMCounters'));
  assert.deepEqual(remaining,[]);
+ await p.evaluate(()=>q.closeAudio());
  assert.ok(counts[2].jsEventListeners<=counts[0].jsEventListeners);
  assert.deepEqual(errors,[]);
 }finally{await browser.close();await server.close()}

@@ -1,0 +1,922 @@
+{
+  "before-fx": {
+    "all": {
+      "total": 126,
+      "frames": {
+        "n": 1911,
+        "median": 28,
+        "p95": 85.8,
+        "max": 1177.2
+      },
+      "callbackExceptStitch": {
+        "n": 1911,
+        "median": 0.2,
+        "p95": 0.4,
+        "max": 10.47
+      },
+      "noFrame": 0,
+      "tasks": {
+        "n": 1410,
+        "median": 103,
+        "p95": 279,
+        "max": 1759
+      },
+      "bySound": {
+        "CARD_BASE": {
+          "n": 903,
+          "median": 26.4,
+          "p95": 71.8,
+          "max": 253.5
+        },
+        "COMPLETE_BONUS": {
+          "n": 105,
+          "median": 28.8,
+          "p95": 47.3,
+          "max": 177.4
+        },
+        "MAIN_FRAME": {
+          "n": 105,
+          "median": 17.9,
+          "p95": 47,
+          "max": 529.9
+        },
+        "CONSTRUCTIONS": {
+          "n": 42,
+          "median": 15.7,
+          "p95": 51,
+          "max": 55.4
+        },
+        "REGION": {
+          "n": 84,
+          "median": 26.9,
+          "p95": 47.2,
+          "max": 130.1
+        },
+        "RUNES": {
+          "n": 609,
+          "median": 30.3,
+          "p95": 93.1,
+          "max": 1177.2
+        },
+        "ACCURACY": {
+          "n": 21,
+          "median": 15.8,
+          "p95": 19.7,
+          "max": 20.7
+        },
+        "LINKS": {
+          "n": 21,
+          "median": 56.5,
+          "p95": 189.1,
+          "max": 210.7
+        },
+        "SIMPLE_MODIFIERS": {
+          "n": 21,
+          "median": 31.8,
+          "p95": 201.6,
+          "max": 334.6
+        }
+      }
+    },
+    "harbor": {
+      "total": 21,
+      "frames": {
+        "n": 210,
+        "median": 37,
+        "p95": 126.9,
+        "max": 230.1
+      },
+      "callbackExceptStitch": {
+        "n": 210,
+        "median": 0.2,
+        "p95": 0.4,
+        "max": 8
+      },
+      "noFrame": 0,
+      "tasks": {
+        "n": 225,
+        "median": 80,
+        "p95": 257,
+        "max": 366
+      },
+      "bySound": {
+        "CARD_BASE": {
+          "n": 105,
+          "median": 37.9,
+          "p95": 90.13,
+          "max": 230.1
+        },
+        "COMPLETE_BONUS": {
+          "n": 21,
+          "median": 34.7,
+          "p95": 36.6,
+          "max": 38.43
+        },
+        "MAIN_FRAME": {
+          "n": 21,
+          "median": 18.6,
+          "p95": 55.1,
+          "max": 55.8
+        },
+        "RUNES": {
+          "n": 42,
+          "median": 59.8,
+          "p95": 151.9,
+          "max": 162.1
+        },
+        "REGION": {
+          "n": 21,
+          "median": 31.4,
+          "p95": 41.93,
+          "max": 47.2
+        }
+      }
+    },
+    "long": {
+      "total": 21,
+      "frames": {
+        "n": 1155,
+        "median": 25.7,
+        "p95": 90.5,
+        "max": 1177.2
+      },
+      "callbackExceptStitch": {
+        "n": 1155,
+        "median": 0.3,
+        "p95": 0.4,
+        "max": 10.47
+      },
+      "noFrame": 0,
+      "tasks": {
+        "n": 601,
+        "median": 109,
+        "p95": 362,
+        "max": 1135
+      },
+      "bySound": {
+        "CARD_BASE": {
+          "n": 504,
+          "median": 19,
+          "p95": 41.67,
+          "max": 245.5
+        },
+        "COMPLETE_BONUS": {
+          "n": 21,
+          "median": 45.4,
+          "p95": 51.8,
+          "max": 177.4
+        },
+        "MAIN_FRAME": {
+          "n": 21,
+          "median": 32.4,
+          "p95": 54.7,
+          "max": 529.9
+        },
+        "LINKS": {
+          "n": 21,
+          "median": 56.5,
+          "p95": 189.1,
+          "max": 210.7
+        },
+        "SIMPLE_MODIFIERS": {
+          "n": 21,
+          "median": 31.8,
+          "p95": 201.6,
+          "max": 334.6
+        },
+        "RUNES": {
+          "n": 567,
+          "median": 29.9,
+          "p95": 86.8,
+          "max": 1177.2
+        }
+      }
+    },
+    "zero": {
+      "total": 21,
+      "frames": {
+        "n": 0,
+        "median": null,
+        "p95": null,
+        "max": null
+      },
+      "callbackExceptStitch": {
+        "n": 0,
+        "median": null,
+        "p95": null,
+        "max": null
+      },
+      "noFrame": 0,
+      "tasks": {
+        "n": 42,
+        "median": 145,
+        "p95": 213,
+        "max": 242
+      },
+      "bySound": {}
+    },
+    "partial": {
+      "total": 21,
+      "frames": {
+        "n": 126,
+        "median": 12.1,
+        "p95": 39.9,
+        "max": 46.9
+      },
+      "callbackExceptStitch": {
+        "n": 126,
+        "median": 0.2,
+        "p95": 0.3,
+        "max": 1.5
+      },
+      "noFrame": 0,
+      "tasks": {
+        "n": 205,
+        "median": 116,
+        "p95": 293,
+        "max": 1759
+      },
+      "bySound": {
+        "CARD_BASE": {
+          "n": 42,
+          "median": 19.7,
+          "p95": 42.4,
+          "max": 46.9
+        },
+        "COMPLETE_BONUS": {
+          "n": 21,
+          "median": 10.8,
+          "p95": 17.1,
+          "max": 20.1
+        },
+        "MAIN_FRAME": {
+          "n": 21,
+          "median": 18,
+          "p95": 19.5,
+          "max": 19.9
+        },
+        "ACCURACY": {
+          "n": 21,
+          "median": 15.8,
+          "p95": 19.7,
+          "max": 20.7
+        },
+        "REGION": {
+          "n": 21,
+          "median": 11.3,
+          "p95": 13.1,
+          "max": 13.5
+        }
+      }
+    },
+    "boss": {
+      "total": 21,
+      "frames": {
+        "n": 210,
+        "median": 30.6,
+        "p95": 70.5,
+        "max": 253.5
+      },
+      "callbackExceptStitch": {
+        "n": 210,
+        "median": 0.2,
+        "p95": 0.4,
+        "max": 10.27
+      },
+      "noFrame": 0,
+      "tasks": {
+        "n": 213,
+        "median": 84,
+        "p95": 266,
+        "max": 1288
+      },
+      "bySound": {
+        "CARD_BASE": {
+          "n": 126,
+          "median": 32.1,
+          "p95": 75.4,
+          "max": 253.5
+        },
+        "COMPLETE_BONUS": {
+          "n": 21,
+          "median": 27,
+          "p95": 29.4,
+          "max": 29.8
+        },
+        "MAIN_FRAME": {
+          "n": 21,
+          "median": 14.8,
+          "p95": 17.9,
+          "max": 24.67
+        },
+        "CONSTRUCTIONS": {
+          "n": 21,
+          "median": 21,
+          "p95": 51,
+          "max": 51.4
+        },
+        "REGION": {
+          "n": 21,
+          "median": 27.7,
+          "p95": 76.1,
+          "max": 130.1
+        }
+      }
+    },
+    "ice": {
+      "total": 21,
+      "frames": {
+        "n": 210,
+        "median": 30.4,
+        "p95": 64.7,
+        "max": 174
+      },
+      "callbackExceptStitch": {
+        "n": 210,
+        "median": 0.2,
+        "p95": 0.3,
+        "max": 10.47
+      },
+      "noFrame": 0,
+      "tasks": {
+        "n": 124,
+        "median": 69,
+        "p95": 256,
+        "max": 273
+      },
+      "bySound": {
+        "CARD_BASE": {
+          "n": 126,
+          "median": 32.2,
+          "p95": 74.1,
+          "max": 174
+        },
+        "COMPLETE_BONUS": {
+          "n": 21,
+          "median": 28.1,
+          "p95": 32.6,
+          "max": 33.7
+        },
+        "MAIN_FRAME": {
+          "n": 21,
+          "median": 14.9,
+          "p95": 18.7,
+          "max": 19.9
+        },
+        "CONSTRUCTIONS": {
+          "n": 21,
+          "median": 15.2,
+          "p95": 40.9,
+          "max": 55.4
+        },
+        "REGION": {
+          "n": 21,
+          "median": 27,
+          "p95": 32.7,
+          "max": 34.1
+        }
+      }
+    }
+  },
+  "final-fx": {
+    "all": {
+      "total": 126,
+      "frames": {
+        "n": 1911,
+        "median": 24.6,
+        "p95": 74.6,
+        "max": 208.9
+      },
+      "callbackExceptStitch": {
+        "n": 1827,
+        "median": 0.2,
+        "p95": 10.37,
+        "max": 88.3
+      },
+      "noFrame": 0,
+      "tasks": {
+        "n": 657,
+        "median": 96,
+        "p95": 257,
+        "max": 781
+      },
+      "bySound": {
+        "word_1": {
+          "n": 105,
+          "median": 64.1,
+          "p95": 188.8,
+          "max": 208.9
+        },
+        "word_2": {
+          "n": 105,
+          "median": 28.6,
+          "p95": 65.3,
+          "max": 88
+        },
+        "word_3": {
+          "n": 84,
+          "median": 30,
+          "p95": 37.8,
+          "max": 40.5
+        },
+        "word_4": {
+          "n": 84,
+          "median": 29.9,
+          "p95": 37.9,
+          "max": 40.2
+        },
+        "word_5": {
+          "n": 525,
+          "median": 12.1,
+          "p95": 33.1,
+          "max": 41.4
+        },
+        "full_lock": {
+          "n": 84,
+          "median": 31.8,
+          "p95": 39.9,
+          "max": 51
+        },
+        "frame_land": {
+          "n": 105,
+          "median": 15.7,
+          "p95": 55.6,
+          "max": 61.3
+        },
+        "CONSTRUCTIONS": {
+          "n": 42,
+          "median": 13.2,
+          "p95": 23.87,
+          "max": 39.1
+        },
+        "target": {
+          "n": 84,
+          "median": 27,
+          "p95": 32.1,
+          "max": 34.3
+        },
+        "topaz": {
+          "n": 42,
+          "median": 92.77,
+          "p95": 143.93,
+          "max": 148.3
+        },
+        "diamond": {
+          "n": 42,
+          "median": 102.13,
+          "p95": 164.63,
+          "max": 170.5
+        },
+        "partial": {
+          "n": 21,
+          "median": 11.6,
+          "p95": 20.1,
+          "max": 20.4
+        },
+        "ACCURACY": {
+          "n": 21,
+          "median": 19,
+          "p95": 20.7,
+          "max": 23.83
+        },
+        "LINKS": {
+          "n": 21,
+          "median": 41.5,
+          "p95": 50.3,
+          "max": 51.9
+        },
+        "SIMPLE_MODIFIERS": {
+          "n": 21,
+          "median": 25.3,
+          "p95": 43.3,
+          "max": 47.8
+        },
+        "RUNES": {
+          "n": 525,
+          "median": 24.7,
+          "p95": 49.3,
+          "max": 67.4
+        }
+      }
+    },
+    "harbor": {
+      "total": 21,
+      "frames": {
+        "n": 210,
+        "median": 37.1,
+        "p95": 103.93,
+        "max": 148.3
+      },
+      "callbackExceptStitch": {
+        "n": 189,
+        "median": 0.2,
+        "p95": 65.17,
+        "max": 88.3
+      },
+      "noFrame": 0,
+      "tasks": {
+        "n": 101,
+        "median": 61,
+        "p95": 248,
+        "max": 260
+      },
+      "bySound": {
+        "word_1": {
+          "n": 21,
+          "median": 64.7,
+          "p95": 73.8,
+          "max": 92.9
+        },
+        "word_2": {
+          "n": 21,
+          "median": 39.3,
+          "p95": 66.1,
+          "max": 88
+        },
+        "word_3": {
+          "n": 21,
+          "median": 35.9,
+          "p95": 39.9,
+          "max": 40.5
+        },
+        "word_4": {
+          "n": 21,
+          "median": 36.1,
+          "p95": 39.4,
+          "max": 40.2
+        },
+        "word_5": {
+          "n": 21,
+          "median": 35.6,
+          "p95": 39.7,
+          "max": 41.4
+        },
+        "full_lock": {
+          "n": 21,
+          "median": 35.1,
+          "p95": 38.1,
+          "max": 38.8
+        },
+        "frame_land": {
+          "n": 21,
+          "median": 19.6,
+          "p95": 60.8,
+          "max": 61.3
+        },
+        "topaz": {
+          "n": 21,
+          "median": 103.93,
+          "p95": 143.93,
+          "max": 148.3
+        },
+        "diamond": {
+          "n": 21,
+          "median": 78.33,
+          "p95": 96.87,
+          "max": 102.13
+        },
+        "target": {
+          "n": 21,
+          "median": 29.8,
+          "p95": 32.8,
+          "max": 34.3
+        }
+      }
+    },
+    "long": {
+      "total": 21,
+      "frames": {
+        "n": 1155,
+        "median": 15.4,
+        "p95": 77.93,
+        "max": 208.9
+      },
+      "callbackExceptStitch": {
+        "n": 1134,
+        "median": 0.2,
+        "p95": 5.13,
+        "max": 73.83
+      },
+      "noFrame": 0,
+      "tasks": {
+        "n": 340,
+        "median": 102,
+        "p95": 657,
+        "max": 781
+      },
+      "bySound": {
+        "word_1": {
+          "n": 21,
+          "median": 179.7,
+          "p95": 203.07,
+          "max": 208.9
+        },
+        "word_2": {
+          "n": 21,
+          "median": 8.4,
+          "p95": 13.6,
+          "max": 13.9
+        },
+        "word_3": {
+          "n": 21,
+          "median": 11.2,
+          "p95": 24.3,
+          "max": 24.3
+        },
+        "word_4": {
+          "n": 21,
+          "median": 9,
+          "p95": 24.8,
+          "max": 28.3
+        },
+        "word_5": {
+          "n": 420,
+          "median": 11.8,
+          "p95": 23.7,
+          "max": 27.4
+        },
+        "full_lock": {
+          "n": 21,
+          "median": 37.9,
+          "p95": 50.5,
+          "max": 51
+        },
+        "frame_land": {
+          "n": 21,
+          "median": 33,
+          "p95": 47,
+          "max": 47.9
+        },
+        "LINKS": {
+          "n": 21,
+          "median": 41.5,
+          "p95": 50.3,
+          "max": 51.9
+        },
+        "SIMPLE_MODIFIERS": {
+          "n": 21,
+          "median": 25.3,
+          "p95": 43.3,
+          "max": 47.8
+        },
+        "topaz": {
+          "n": 21,
+          "median": 87.5,
+          "p95": 108.87,
+          "max": 144.07
+        },
+        "RUNES": {
+          "n": 525,
+          "median": 24.7,
+          "p95": 49.3,
+          "max": 67.4
+        },
+        "diamond": {
+          "n": 21,
+          "median": 148.9,
+          "p95": 165.6,
+          "max": 170.5
+        }
+      }
+    },
+    "zero": {
+      "total": 21,
+      "frames": {
+        "n": 0,
+        "median": null,
+        "p95": null,
+        "max": null
+      },
+      "callbackExceptStitch": {
+        "n": 0,
+        "median": null,
+        "p95": null,
+        "max": null
+      },
+      "noFrame": 0,
+      "tasks": {
+        "n": 21,
+        "median": 133,
+        "p95": 143,
+        "max": 144
+      },
+      "bySound": {}
+    },
+    "partial": {
+      "total": 21,
+      "frames": {
+        "n": 126,
+        "median": 12.3,
+        "p95": 39.9,
+        "max": 43
+      },
+      "callbackExceptStitch": {
+        "n": 126,
+        "median": 0.2,
+        "p95": 0.3,
+        "max": 7.8
+      },
+      "noFrame": 0,
+      "tasks": {
+        "n": 22,
+        "median": 119,
+        "p95": 126,
+        "max": 126
+      },
+      "bySound": {
+        "word_1": {
+          "n": 21,
+          "median": 37.4,
+          "p95": 42.6,
+          "max": 43
+        },
+        "word_2": {
+          "n": 21,
+          "median": 12.8,
+          "p95": 21.8,
+          "max": 23.3
+        },
+        "partial": {
+          "n": 21,
+          "median": 11.6,
+          "p95": 20.1,
+          "max": 20.4
+        },
+        "frame_land": {
+          "n": 21,
+          "median": 7,
+          "p95": 14.6,
+          "max": 15.7
+        },
+        "ACCURACY": {
+          "n": 21,
+          "median": 19,
+          "p95": 20.7,
+          "max": 23.83
+        },
+        "target": {
+          "n": 21,
+          "median": 12,
+          "p95": 13,
+          "max": 13.1
+        }
+      }
+    },
+    "boss": {
+      "total": 21,
+      "frames": {
+        "n": 210,
+        "median": 28.2,
+        "p95": 64.2,
+        "max": 74.6
+      },
+      "callbackExceptStitch": {
+        "n": 189,
+        "median": 0.2,
+        "p95": 0.4,
+        "max": 10.47
+      },
+      "noFrame": 0,
+      "tasks": {
+        "n": 89,
+        "median": 95,
+        "p95": 269,
+        "max": 288
+      },
+      "bySound": {
+        "word_1": {
+          "n": 21,
+          "median": 64.1,
+          "p95": 73.8,
+          "max": 74.6
+        },
+        "word_2": {
+          "n": 21,
+          "median": 31.4,
+          "p95": 64.4,
+          "max": 74.5
+        },
+        "word_3": {
+          "n": 21,
+          "median": 30.2,
+          "p95": 31.9,
+          "max": 32.4
+        },
+        "word_4": {
+          "n": 21,
+          "median": 29.4,
+          "p95": 35.43,
+          "max": 39.47
+        },
+        "word_5": {
+          "n": 42,
+          "median": 28.8,
+          "p95": 36.9,
+          "max": 38.67
+        },
+        "full_lock": {
+          "n": 21,
+          "median": 26.7,
+          "p95": 28.7,
+          "max": 30.7
+        },
+        "frame_land": {
+          "n": 21,
+          "median": 14.6,
+          "p95": 16.3,
+          "max": 16.3
+        },
+        "CONSTRUCTIONS": {
+          "n": 21,
+          "median": 12.7,
+          "p95": 36.8,
+          "max": 39.1
+        },
+        "target": {
+          "n": 21,
+          "median": 26.1,
+          "p95": 28.9,
+          "max": 29.3
+        }
+      }
+    },
+    "ice": {
+      "total": 21,
+      "frames": {
+        "n": 210,
+        "median": 29.5,
+        "p95": 65.3,
+        "max": 78.1
+      },
+      "callbackExceptStitch": {
+        "n": 189,
+        "median": 0.2,
+        "p95": 0.3,
+        "max": 7.9
+      },
+      "noFrame": 0,
+      "tasks": {
+        "n": 84,
+        "median": 68,
+        "p95": 251,
+        "max": 258
+      },
+      "bySound": {
+        "word_1": {
+          "n": 21,
+          "median": 63.8,
+          "p95": 77.5,
+          "max": 78.1
+        },
+        "word_2": {
+          "n": 21,
+          "median": 34.1,
+          "p95": 66.2,
+          "max": 71.6
+        },
+        "word_3": {
+          "n": 21,
+          "median": 30.3,
+          "p95": 34,
+          "max": 39.4
+        },
+        "word_4": {
+          "n": 21,
+          "median": 30.2,
+          "p95": 37.3,
+          "max": 37.6
+        },
+        "word_5": {
+          "n": 42,
+          "median": 29.9,
+          "p95": 34.7,
+          "max": 35.6
+        },
+        "full_lock": {
+          "n": 21,
+          "median": 28.2,
+          "p95": 32.7,
+          "max": 36
+        },
+        "frame_land": {
+          "n": 21,
+          "median": 15.3,
+          "p95": 17.3,
+          "max": 18.2
+        },
+        "CONSTRUCTIONS": {
+          "n": 21,
+          "median": 13.2,
+          "p95": 15.9,
+          "max": 16.2
+        },
+        "target": {
+          "n": 21,
+          "median": 28.4,
+          "p95": 32.1,
+          "max": 33.4
+        }
+      }
+    }
+  }
+}

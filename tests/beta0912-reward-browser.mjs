@@ -295,8 +295,48 @@ async function interactions(){
   await p.close();
 }
 
+async function overlap(){
+  const p=await start({width:390,height:844});
+  await p.evaluate(async()=>{
+    const {renderReward}=await import('/src/ui/progression.js');
+    const {showStarterReveals}=await import('/src/ui/starterReveal.js');
+    const {grantStarterDecks,acknowledgeStarterDecks}=await import('/src/game/starterUnlocks.js');
+    q.plan({n:2});
+    const root=document.querySelector('#app');
+    let profile=grantStarterDecks(q.c.getProfile(),[{id:'editor'}]);
+    q.maxDialogs=0;
+    q.monitor=new MutationObserver(()=>{
+      q.maxDialogs=Math.max(q.maxDialogs,document.querySelectorAll('dialog[open]').length);
+    });
+    q.monitor.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['open']});
+    const reveals=showStarterReveals({profile,audio:q.audio,acknowledge:async ids=>{
+      q.confirmed=ids;
+      return profile=acknowledgeStarterDecks(profile,ids);
+    }});
+    q.cleanup=renderReward(root,q.c.getState(),{reveals,audio:q.audio,fresh:true,settings:q.settings,
+      saveHint:'수업을 멈출 땐 여기에 저장하세요.',command:cmd=>{q.commands.push(cmd);return q.c.dispatch(cmd);}});
+  });
+  const unlock=p.locator('.starter-reveal[data-step=ready] .starter-confirm');
+  await unlock.waitFor();
+  assert.equal(await p.locator('.reward-pack').count(),0);
+  await unlock.tap();
+  await p.getByText('첫 룬을 선택하세요',{exact:true}).waitFor();
+  await p.locator('.reward-pack .recovery-tip').waitFor();
+  await p.waitForFunction(()=>!document.querySelector('.mixed-rewards[data-opening]'));
+  assert.equal(await p.evaluate(()=>q.commands.length),0);
+  await p.locator(buttons).first().tap();
+  const result=await p.evaluate(()=>{
+    q.monitor.disconnect();
+    return [q.maxDialogs,q.confirmed,q.commands.length,q.c.getState().runes.orderedInstanceIds.length];
+  });
+  console.log('simultaneous unlock, save hint and first rune',result);
+  assert.deepEqual(result,[1,['editor'],1,1]);
+  await p.close();
+}
+
 try{
-  if(process.argv.includes('--controls'))await interactions();
+  if(process.argv.includes('--overlap'))await overlap();
+  else if(process.argv.includes('--controls'))await interactions();
   else if(movie){
     const p=await start({width:844,height:390});
     await clip(p);
@@ -314,6 +354,6 @@ try{
   assert.deepEqual(errors,[]);
 }catch(error){console.error(error);throw error;}finally{
   console.log({errors});
-  await writeFile(out+'/'+(movie?'sfx':process.argv.includes('--controls')?'inputs':'layout')+'.json',JSON.stringify({rows,errors},null,2));
+  await writeFile(out+'/'+(movie?'sfx':process.argv.includes('--controls')?'inputs':process.argv.includes('--overlap')?'overlap':'layout')+'.json',JSON.stringify({rows,errors},null,2));
   await browser.close();
 }

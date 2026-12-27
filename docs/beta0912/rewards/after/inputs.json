@@ -1,0 +1,212 @@
+{
+  "rows": [
+    {
+      "check": "held",
+      "trace": [
+        [
+          "pointerdown",
+          "primary",
+          2,
+          true,
+          250,
+          true
+        ],
+        [
+          "pointerup",
+          "primary",
+          2,
+          true,
+          883,
+          false
+        ],
+        [
+          "click",
+          "primary",
+          2,
+          false,
+          891,
+          false
+        ]
+      ]
+    },
+    {
+      "check": "cancelled",
+      "trace": [
+        [
+          "pointerdown",
+          "primary",
+          7,
+          true,
+          206,
+          true
+        ],
+        [
+          "pointercancel",
+          "primary",
+          7,
+          true,
+          335,
+          true
+        ]
+      ],
+      "elapsed": 493.40000000596046
+    },
+    {
+      "check": "speed",
+      "speed": 1,
+      "elapsed": 485.19999998807907,
+      "digest": [
+        "card.make",
+        "card.easy",
+        "card.be"
+      ],
+      "sfx": [
+        [
+          "pack_fan",
+          0,
+          true
+        ],
+        [
+          "deal_1",
+          0,
+          true
+        ],
+        [
+          "face_1",
+          264,
+          true
+        ],
+        [
+          "rare_glint",
+          315,
+          true
+        ],
+        [
+          "deal_2",
+          78,
+          true
+        ],
+        [
+          "face_2",
+          342,
+          true
+        ],
+        [
+          "deal_3",
+          156,
+          true
+        ],
+        [
+          "face_3",
+          420,
+          true
+        ]
+      ]
+    },
+    {
+      "check": "speed",
+      "speed": 1.5,
+      "elapsed": 320,
+      "digest": [
+        "card.make",
+        "card.easy",
+        "card.be"
+      ],
+      "sfx": [
+        [
+          "pack_fan",
+          0,
+          true
+        ],
+        [
+          "deal_1",
+          0,
+          true
+        ],
+        [
+          "face_1",
+          176,
+          true
+        ],
+        [
+          "rare_glint",
+          210,
+          true
+        ],
+        [
+          "deal_2",
+          52,
+          true
+        ],
+        [
+          "face_2",
+          228,
+          true
+        ],
+        [
+          "deal_3",
+          104,
+          true
+        ],
+        [
+          "face_3",
+          280,
+          true
+        ]
+      ]
+    },
+    {
+      "check": "speed",
+      "speed": 2,
+      "elapsed": 256.2000000178814,
+      "digest": [
+        "card.make",
+        "card.easy",
+        "card.be"
+      ],
+      "sfx": [
+        [
+          "pack_fan",
+          0,
+          true
+        ],
+        [
+          "deal_1",
+          0,
+          true
+        ],
+        [
+          "face_1",
+          132,
+          true
+        ],
+        [
+          "rare_glint",
+          158,
+          true
+        ],
+        [
+          "deal_2",
+          39,
+          true
+        ],
+        [
+          "face_2",
+          171,
+          true
+        ],
+        [
+          "deal_3",
+          78,
+          true
+        ],
+        [
+          "face_3",
+          210,
+          true
+        ]
+      ]
+    }
+  ],
+  "errors": []
+}

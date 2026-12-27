@@ -1,0 +1,250 @@
+[
+  {
+    "file": "attacks/after/boss.webm",
+    "size": "960x540",
+    "frames": "175",
+    "mean": "-38.0",
+    "max": "-15.5",
+    "audio": "opus"
+  },
+  {
+    "file": "attacks/after/harbor.webm",
+    "size": "960x540",
+    "frames": "179",
+    "mean": "-32.5",
+    "max": "-8.8",
+    "audio": "opus"
+  },
+  {
+    "file": "attacks/after/ice.webm",
+    "size": "960x540",
+    "frames": "156",
+    "mean": "-38.1",
+    "max": "-16.2",
+    "audio": "opus"
+  },
+  {
+    "file": "attacks/after/long.webm",
+    "size": "960x540",
+    "frames": "434",
+    "mean": "-42.6",
+    "max": "-19.9",
+    "audio": "opus"
+  },
+  {
+    "file": "attacks/after/partial.webm",
+    "size": "960x540",
+    "frames": "142",
+    "mean": "-39.4",
+    "max": "-15.5",
+    "audio": "opus"
+  },
+  {
+    "file": "attacks/after/zero.webm",
+    "size": "960x540",
+    "frames": "78",
+    "mean": "-91.0",
+    "max": "-91.0",
+    "audio": "opus"
+  },
+  {
+    "file": "attacks/before/boss.webm",
+    "size": "960x540",
+    "frames": "164",
+    "mean": "-43.3",
+    "max": "-18.9",
+    "audio": "opus"
+  },
+  {
+    "file": "attacks/before/harbor.webm",
+    "size": "960x540",
+    "frames": "165",
+    "mean": "-41.7",
+    "max": "-18.6",
+    "audio": "opus"
+  },
+  {
+    "file": "attacks/before/ice.webm",
+    "size": "960x540",
+    "frames": "155",
+    "mean": "-44.0",
+    "max": "-23.1",
+    "audio": "opus"
+  },
+  {
+    "file": "attacks/before/long.webm",
+    "size": "960x540",
+    "frames": "422",
+    "mean": "-44.8",
+    "max": "-23.9",
+    "audio": "opus"
+  },
+  {
+    "file": "attacks/before/partial.webm",
+    "size": "960x540",
+    "frames": "140",
+    "mean": "-43.7",
+    "max": "-21.8",
+    "audio": "opus"
+  },
+  {
+    "file": "attacks/before/zero.webm",
+    "size": "960x540",
+    "frames": "79",
+    "mean": "-91.0",
+    "max": "-91.0",
+    "audio": "opus"
+  },
+  {
+    "file": "finale/after-48.webm",
+    "size": "896x504",
+    "frames": "44",
+    "mean": "-33.8",
+    "max": "-9.2",
+    "audio": "opus"
+  },
+  {
+    "file": "finale/after-49.webm",
+    "size": "896x504",
+    "frames": "42",
+    "mean": "-33.3",
+    "max": "-8.8",
+    "audio": "opus"
+  },
+  {
+    "file": "finale/after-50.webm",
+    "size": "896x504",
+    "frames": "39",
+    "mean": "-33.9",
+    "max": "-10.2",
+    "audio": "opus"
+  },
+  {
+    "file": "finale/before-48.webm",
+    "size": "896x504",
+    "frames": "24",
+    "mean": "-41.8",
+    "max": "-19.4",
+    "audio": "opus"
+  },
+  {
+    "file": "finale/before-49.webm",
+    "size": "896x504",
+    "frames": "30",
+    "mean": "-41.5",
+    "max": "-19.6",
+    "audio": "opus"
+  },
+  {
+    "file": "finale/before-50.webm",
+    "size": "896x504",
+    "frames": "13",
+    "mean": "-43.2",
+    "max": "-18.9",
+    "audio": "opus"
+  },
+  {
+    "file": "rewards/after/presentation.webm",
+    "size": "844x390",
+    "frames": "222",
+    "mean": "-25.5",
+    "max": "-8.6",
+    "audio": "opus"
+  },
+  {
+    "file": "rewards/after/rewards.webm",
+    "size": "844x390",
+    "frames": "26",
+    "mean": "-26.7",
+    "max": "-7.7",
+    "audio": "opus"
+  },
+  {
+    "file": "rewards/before/presentation.webm",
+    "size": "844x390",
+    "frames": "221",
+    "mean": "-25.6",
+    "max": "-9.1",
+    "audio": "opus"
+  },
+  {
+    "file": "rewards/before/rewards.webm",
+    "size": "844x390",
+    "frames": "20",
+    "mean": "-28.3",
+    "max": "-8.6",
+    "audio": "opus"
+  },
+  {
+    "file": "shop/27-motifs.webm",
+    "size": "768x560",
+    "frames": "124",
+    "mean": "-21.5",
+    "max": "-6.0",
+    "audio": "opus"
+  },
+  {
+    "file": "shop/after-both.webm",
+    "size": "390x844",
+    "frames": "101",
+    "mean": "-24.0",
+    "max": "-7.5",
+    "audio": "opus"
+  },
+  {
+    "file": "shop/after-reward.webm",
+    "size": "1280x720",
+    "frames": "5",
+    "mean": "-38.1",
+    "max": "-15.9",
+    "audio": "opus"
+  },
+  {
+    "file": "shop/after-shop.webm",
+    "size": "390x844",
+    "frames": "6",
+    "mean": "-24.0",
+    "max": "-9.0",
+    "audio": "opus"
+  },
+  {
+    "file": "shop/after-topaz.webm",
+    "size": "960x540",
+    "frames": "65",
+    "mean": "-24.6",
+    "max": "-10.0",
+    "audio": "opus"
+  },
+  {
+    "file": "shop/before-both.webm",
+    "size": "390x844",
+    "frames": "99",
+    "mean": "-24.3",
+    "max": "-8.9",
+    "audio": "opus"
+  },
+  {
+    "file": "shop/before-reward.webm",
+    "size": "1280x720",
+    "frames": "4",
+    "mean": "-47.7",
+    "max": "-29.4",
+    "audio": "opus"
+  },
+  {
+    "file": "shop/before-shop.webm",
+    "size": "390x844",
+    "frames": "7",
+    "mean": "-25.1",
+    "max": "-9.6",
+    "audio": "opus"
+  },
+  {
+    "file": "shop/before-topaz.webm",
+    "size": "960x540",
+    "frames": "49",
+    "mean": "-25.1",
+    "max": "-9.7",
+    "audio": "opus"
+  }
+]
