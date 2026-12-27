@@ -197,11 +197,29 @@ export class AudioManager {
 
   prepareCues(ids){return this.samples.prepare(ids);}
   prepareBattle(state){return this.prepareCues(battleSounds(state));}
-  cue(id,options){return this.samples.play(id,options);}
-  cancelCues(owner){this.samples.cancel(owner);}
+  cue(id,options={}){
+    // A cold reveal may use one owned tone. Decoding never retries a beat.
+    if(options.fallback&&!this.samples.buffers.has(id)){
+      const base=options.baseTime??this.context?.currentTime??0;
+      return this.play(options.fallback,{owner:options.owner,startAt:base+(options.delayMs??0)/1000});
+    }
+    return this.samples.play(id,options);
+  }
+  cancelCues(owner){
+    this.samples.cancel(owner);
+    for(const v of this.voices)if(v.owner!=null&&(owner===undefined||v.owner===owner))this.stopVoice(v);
+  }
+
+  reserveOscillator(start,duration,preserve=false){
+    const available=this.maxVoices-this.samples.peakDuring(start,start+duration+.01);
+    if(this.voices.size<available)return true;
+    if(preserve||this.samples.voices.size||available<=0)return false;
+    this.stopVoice(this.voices.values().next().value);
+    return true;
+  }
 
   /** Synchronous and best effort; no audio failure can hold up a presentation. */
-  play(name, { step = 0, intensity = 1, replaySessionId } = {}) {
+  play(name, { step = 0, intensity = 1, replaySessionId, owner, startAt=0 } = {}) {
     const spec = TYPES[name];
     if (globalThis.document?.hidden || !spec || this.muted || this.volume === 0 || !this.context || this.context.state !== 'running' || !this.sfx) return false;
     try {
@@ -212,8 +230,8 @@ export class AudioManager {
         if(this.cue('compress',{owner:replaySessionId,priority:4}))return true;
         return Boolean(this.playAttackTones([{...spec,frequency,gain:Math.min(.22,spec.gain*strength),delay:0,endRatio:2,attack:.009}],replaySessionId));
       }
-      while (this.voices.size >= this.maxVoices) this.stopVoice(this.voices.values().next().value);
-      const context = this.context, now = context.currentTime;
+      const context = this.context, now = Math.max(context.currentTime,startAt);
+      if(!this.reserveOscillator(now,spec.duration,owner!=null))return false;
       const oscillator = context.createOscillator(), gain = context.createGain();
       oscillator.type = spec.wave;
       oscillator.frequency.setValueAtTime(frequency, now);
@@ -222,7 +240,7 @@ export class AudioManager {
       gain.gain.exponentialRampToValueAtTime(Math.min(.22, spec.gain * strength), now + .009);
       gain.gain.exponentialRampToValueAtTime(.0001, now + spec.duration);
       oscillator.connect(gain); gain.connect(this.sfx);
-      const voice = { oscillator, gain };
+      const voice = { oscillator, gain, owner, start:now };
       this.voices.add(voice);
       oscillator.onended = () => this.stopVoice(voice);
       oscillator.start(now); oscillator.stop(now + spec.duration + .01);
@@ -238,16 +256,19 @@ export class AudioManager {
         return Boolean(this.playAttackTones(runeVoicePlan(options).map(t=>({...t,attack:.008})),options.replaySessionId));
       }
       const context=this.context;
+      let played=false;
       for(const tone of runeVoicePlan(options)){
-        while(this.voices.size>=this.maxVoices)this.stopVoice(this.voices.values().next().value);
-        const oscillator=context.createOscillator(),gain=context.createGain(),now=context.currentTime+tone.delay;
+        const now=context.currentTime+tone.delay;
+        if(!this.reserveOscillator(now,tone.duration))break;
+        const oscillator=context.createOscillator(),gain=context.createGain();
         oscillator.type=tone.wave;oscillator.frequency.setValueAtTime(tone.frequency,now);
         oscillator.frequency.exponentialRampToValueAtTime(tone.frequency*tone.endRatio,now+tone.duration);
         gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(tone.gain,now+.008);gain.gain.exponentialRampToValueAtTime(.0001,now+tone.duration);
         oscillator.connect(gain);gain.connect(this.sfx);const voice={oscillator,gain};this.voices.add(voice);
         oscillator.onended=()=>this.stopVoice(voice);oscillator.start(now);oscillator.stop(now+tone.duration+.01);
+        played=true;
       }
-      return true;
+      return played;
     } catch {return false;}
   }
 
@@ -380,8 +401,9 @@ export class AudioManager {
     try {
       const context=this.context,start=context.currentTime;
       for(const tone of tones.slice(0,this.maxVoices)){
-        while(this.voices.size>=this.maxVoices)this.stopVoice(this.voices.values().next().value);
-        const oscillator=context.createOscillator(),gain=context.createGain(),now=start+tone.delay;
+        const now=start+tone.delay;
+        if(!this.reserveOscillator(now,tone.duration))break;
+        const oscillator=context.createOscillator(),gain=context.createGain();
         const voice={oscillator,gain,attackGroup:group,start:now};voices.add(voice);this.voices.add(voice);this.attackSounds.add(group);
         oscillator.type=tone.wave;oscillator.frequency.setValueAtTime(tone.frequency,now);
         oscillator.frequency.exponentialRampToValueAtTime(tone.frequency*tone.endRatio,now+tone.duration);
@@ -393,7 +415,7 @@ export class AudioManager {
         oscillator.start(now);oscillator.stop(now+tone.duration+.01);
       }
     } catch {cleanup();return null;}
-    return cleanup;
+    return voices.size?cleanup:null;
   }
 
   /** A short envelope on the existing bus, independent of per-track fades. */
