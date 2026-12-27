@@ -3,12 +3,16 @@ import {hasSnowCampaign,hasPolishCampaign} from '../data/campaignFeatures.js';
 import {FROST_SUPPLIES,CRYSTAL_WORDS} from './mirrorSnowfield.js';
 const frostId=(run,i)=>`frost.${run.runId}.battle.${run.progress.battleNumber}.${String(i).padStart(2,'0')}`;
 const fail=message=>{throw Error(`Frost state: ${message}`);};
-/** Controller-owned proposal only. Supply never adds permanent ownership or consumes RNG. */
-export function createFrostSupply(run){
- if(!hasSnowCampaign(run)||run.progress.stageId!=='stage.06')return null;
+export function frostWords(run){
  const language=registryForVersion(run),words=[...FROST_SUPPLIES[run.progress.roundIndex]];
  const usable=run.activeCardIds.some(id=>{const l=language.lexemeById[language.cardById[run.cardInstances[id].cardDefId]?.lexemeId];return l?.comparisonPolicy?.gradable===true;});
  if(!usable)words.push('good');
+ return {words,usable};
+}
+/** Controller-owned proposal only. Supply never adds permanent ownership or consumes RNG. */
+export function createFrostSupply(run){
+ if(!hasSnowCampaign(run)||run.progress.stageId!=='stage.06')return null;
+ const language=registryForVersion(run),{words,usable}=frostWords(run);
  const temporaryCardIds=[],temporaryCardMeta={},battleId=`battle.06.0${run.progress.roundIndex+1}`;
  for(const [i,word]of words.entries()){
   const id=frostId(run,i),cardDefId=`card.${word}`;if(run.cardInstances[id])fail('duplicate supply');

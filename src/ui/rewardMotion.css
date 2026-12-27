@@ -1,0 +1,51 @@
+/* Only the mixed reward dialog. Buttons remain outside transformed art. */
+.reward-backdrop *{animation-play-state:paused}
+dialog.reward-pack .mixed-rewards[data-opening] .reward-choice>:is(.word-card,.service-symbol,.rune-art){will-change:transform,opacity}
+dialog.reward-pack .mixed-rewards{position:relative;isolation:isolate}
+dialog.reward-pack .reward-choice{position:relative;align-items:center}
+dialog.reward-pack .reward-choice>button{min-height:44px}
+dialog.reward-pack .reward-choice[data-unseen] > :not(.word-card,.rune-art,.service-symbol){opacity:0}
+dialog.reward-pack .reward-ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;contain:paint;z-index:3}
+dialog.reward-pack .victory-summary{display:flex;align-items:center;justify-content:space-between;gap:10px}
+dialog.reward-pack .victory-detail{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text,#fff6d4);text-align:right}
+dialog.reward-pack .reward-choice small{color:var(--rune-color,#ffe2a2);font-size:12px}
+dialog.reward-pack .mixed-rewards:not([data-opening]) .reward-choice:has(>button:focus-visible)>:is(.word-card,.rune-art,.service-symbol){filter:brightness(1.08)}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.effects-off) dialog.reward-pack .mixed-rewards:not([data-opening]) .reward-choice> :is(.word-card,.rune-art,.service-symbol){transition:translate .14s ease,filter .14s ease}
+ body:not(.effects-off) dialog.reward-pack .mixed-rewards:not([data-opening]) .reward-choice:has(>button:focus-visible)> :is(.word-card,.rune-art,.service-symbol){translate:0 -4%}
+ body:not(.effects-off) dialog.reward-pack .mixed-rewards:not([data-opening]) .reward-choice:active> :is(.word-card,.rune-art,.service-symbol){translate:0 -4%;filter:brightness(1.06)}
+ @media(hover:hover){
+  body:not(.effects-off) dialog.reward-pack .mixed-rewards:not([data-opening]) .reward-choice:hover> :is(.word-card,.rune-art,.service-symbol){translate:0 -4%;filter:brightness(1.05)}
+ }
+}
+@media(max-width:580px) and (orientation:portrait){
+ html body dialog.app-dialog.reward-pack .victory-summary{display:block;font-size:12px;line-height:1.35;margin:0}
+ dialog.reward-pack .victory-detail{display:block;text-align:left}
+ html[data-portrait=true][data-handheld=true] body[data-stage-theme] dialog.app-dialog.reward-pack.with-actions .reward-choice{gap:3px 8px;padding:7px}
+ html body dialog.app-dialog.reward-pack .helper{font-size:12px;line-height:1.32;margin:4px 0}
+}
+@media(max-height:480px) and (orientation:landscape){
+ html[data-portable] body[data-stage-theme] dialog.app-dialog.reward-pack.with-actions[open]{
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+  max-height:calc(var(--visual-height,100dvh) - var(--safe-top,0px) - var(--safe-bottom,0px) - 6px);
+  & .dialog-header{min-height:40px;padding:2px 12px}
+  & .dialog-header h2{font-size:16px}
+  & .dialog-header button,& .dialog-footer button{min-height:40px;padding-block:4px}
+  & .dialog-body{padding:3px 10px;overflow-y:auto}
+  & .dialog-footer{padding:3px 12px}
+  & .victory-summary,& .helper{margin:0 0 3px;font-size:12px;line-height:1.25}
+  & .mixed-rewards{margin:0;gap:6px}
+  & .mixed-rewards .reward-choice{padding:5px;gap:3px}
+  & .reward-choice>.word-card{margin-bottom:5px}
+  & .reward-choice .rune-art{--rune-art-size:44px}
+  & .reward-choice>button{min-height:40px;font-size:13px;padding-block:4px}
+  & .reward-choice p,& .reward-choice small,& .reward-choice details{font-size:12px;min-height:0;line-height:1.18}
+  & .reward-choice h3{font-size:14px}
+ }
+}
+.reward-receipt,.reward-transfer.word-card{position:fixed;pointer-events:none;z-index:140;left:0;top:0}
+.reward-receipt{display:flex;align-items:center;gap:10px;left:50%;top:calc(5px + var(--safe-top,0px));translate:-50% 0;max-width:91vw;padding:6px 11px;border:1px solid color-mix(in srgb,var(--gold,#fbda94) 60%,transparent);border-radius:15px;background:rgba(8,22,31,.95);color:#fff5d8;font-size:clamp(12px,1.3vw,16px);line-height:1.35;box-shadow:0 3px 14px #04070977;font-weight:700}
+.reward-receipt .transfer-deck{color:var(--gold,#fbda94);display:flex;align-items:center;gap:7px;white-space:nowrap}
+.reward-receipt .transfer-deck:before{content:"";display:inline-block;width:10px;height:14px;border-radius:2px;border:1px solid currentColor;background:#163a4f;box-shadow:-2px 2px 0 currentColor}
+.reward-transfer.word-card{--card-w:112px;margin:0;z-index:139;transform-origin:center}
+.receipt-voice-only{clip-path:inset(50%);max-width:1px;max-height:1px;overflow:hidden}

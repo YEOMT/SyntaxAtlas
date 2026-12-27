@@ -7,7 +7,7 @@ export function captureCardMovement(root){
  for(const n of root.querySelectorAll('.hand-cards .word-card'))if(visible(n))cards.set(n.dataset.cardId,{node:n.cloneNode(true),rect:rect(n)});
  return {cards,hand:rect(root.querySelector('.hand-page-row')),discard:rect(root.querySelector('.pile-discard')),draw:rect(root.querySelector('.pile-button'))};
 }
-export async function presentCardMovement(root,receipt,before,{signal,speed=1,effectsOff=false,reducedMotion=false}={}){
+export async function presentCardMovement(root,receipt,before,{audio,signal,speed=1,effectsOff=false,reducedMotion=false}={}){
  if(!receipt?.events.length||effectsOff||reducedMotion||signal?.aborted)return {status:'SKIPPED',actionKey:receipt?.actionKey};
  const doc=root.ownerDocument,layer=doc.createElement('div');layer.className='card-transfer-layer';layer.dataset.actionKey=receipt.actionKey;
  (doc.fullscreenElement??doc.body).append(layer);
@@ -36,6 +36,12 @@ export async function presentCardMovement(root,receipt,before,{signal,speed=1,ef
   for(const event of receipt.events){
    if(cancelled)break;layer.dataset.phase=event.type;
    const hand=rect(root.querySelector('.hand-page-row'))??before.hand,draw=rect(root.querySelector('.pile-button'))??before.draw,discard=rect(root.querySelector('.pile-discard'))??before.discard;
+   if(event.type==='DISCARD'||event.type==='DRAW'){
+    const discarding=event.type==='DISCARD';
+    const dust=event.ids.some(id=>(discarding?before.cards.get(id)?.node:arrivals.get(id))?.dataset.cardKind==='OBSTACLE');
+    const id=dust?'shield':discarding?'deal_2':'deal_1';
+    if(audio?.cue?.(id,{owner:receipt.actionKey,rate:dust?.65:discarding?.82:1,lengthMs:Math.min(135,duration),gain:dust?.18:.25})===false)audio.play?.('card');
+   }
    if(event.type==='DISCARD')await Promise.all(event.ids.map(id=>{const item=before.cards.get(id);return fly(item?.node,item?.rect??hand,discard,duration);}));
    if(event.type==='RESHUFFLE')await fly(null,discard,draw,duration);
    if(event.type==='DRAW'){
@@ -45,6 +51,7 @@ export async function presentCardMovement(root,receipt,before,{signal,speed=1,ef
   }
   return {status:cancelled?'INTERRUPTED':'FINISHED',actionKey:receipt.actionKey};
  }finally{
+  audio?.cancelCues?.(receipt.actionKey);
   cancel();for(const n of hidden)n.classList.remove('transfer-awaiting');layer.remove();
   listeners.forEach(([n,k,f])=>n.removeEventListener(k,f));signal?.removeEventListener('abort',cancel);
  }

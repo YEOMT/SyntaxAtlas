@@ -53,6 +53,9 @@ export function freeze094(state){
 // Construct fixtures whose policies predate the student beta, never edit a loaded save.
 export function freezePreBeta(state){
  useLegacyBossRules(state);
+ // Reconstruct the actual pre-beta input. The optional 0.9.12 policy
+ // did not exist there, including on snapshots with frozen config hashes.
+ delete state.config.shopStockPolicy;
  delete state.gradingPolicy;delete state.contentManifest.gradingPolicy;
  // These fixtures construct historical starts. Their fixed deck and cues also predate 0.9.1.
  if(isMusicLesson(state)){

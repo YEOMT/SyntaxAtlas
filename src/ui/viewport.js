@@ -167,32 +167,74 @@ export function cardPager(zone,{label,title,selected=()=>0,pageSize=14,memory={p
 }
 
 /** Explicit small-screen shop pages; prices and inventory are never regenerated here. */
-export function shopViewport(main){
+// A render may replace the shop after a purchase. Capture its reading position
+// only for the next render of that same visit. None of this belongs in a save.
+const shopVisits=new WeakMap();
+export function shopViewport(main,shopId){
+ const root=main.parentElement,prior=shopVisits.get(root);
+ const memory=prior?.shopId===shopId&&shopId?prior:{shopId};
+ shopVisits.set(root,memory);
  main.classList.add('responsive-shop');
  const zone=main.querySelector('.shop-inventory'),notices=document.createElement('details'),content=document.createElement('div'),summary=document.createElement('summary');
  notices.className='shop-notices';content.className='shop-notice-content';summary.textContent='입장 준비 · 보스 공략 · 장착 룬';
  content.append(...main.querySelectorAll(':scope > .shop-boss-hint,:scope > .shop-equipped,:scope > .entry-grant'));notices.append(summary,content);zone.before(notices);
- let page=0;const nav=document.createElement('nav'),status=document.createElement('span');nav.className='shop-pager';nav.setAttribute('aria-label','상점 상품 페이지');status.setAttribute('aria-live','polite');
- const prev=button('이전 상품',()=>{page--;update();},'quiet'),next=button('다음 상품',()=>{page++;update();},'quiet');nav.append(prev,status,next);zone.after(nav);
+ const items=[...zone.children];
+ const nav=document.createElement('nav'),status=document.createElement('span');nav.className='shop-pager';nav.setAttribute('aria-label','상점 상품 페이지');status.setAttribute('aria-live','polite');
+ const prev=button('이전 상품',()=>update(-1),'quiet'),next=button('다음 상품',()=>update(1),'quiet');nav.append(prev,status,next);zone.after(nav);
  const shelves=document.createElement('div');shelves.className='shop-shelves';
  main.querySelector('.shop-footer').before(shelves);
  shelves.append(zone,nav,main.querySelector('.shop-services'),notices);
- const update=()=>{
-   const items = [...zone.children];
-   const width = main.clientWidth;
-   const compact = document.documentElement.dataset.shortViewport === 'true';
-   const size = compact || width < 720 ? 2 : width < 940 ? 3 : Math.max(1,items.length);
-   const pages = Math.max(1, Math.ceil(items.length / size));
-   page = Math.max(0, Math.min(page, pages - 1));
-   items.forEach((item,i) => { item.hidden = i < page * size || i >= (page + 1) * size; });
+ const details=[...main.querySelectorAll('details')];
+ const detailsId=node=>JSON.stringify([node.closest('[data-item-id]')?.dataset.itemId,
+  node.closest('[data-rune-instance-id]')?.dataset.runeInstanceId,node.className]);
+ for(const d of details)d.open=memory.open?.has(detailsId(d))??false;
+ const update=(direction=0)=>{
+   const width=main.clientWidth,compact=document.documentElement.dataset.shortViewport==='true';
+   const size=compact||width<720?2:width<940?3:Math.max(1,items.length);
+   const anchor=items.findIndex(item=>item.dataset.itemId===memory.item);
+   const pages=Math.max(1,Math.ceil(items.length/size));
+   const page=Math.max(0,Math.min(Math.floor(Math.max(0,anchor)/size)+direction,pages-1));
+   items.forEach((item,i)=>{item.hidden=i<page*size||i>=(page+1)*size;});
+   if(direction||anchor<0)memory.item=items[page*size]?.dataset.itemId;
    zone.style.setProperty('--shop-columns',String(size));
-   nav.hidden = pages === 1;
+   nav.hidden=pages===1;
    const first=page*size+1,last=Math.min(first+size-1,items.length);
    status.textContent=pages===1?'':'상품 '+first+(last===first?'':'~'+last)+' / '+items.length;
-   prev.disabled = page === 0;
-   next.disabled = page === pages - 1;
+   prev.disabled=page===0;
+   next.disabled=page===pages-1;
  };
- update();document.addEventListener('atlas:viewport',update);return()=>document.removeEventListener('atlas:viewport',update);
+ const focus=event=>{
+  const item=event.target.closest('[data-item-id]');
+  if(item&&!item.hidden)memory.item=item.dataset.itemId;
+  const service=event.target.closest('[data-service-kind]');
+  if(item||service)memory.focus=service?.dataset.serviceKind??'ITEM';
+ };
+ const resize=()=>update();
+ update();
+ const scroll=[shelves,content,main];
+ if(memory.scroll){
+  scroll.forEach((n,i)=>n.scrollTop=memory.scroll[i]);
+  const box=memory.focus==='ITEM'?items.find(item=>item.dataset.itemId===memory.item):
+   [...main.querySelectorAll('[data-service-kind]')].find(item=>item.dataset.serviceKind===memory.focus);
+  if(box&&!box.hidden&&!document.querySelector('dialog[open]')){
+   const target=box.querySelector('button:enabled')??box;
+   if(target===box)box.tabIndex=-1;
+   target.focus({preventScroll:true});
+  }
+ }
+ document.addEventListener('atlas:viewport',resize);
+ main.addEventListener('focusin',focus);
+ main.addEventListener('click',focus,true);
+ return()=>{
+  main.removeEventListener('focusin',focus);
+  main.removeEventListener('click',focus,true);
+  document.removeEventListener('atlas:viewport',resize);
+  memory.scroll=scroll.map(n=>n.scrollTop);
+  memory.open=new Set(details.filter(d=>d.open).map(detailsId));
+  // The next render runs synchronously. A later visit must start fresh.
+  queueMicrotask(()=>{if(!root.querySelector('.shop-page')&&shopVisits.get(root)===memory)shopVisits.delete(root);});
+ };
 }
+
 /** View-only region introduction; entry/choice/shop transitions remain controller-owned. */
 export function introViewport(main){main.classList.add('responsive-intro');}

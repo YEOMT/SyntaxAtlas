@@ -1,3 +1,5 @@
+import {revealOffer} from './rewardMotion.js';
+import {victoryLine} from './sentenceCelebration.js';
 import {lastFeedback} from './creditFeedback.js';
 import {runBadge} from './starterDeckArt.js';
 import {canSaveRun} from '../services/localStore.js';
@@ -228,7 +230,7 @@ export function renderReward(root,state,handlers={}){
   root.append(access);
   let pending=false;
   async function choose(choice,options={}){
-    if(pending)return;pending=true;
+    if(pending||!access.isConnected)return;pending=true;
     try{
       const result=await command({type:choice==='SKIP'?'SKIP_REWARD':'CHOOSE_REWARD',offerId:offer.offerId,choiceId:choice==='SKIP'?'SKIP':choice.choiceId,...options});
       if(result?.needsReplacement)showReplacement(choice);
@@ -239,10 +241,12 @@ export function renderReward(root,state,handlers={}){
   }
   function runeCard(choice,action){
     const def=runeForVersion(choice.runeId,state),upgrade=choice.role==='OWNED_UPGRADE';
+    const replace=!choice.ownedLevel&&state.runes.orderedInstanceIds.length>=state.runes.slotLimit;
+    const grade=({COMMON:'일반',UNCOMMON:'고급',RARE:'희귀'})[def.rarity];
     const info=choice.ownedLevel?runeUpgrade(def,choice.ownedLevel,choice.offeredLevel,state):runeDescription(def,choice.offeredLevel);
     return el('section',{class:'reward-choice',style:`--rune-color:${def.color}`,dataset:{choiceId:choice.choiceId,runeId:choice.runeId}},
       runeArt(def,{size:'offer'}),el('h3',{text:def.nameKo}),
-      el('small',{text:upgrade?'보유 룬 강화':choice.ownedLevel?'룬 강화':'Lv.1 · 새 룬'}),
+      el('small',{text:grade+' · '+(upgrade?'보유 룬 강화':choice.ownedLevel?'룬 강화':replace?'Lv.1 · 교체 필요':'Lv.1 · 새 룬')}),
       el('p',{text:info}),runeNotice(choice.runeId,state),
       upgrade&&el('details',{},el('summary',{text:'효과 확인'}),
         el('p',{text:'현재 · '+runeDescription(def,choice.ownedLevel)}),
@@ -250,17 +254,20 @@ export function renderReward(root,state,handlers={}){
       button(choice.ownedLevel>=3?'최고 레벨':upgrade?'강화하기':choice.ownedLevel?'룬 강화':'룬 획득',action,'primary',{disabled:choice.ownedLevel>=3||choice.disabled}));
   }
   function showReplacement(choice){
+    const restore=()=>showChoices(choice.choiceId);
     const next=runeForVersion(choice.runeId,state);
-    const view=modal('교체할 룬을 선택하세요',[el('p',{class:'rune-replacement',text:'교체 후 · '+next.nameKo+' Lv.'+choice.offeredLevel+' · '+runeDescription(next,choice.offeredLevel)}),el('p',{class:'helper',text:'현재 장착 중인 룬입니다. 취소하면 보상 후보와 기존 룬이 그대로 유지됩니다.'}),el('div',{class:'reward-choices'},state.runes.orderedInstanceIds.map(id=>{const r=state.runes.instances[id],def=runeForVersion(r.runeId,state);return el('section',{class:'reward-choice'},runeArt(def,{size:'offer'}),el('h3',{text:`${def.nameKo} Lv.${r.level}`}),el('p',{text:runeDescription(def,r.level)}),button('이 룬과 교체',()=>choose(choice,{replaceRuneInstanceId:id}),'primary'));}))],{wide:true,onClose:()=>{if(view.wasDismissed()&&access.isConnected)showChoices();},actions:button('교체 취소',showChoices,'secondary')});}
+    const view=modal('교체할 룬을 선택하세요',[el('p',{class:'rune-replacement',text:'교체 후 · '+next.nameKo+' Lv.'+choice.offeredLevel+' · '+runeDescription(next,choice.offeredLevel)}),el('p',{class:'helper',text:'현재 장착 중인 룬입니다. 취소하면 보상 후보와 기존 룬이 그대로 유지됩니다.'}),el('div',{class:'reward-choices'},state.runes.orderedInstanceIds.map(id=>{const r=state.runes.instances[id],def=runeForVersion(r.runeId,state);return el('section',{class:'reward-choice'},runeArt(def,{size:'offer'}),el('h3',{text:`${def.nameKo} Lv.${r.level}`}),el('p',{text:runeDescription(def,r.level)}),button('이 룬과 교체',()=>choose(choice,{replaceRuneInstanceId:id}),'primary'));}))],{wide:true,onClose:()=>{if(view.wasDismissed()&&access.isConnected)restore();},actions:button('교체 취소',restore,'secondary')});}
   function showTargets(choice){
-    chooseServiceCard(state,{kind:choice.serviceKind,ids:choice.targetCardIds,onBack:showChoices,
+    chooseServiceCard(state,{kind:choice.serviceKind,ids:choice.targetCardIds,onBack:()=>showChoices(choice.choiceId),
      commit:id=>choose(choice,{targetCardInstanceId:id,...(choice.serviceKind==='REMOVE'?{confirmRemoval:true}:{})})});
   }
-  let hint=handlers.saveHint;
-  function showChoices(){const summary=state.combat.victorySummary;
-    modal(!offer.choices.length?'전투 승리 · 획득 가능한 룬이 없습니다':offer.firstRuneIntro?'첫 룬을 선택하세요':'전투 승리 · 보상 하나를 선택하세요',[
+  let hint=handlers.saveHint,fresh=handlers.fresh,stopReveal;
+  function showChoices(returnId){
+    if(!access.isConnected)return;
+    const summary=state.combat.victorySummary,line=victoryLine(state);
+    const view=modal(!offer.choices.length?'전투 승리 · 획득 가능한 룬이 없습니다':offer.firstRuneIntro?'첫 룬을 선택하세요':'전투 승리 · 보상 하나를 선택하세요',[
       el('p',{class:'victory-summary',text:summary?'taaffeiteVictoryGold' in summary?
-        `기본 +${summary.baseGold} · 남은 턴 +${summary.turnBonusGold} · 타파이트 +${summary.taaffeiteVictoryGold} · 획득 골드 +${summary.totalGold}`:`획득 골드 +${summary.totalGold}`:'승리 골드 정산 완료'}),
+        `기본 +${summary.baseGold} · 남은 턴 +${summary.turnBonusGold} · 타파이트 +${summary.taaffeiteVictoryGold} · 획득 골드 +${summary.totalGold}`:`획득 골드 +${summary.totalGold}`:'승리 골드 정산 완료'},line&&el('span',{class:'victory-detail',text:line,title:line})),
       lastFeedback(state,'result'),
       hint&&el('p',{class:'helper recovery-tip',text:hint}),
       offer.firstRuneIntro&&el('p',{class:'helper',text:'수정은 완벽한 문장, 호박은 짧은 문장, 구리는 버리기 횟수를 돕습니다.'}),
@@ -269,12 +276,18 @@ export function renderReward(root,state,handlers={}){
         if(choice.kind==='SERVICE')return el('section',{class:'reward-choice service-choice',dataset:{choiceId:choice.choiceId,serviceKind:choice.serviceKind}},el('div',{class:'service-symbol',text:choice.serviceKind==='POLISH'?'✦':'−'}),el('h3',{text:choice.serviceKind==='POLISH'?'카드 연마':'카드 제거'}),el('p',{text:choice.serviceKind==='POLISH'?'카드 한 장을 더 강하게 만듭니다.':'카드 한 장을 덱에서 뺍니다.'}),button(choice.targetCardIds?.length===0?'대상 없음':choice.serviceKind==='POLISH'?'연마할 카드 고르기':'제거할 카드 고르기',()=>showTargets(choice),'primary',{disabled:choice.targetCardIds?.length===0}));
         const model=cardModel({instanceId:choice.choiceId,cardDefId:choice.cardDefId,polishLevel:0},null,state,state.wordPolishPolicy);return el('section',{class:'reward-choice',dataset:{choiceId:choice.choiceId}},wordCard(model,{readonly:true}),el('p',{text:model.cardKind==='OPERATION'?operationText(model).effect:model.glossKo}),button('덱에 추가',()=>choose(choice),'primary'));
       }))],{wide:true,actions:[saveAction(state,auxiliary(onSaves)),button('사전',auxiliary(onDictionary),'quiet'),button(`건너뛰기 · +${offer.skipGold} 골드`,()=>choose('SKIP'),'secondary flow-forward',{id:'skip-reward'})]});
-    hint=null;
+    view.dialog.classList.add('reward-pack');
+    stopReveal=revealOffer(view.dialog,offer,{...handlers,fresh});
+    if(typeof returnId==='string'){
+      const target=[...view.dialog.querySelectorAll('[data-choice-id]')].find(n=>n.dataset.choiceId===returnId);
+      target?.querySelector('button')?.focus();
+    }
+    hint=null;fresh=false;
   }
   if(handlers.reveals)void handlers.reveals.then(()=>{if(access.isConnected)showChoices();});
   else showChoices();
   const stop=warmSceneImages(backdrop.element,nextVisualSceneForRun(state),backdrop.imagesReady);
-  return ()=>{stop?.();backdrop.cleanup();};
+  return ()=>{stopReveal?.();stop?.();backdrop.cleanup();};
 }
 
 function renderWaterwaysChoice(state,offer,onChoose){

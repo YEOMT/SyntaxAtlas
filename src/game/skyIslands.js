@@ -4,15 +4,19 @@ import {cardKind} from '../data/cardCatalog.js';
 export const CLAUSE_LINK_PACK='pack.clauseLink';
 export const STAGE4_CONNECTOR_CHOICES=Object.freeze(['card.and','card.but','card.because']);
 const directConnectors=new Set(['and','but','or','because','when','if']);
-function entryMaterial(run){
+export function skyEntryPlan(run,extraCardDefId){
  const registry=registryForVersion(run);
  const words=run.activeCardIds.filter(id=>cardKind(run.cardInstances[id],run)==='WORD').map(id=>registry.cardById[run.cardInstances[id].cardDefId]);
+ if(extraCardDefId)words.push(registry.cardById[extraCardDefId]);
  const lexemes=words.map(c=>registry.lexemeById[c.lexemeId]);
- return {registry,owned:new Set(words.map(c=>c.id)),hasDirect:lexemes.some(l=>directConnectors.has(l.lemma)),hasContent:lexemes.some(l=>l.senseIds.some(id=>registry.senseById[id].frameBindings.some(b=>b.runtimeReady&&b.frameId==='frame.svo.content')))};
+ const hasDirect=lexemes.some(l=>directConnectors.has(l.lemma));
+ const hasContent=lexemes.some(l=>l.senseIds.some(id=>registry.senseById[id].frameBindings.some(b=>b.runtimeReady&&b.frameId==='frame.svo.content')));
+ return {hasDirect,choices:hasDirect?[]:[...STAGE4_CONNECTOR_CHOICES],
+  cardDefIds:[...(!hasContent?['card.think']:[]),...(!words.some(c=>c.id==='card.that')?['card.that']:[])]};
 }
 /** Read-only deterministic proposal. RunController owns persisting/finishing the pending choice. */
 export function getStage4EntryChoice(run){
- if(!hasPolishCampaign(run)||run.progress.stageId!=='stage.04'||run.entryGrants['stage.04']?.applied||entryMaterial(run).hasDirect)return null;
+ if(!hasPolishCampaign(run)||run.progress.stageId!=='stage.04'||run.entryGrants['stage.04']?.applied||skyEntryPlan(run).hasDirect)return null;
  return {entryVersion:'0.6.1',entryId:`${run.runId}:stage.04.entryGrant`,choiceId:`${run.runId}:stage.04.connectorChoice`,stageId:'stage.04',pending:true,cardDefIds:[...STAGE4_CONNECTOR_CHOICES]};
 }
 /** Missing active WORD material only. Neither shop removals nor reentry can recreate a grant. */
@@ -29,9 +33,10 @@ export function grantStage4Entry(run,{connectorCardDefId=null}={}){
 }
 
 function grantCurrentEntry(run,connectorCardDefId){
- const {registry,owned,hasDirect,hasContent}=entryMaterial(run);
+ const registry=registryForVersion(run);
+ const {hasDirect,cardDefIds:automatic}=skyEntryPlan(run);
  if(hasDirect&&connectorCardDefId!==null||!hasDirect&&!STAGE4_CONNECTOR_CHOICES.includes(connectorCardDefId))throw new TypeError('Stage 4 connector choice required or ineligible');
- const cardDefIds=[...(!hasDirect?[connectorCardDefId]:[]),...(!hasContent?['card.think']:[]),...(!owned.has('card.that')?['card.that']:[])];
+ const cardDefIds=hasDirect?automatic:[connectorCardDefId,...automatic];
  const cardInstanceIds=cardDefIds.map((_,i)=>`entry.${run.runId}.stage.04.card.${i}`);
  // All preconditions precede mutation of the controller-owned proposal.
  if(cardDefIds.some(id=>!registry.cardById[id]?.runtimeReady)||cardInstanceIds.some(id=>run.cardInstances[id]))throw new TypeError('Invalid Stage 4 entry material');

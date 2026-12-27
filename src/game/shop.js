@@ -1,6 +1,7 @@
 import {hasBalance099} from '../data/betaPolicy.js';
 import {upgradePrice,upgradeShopRune} from './shopRuneUpgrades.js';
 import {usesShopBeforeEntry,SHOP_BOUNDARIES} from './shopFlow.js';
+import {harborEntryPlan,entryStockCandidates} from './entryPreview.js';
 import {CORRIDOR_PACK} from '../data/corridorPolicy.js';
 import {vocabularySupplyAllowed} from '../data/vocabularyPolicy.js';
 import {wordCardScore} from '../data/wordPolishPolicy.js';
@@ -49,20 +50,8 @@ export function grantStage2Entry(run) {
   requireEntryContext(run);
   if (run.entryGrants?.['stage.02']?.applied) return run.entryGrants['stage.02'];
   const registry = registryForVersion(run);
-  const ownedDefinitions = run.activeCardIds.filter(id=>!isOperation(run.cardInstances[id],run)).map(id => registry.cardById[run.cardInstances[id]?.cardDefId]);
-  if (ownedDefinitions.some(def => !def)) throw new TypeError('Unknown active entry card');
-  const bindingFor = card => registry.lexemeById[card.lexemeId].senseIds.flatMap(id => registry.senseById[id].frameBindings)
-    .find(binding => binding.runtimeReady && binding.frameId === 'frame.svoo');
-  const candidates = orderById(ownedDefinitions.filter(card => bindingFor(card)));
-  const representative = candidates[0] ?? registry.cardById['card.give'];
-  const binding = representative && bindingFor(representative);
-  if (!binding || !['to', 'for'].includes(binding.dativePreposition)) throw new TypeError('No registered Stage 2 entry frame');
-  const connector = registry.cardById[`card.${binding.dativePreposition}`];
-  if (!connector?.runtimeReady) throw new TypeError('Unsupported Stage 2 entry connector');
-  const definitions = [
-    ...(!candidates.length ? [representative] : []),
-    ...(!ownedDefinitions.some(card => card.id === connector.id) ? [connector] : []),
-  ];
+  const {cardDefIds,representativeVerbCardDefId,connectorCardDefId}=harborEntryPlan(run);
+  const definitions=cardDefIds.map(id=>registry.cardById[id]);
   const entryGrantId = `${run.runId}:stage.02.entryGrant`;
   const cardInstanceIds = definitions.map((_, index) => `entry.${run.runId}.stage.02.card.${index}`);
   if (cardInstanceIds.some(id => run.cardInstances[id])) throw new TypeError('Entry card instance already exists');
@@ -77,9 +66,9 @@ export function grantStage2Entry(run) {
   const witness = found ? { found: true, frameId: found.frameId,
     cardIds: found.slots.map(slot => slot.cardInstanceId) } : null;
   const grant = { entryGrantId, applied: true, cardInstanceIds,
-    representativeVerbCardDefId: representative.id, connectorCardDefId: connector.id, witness,
+    representativeVerbCardDefId, connectorCardDefId, witness,
     warningKo: found ? '' : '현재 덱에서 완전한 4형식 경로를 확인하지 못했습니다. 상점과 보상에서 주어·두 목적어 재료를 확인하세요.',
-    trace: [{ kind: 'ENTRY_REPRESENTATIVE', cardDefId: representative.id, policy: candidates.length ? 'SORTED_OWNED_RUNTIME_BINDING' : 'GIVE_FALLBACK' },
+    trace: [{ kind: 'ENTRY_REPRESENTATIVE', cardDefId: representativeVerbCardDefId, policy: cardDefIds.includes(representativeVerbCardDefId) ? 'GIVE_FALLBACK' : 'SORTED_OWNED_RUNTIME_BINDING' },
       { kind: 'ENTRY_GRANT', cardDefIds: definitions.map(card => card.id) }],
   };
   run.entryGrants = { ...run.entryGrants, 'stage.02': grant };
@@ -142,6 +131,7 @@ export function createShop(run) {
     const role = slot === 0 ? 'LOCAL_SYNTAX_RELEVANT' : 'IMPLEMENTED_POOL_WILDCARD';
     let candidates = slot === 0 ? sameRarity.filter(card => isStageRelevantCard(stock, card)) : sameRarity;
     if (!candidates.length) { candidates = sameRarity; trace.push({ kind: 'SAME_RARITY_ROLE_FALLBACK', role, rarity }); }
+    candidates=entryStockCandidates(run,candidates);
     const operation=hasPolishCampaign(run)?null:selectOperation(run,rarity,role,new Set(inventory.map(x=>x.cardDefId)),stream,trace);
     const cardDefId = operation?.id??weightedPick(stream, Object.fromEntries(candidates.map(card => [card.id, cardWeight(card)])));
     inventory.push({ itemId: `${shopId}.card.${slot}`, kind: 'CARD', cardDefId, rarity,

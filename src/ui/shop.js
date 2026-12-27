@@ -1,3 +1,6 @@
+import {entryAdvice,previewEntry} from '../game/entryPreview.js';
+import {prepareShopFeedback} from './runePromotion.js';
+import './shopFeedback.css';
 import {shopRuneQuote} from '../game/shopRuneUpgrades.js';
 import {canSaveRun} from '../services/localStore.js';
 import {nextVisualSceneForRun} from '../services/scenePreloadPlan.js';
@@ -26,7 +29,8 @@ const displayedGrants=new Set();
 let commandSerial=0;
 
 /** Render a frozen shop. Opening/cancelling dialogs never dispatches a transaction. */
-export function renderShop(root,state,{command,onDictionary,onRecords,onSaves,onLobby}={}){
+export function renderShop(root,state,{command,onDictionary,onRecords,onSaves,onLobby,audio}={}){
+  prepareShopFeedback(audio);
   applyStageTheme(state);
   const runeDescription=(r,l)=>describeRuneForUI(r,l,state);
   const postBoss=usesPostBossShop(state),placeId=resolvePresentationRegion(state),place=stageForRun({...state,progress:{...state.progress,stageId:placeId}});
@@ -102,7 +106,11 @@ export function renderShop(root,state,{command,onDictionary,onRecords,onSaves,on
     if(text.length<=26)return el('small',{text});
     return el('details',{class:'shop-item-info'},el('summary',{title:'전체 설명 열기 · 접기'},el('small',{text})));
   }
+  const entry=previewEntry(state);
+  const advisory=entry.choices.length?(sky?'연결어 선택':'관계사 선택'):
+    entry.cardDefIds.length?'입장 시 +'+entry.cardDefIds.length+'장':'';
   const inventory=shop.inventory.map(item=>{
+    const advice=entryAdvice(state,item);
     const upgrade=!!item.targetRuneInstanceId;
     const q=upgrade?shopRuneQuote(state,item.targetRuneInstanceId):null;
     let detail,name;
@@ -121,8 +129,9 @@ export function renderShop(root,state,{command,onDictionary,onRecords,onSaves,on
     }
     const [art,...copy]=detail,action=upgrade?'강화':'구매';
     const blocked=item.purchased?'구매 완료':q?.blocked??(gold<item.price?`${item.price-gold}골드 부족`:'');
-    return el('article',{class:'shop-item panel',dataset:{itemId:item.itemId,itemKind:item.kind,purchased:String(item.purchased),upgrade:String(upgrade)}},
+    return el('article',{class:'shop-item panel','aria-label':name,dataset:{itemId:item.itemId,itemKind:item.kind,purchased:String(item.purchased),upgrade:String(upgrade)}},
       el('div',{class:'shop-art'},art),...copy,
+      advice&&el('small',{class:'shop-advice',text:advice}),
       blocked&&el('strong',{class:'shop-price',text:`가격 ${item.price} 골드`}),
       button(blocked||`${action} · ${item.price} 골드`,()=>upgrade?confirmUpgrade(q,false):buy(item),'primary',
         {disabled:!!blocked,'aria-label':`${name} ${action}`}));
@@ -146,7 +155,7 @@ export function renderShop(root,state,{command,onDictionary,onRecords,onSaves,on
     el('nav',{},soundButton(),button('사전',onDictionary,'quiet'),button('도감',onRecords,'quiet'),button('로비',onLobby,'quiet'))),
     el('main',{class:'shop-page harbor-page last-sentence-shop'},
       el('header',{class:'shop-heading'},el('div',{},el('h1',{text:stageDisplayName(place)+(finale?' · 마지막 준비 상점':' · 상점')})),
-        el('div',{class:'shop-resources'},el('strong',{text:`${gold} 골드`,dataset:{shopGold:String(gold)}}),el('span',{text:`현재 덱 ${state.activeCardIds.length}장 · 룬 ${state.runes.orderedInstanceIds.length} / ${state.runes.slotLimit}`}))),
+        el('div',{class:'shop-resources'},el('strong',{text:`${gold} 골드`,dataset:{shopGold:String(gold)}}),el('span',{class:'shop-counts'},`현재 덱 ${state.activeCardIds.length}장`,advisory&&el('b',{class:'shop-advice',text:' · '+advisory}),` · 룬 ${state.runes.orderedInstanceIds.length} / ${state.runes.slotLimit}`))),
       describeBoss(nextBoss,{run:nextRegion,preview:true})&&el('section',{class:'shop-boss-hint'},el('p',{text:'다음 보스 · '+enemyDisplayName(nextBoss)}),button('보스 공략',()=>openBossGuide(nextBoss,{run:nextRegion,preview:true}),'secondary')),
       state.runes.orderedInstanceIds.length>0&&el('details',{class:'shop-equipped'},el('summary',{text:'현재 장착 룬 설명'}),
         el('div',{class:'shop-equipped-grid'},state.runes.orderedInstanceIds.map((id,index)=>runeView(state.runes.instances[id],{index,total:state.runes.orderedInstanceIds.length,run:state,version:state.version,command:cmd=>pending?null:command(cmd),onOrder:orderRunes})))),
@@ -160,6 +169,6 @@ export function renderShop(root,state,{command,onDictionary,onRecords,onSaves,on
         onSaves&&button(canSaveRun(state)?'저장하기':'불러오기',onSaves,'secondary save-action',{id:'save-shop'}),
         button('상점 나가기',()=>confirmDialog('상점을 나가시겠습니까?',postBoss?'상점을 나가면 다시 돌아올 수 없습니다. 다음 지역 입장 화면으로 이동합니다.':'상점을 나가면 다시 돌아올 수 없습니다. 현재 덱을 섞고 '+(finale?'최종전':corridor?'별의 회랑':waterways?'수로도시':snow?'설원':sky?'하늘섬':'항구')+' 첫 전투를 시작합니다.',postBoss?'다음 지역으로':'전투 시작',()=>transaction('LEAVE_SHOP',{})),'primary',{id:'leave-shop'}))));
   const background=sceneBackdrop(root,'shop','background',{full:true,next:nextVisualSceneForRun(state)});
-  const viewportCleanup=shopViewport(root.querySelector('.shop-page')),dragCleanup=bindRuneDrag(root.querySelector('.shop-equipped-grid')??root,orderRunes,{enabled:()=>!pending});
+  const viewportCleanup=shopViewport(root.querySelector('.shop-page'),JSON.stringify([state.runId,shop.shopId])),dragCleanup=bindRuneDrag(root.querySelector('.shop-equipped-grid')??root,orderRunes,{enabled:()=>!pending});
   return()=>{background?.cleanup();viewportCleanup();dragCleanup();};
 }

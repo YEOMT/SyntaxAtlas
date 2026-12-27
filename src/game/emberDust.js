@@ -1,5 +1,5 @@
 import {bossRulesFor} from '../data/bossPolicy.js';
-const dustCount=run=>run.progress.roundIndex===4?(bossRulesFor(run.config,32)?.blackDust??5):2;
+export const dustCount=run=>run.progress.roundIndex===4?(bossRulesFor(run.config,32)?.blackDust??5):2;
 import {hasEmberCampaign} from '../data/campaignFeatures.js';
 import {BLACK_DUST} from '../data/obstacles.js';
 const dustId=(run,i)=>`dust.${run.runId}.battle.${run.progress.battleNumber}.${String(i).padStart(2,'0')}`;
