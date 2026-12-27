@@ -1,0 +1,1 @@
+{"width":768,"height":1024,"test":"holdStart","src":{"x":321.5,"y":605.5078125},"to":{"x":320.5,"y":937.5859375},"scroll":0,"target":"card-word ","actions":["SWAP_CARDS"],"board":2,"dialog":false,"expect":["RETURN_CARD",1,false],"pass":false}

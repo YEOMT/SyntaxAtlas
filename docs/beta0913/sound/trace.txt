@@ -1,0 +1,47 @@
+warm 1 { state: 'running', audioMs: 1269.3333333333335, ended: 8 }
+after first tap {
+  trace: [
+    [ 'focusin', 'quiet', undefined, 10761.40000000596 ],
+    [ 'pack_fan', 10767.59999999404 ],
+    [ 'deal_1', 10769.5 ],
+    [ 'deal_2', 10769.699999988079 ],
+    [ 'deal_3', 10769.799999982119 ],
+    [ 'face_1', 10769.90000000596 ],
+    [ 'face_2', 10770 ],
+    [ 'rare_glint', 10770 ],
+    [ 'face_3', 10770.09999999404 ],
+    [ 'pointerover', 'primary', 'touch', 10937.699999988079 ],
+    [ 'pointerdown', 'primary', 'touch', 10938.09999999404 ],
+    [ 'pointerup', 'primary', 'touch', 10938.5 ],
+    [ 'focusin', 'primary', undefined, 10968.699999988079 ],
+    [ 'click', 'primary', 'touch', 10969.40000000596 ]
+  ],
+  live: []
+}
+warm 2 { state: 'running', audioMs: 1640.0000000000002, ended: 8 }
+after first tap {
+  trace: [
+    [ 'focusin', 'quiet', undefined, 14334.59999999404 ],
+    [ 'pack_fan', 14338.799999982119 ],
+    [ 'deal_1', 14339.09999999404 ],
+    [ 'deal_2', 14339.199999988079 ],
+    [ 'deal_3', 14339.299999982119 ],
+    [ 'face_1', 14339.299999982119 ],
+    [ 'face_2', 14339.299999982119 ],
+    [ 'face_3', 14339.40000000596 ],
+    [ 'rare_glint', 14339.5 ],
+    [ 'pointerover', 'primary', 'touch', 14512.90000000596 ],
+    [ 'pointerdown', 'primary', 'touch', 14513.09999999404 ],
+    [ 'pointerup', 'primary', 'touch', 14513.40000000596 ],
+    [ 'focusin', 'primary', undefined, 14540 ],
+    [ 'click', 'primary', 'touch', 14540.5 ]
+  ],
+  live: []
+}
+25 reward renders 152 requests
+{
+  slots: 288,
+  minimum: 0.0006831449383398943,
+  peak: 0.08668398857116699,
+  maxVoices: 5
+}

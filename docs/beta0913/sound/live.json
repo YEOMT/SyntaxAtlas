@@ -1,0 +1,1883 @@
+[
+  {
+    "code": "HCU",
+    "speed": 1,
+    "mode": "cold",
+    "rows": [
+      {
+        "id": "pack_fan",
+        "buffer": "unavailable",
+        "delay": 0,
+        "requested": 0,
+        "accepted": true,
+        "source": "synth",
+        "start": 0,
+        "end": null,
+        "stopped": 0,
+        "result": "cancelled"
+      },
+      {
+        "id": "deal_1",
+        "buffer": "unavailable",
+        "delay": 0,
+        "requested": 0,
+        "accepted": false,
+        "result": "unavailable"
+      },
+      {
+        "id": "deal_2",
+        "buffer": "unavailable",
+        "delay": 78,
+        "requested": 0,
+        "accepted": false,
+        "result": "unavailable"
+      },
+      {
+        "id": "deal_3",
+        "buffer": "unavailable",
+        "delay": 156,
+        "requested": 0,
+        "accepted": false,
+        "result": "unavailable"
+      },
+      {
+        "id": "face_1",
+        "buffer": "unavailable",
+        "delay": 264,
+        "requested": 0,
+        "accepted": true,
+        "source": "synth",
+        "start": 264,
+        "end": null,
+        "stopped": 0,
+        "result": "cancelled"
+      },
+      {
+        "id": "face_2",
+        "buffer": "unavailable",
+        "delay": 342,
+        "requested": 0,
+        "accepted": true,
+        "source": "synth",
+        "start": 342,
+        "end": null,
+        "stopped": 0,
+        "result": "cancelled"
+      },
+      {
+        "id": "rare_glint",
+        "buffer": "unavailable",
+        "delay": 315,
+        "requested": 0,
+        "accepted": false,
+        "result": "unavailable"
+      },
+      {
+        "id": "face_3",
+        "buffer": "unavailable",
+        "delay": 420,
+        "requested": 0,
+        "accepted": true,
+        "source": "synth",
+        "start": 420,
+        "end": null,
+        "stopped": 0,
+        "result": "cancelled"
+      }
+    ]
+  },
+  {
+    "code": "HCU",
+    "speed": 1,
+    "mode": "warm",
+    "rows": [
+      {
+        "id": "pack_fan",
+        "buffer": "ready",
+        "delay": 0,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 0,
+        "end": 905.15,
+        "ended": 909.33,
+        "stopped": 909.33,
+        "result": "ended"
+      },
+      {
+        "id": "deal_1",
+        "buffer": "ready",
+        "delay": 0,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 0,
+        "end": 70,
+        "ended": 80,
+        "stopped": 80,
+        "result": "ended"
+      },
+      {
+        "id": "deal_2",
+        "buffer": "ready",
+        "delay": 78,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 3,
+        "end": 148,
+        "ended": 149.33,
+        "stopped": 149.33,
+        "result": "ended"
+      },
+      {
+        "id": "deal_3",
+        "buffer": "ready",
+        "delay": 156,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 81,
+        "end": 226,
+        "ended": 226.67,
+        "stopped": 229.33,
+        "result": "ended"
+      },
+      {
+        "id": "face_1",
+        "buffer": "ready",
+        "delay": 264,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 189,
+        "end": 817,
+        "ended": 821.33,
+        "stopped": 821.33,
+        "result": "ended"
+      },
+      {
+        "id": "face_2",
+        "buffer": "ready",
+        "delay": 342,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 267,
+        "end": 895,
+        "ended": 901.33,
+        "stopped": 901.33,
+        "result": "ended"
+      },
+      {
+        "id": "rare_glint",
+        "buffer": "ready",
+        "delay": 315,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 315,
+        "end": 1137.35,
+        "ended": 1141.33,
+        "stopped": 1141.33,
+        "result": "ended"
+      },
+      {
+        "id": "face_3",
+        "buffer": "ready",
+        "delay": 420,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 345,
+        "end": 973,
+        "ended": 978.67,
+        "stopped": 981.33,
+        "result": "ended"
+      }
+    ]
+  },
+  {
+    "code": "HCU",
+    "speed": 1,
+    "mode": "volume zero",
+    "rows": [
+      {
+        "id": "pack_fan",
+        "buffer": "mute",
+        "delay": 0,
+        "requested": 0,
+        "accepted": false,
+        "result": "mute"
+      },
+      {
+        "id": "deal_1",
+        "buffer": "mute",
+        "delay": 0,
+        "requested": 0,
+        "accepted": false,
+        "result": "mute"
+      },
+      {
+        "id": "deal_2",
+        "buffer": "mute",
+        "delay": 78,
+        "requested": 0,
+        "accepted": false,
+        "result": "mute"
+      },
+      {
+        "id": "deal_3",
+        "buffer": "mute",
+        "delay": 156,
+        "requested": 0,
+        "accepted": false,
+        "result": "mute"
+      },
+      {
+        "id": "face_1",
+        "buffer": "mute",
+        "delay": 264,
+        "requested": 0,
+        "accepted": false,
+        "result": "mute"
+      },
+      {
+        "id": "face_2",
+        "buffer": "mute",
+        "delay": 342,
+        "requested": 0,
+        "accepted": false,
+        "result": "mute"
+      },
+      {
+        "id": "rare_glint",
+        "buffer": "mute",
+        "delay": 315,
+        "requested": 0,
+        "accepted": false,
+        "result": "mute"
+      },
+      {
+        "id": "face_3",
+        "buffer": "mute",
+        "delay": 420,
+        "requested": 0,
+        "accepted": false,
+        "result": "mute"
+      }
+    ]
+  },
+  {
+    "code": "HCU",
+    "speed": 1,
+    "mode": "skip",
+    "rows": [
+      {
+        "id": "pack_fan",
+        "buffer": "ready",
+        "delay": 0,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 0,
+        "end": 905.15,
+        "stopped": 170.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "deal_1",
+        "buffer": "ready",
+        "delay": 0,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 0,
+        "end": 70,
+        "ended": 101.33,
+        "stopped": 101.33,
+        "result": "ended"
+      },
+      {
+        "id": "deal_2",
+        "buffer": "ready",
+        "delay": 78,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 3,
+        "end": 148,
+        "stopped": 170.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "deal_3",
+        "buffer": "ready",
+        "delay": 156,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 81,
+        "end": 226,
+        "stopped": 170.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "face_1",
+        "buffer": "ready",
+        "delay": 264,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 189,
+        "end": 817,
+        "stopped": 170.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "face_2",
+        "buffer": "ready",
+        "delay": 342,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 267,
+        "end": 895,
+        "stopped": 170.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "rare_glint",
+        "buffer": "ready",
+        "delay": 315,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 315,
+        "end": 1137.35,
+        "stopped": 170.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "face_3",
+        "buffer": "ready",
+        "delay": 420,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 345,
+        "end": 973,
+        "stopped": 170.67,
+        "result": "cancelled"
+      }
+    ]
+  },
+  {
+    "code": "HCU",
+    "speed": 1,
+    "mode": "duplicate",
+    "rows": []
+  },
+  {
+    "code": "HCU",
+    "speed": 2,
+    "mode": "cold",
+    "rows": [
+      {
+        "id": "pack_fan",
+        "buffer": "unavailable",
+        "delay": 0,
+        "requested": 0,
+        "accepted": true,
+        "source": "synth",
+        "start": 0,
+        "end": null,
+        "stopped": 98.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "deal_1",
+        "buffer": "unavailable",
+        "delay": 0,
+        "requested": 0,
+        "accepted": false,
+        "result": "unavailable"
+      },
+      {
+        "id": "deal_2",
+        "buffer": "unavailable",
+        "delay": 39,
+        "requested": 0,
+        "accepted": false,
+        "result": "unavailable"
+      },
+      {
+        "id": "deal_3",
+        "buffer": "unavailable",
+        "delay": 78,
+        "requested": 0,
+        "accepted": false,
+        "result": "unavailable"
+      },
+      {
+        "id": "face_1",
+        "buffer": "unavailable",
+        "delay": 132,
+        "requested": 0,
+        "accepted": true,
+        "source": "synth",
+        "start": 132,
+        "end": null,
+        "stopped": 98.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "face_2",
+        "buffer": "unavailable",
+        "delay": 171,
+        "requested": 0,
+        "accepted": true,
+        "source": "synth",
+        "start": 171,
+        "end": null,
+        "stopped": 98.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "face_3",
+        "buffer": "unavailable",
+        "delay": 210,
+        "requested": 0,
+        "accepted": true,
+        "source": "synth",
+        "start": 210,
+        "end": null,
+        "stopped": 98.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "rare_glint",
+        "buffer": "unavailable",
+        "delay": 157.5,
+        "requested": 0,
+        "accepted": false,
+        "result": "unavailable"
+      }
+    ]
+  },
+  {
+    "code": "HCU",
+    "speed": 2,
+    "mode": "warm",
+    "rows": [
+      {
+        "id": "pack_fan",
+        "buffer": "ready",
+        "delay": 0,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 0,
+        "end": 905.15,
+        "ended": 909.33,
+        "stopped": 909.33,
+        "result": "ended"
+      },
+      {
+        "id": "deal_1",
+        "buffer": "ready",
+        "delay": 0,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 0,
+        "end": 70,
+        "ended": 98.67,
+        "stopped": 98.67,
+        "result": "ended"
+      },
+      {
+        "id": "deal_2",
+        "buffer": "ready",
+        "delay": 39,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 0,
+        "end": 109,
+        "ended": 149.33,
+        "stopped": 149.33,
+        "result": "ended"
+      },
+      {
+        "id": "deal_3",
+        "buffer": "ready",
+        "delay": 78,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 3,
+        "end": 148,
+        "ended": 149.33,
+        "stopped": 149.33,
+        "result": "ended"
+      },
+      {
+        "id": "face_1",
+        "buffer": "ready",
+        "delay": 132,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 57,
+        "end": 685,
+        "ended": 688,
+        "stopped": 688,
+        "result": "ended"
+      },
+      {
+        "id": "face_2",
+        "buffer": "ready",
+        "delay": 171,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 96,
+        "end": 724,
+        "ended": 725.33,
+        "stopped": 728,
+        "result": "ended"
+      },
+      {
+        "id": "face_3",
+        "buffer": "ready",
+        "delay": 210,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 135,
+        "end": 763,
+        "ended": 768,
+        "stopped": 768,
+        "result": "ended"
+      },
+      {
+        "id": "rare_glint",
+        "buffer": "ready",
+        "delay": 157.5,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 157.5,
+        "end": 979.85,
+        "ended": 989.33,
+        "stopped": 989.33,
+        "result": "ended"
+      }
+    ]
+  },
+  {
+    "code": "HCU",
+    "speed": 2,
+    "mode": "volume zero",
+    "rows": [
+      {
+        "id": "pack_fan",
+        "buffer": "mute",
+        "delay": 0,
+        "requested": 0,
+        "accepted": false,
+        "result": "mute"
+      },
+      {
+        "id": "deal_1",
+        "buffer": "mute",
+        "delay": 0,
+        "requested": 0,
+        "accepted": false,
+        "result": "mute"
+      },
+      {
+        "id": "deal_2",
+        "buffer": "mute",
+        "delay": 39,
+        "requested": 0,
+        "accepted": false,
+        "result": "mute"
+      },
+      {
+        "id": "deal_3",
+        "buffer": "mute",
+        "delay": 78,
+        "requested": 0,
+        "accepted": false,
+        "result": "mute"
+      },
+      {
+        "id": "face_1",
+        "buffer": "mute",
+        "delay": 132,
+        "requested": 0,
+        "accepted": false,
+        "result": "mute"
+      },
+      {
+        "id": "face_2",
+        "buffer": "mute",
+        "delay": 171,
+        "requested": 0,
+        "accepted": false,
+        "result": "mute"
+      },
+      {
+        "id": "face_3",
+        "buffer": "mute",
+        "delay": 210,
+        "requested": 0,
+        "accepted": false,
+        "result": "mute"
+      },
+      {
+        "id": "rare_glint",
+        "buffer": "mute",
+        "delay": 157.5,
+        "requested": 0,
+        "accepted": false,
+        "result": "mute"
+      }
+    ]
+  },
+  {
+    "code": "HCU",
+    "speed": 2,
+    "mode": "skip",
+    "rows": [
+      {
+        "id": "pack_fan",
+        "buffer": "ready",
+        "delay": 0,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 0,
+        "end": 905.15,
+        "stopped": 181.33,
+        "result": "cancelled"
+      },
+      {
+        "id": "deal_1",
+        "buffer": "ready",
+        "delay": 0,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 0,
+        "end": 70,
+        "ended": 101.33,
+        "stopped": 101.33,
+        "result": "ended"
+      },
+      {
+        "id": "deal_2",
+        "buffer": "ready",
+        "delay": 39,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 0,
+        "end": 109,
+        "ended": 141.33,
+        "stopped": 141.33,
+        "result": "ended"
+      },
+      {
+        "id": "deal_3",
+        "buffer": "ready",
+        "delay": 78,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 3,
+        "end": 148,
+        "ended": 149.33,
+        "stopped": 149.33,
+        "result": "ended"
+      },
+      {
+        "id": "face_1",
+        "buffer": "ready",
+        "delay": 132,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 57,
+        "end": 685,
+        "stopped": 181.33,
+        "result": "cancelled"
+      },
+      {
+        "id": "face_2",
+        "buffer": "ready",
+        "delay": 171,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 96,
+        "end": 724,
+        "stopped": 181.33,
+        "result": "cancelled"
+      },
+      {
+        "id": "face_3",
+        "buffer": "ready",
+        "delay": 210,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 135,
+        "end": 763,
+        "stopped": 181.33,
+        "result": "cancelled"
+      },
+      {
+        "id": "rare_glint",
+        "buffer": "ready",
+        "delay": 157.5,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 157.5,
+        "end": 979.85,
+        "stopped": 181.33,
+        "result": "cancelled"
+      }
+    ]
+  },
+  {
+    "code": "HCU",
+    "speed": 2,
+    "mode": "duplicate",
+    "rows": []
+  },
+  {
+    "code": "CCC",
+    "speed": 1,
+    "rows": [
+      {
+        "id": "pack_fan",
+        "buffer": "ready",
+        "delay": 0,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 0,
+        "end": 905.15,
+        "stopped": 88,
+        "result": "cancelled"
+      },
+      {
+        "id": "deal_1",
+        "buffer": "ready",
+        "delay": 0,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 0,
+        "end": 70,
+        "stopped": 88,
+        "result": "cancelled"
+      },
+      {
+        "id": "deal_2",
+        "buffer": "ready",
+        "delay": 78,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 3,
+        "end": 148,
+        "stopped": 88,
+        "result": "cancelled"
+      },
+      {
+        "id": "deal_3",
+        "buffer": "ready",
+        "delay": 156,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 81,
+        "end": 226,
+        "stopped": 88,
+        "result": "cancelled"
+      },
+      {
+        "id": "face_1",
+        "buffer": "ready",
+        "delay": 264,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 189,
+        "end": 817,
+        "stopped": 88,
+        "result": "cancelled"
+      },
+      {
+        "id": "face_2",
+        "buffer": "ready",
+        "delay": 342,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 267,
+        "end": 895,
+        "stopped": 88,
+        "result": "cancelled"
+      },
+      {
+        "id": "face_3",
+        "buffer": "ready",
+        "delay": 420,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 345,
+        "end": 973,
+        "stopped": 88,
+        "result": "cancelled"
+      }
+    ]
+  },
+  {
+    "code": "RUC",
+    "speed": 1,
+    "rows": [
+      {
+        "id": "pack_fan",
+        "buffer": "ready",
+        "delay": 0,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 0,
+        "end": 905.15,
+        "stopped": 96,
+        "result": "cancelled"
+      },
+      {
+        "id": "rune_offer_1",
+        "buffer": "ready",
+        "delay": 0,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 0,
+        "end": 678.94,
+        "stopped": 98.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "deal_2",
+        "buffer": "ready",
+        "delay": 78,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 3,
+        "end": 148,
+        "stopped": 98.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "deal_3",
+        "buffer": "ready",
+        "delay": 156,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 81,
+        "end": 226,
+        "stopped": 98.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "face_2",
+        "buffer": "ready",
+        "delay": 342,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 267,
+        "end": 895,
+        "stopped": 98.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "face_3",
+        "buffer": "ready",
+        "delay": 420,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 345,
+        "end": 973,
+        "stopped": 98.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "uncommon",
+        "buffer": "ready",
+        "delay": 393,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 393,
+        "end": 878.31,
+        "stopped": 98.67,
+        "result": "cancelled"
+      }
+    ]
+  },
+  {
+    "code": "RRR",
+    "speed": 1,
+    "rows": [
+      {
+        "id": "rune_offer_1",
+        "buffer": "ready",
+        "delay": 0,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 0,
+        "end": 678.94,
+        "stopped": 90.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "rune_offer_2",
+        "buffer": "ready",
+        "delay": 93,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 3,
+        "end": 780.58,
+        "stopped": 90.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "rune_offer_3",
+        "buffer": "ready",
+        "delay": 186,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 96,
+        "end": 869.46,
+        "stopped": 90.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "rune_shimmer",
+        "buffer": "ready",
+        "delay": 431,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 431.79,
+        "end": 1262.25,
+        "stopped": 90.67,
+        "result": "cancelled"
+      }
+    ]
+  },
+  {
+    "code": "HHC",
+    "speed": 1,
+    "rows": [
+      {
+        "id": "pack_fan",
+        "buffer": "ready",
+        "delay": 0,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 0,
+        "end": 905.15,
+        "stopped": 98.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "deal_1",
+        "buffer": "ready",
+        "delay": 0,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 0,
+        "end": 70,
+        "stopped": 98.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "deal_2",
+        "buffer": "ready",
+        "delay": 78,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 3,
+        "end": 148,
+        "stopped": 98.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "deal_3",
+        "buffer": "ready",
+        "delay": 156,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 81,
+        "end": 226,
+        "stopped": 98.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "face_1",
+        "buffer": "ready",
+        "delay": 264,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 189,
+        "end": 817,
+        "stopped": 98.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "face_2",
+        "buffer": "ready",
+        "delay": 342,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 267,
+        "end": 895,
+        "stopped": 98.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "face_3",
+        "buffer": "ready",
+        "delay": 420,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 345,
+        "end": 973,
+        "stopped": 98.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "rare_glint",
+        "buffer": "ready",
+        "delay": 393,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 393,
+        "end": 1215.35,
+        "stopped": 98.67,
+        "result": "cancelled"
+      }
+    ]
+  },
+  {
+    "code": "SUU",
+    "speed": 1,
+    "rows": [
+      {
+        "id": "pack_fan",
+        "buffer": "ready",
+        "delay": 0,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 0,
+        "end": 905.15,
+        "stopped": 101.33,
+        "result": "cancelled"
+      },
+      {
+        "id": "deal_1",
+        "buffer": "ready",
+        "delay": 0,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 0,
+        "end": 70,
+        "stopped": 101.33,
+        "result": "cancelled"
+      },
+      {
+        "id": "deal_2",
+        "buffer": "ready",
+        "delay": 78,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 3,
+        "end": 148,
+        "stopped": 101.33,
+        "result": "cancelled"
+      },
+      {
+        "id": "deal_3",
+        "buffer": "ready",
+        "delay": 156,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 81,
+        "end": 226,
+        "stopped": 101.33,
+        "result": "cancelled"
+      },
+      {
+        "id": "face_1",
+        "buffer": "ready",
+        "delay": 264,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 189,
+        "end": 817,
+        "stopped": 101.33,
+        "result": "cancelled"
+      },
+      {
+        "id": "face_2",
+        "buffer": "ready",
+        "delay": 342,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 267,
+        "end": 895,
+        "stopped": 101.33,
+        "result": "cancelled"
+      },
+      {
+        "id": "face_3",
+        "buffer": "ready",
+        "delay": 420,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 345,
+        "end": 973,
+        "stopped": 101.33,
+        "result": "cancelled"
+      },
+      {
+        "id": "uncommon",
+        "buffer": "ready",
+        "delay": 471,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 471,
+        "end": 956.31,
+        "stopped": 101.33,
+        "result": "cancelled"
+      }
+    ]
+  },
+  {
+    "code": "H",
+    "speed": 1,
+    "rows": [
+      {
+        "id": "pack_fan",
+        "buffer": "ready",
+        "delay": 0,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 0,
+        "end": 905.15,
+        "stopped": 109.33,
+        "result": "cancelled"
+      },
+      {
+        "id": "deal_1",
+        "buffer": "ready",
+        "delay": 0,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 0,
+        "end": 70,
+        "stopped": 109.33,
+        "result": "cancelled"
+      },
+      {
+        "id": "face_1",
+        "buffer": "ready",
+        "delay": 264,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 189,
+        "end": 817,
+        "stopped": 109.33,
+        "result": "cancelled"
+      },
+      {
+        "id": "rare_glint",
+        "buffer": "ready",
+        "delay": 315,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 315,
+        "end": 1137.35,
+        "stopped": 109.33,
+        "result": "cancelled"
+      }
+    ]
+  },
+  {
+    "code": "S",
+    "speed": 1,
+    "rows": [
+      {
+        "id": "pack_fan",
+        "buffer": "ready",
+        "delay": 0,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 0,
+        "end": 905.15,
+        "stopped": 88,
+        "result": "cancelled"
+      },
+      {
+        "id": "deal_1",
+        "buffer": "ready",
+        "delay": 0,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 0,
+        "end": 70,
+        "stopped": 88,
+        "result": "cancelled"
+      },
+      {
+        "id": "face_1",
+        "buffer": "ready",
+        "delay": 264,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 189,
+        "end": 817,
+        "stopped": 88,
+        "result": "cancelled"
+      }
+    ]
+  },
+  {
+    "code": "RSR",
+    "speed": 1,
+    "rows": [
+      {
+        "id": "pack_fan",
+        "buffer": "ready",
+        "delay": 0,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 0,
+        "end": 905.15,
+        "stopped": 98.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "rune_offer_1",
+        "buffer": "ready",
+        "delay": 0,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 0,
+        "end": 678.94,
+        "stopped": 98.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "deal_2",
+        "buffer": "ready",
+        "delay": 78,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 3,
+        "end": 148,
+        "stopped": 98.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "rune_offer_3",
+        "buffer": "ready",
+        "delay": 156,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 66,
+        "end": 839.46,
+        "stopped": 98.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "face_2",
+        "buffer": "ready",
+        "delay": 342,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 267,
+        "end": 895,
+        "stopped": 98.67,
+        "result": "cancelled"
+      }
+    ]
+  },
+  {
+    "code": "HCU",
+    "speed": 1,
+    "mode": "pagehide",
+    "rows": [
+      {
+        "id": "pack_fan",
+        "buffer": "ready",
+        "delay": 0,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 0,
+        "end": 905.15,
+        "stopped": 98.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "deal_1",
+        "buffer": "ready",
+        "delay": 0,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 0,
+        "end": 70,
+        "stopped": 98.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "deal_2",
+        "buffer": "ready",
+        "delay": 78,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 3,
+        "end": 148,
+        "stopped": 98.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "deal_3",
+        "buffer": "ready",
+        "delay": 156,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 81,
+        "end": 226,
+        "stopped": 98.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "face_1",
+        "buffer": "ready",
+        "delay": 264,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 189,
+        "end": 817,
+        "stopped": 98.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "face_2",
+        "buffer": "ready",
+        "delay": 342,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 267,
+        "end": 895,
+        "stopped": 98.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "rare_glint",
+        "buffer": "ready",
+        "delay": 315,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 315,
+        "end": 1137.35,
+        "stopped": 98.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "face_3",
+        "buffer": "ready",
+        "delay": 420,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 345,
+        "end": 973,
+        "stopped": 98.67,
+        "result": "cancelled"
+      }
+    ]
+  },
+  {
+    "code": "HCU",
+    "speed": 1,
+    "mode": "visibilitychange",
+    "rows": [
+      {
+        "id": "pack_fan",
+        "buffer": "ready",
+        "delay": 0,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 0,
+        "end": 905.15,
+        "stopped": 98.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "deal_1",
+        "buffer": "ready",
+        "delay": 0,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 0,
+        "end": 70,
+        "stopped": 98.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "deal_2",
+        "buffer": "ready",
+        "delay": 78,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 3,
+        "end": 148,
+        "stopped": 98.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "deal_3",
+        "buffer": "ready",
+        "delay": 156,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 81,
+        "end": 226,
+        "stopped": 98.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "face_1",
+        "buffer": "ready",
+        "delay": 264,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 189,
+        "end": 817,
+        "stopped": 98.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "face_2",
+        "buffer": "ready",
+        "delay": 342,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 267,
+        "end": 895,
+        "stopped": 98.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "rare_glint",
+        "buffer": "ready",
+        "delay": 315,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 315,
+        "end": 1137.35,
+        "stopped": 98.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "face_3",
+        "buffer": "ready",
+        "delay": 420,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 345,
+        "end": 973,
+        "stopped": 98.67,
+        "result": "cancelled"
+      }
+    ]
+  },
+  {
+    "code": "HCU",
+    "speed": 1,
+    "mode": "effectsOff",
+    "rows": [
+      {
+        "id": "pack_fan",
+        "buffer": "ready",
+        "delay": 0,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 0,
+        "end": 905.15,
+        "stopped": 69.33,
+        "result": "cancelled"
+      }
+    ]
+  },
+  {
+    "code": "HCU",
+    "speed": 1,
+    "mode": "reducedMotion",
+    "rows": [
+      {
+        "id": "pack_fan",
+        "buffer": "ready",
+        "delay": 0,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 0,
+        "end": 905.15,
+        "stopped": 72,
+        "result": "cancelled"
+      }
+    ]
+  },
+  {
+    "code": "HCU",
+    "speed": 1,
+    "mode": "competition",
+    "rows": [
+      {
+        "id": "pack_fan",
+        "buffer": "ready",
+        "delay": 0,
+        "requested": 0,
+        "accepted": false,
+        "result": "budget"
+      },
+      {
+        "id": "deal_1",
+        "buffer": "ready",
+        "delay": 0,
+        "requested": 0,
+        "accepted": false,
+        "result": "budget"
+      },
+      {
+        "id": "deal_2",
+        "buffer": "ready",
+        "delay": 78,
+        "requested": 0,
+        "accepted": false,
+        "result": "budget"
+      },
+      {
+        "id": "deal_3",
+        "buffer": "ready",
+        "delay": 156,
+        "requested": 0,
+        "accepted": false,
+        "result": "budget"
+      },
+      {
+        "id": "face_1",
+        "buffer": "ready",
+        "delay": 264,
+        "requested": 0,
+        "accepted": false,
+        "result": "budget"
+      },
+      {
+        "id": "face_2",
+        "buffer": "ready",
+        "delay": 342,
+        "requested": 0,
+        "accepted": false,
+        "result": "budget"
+      },
+      {
+        "id": "rare_glint",
+        "buffer": "ready",
+        "delay": 315,
+        "requested": 0,
+        "accepted": false,
+        "result": "budget"
+      },
+      {
+        "id": "face_3",
+        "buffer": "ready",
+        "delay": 420,
+        "requested": 0,
+        "accepted": false,
+        "result": "budget"
+      }
+    ]
+  },
+  {
+    "code": "HCU",
+    "speed": 1,
+    "mode": "decode failure",
+    "rows": [
+      {
+        "id": "pack_fan",
+        "buffer": "unavailable",
+        "delay": 0,
+        "requested": 0,
+        "accepted": true,
+        "source": "synth",
+        "start": 0,
+        "end": null,
+        "stopped": 101.33,
+        "result": "cancelled"
+      },
+      {
+        "id": "deal_1",
+        "buffer": "ready",
+        "delay": 0,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 0,
+        "end": 70,
+        "stopped": 101.33,
+        "result": "cancelled"
+      },
+      {
+        "id": "deal_2",
+        "buffer": "ready",
+        "delay": 78,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 3,
+        "end": 148,
+        "stopped": 101.33,
+        "result": "cancelled"
+      },
+      {
+        "id": "deal_3",
+        "buffer": "ready",
+        "delay": 156,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 81,
+        "end": 226,
+        "stopped": 101.33,
+        "result": "cancelled"
+      },
+      {
+        "id": "face_1",
+        "buffer": "ready",
+        "delay": 264,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 189,
+        "end": 817,
+        "stopped": 101.33,
+        "result": "cancelled"
+      },
+      {
+        "id": "face_2",
+        "buffer": "ready",
+        "delay": 342,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 267,
+        "end": 895,
+        "stopped": 101.33,
+        "result": "cancelled"
+      },
+      {
+        "id": "rare_glint",
+        "buffer": "ready",
+        "delay": 315,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 315,
+        "end": 1137.35,
+        "stopped": 101.33,
+        "result": "cancelled"
+      },
+      {
+        "id": "face_3",
+        "buffer": "ready",
+        "delay": 420,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 345,
+        "end": 973,
+        "stopped": 101.33,
+        "result": "cancelled"
+      }
+    ]
+  },
+  {
+    "code": "HCU",
+    "speed": 1,
+    "mode": "late load",
+    "rows": [
+      {
+        "id": "pack_fan",
+        "buffer": "pending",
+        "delay": 0,
+        "requested": 0,
+        "accepted": true,
+        "source": "synth",
+        "start": 0,
+        "end": null,
+        "stopped": 90.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "deal_1",
+        "buffer": "ready",
+        "delay": 0,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 0,
+        "end": 70,
+        "stopped": 90.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "deal_2",
+        "buffer": "ready",
+        "delay": 78,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 3,
+        "end": 148,
+        "stopped": 90.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "deal_3",
+        "buffer": "ready",
+        "delay": 156,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 81,
+        "end": 226,
+        "stopped": 90.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "face_1",
+        "buffer": "ready",
+        "delay": 264,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 189,
+        "end": 817,
+        "stopped": 90.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "face_2",
+        "buffer": "ready",
+        "delay": 342,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 267,
+        "end": 895,
+        "stopped": 90.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "rare_glint",
+        "buffer": "ready",
+        "delay": 315,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 315,
+        "end": 1137.35,
+        "stopped": 90.67,
+        "result": "cancelled"
+      },
+      {
+        "id": "face_3",
+        "buffer": "ready",
+        "delay": 420,
+        "requested": 0,
+        "accepted": true,
+        "source": "wav",
+        "start": 345,
+        "end": 973,
+        "stopped": 90.67,
+        "result": "cancelled"
+      }
+    ]
+  }
+]

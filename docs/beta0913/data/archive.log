@@ -1,0 +1,95 @@
+0.90.0 original vs 0.90.0 reference
+
+{"checks":1411,"failed":0}
+../beta0913-base vs 0.90.0 reference
+{"key":"app","got":"0.90.12","want":"0.90.0"}
+{"key":"rune count","got":27,"want":24}
+{"key":"rune uniqueness","got":27,"want":24}
+{"checks":1411,"failed":3}
+. vs 0.90.0 reference
+{"key":"app","got":"0.90.13","want":"0.90.0"}
+{"key":"rune count","got":27,"want":24}
+{"key":"rune uniqueness","got":27,"want":24}
+{"checks":1411,"failed":3}
+First archive comparison (audit-old)
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+... Skipped lines
+
+  {
+    accepted: true,
+    actualHpLoss: 16,
+    analysis: {
+      adjectiveModifierPolicy: 'CLEARLY_AP_V1',
+...
+    postRuneScore: 13,
++   practiceContext: {
++     appVersion: '0.90.12',
++     battleNumber: 1,
++     commaUnlocked: false,
++     difficulty: 1,
++     stageId: 'stage.01',
++     support: [
++       'card.a',
++       'card.the',
++       'card.to',
++       'card.for',
++       'card.of',
++       'card.in',
++       'card.at',
++       'card.on',
++       'card.with',
++       'card.be',
++       'card.that',
++       'card.and',
++       'card.if',
++       'card.will'
++     ]
++   },
+First archive comparison (credit)
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+... Skipped lines
+
+  {
+    accepted: true,
+    actualHpLoss: 16,
+    analysis: {
+      adjectiveModifierPolicy: 'CLEARLY_AP_V1',
+...
+    postRuneScore: 13,
++   practiceContext: {
++     appVersion: '0.90.13',
++     battleNumber: 1,
++     commaUnlocked: false,
++     difficulty: 1,
++     stageId: 'stage.01',
++     support: [
++       'card.a',
++       'card.the',
++       'card.to',
++       'card.for',
++       'card.of',
++       'card.in',
++       'card.at',
++       'card.on',
++       'card.with',
++       'card.be',
++       'card.that',
++       'card.and',
++       'card.if',
++       'card.will'
++     ]
++   },
+0.90.13 archive checks after asserting all practice fields and rune IDs
+0.90.0 → 0.90.13 snapshots 16
+Archive 1411, current 1408 + exact app, rune count and rune uniqueness differences
+72 independent contrasts of full, misplaced and unrelated words

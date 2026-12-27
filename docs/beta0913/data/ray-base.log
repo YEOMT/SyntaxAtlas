@@ -1,0 +1,26 @@
+{ power: 75, rays: 0, particles: 4 }
+{ power: 177735, rays: 0, particles: 4 }
+QA18/19 102 profile checks
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    0,
++   0
+-   1
+  ]
+
+    at ./tests/beta0913-impact-browser.mjs:87:9 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ 0, 0 ],
+  expected: [ 0, 1 ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.19.0

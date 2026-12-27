@@ -1,0 +1,121 @@
+{
+  "version": "0.90.12",
+  "mode": "--base",
+  "cases": [
+    {
+      "name": "actualGrant",
+      "pass": true,
+      "result": "현재 덱 28장 · 입장 시 +1장 · 룬 3 / 3"
+    },
+    {
+      "name": "preparation",
+      "pass": true,
+      "result": "덱 28장 · 룬 3개 · 24 골드\n난이도 1 ·\n여행자"
+    },
+    {
+      "name": "grant consistency",
+      "pass": true,
+      "result": "덱 29장 · 룬 3개 · 18 골드\n난이도 1 ·\n여행자"
+    },
+    {
+      "name": "surplus",
+      "pass": true,
+      "result": [
+        1,
+        75,
+        99,
+        1,
+        75,
+        99
+      ]
+    },
+    {
+      "name": "already visible streaks retained",
+      "pass": true,
+      "result": [
+        1,
+        4,
+        1,
+        4
+      ]
+    },
+    {
+      "name": "same body reaction false",
+      "pass": true,
+      "result": [
+        5,
+        5
+      ]
+    },
+    {
+      "name": "same body reaction true",
+      "pass": true,
+      "result": [
+        4,
+        4
+      ]
+    },
+    {
+      "name": "essential sample contribution",
+      "pass": true,
+      "result": [
+        "HCC@1",
+        "HCC@1.5",
+        "HCC@2",
+        "CHC@1",
+        "CHC@1.5",
+        "CHC@2",
+        "CCH@1",
+        "CCH@1.5",
+        "CCH@2",
+        "UCC@1",
+        "UCC@1.5",
+        "UCC@2",
+        "CCC@1",
+        "CCC@1.5",
+        "CCC@2",
+        "RUC@1",
+        "RUC@1.5",
+        "RUC@2"
+      ]
+    },
+    {
+      "name": "budget and output",
+      "pass": true,
+      "result": 6
+    },
+    {
+      "name": "first exit",
+      "pass": true,
+      "result": [
+        390,
+        844,
+        375,
+        740,
+        360,
+        768,
+        320,
+        568,
+        667
+      ]
+    },
+    {
+      "name": "receipt visible without occlusion",
+      "pass": true,
+      "result": [
+        390,
+        844,
+        375,
+        740,
+        360,
+        1366,
+        1024,
+        768,
+        320,
+        568,
+        667
+      ]
+    }
+  ],
+  "pass": true
+}
