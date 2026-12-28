@@ -290,7 +290,7 @@ export function captureReward(command,before){
     .find(tile=>tile.dataset.choiceId===command.choiceId);
   const face=node?.querySelector('.word-card,.rune-art,.service-symbol');
   const rect=face?.getBoundingClientRect();
-  return {offerId:command.offerId,choiceId:command.choiceId,sourceRect:rect?.width?rect.toJSON():null};
+  return {offerId:command.offerId,choiceId:command.choiceId,sourceRect:rect?.width?rect:null};
 }
 
 function notice(message,count){

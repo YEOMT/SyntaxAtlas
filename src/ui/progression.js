@@ -232,11 +232,21 @@ export function renderReward(root,state,handlers={}){
   let pending=false;
   async function choose(choice,options={}){
     if(pending||!access.isConnected)return;pending=true;
+    const dialog=document.querySelector('dialog.app-dialog[open]');
     try{
       const result=await command({type:choice==='SKIP'?'SKIP_REWARD':'CHOOSE_REWARD',offerId:offer.offerId,choiceId:choice==='SKIP'?'SKIP':choice.choiceId,...options});
       if(result?.needsReplacement)showReplacement(choice);
       else if(result?.needsConfirmation){let d;d=modal('카드 제거 확인',el('p',{text:result.message}),{actions:[button('취소',()=>{d.close();showTargets(choice);},'secondary'),button('확인하고 제거',()=>choose(choice,{...options,confirmRemoval:true}),'primary')]});}
-      else if(!result?.ok&&result?.message)toast(result.message);
+      else if(!result?.ok&&result?.message&&dialog?.open&&access.isConnected){
+        // The global toast sits behind the modal backdrop. Keep the offer usable.
+        const body=dialog.querySelector('.dialog-body');
+        const alert=body.querySelector('.reward-error')??el('p',{class:'reward-error',role:'alert'});
+        alert.textContent=result.analysis?.status==='ENGINE_ERROR'
+          ?'보상을 처리하지 못했어요. 선택지는 그대로예요. 저장 후 다시 시도해 주세요.'
+          :result.message;
+        body.prepend(alert);
+        body.scrollTop=0;
+      }
       return result;
     }finally{pending=false;}
   }

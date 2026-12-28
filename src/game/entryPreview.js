@@ -15,6 +15,16 @@ import {missingDesertWords} from './wishDesert.js';
 import {waterwaysEntryOffer} from './ancientWaterways.js';
 import {ENTRY_STOCK_POLICY,usesShopBeforeEntry} from './shopFlow.js';
 
+// A double object need not have a to/for alternate (e.g. duration take).
+// Use the same eligible binding for the shop preview, the grant and its receipt.
+export function harborEntryBinding(registry,card){
+  const lexeme=registry.lexemeById[card?.lexemeId];
+  if(!card?.runtimeReady||!lexeme?.runtimeReady)return;
+  return lexeme.senseIds.flatMap(id=>registry.senseById[id].frameBindings)
+    .find(b=>b.runtimeReady&&b.frameId==='frame.svoo'&&
+      ['to','for'].includes(b.dativePreposition)&&registry.cardById['card.'+b.dativePreposition]?.runtimeReady);
+}
+
 // Work with card definitions only. A possible purchase must never create a
 // card instance, stamp a grant, or spend a random draw.
 export function harborEntryPlan(run,extraCardDefId){
@@ -22,18 +32,12 @@ export function harborEntryPlan(run,extraCardDefId){
   const owned=run.activeCardIds.map(id=>run.cardInstances[id])
     .filter(card=>cardKind(card,run)==='WORD').map(card=>registry.cardById[card.cardDefId]);
   if(extraCardDefId)owned.push(registry.cardById[extraCardDefId]);
-  const bindingFor=card=>{
-    const lexeme=registry.lexemeById[card.lexemeId];
-    return lexeme.runtimeReady&&lexeme.senseIds.flatMap(id=>registry.senseById[id].frameBindings)
-      .find(b=>b.runtimeReady&&b.frameId==='frame.svoo');
-  };
-  const ownedVerb=owned.filter(card=>card.runtimeReady&&bindingFor(card))
+  const ownedVerb=owned.filter(card=>harborEntryBinding(registry,card))
     .sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0)[0];
   const representative=ownedVerb??registry.cardById['card.give'];
-  const binding=representative&&bindingFor(representative);
-  if(!binding||!['to','for'].includes(binding.dativePreposition))throw new TypeError('No registered Stage 2 entry frame');
+  const binding=harborEntryBinding(registry,representative);
+  if(!binding)throw new TypeError('No registered Stage 2 entry frame');
   const connector=registry.cardById['card.'+binding.dativePreposition];
-  if(!connector?.runtimeReady)throw new TypeError('Unsupported Stage 2 entry connector');
   return {
     representativeVerbCardDefId:representative.id,connectorCardDefId:connector.id,
     cardDefIds:[...(!ownedVerb?[representative.id]:[]),...(!owned.some(c=>c.id===connector.id)?[connector.id]:[])],
