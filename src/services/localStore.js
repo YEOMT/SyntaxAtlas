@@ -15,6 +15,7 @@ import {validateClauseThreadsRun} from '../game/clauseThreadsState.js';
 import {validateCommaTool} from '../game/commaTool.js';
 import {formatSentence} from '../punctuation.js';
 import {CLAUSE014_VERSIONS,VOCABULARY019_VERSIONS,POLISH0121_VERSIONS} from '../contracts.js';
+import {harborEntryBinding} from '../game/entryPreview.js';
 import {isPreparedShopIntro,shopBeforeGrant} from '../game/shopFlow.js';
 import {validateFinaleRun} from '../game/finaleState.js';
 import {hasFinaleCampaign} from '../data/campaignFeatures.js';
@@ -394,8 +395,7 @@ export function validateRunState(run,registry) {
       ids(grant.cardInstanceIds,'입장 카드');if(grant.cardInstanceIds.length>2)fail('입장 카드 한도를 초과했습니다.');
       if(grant.cardInstanceIds.some((id,i)=>id!==`entry.${run.runId}.stage.02.card.${i}`))fail('입장 카드 ID가 잘못되었습니다.');
       if(!registry.cardById[grant.representativeVerbCardDefId]||!registry.cardById[grant.connectorCardDefId])fail('입장 경로가 잘못되었습니다.');
-      const verb=registry.lexemeById[registry.cardById[grant.representativeVerbCardDefId].lexemeId];
-      const binding=verb.senseIds.flatMap(id=>registry.senseById[id].frameBindings).find(b=>b.runtimeReady&&b.frameId==='frame.svoo');
+      const binding=harborEntryBinding(registry,registry.cardById[grant.representativeVerbCardDefId]);
       if(!binding||grant.connectorCardDefId!==`card.${binding.dativePreposition}`)fail('지원하지 않는 입장 경로입니다.');
     }
     if(time&&progress.stageId==='stage.03'&&(!run.milestoneIds.includes('STAGE1_CLEAR')||!run.milestoneIds.includes('STAGE2_CLEAR')))fail('시간의 협곡 이전 지역 완료 기록이 없습니다.');
