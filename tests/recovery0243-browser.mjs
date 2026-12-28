@@ -44,8 +44,8 @@ async function waitCheckpoint(){
   },s);
   return s;
 }
-async function resume(){
-  const before=await waitCheckpoint();
+async function resume(expected){
+  const before=expected??await waitCheckpoint();
   await page.reload();
   await tap('#load-run');
   await button('이어하기').tap();
@@ -238,9 +238,12 @@ try{
     await resume();
     await tap('#enter-stage');await tap('#choose-stage4-and');await resume();
     await tap('#enter-stage');await tap('#first-battle-start');await loc('#attack-submit').waitFor();
-    await tapRealCard((await state()).combat.handIds[0]);
-    await resume();
-    console.log('PASS exact shop, purchase, entry, connector, battle edit reload');
+    const turnStart=await waitCheckpoint();
+    await tapRealCard(turnStart.combat.handIds[0]);
+    assert.ok((await state()).revision>turnStart.revision);
+    // A reversible edit no longer replaces the turn checkpoint.
+    await resume(turnStart);
+    console.log('PASS exact shop, purchase, entry, connector, battle turn reload');
     const result=await page.evaluate(async player=>{
       const {LocalStore}=await import('/src/services/localStore.js');
       const {registry}=await import('/src/data/language/index.js');
