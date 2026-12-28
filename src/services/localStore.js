@@ -530,13 +530,13 @@ function writeClear(slots,record,stamp,done,abort){
 // overwrite a slot containing newer per-attack receipts. No save is rewritten
 // on open. IndexedDB retains the previous value until readback and commit.
 function verifiedSlotWrite(slots,record,abort){
- const write=slots.put(record);
- write.onsuccess=()=>{
-  const check=slots.get(record.key);
-  check.onsuccess=()=>{
-   if(JSON.stringify(check.result)!==JSON.stringify(record))
-    abort(Error('저장 확인에 실패해 이전 진행을 유지했습니다.'));
-  };
+ // IndexedDB runs requests in order. Queue the read now so an abort at
+ // put success cancels it instead of starting a read on a finished transaction.
+ slots.put(record);
+ const check=slots.get(record.key);
+ check.onsuccess=()=>{
+  if(JSON.stringify(check.result)!==JSON.stringify(record))
+   abort(Error('저장 확인에 실패해 이전 진행을 유지했습니다.'));
  };
 }
 // Read and merge inside the same IndexedDB write transaction, including
