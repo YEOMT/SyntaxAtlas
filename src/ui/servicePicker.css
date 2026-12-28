@@ -1,21 +1,35 @@
-/* Leave space for the pinned summary and confirmation buttons on short screens. */
-@media(min-width:780px) and (min-height:600px){
-  dialog.app-dialog.service-picker{--modal-width-limit:960px;width:min(var(--modal-width-limit),96vw)}
-}
+dialog.app-dialog.service-picker{--modal-width-limit:960px;width:min(var(--modal-width-limit),96vw)}
 .service-picker .service-grid{
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(134px,1fr));
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(min(128px,100%),1fr));
   grid-auto-rows:max-content;align-content:start;gap:6px;padding:5px
 }
 .service-grid button.service-tile{
   display:grid;min-width:0;justify-items:center;gap:7px;padding:5px;
-  border:2px solid transparent;background:transparent
+  border:2px solid transparent;border-radius:8px;background:transparent;color:var(--scene-control);touch-action:pan-y
 }
+.service-grid .service-tile:enabled:hover{border-color:var(--scene-border)}
 .service-grid .service-tile[aria-pressed=true]{border-color:var(--scene-focus);background:var(--stage-button-surface);color:var(--scene-title)}
+.service-grid .service-tile[aria-pressed=true]>small::before{content:'✓ '}
 .service-grid .service-tile:focus-visible{outline:2px solid var(--scene-focus);outline-offset:1px}
-.service-grid .service-tile:disabled{opacity:.65}
+.service-grid .service-tile:disabled{opacity:.77}
 .service-grid .service-tile>small{font-size:13px;line-height:1.3}
 .service-grid .word-card{
-  width:100%;max-width:146px;height:112px;pointer-events:none
+  width:100%;max-width:146px;height:auto;aspect-ratio:1.2;pointer-events:none
+}
+@media(max-width:480px),(max-height:480px){
+  dialog.service-picker .dialog-body{padding:2px 6px;gap:3px}
+  .service-picker .service-grid{gap:4px;padding:3px}
+  .service-grid button.service-tile{gap:5px;padding:3px}
+  .service-grid .service-tile>small{font-size:12px}
+  .service-picker .dialog-footer.flow-actions{padding:4px 7px;gap:4px}
+  .service-picker .service-selection{font-size:13px}
+}
+/* Leave a full card visible above the summary on short phones. */
+@media(min-width:515px) and (max-height:480px){
+  dialog.service-picker .dialog-header{padding:2px 8px}
+  .service-picker:not(.confirm-removal) .dialog-footer.flow-actions{grid-template-columns:minmax(0,1fr) auto auto}
+  .service-picker .service-selection{grid-column:auto;line-height:1.22}
+  .service-picker .dialog-footer button{padding:5px 10px}
 }
 
 dialog.app-dialog.service-picker.confirm-removal {
@@ -24,4 +38,3 @@ dialog.app-dialog.service-picker.confirm-removal {
 .service-picker.confirm-removal .service-list {text-align:center;padding:6px;word-break:keep-all}
 .confirm-removal .removal-name {display:block;font:700 26px/1.25 Georgia,serif;color:var(--stage-highlight);overflow-wrap:anywhere}
 .confirm-removal .entry-warning {font-size:13px;margin-top:6px}
-dialog.service-picker.confirm-removal .dialog-footer button {min-height:44px}

@@ -41,8 +41,25 @@ try{
   await open('연마');
   await expect(yes).toBeDisabled();
   await expect(target('qa.corridor.3')).toHaveCount(0);
+  const capped=loc('.service-tile:disabled:has([data-card-id="qa.corridor.3"])');
+  await expect(capped).toContainText('연마 최대');
+  await expect(capped.locator('.operation-card')).toHaveAttribute('data-polish','1');
+  if(touch){
+   const session=await page.context().newCDPSession(page);
+   const box=await loc('.service-tile').first().boundingBox();
+   const finger=(type,y)=>session.send('Input.dispatchTouchEvent',{type,touchPoints:y==null?[]:[{x:box.x+box.width/2,y}]});
+   await finger('touchStart',box.y+45);await page.waitForTimeout(650);await finger('touchEnd');
+   await finger('touchStart',box.y+210);
+   for(let n=1;n<=10;n++){await finger('touchMove',box.y+210-16*n);await page.waitForTimeout(20);}
+   await finger('touchEnd');
+   await expect.poll(()=>loc('.service-list').evaluate(list=>list.scrollTop)).toBeGreaterThan(0);
+   await session.detach();
+   assert.deepEqual(await state(),before);assert.deepEqual(await log(),[]);
+  }
   await press(target('qa.corridor.2'));await expect(loc('dialog[open].service-picker')).toBeVisible();
   await expect(loc('.service-selection')).toContainText('→');
+  await expect(loc('.service-selection')).toContainText('연마 +0 → +1');
+  await expect(loc('.service-selection')).toContainText(before.shop.services.POLISH.price+'골드');
   if(touch)await item.tap();else await item.press('Enter');
   await expect(item).toHaveAttribute('aria-pressed','true');
   await expect(target('qa.corridor.0')).toHaveAttribute('aria-pressed','false');
@@ -50,15 +67,21 @@ try{
   await page.getByLabel('카드 정렬').selectOption({label:'이름순'});
   await page.getByLabel('카드 분류').selectOption({label:'운영'});
   await expect(yes).toBeDisabled();
+  await expect(item).toHaveCount(0);
+  await page.keyboard.press('Enter');assert.deepEqual(await log(),[]);
   await page.getByLabel('카드 분류').selectOption({label:'전체'});
-  const sizes=touch?[[1024,768,true],[820,1180,true],[390,690,false],[320,480,false],[844,310,false]]:[[1366,768,true],[780,600,true],[1280,480,false]];
-  for(const [width,height,grid]of sizes){
+  // 0.9.15 replaces the former small-screen text rows with real, inert card previews.
+  await item.focus();
+  const sizes=touch?[[1024,768],[820,1180],[390,690],[320,480],[844,310],[568,320]]:[[1366,768],[780,600],[1280,480]];
+  for(const [width,height]of sizes){
    await page.setViewportSize({width,height});
-   await expect(loc('.service-grid')).toHaveCount(grid?1:0);
+   await expect(loc('.service-grid')).toHaveCount(1);
    await expect(item).toHaveAttribute('aria-pressed','true');
-   await expect(item.locator('.word-card')).toHaveCount(grid?1:0);
+   await expect(item).toBeFocused();
+   await expect(item.locator('.word-card[inert]')).toHaveCount(1);
+   await expect(item).toHaveAccessibleName(/run.*동사.*연마 \+0.*#/);
    await expect(loc('.service-list button button')).toHaveCount(0);
-   await item.scrollIntoViewIfNeeded();
+   await expect(item).toBeInViewport({ratio:0.99});
    const m=await loc('dialog.service-picker').evaluate(dialog=>{
     const list=dialog.querySelector('.service-list'),body=dialog.querySelector('.dialog-body');
     const accessible=[...dialog.querySelectorAll('.dialog-footer button,[aria-pressed=true]')].every(node=>{
@@ -72,7 +95,7 @@ try{
     });
     return {body:[body.clientWidth,body.clientHeight],list:[list.clientHeight,list.scrollHeight],overflow:list.scrollWidth-list.clientWidth,accessible,clipped,contained};
    });
-   layouts.push({width,height,grid,...m});console.log(layouts.at(-1));
+   layouts.push({width,height,grid:true,...m});console.log(layouts.at(-1));
    assert.ok(m.accessible&&m.contained&&m.overflow===0&&m.list[1]>m.list[0]);assert.deepEqual(m.clipped,[]);
    if([1366,1024,390].includes(width))await page.screenshot({path:out+'/selector-'+width+'.png'});
   }
@@ -95,7 +118,7 @@ try{
   assert.equal(end.economy.gold,before.economy.gold-before.shop.services.REMOVE.price-before.shop.services.POLISH.price);
   assert.deepEqual(end.activeCardIds,before.activeCardIds.filter(id=>id!=='qa.corridor.1'));
   assert.deepEqual((await log()).map(c=>[c.serviceKind,c.targetCardInstanceId]),[['POLISH','qa.corridor.1'],['REMOVE','qa.corridor.1']]);
-  console.log('Paid',touch?'list':'grid',before.economy.gold,end.economy.gold);
+  console.log('Paid',touch?'touch':'mouse',before.economy.gold,end.economy.gold);
   if(!touch){
    const id=await page.evaluate(async()=>{
     service.cleanup();
