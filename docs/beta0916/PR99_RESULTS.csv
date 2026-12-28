@@ -1,0 +1,165 @@
+﻿case,difficulty,sentence,expected,before,beforeCheck,after,afterCheck
+1,D1,Their making a plan is important,FULL,ZERO,FAIL,FULL,PASS
+1,D2,Their making a plan is important,FULL,ZERO,FAIL,FULL,PASS
+2,D1,His helping the children makes me happy,FULL,ZERO,FAIL,FULL,PASS
+2,D2,His helping the children makes me happy,FULL,ZERO,FAIL,FULL,PASS
+3,D1,Her quickly reading the book is important,FULL,ZERO,FAIL,FULL,PASS
+3,D2,Her quickly reading the book is important,FULL,ZERO,FAIL,FULL,PASS
+4,D1,My problem is his reading my story,FULL,ZERO,FAIL,FULL,PASS
+4,D2,My problem is his reading my story,FULL,ZERO,FAIL,FULL,PASS
+5,D1,My problem is him reading my story,FULL,ZERO,FAIL,FULL,PASS
+5,D2,My problem is him reading my story,FULL,ZERO,FAIL,FULL,PASS
+6,D1,I find his reading the story interesting,FULL,MINOR,FAIL,FULL,PASS
+6,D2,I find his reading the story interesting,FULL,MINOR,FAIL,FULL,PASS
+7,D1,I find him helping the teacher useful,FULL,MINOR,FAIL,FULL,PASS
+7,D2,I find him helping the teacher useful,FULL,MINOR,FAIL,FULL,PASS
+8,D1,I want their reading to be interesting,FULL,ZERO,FAIL,FULL,PASS
+8,D2,I want their reading to be interesting,FULL,ZERO,FAIL,FULL,PASS
+9,D1,I see their helping my friends as a good idea,FULL,ZERO,FAIL,FULL,PASS
+9,D2,I see their helping my friends as a good idea,FULL,ZERO,FAIL,FULL,PASS
+10,D1,We make their playing games difficult,FULL,FULL,PASS,FULL,PASS
+10,D2,We make their playing games difficult,FULL,FULL,PASS,FULL,PASS
+11,D1,I enjoy them playing games with my friends,FULL,FULL,PASS,FULL,PASS
+11,D2,I enjoy them playing games with my friends,FULL,FULL,PASS,FULL,PASS
+12,D1,I am tired of him carefully reading the book,FULL,FULL,PASS,FULL,PASS
+12,D2,I am tired of him carefully reading the book,FULL,FULL,PASS,FULL,PASS
+13,D1,I enjoy music and solving a problem,FULL,ZERO,FAIL,FULL,PASS
+13,D2,I enjoy music and solving a problem,FULL,ZERO,FAIL,FULL,PASS
+14,D1,I like music and reading books,FULL,FULL,PASS,FULL,PASS
+14,D2,I like music and reading books,FULL,FULL,PASS,FULL,PASS
+15,D1,I enjoy running and books,FULL,ZERO,FAIL,FULL,PASS
+15,D2,I enjoy running and books,FULL,ZERO,FAIL,FULL,PASS
+16,D1,I like music or running,FULL,ZERO,FAIL,FULL,PASS
+16,D2,I like music or running,FULL,ZERO,FAIL,FULL,PASS
+17,D1,I find running and music useful,FULL,ZERO,FAIL,FULL,PASS
+17,D2,I find running and music useful,FULL,ZERO,FAIL,FULL,PASS
+18,D1,I find music and reading a story interesting,FULL,LOCAL,FAIL,FULL,PASS
+18,D2,I find music and reading a story interesting,FULL,LOCAL,FAIL,FULL,PASS
+19,D1,I enjoyed him helping me and her helping you,FULL,MINOR,FAIL,FULL,PASS
+19,D2,I enjoyed him helping me and her helping you,FULL,MINOR,FAIL,FULL,PASS
+20,D1,I remember him playing games and her reading a story,FULL,ZERO,FAIL,FULL,PASS
+20,D2,I remember him playing games and her reading a story,FULL,ZERO,FAIL,FULL,PASS
+21,D1,I enjoy reading the book that I find interesting,FULL,ZERO,FAIL,FULL,PASS
+21,D2,I enjoy reading the book that I find interesting,FULL,ZERO,FAIL,FULL,PASS
+22,D1,She enjoys reading a story she finds useful,FULL,MINOR,FAIL,FULL,PASS
+22,D2,She enjoys reading a story she finds useful,FULL,MINOR,FAIL,FULL,PASS
+23,D1,We like playing the game that he made easy,FULL,ZERO,FAIL,FULL,PASS
+23,D2,We like playing the game that he made easy,FULL,ZERO,FAIL,FULL,PASS
+24,D1,They enjoy reading the book that my friend finds useful,FULL,ZERO,FAIL,FULL,PASS
+24,D2,They enjoy reading the book that my friend finds useful,FULL,ZERO,FAIL,FULL,PASS
+25,D1,I enjoy reading the books she found very interesting,FULL,ZERO,FAIL,FULL,PASS
+25,D2,I enjoy reading the books she found very interesting,FULL,ZERO,FAIL,FULL,PASS
+26,D1,I like reading books I find useful,FULL,REJECTED,FAIL,FULL,PASS
+26,D2,I like reading books I find useful,FULL,REJECTED,FAIL,FULL,PASS
+27,D1,I remember watching them play,FULL,FULL,PASS,FULL,PASS
+27,D2,I remember watching them play,FULL,FULL,PASS,FULL,PASS
+28,D1,I enjoy running in the park with my friends,FULL,FULL,PASS,FULL,PASS
+28,D2,I enjoy running in the park with my friends,FULL,FULL,PASS,FULL,PASS
+29,D1,I am good at making a plan,FULL,FULL,PASS,FULL,PASS
+29,D2,I am good at making a plan,FULL,FULL,PASS,FULL,PASS
+30,D1,I like reading books and writing stories,FULL,FULL,PASS,FULL,PASS
+30,D2,I like reading books and writing stories,FULL,FULL,PASS,FULL,PASS
+31,D1,She enjoys helping her friends,FULL,FULL,PASS,FULL,PASS
+31,D2,She enjoys helping her friends,FULL,FULL,PASS,FULL,PASS
+32,D1,We like teaching the children to read,FULL,FULL,PASS,FULL,PASS
+32,D2,We like teaching the children to read,FULL,FULL,PASS,FULL,PASS
+33,D1,I like the teacher working at school,FULL,FULL,PASS,FULL,PASS
+33,D2,I like the teacher working at school,FULL,FULL,PASS,FULL,PASS
+34,D1,She makes me read stories and play games,FULL,FULL,PASS,FULL,PASS
+34,D2,She makes me read stories and play games,FULL,FULL,PASS,FULL,PASS
+35,D1,I make the students reading a book a gift,FULL,FULL,PASS,FULL,PASS
+35,D2,I make the students reading a book a gift,FULL,FULL,PASS,FULL,PASS
+36,D1,I make the children playing a game a gift,FULL,FULL,PASS,FULL,PASS
+36,D2,I make the children playing a game a gift,FULL,FULL,PASS,FULL,PASS
+37,D1,We made the teacher reading books a story,FULL,FULL,PASS,FULL,PASS
+37,D2,We made the teacher reading books a story,FULL,FULL,PASS,FULL,PASS
+38,D1,I make the students running at school a gift,FULL,FULL,PASS,FULL,PASS
+38,D2,I make the students running at school a gift,FULL,FULL,PASS,FULL,PASS
+39,D1,I saw her reading a story,FULL,FULL,PASS,FULL,PASS
+39,D2,I saw her reading a story,FULL,FULL,PASS,FULL,PASS
+40,D1,I enjoyed watching her play,FULL,FULL,PASS,FULL,PASS
+40,D2,I enjoyed watching her play,FULL,FULL,PASS,FULL,PASS
+41,D1,Running dogs are fast,FULL,FULL,PASS,FULL,PASS
+41,D2,Running dogs are fast,FULL,FULL,PASS,FULL,PASS
+42,D1,I find him reading a story,FULL,FULL,PASS,FULL,PASS
+42,D2,I find him reading a story,FULL,FULL,PASS,FULL,PASS
+43,D1,She pictures him teaching children,FULL,FULL,PASS,FULL,PASS
+43,D2,She pictures him teaching children,FULL,FULL,PASS,FULL,PASS
+44,D1,They are reading books,FULL,FULL,PASS,FULL,PASS
+44,D2,They are reading books,FULL,FULL,PASS,FULL,PASS
+45,D1,They are making a plan,FULL,FULL,PASS,FULL,PASS
+45,D2,They are making a plan,FULL,FULL,PASS,FULL,PASS
+46,D1,I want them to read stories,FULL,FULL,PASS,FULL,PASS
+46,D2,I want them to read stories,FULL,FULL,PASS,FULL,PASS
+47,D1,I like my friends to help me,FULL,FULL,PASS,FULL,PASS
+47,D2,I like my friends to help me,FULL,FULL,PASS,FULL,PASS
+48,D1,She enjoys helping her friends,MINOR,MINOR,PASS,MINOR,PASS
+48,D2,She enjoys helping her friends,MINOR,MINOR,PASS,MINOR,PASS
+49,D1,Their making a plan are important,MINOR,ZERO,FAIL,MINOR,PASS
+49,D2,Their making a plan are important,MINOR,ZERO,FAIL,MINOR,PASS
+50,D1,I enjoy they playing games with my friends,MINOR,MINOR,PASS,MINOR,PASS
+50,D2,I enjoy they playing games with my friends,MINOR,MINOR,PASS,MINOR,PASS
+51,D1,I am tired of he playing a game,MINOR,MINOR,PASS,MINOR,PASS
+51,D2,I am tired of he playing a game,MINOR,MINOR,PASS,MINOR,PASS
+52,D1,I am tired of them quickly playing game,MINOR,MINOR,PASS,MINOR,PASS
+52,D2,I am tired of them quickly playing game,MINOR,MINOR,PASS,MINOR,PASS
+53,D1,I like music and helping she,MINOR,ZERO,FAIL,MINOR,PASS
+53,D2,I like music and helping she,MINOR,ZERO,FAIL,MINOR,PASS
+54,D1,I like music and solving problem,MINOR,ZERO,FAIL,MINOR,PASS
+54,D2,I like music and solving problem,MINOR,ZERO,FAIL,MINOR,PASS
+55,D1,I enjoy reading books my teacher find useful,MINOR,ZERO,FAIL,MINOR,PASS
+55,D2,I enjoy reading books my teacher find useful,MINOR,ZERO,FAIL,MINOR,PASS
+56,D1,She enjoy helping her friends,MINOR,MINOR,PASS,MINOR,PASS
+56,D2,She enjoy helping her friends,MINOR,MINOR,PASS,MINOR,PASS
+57,D1,I finished making an gift,MINOR,MINOR,PASS,MINOR,PASS
+57,D2,I finished making an gift,MINOR,MINOR,PASS,MINOR,PASS
+58,D1,I like reading a books,MINOR,MINOR,PASS,MINOR,PASS
+58,D2,I like reading a books,MINOR,MINOR,PASS,MINOR,PASS
+59,D1,I make my friend reading a story,MINOR,FULL,FAIL,MINOR,PASS
+59,D2,I make my friend reading a story,MINOR,FULL,FAIL,MINOR,PASS
+60,D1,I make the children reading a book,MINOR,FULL,FAIL,MINOR,PASS
+60,D2,I make the children reading a book,MINOR,FULL,FAIL,MINOR,PASS
+61,D1,I make him reading stories,MINOR,FULL,FAIL,MINOR,PASS
+61,D2,I make him reading stories,MINOR,FULL,FAIL,MINOR,PASS
+62,D1,She makes me writing a story,MINOR,FULL,FAIL,MINOR,PASS
+62,D2,She makes me writing a story,MINOR,FULL,FAIL,MINOR,PASS
+63,D1,He makes him cleaning the room,MINOR,FULL,FAIL,MINOR,PASS
+63,D2,He makes him cleaning the room,MINOR,FULL,FAIL,MINOR,PASS
+64,D1,I make him reading a story,MINOR,FULL,FAIL,MINOR,PASS
+64,D2,I make him reading a story,MINOR,FULL,FAIL,MINOR,PASS
+65,D1,I enjoy them to play the game,LOCAL,FULL,FAIL,LOCAL,PASS
+65,D2,I enjoy them to play the game,LOCAL,FULL,FAIL,LOCAL,PASS
+66,D1,She enjoys him play the game,LOCAL,ZERO,FAIL,LOCAL,PASS
+66,D2,She enjoys him play the game,LOCAL,ZERO,FAIL,LOCAL,PASS
+67,D1,We enjoy him to read a book,LOCAL,FULL,FAIL,LOCAL,PASS
+67,D2,We enjoy him to read a book,LOCAL,FULL,FAIL,LOCAL,PASS
+68,D1,I enjoy them to work,LOCAL,FULL,FAIL,LOCAL,PASS
+68,D2,I enjoy them to work,LOCAL,FULL,FAIL,LOCAL,PASS
+69,D1,I enjoy my friend to play a game,LOCAL,FULL,FAIL,LOCAL,PASS
+69,D2,I enjoy my friend to play a game,LOCAL,FULL,FAIL,LOCAL,PASS
+70,D1,She makes me reading stories and playing games,LOCAL,FULL,FAIL,LOCAL,PASS
+70,D2,She makes me reading stories and playing games,LOCAL,FULL,FAIL,LOCAL,PASS
+71,D1,I make the students reading books and playing games,LOCAL,FULL,FAIL,LOCAL,PASS
+71,D2,I make the students reading books and playing games,LOCAL,FULL,FAIL,LOCAL,PASS
+72,D1,I make him reading a book and playing a game,LOCAL,FULL,FAIL,LOCAL,PASS
+72,D2,I make him reading a book and playing a game,LOCAL,FULL,FAIL,LOCAL,PASS
+73,D1,I enjoy reading the book that I find it interesting,ZERO,ZERO,PASS,ZERO,PASS
+73,D2,I enjoy reading the book that I find it interesting,ZERO,ZERO,PASS,ZERO,PASS
+74,D1,I enjoy making a plan is,ZERO,ZERO,PASS,ZERO,PASS
+74,D2,I enjoy making a plan is,ZERO,ZERO,PASS,ZERO,PASS
+75,D1,I enjoy my friends to play the,ZERO,positive 300,FAIL,ZERO,PASS
+75,D2,I enjoy my friends to play the,ZERO,positive 300,FAIL,ZERO,PASS
+76,D1,I enjoy solving and music,ZERO,ZERO,PASS,ZERO,PASS
+76,D2,I enjoy solving and music,ZERO,ZERO,PASS,ZERO,PASS
+77,D1,I enjoy a book and solving,ZERO,ZERO,PASS,ZERO,PASS
+77,D2,I enjoy a book and solving,ZERO,ZERO,PASS,ZERO,PASS
+78,D1,I find music and solving a problem,ZERO,ZERO,PASS,ZERO,PASS
+78,D2,I find music and solving a problem,ZERO,ZERO,PASS,ZERO,PASS
+79,D1,I play music and solving a problem,ZERO,ZERO,PASS,ZERO,PASS
+79,D2,I play music and solving a problem,ZERO,ZERO,PASS,ZERO,PASS
+80,D1,I enjoy them plays games with my friends,ZERO,ZERO,PASS,ZERO,PASS
+80,D2,I enjoy them plays games with my friends,ZERO,ZERO,PASS,ZERO,PASS
+81,D1,I am tired of him play a game,ZERO,ZERO,PASS,ZERO,PASS
+81,D2,I am tired of him play a game,ZERO,ZERO,PASS,ZERO,PASS
+82,D1,He is his reading a story,ZERO,ZERO,PASS,ZERO,PASS
+82,D2,He is his reading a story,ZERO,ZERO,PASS,ZERO,PASS

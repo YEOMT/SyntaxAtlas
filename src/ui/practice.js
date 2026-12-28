@@ -1,6 +1,6 @@
-import {el,modal} from './dom.js';
+import {el,modal,button as dialogButton} from './dom.js';
 import {tapButton as button} from './inputGuard.js';
-import {wordCard,bindCardDrag} from './cards.js';
+import {wordCard,bindCardDrag,POS_LABELS} from './cards.js';
 import {formLabel,visibleForms} from './formView.js';
 import {audio} from '../services/audio.js';
 import {gradingRegistry as registry,formsForCard,createSentenceSnapshot,submissionRegistry} from '../data/language/index.js';
@@ -8,7 +8,9 @@ import {formatSentence} from '../punctuation.js';
 import {studentStatus} from '../engine/learningRecords.js';
 import {practiceContext} from '../engine/practice.js';
 import {practiceOrigin,createPractice} from '../engine/practiceSession.js';
-import {verdict} from '../engine/verdict.js';
+import {verdict,reviewReasons,reviewVerdict} from '../engine/verdict.js';
+import {GRAMMAR_GUIDE} from '../data/grammarGuideData.js';
+import {versionLabel} from '../appVersion.js';
 import './practice.css';
 
 // Order errors involve two constituents. The first affected position is
@@ -33,7 +35,7 @@ const unavailable='이전 기록의 카드와 형태를 복원할 수 없어 원
 // modal() on its own would dismiss the entire history view.
 function panel(trigger,title,build){
  const parent=trigger.closest('dialog[open]');
- if(!trigger.isConnected||(!parent&&document.querySelector('dialog[open]')))return;
+ if(!trigger.isConnected||trigger.closest('.practice-paused')||(!parent&&document.querySelector('dialog[open]')))return;
  const owner=parent??modal(title,[]).dialog;
  const from=trigger.closest('.practice-sheet');
  const original=from?[from]:[...owner.children];
@@ -51,14 +53,16 @@ function panel(trigger,title,build){
   if(!from)owner.classList.remove('practice-open');
   original.forEach(n=>n.classList.remove('practice-paused'));
   if(!parent)owner.close();
-  if(owner.open&&trigger.isConnected){
+  if(owner.open&&trigger.isConnected&&!trigger.closest('.practice-paused')){
    scroll.forEach(([n,y])=>{n.scrollTop=y;});
    trigger.focus({preventScroll:true});
   }
   if(!popped&&tracked&&history.state?.atlasPractice===id)history.back();
  };
  const close=()=>exit();
- const done=button(from?'연습으로':parent?'기록으로':'닫기',close,'secondary');
+ // Dismiss on native click. Closing on touch pointerup lets the synthesized
+ // mousedown steal focus from the trigger in the newly uncovered record.
+ const done=dialogButton(from?'연습으로':parent?'기록으로':'닫기',close,'secondary');
  sheet.append(el('header',{},text(title,'h2'),done));
  document.dispatchEvent(new Event('atlas:cancel-drag'));
  original.forEach(n=>n.classList.add('practice-paused'));
@@ -77,8 +81,28 @@ function panel(trigger,title,build){
   tracked=true;
   window.addEventListener('popstate',()=>{if(top()&&history.state?.atlasPractice!==id)exit({popped:true});},{signal});
  }catch{ /* Native dialog dismissal remains available in restricted webviews. */ }
- cleanup=build({sheet,owner,current:top});
+ cleanup=build({sheet,owner,current:top,close});
  done.focus({preventScroll:true});
+}
+
+function clipboardControls(current,label){
+ const preview=el('textarea',{readOnly:true,dataset:{allowCopy:'true'},'aria-label':'판정 정보'});
+ const status=el('p',{role:'status',text:label});
+ const confirm=dialogButton('복사',async()=>{
+  if(!current()||confirm.disabled||!preview.value)return;
+  const value=preview.value;
+  confirm.disabled=true;
+  try{
+   await navigator.clipboard.writeText(value);
+   if(current()&&preview.value===value)status.textContent='복사했어요.';
+  }catch{
+   if(current()&&preview.value===value){
+    status.textContent='선택한 내용을 직접 복사해 주세요.';
+    preview.focus();preview.select();preview.scrollTop=0;preview.scrollIntoView({block:'nearest'});
+   }
+  }finally{if(current())confirm.disabled=!preview.value;}
+ },'primary');
+ return {preview,status,confirm};
 }
 
 function copyButton(record,result){
@@ -86,25 +110,58 @@ function copyButton(record,result){
   const body=verdict(record,result);
   if(!body)return;
   panel(e.currentTarget,'판정 정보 미리보기',({sheet,current})=>{
-   const preview=el('textarea',{readOnly:true,value:JSON.stringify(body,null,2),dataset:{allowCopy:'true'},'aria-label':'판정 정보'});
-   const status=el('p',{role:'status',text:result?'현재 연습 판정':'당시 판정'});
-   const confirm=button('복사',async()=>{
-    if(confirm.disabled)return;
-    confirm.disabled=true;
-    try{
-     await navigator.clipboard.writeText(preview.value);
-     if(current())status.textContent='복사했어요.';
-    }catch{
-     if(current()){
-      status.textContent='선택한 내용을 직접 복사해 주세요.';
-      preview.focus();preview.select();
-     }
-    }finally{if(current())confirm.disabled=false;}
-   },'primary');
+   const {preview,status,confirm}=clipboardControls(current,result?'현재 연습 판정':'당시 판정');
+   preview.value=JSON.stringify(body,null,2);
    sheet.classList.add('practice-copy');
    sheet.append(preview,row(status,confirm));
   });
  },'quiet verdict-button');
+}
+
+function sourceLine(record,practice,body){
+ const source=practice?'연습 결과':'원래 공격';
+ const outcome=practice?studentStatus({...practice.analysis,complete:practice.analysis.status==='VALID'}):studentStatus(record);
+ return el('p',{class:'review-source'},text(source+' · '+outcome,'strong'),
+  el('span',{lang:'en',text:body.sentence}));
+}
+
+function reviewButton(record,result){
+ // Wait for this gesture's click before uncovering the native reason picker.
+ return dialogButton('판정 확인 요청',e=>{
+  const body=verdict(record,result);
+  if(!body)return;
+  panel(e.currentTarget,'판정 확인 요청',({sheet,current,close})=>{
+   sheet.classList.add('practice-copy','review-sheet');
+   const {preview,status,confirm}=clipboardControls(current,'이유를 골라 주세요.');
+   confirm.disabled=true;
+   preview.hidden=true;
+   const reason=el('select',{'aria-label':'확인할 이유'},
+    el('option',{value:'',text:'이유를 골라 주세요',disabled:true,selected:true}),
+    Object.entries(reviewReasons).map(([value,label])=>el('option',{value,text:label})));
+   reason.addEventListener('change',()=>{
+    const request=reviewVerdict(record,result,reason.value);
+    preview.value=request?JSON.stringify(request,null,2):'';
+    preview.hidden=confirm.disabled=!request;
+    status.textContent=request?(result?'연습 결과를 복사해요.':'원래 공격을 복사해요.'):'이유를 골라 주세요.';
+   });
+   const labels=[...new Set(body.grammarHits.map(tag=>GRAMMAR_GUIDE[tag]?.label).filter(Boolean))];
+   const summary=el('div',{class:'review-content'},
+    sourceLine(record,result,body),
+    el('p',{class:'review-grammar',text:[body.appVersion&&versionLabel(body.appVersion),...labels].filter(Boolean).join(' · ')}),
+    el('label',{},text('확인할 이유','strong'),reason),
+    text('복사한 내용을 선생님께 직접 보여 주세요. 자동으로 전송되지 않아요.'),
+    text('선택한 어형','strong'),
+    el('ol',{},body.tokens.map(t=>{
+     const form=registry.formById[t.selectionId];
+     const label=formLabel(form);
+     const pos=registry.lexemeById[form.lexemeId]?.pos;
+     return el('li',{},el('b',{lang:'en',text:t.surface}),
+      text(label&&label!==t.surface?label:(POS_LABELS[pos]||'기본형'),'small'));
+    })),
+    preview);
+   sheet.append(summary,row(status,dialogButton('취소',close,'secondary'),confirm));
+  });
+ },'secondary review-button');
 }
 
 export function practiceActions(record){
@@ -113,7 +170,7 @@ export function practiceActions(record){
   button('고쳐보기',e=>{
    const session=createPractice(record);
    if(session)panel(e.currentTarget,'내 문장 다시 고쳐보기',view=>editor(view,record,session));
-  },'secondary'),copyButton(record));
+  },'secondary'),copyButton(record),reviewButton(record));
 }
 
 // An unposted attempt has no history slot. Its entry point lives exactly
@@ -246,16 +303,20 @@ function editor({sheet,owner,current},record,session){
    ['UNSUPPORTED','ENGINE_ERROR'].includes(a.status)?'아직 이 문장 구조는 판정하기 어려워요.':
     first?.messageKo||a.messageKo||'주어와 동사, 빠진 카드가 있는지 살펴보세요.';
   const location=orderLocation(first,result.sentenceSnapshot.orderedTokens);
-  feedback.append(row(text(['현재 연습 판정',location,message].filter(Boolean).join(' · '),'strong'),
+  const activity=success&&a.clauses?.some(c=>c.frameId==='frame.svoc'&&
+   a.nonfinitePhrases?.some(n=>n.nodeId===c.objectNodeId&&n.interpretation==='GERUND'));
+  feedback.append(row(text(['현재 연습 판정',location,message,activity&&a.credit?.praiseKo].filter(Boolean).join(' · '),'strong'),
    result.offer&&button('연습용 '+result.offer.word+' 추가',()=>edit(session.addSupport(),null),'secondary'),
    button(success?'다시 고치기':'계속 편집',()=>{revising=true;display();focus(slots[0].cardInstanceId);},'quiet'),
-   copyButton(record,result)));
+   copyButton(record,result),reviewButton(record,result)));
   for(const issue of (a.issues??[]).slice(1)){
    const at=orderLocation(issue,result.sentenceSnapshot.orderedTokens);
    if(issue.messageKo)feedback.append(text([at,issue.messageKo].filter(Boolean).join(' · ')));
   }
   if(a.interpretation?.reasonKo)feedback.append(text([a.interpretation.reasonKo,
    a.interpretation.exampleKo].filter(Boolean).join(' ')));
+  feedback.append(sourceLine(record,null,verdict(record)),sourceLine(record,result,verdict(record,result)));
+  feedback.scrollTop=0;
  }
  display();
  return bindCardDrag(sheet,({cardId,index})=>edit(session.move(cardId,index),null),

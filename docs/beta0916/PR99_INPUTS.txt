@@ -1,0 +1,82 @@
+FULL|Their making a plan is important
+FULL|His helping the children makes me happy
+FULL|Her quickly reading the book is important|0=form.she.possessive
+FULL|My problem is his reading my story
+FULL|My problem is him reading my story
+FULL|I find his reading the story interesting
+FULL|I find him helping the teacher useful
+FULL|I want their reading to be interesting
+FULL|I see their helping my friends as a good idea
+FULL|We make their playing games difficult
+FULL|I enjoy them playing games with my friends
+FULL|I am tired of him carefully reading the book
+FULL|I enjoy music and solving a problem
+FULL|I like music and reading books
+FULL|I enjoy running and books
+FULL|I like music or running
+FULL|I find running and music useful
+FULL|I find music and reading a story interesting
+FULL|I enjoyed him helping me and her helping you|6=form.she.object
+FULL|I remember him playing games and her reading a story|6=form.she.object
+FULL|I enjoy reading the book that I find interesting
+FULL|She enjoys reading a story she finds useful
+FULL|We like playing the game that he made easy
+FULL|They enjoy reading the book that my friend finds useful
+FULL|I enjoy reading the books she found very interesting
+FULL|I like reading books I find useful
+FULL|I remember watching them play
+FULL|I enjoy running in the park with my friends
+FULL|I am good at making a plan
+FULL|I like reading books and writing stories
+FULL|She enjoys helping her friends|3=form.she.possessive
+FULL|We like teaching the children to read
+FULL|I like the teacher working at school
+FULL|She makes me read stories and play games
+FULL|I make the students reading a book a gift
+FULL|I make the children playing a game a gift
+FULL|We made the teacher reading books a story
+FULL|I make the students running at school a gift
+FULL|I saw her reading a story|2=form.she.object
+FULL|I enjoyed watching her play|3=form.she.object
+FULL|Running dogs are fast
+FULL|I find him reading a story
+FULL|She pictures him teaching children
+FULL|They are reading books
+FULL|They are making a plan
+FULL|I want them to read stories
+FULL|I like my friends to help me
+MINOR|She enjoys helping her friends|3=form.she.object
+MINOR|Their making a plan are important
+MINOR|I enjoy they playing games with my friends
+MINOR|I am tired of he playing a game
+MINOR|I am tired of them quickly playing game
+MINOR|I like music and helping she
+MINOR|I like music and solving problem
+MINOR|I enjoy reading books my teacher find useful
+MINOR|She enjoy helping her friends|3=form.she.possessive
+MINOR|I finished making an gift
+MINOR|I like reading a books
+MINOR|I make my friend reading a story
+MINOR|I make the children reading a book
+MINOR|I make him reading stories
+MINOR|She makes me writing a story
+MINOR|He makes him cleaning the room
+MINOR|I make him reading a story
+LOCAL|I enjoy them to play the game
+LOCAL|She enjoys him play the game
+LOCAL|We enjoy him to read a book
+LOCAL|I enjoy them to work
+LOCAL|I enjoy my friend to play a game
+LOCAL|She makes me reading stories and playing games
+LOCAL|I make the students reading books and playing games
+LOCAL|I make him reading a book and playing a game
+ZERO|I enjoy reading the book that I find it interesting
+ZERO|I enjoy making a plan is
+ZERO|I enjoy my friends to play the
+ZERO|I enjoy solving and music
+ZERO|I enjoy a book and solving
+ZERO|I find music and solving a problem
+ZERO|I play music and solving a problem
+ZERO|I enjoy them plays games with my friends
+ZERO|I am tired of him play a game
+ZERO|He is his reading a story

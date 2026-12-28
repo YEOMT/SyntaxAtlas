@@ -130,7 +130,9 @@ export function showTransactionFeedback(root,before,after,result,command,options
  const sold=item&&[...root.querySelectorAll('[data-item-id]')].find(n=>n.dataset.itemId===command.itemId);
  if(sold)flash(sold);
  if(rune){
-  restore.push(presentRune(root,rune,command,{...options,quiet,speed,owner:key,flash}));
+  // Promotion owns its post-confirmation lifetime, independent of combat speed.
+  restore.push(presentRune(root,rune,command,{...options,quiet,speed,owner:key,flash,onDone:cleanup}));
+  return cleanup;
  }else if(item?.kind==='CARD'){
   const delta=after.activeCardIds.length-before.activeCardIds.length;
   const price=sold?.querySelector('.shop-price');

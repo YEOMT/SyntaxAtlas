@@ -3,7 +3,7 @@
 // grammatical slots (null), used only to prove a reading, never to score one.
 import {hasGrammar097,hasGrammar098,hasGrammar0910,hasGrammar0911,hasGrammar0915,hasPropositions} from '../../data/betaPolicy.js';
 import {formsForCard} from '../../data/language/index.js';
-import {incompleteFeedback,parallelFeedback} from './correction.js';
+import {activityFeedback,incompleteFeedback,parallelFeedback} from './correction.js';
 import {parseSupportedClause} from './parser.js';
 
 const id=t=>t.cardInstanceId;
@@ -845,6 +845,28 @@ function complementRepair(ts,raw,trial){
   if(!verb(v)||word(v)!==v.lex.lemma)continue;
   const head=ts[i-(to?2:1)];
   if(!head)continue;
+  // A participant may intervene before the activity. A single edit is
+  // evidence only if the reparse binds it to this exact gerund object.
+  if(trial.registry.syntax0916&&!complete(raw)){
+   const at=to?i-1:i;
+   const hosts=ts.slice(0,at-1).filter(t=>t.senses.some(s=>s.frameBindings.some(b=>b.gerundActor))&&
+    !accepts(t,'frame.svoc.to')&&!accepts(t,'frame.svoc.bare'));
+   if(hosts.length){
+    const ing=v.lex.formIds.map(k=>trial.registry.formById[k]).find(f=>f.runtimeReady&&f.grammaticalFeatures.tense==='PRESENT_PARTICIPLE');
+    const changed=ing&&trial.form(word(ing),i,v);
+    if(changed){
+     const fixed=[...ts.slice(0,at),changed,...ts.slice(i+1)];
+     for(const host of hosts){
+      const repair=proofFor(fixed,at,'GERUND_REQUIRED',
+       host.surface+' 뒤에서 누가 하는 활동인지 나타낼 때 '+ts.slice(at,i+1).map(t=>t.surface).join(' ')+' 대신 '+changed.surface+' 형태를 써요.',
+       a=>a.nonfinitePhrases.some(n=>n.headCardId===id(v)&&n.interpretation==='GERUND'&&n.function==='OBJECT'&&
+        n.controllerNodeId&&a.clauses.some(c=>c.verbCardId===id(host)&&c.internalFrameId==='frame.svo.gerund'&&c.objectNodeId===n.parentNodeId)),
+       {anchorId:id(host),cardIds:ts.slice(at,i+1).map(id),expected:changed.surface});
+      if(repair)return repair;
+     }
+    }
+   }
+  }
   const gerund=accepts(head,'frame.svo.gerund')&&!accepts(head,'frame.svo.to')&&!accepts(head,'frame.svo.bare');
   const prep=!to&&pos(head,'PREPOSITION');
   // Keep a real count-noun reading. A hypothetical -ing alternative must
@@ -964,7 +986,8 @@ export function gradeSubmission(base,tokens,registry,punctuation,harborTarget=fa
  }
  const grade=zero?'ZERO':rateOrder[Math.max(0,...clauses.map(c=>rateOrder.indexOf(c.grade)))];
  const parallel=current&&!zero&&a.issues.length?parallelFeedback(a,tokens,clauses):null;
- const praiseKo=proposal?.praiseKo??parallel??(zero?(current?'':'누가 무엇을 하는지부터 만들어 볼까요?'):
+ const activity=registry.syntax0916&&grade==='FULL'?activityFeedback(a,tokens):null;
+ const praiseKo=proposal?.praiseKo??activity??parallel??(zero?(current?'':'누가 무엇을 하는지부터 만들어 볼까요?'):
   grade==='FULL'?'문장 구조가 완성됐어요.':
   clauses.length>1&&clauses[0].grade==='FULL'&&grade==='FRAGMENT'?
    sentence(tokens.filter(t=>!excluded.has(id(t)))).slice(0,-1)+'까지 인정했어요.':

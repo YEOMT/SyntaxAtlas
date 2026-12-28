@@ -52,7 +52,7 @@ for(const [group,rows] of Object.entries(groups)){
     const selections=error==='PASSIVE_TO_REQUIRED'?{[text.split(' ').indexOf('made')]:'form.make.pp'}:{};
     const r=attack(difficulty,battle[group],text,{selections});
     const a=r.analysis,ts=r.sentenceSnapshot.orderedTokens;
-    assert.equal(r.sentenceSnapshot.gradingPolicy,'grading.0915.v1');
+    assert.equal(r.sentenceSnapshot.gradingPolicy,'grading.0916.v1');
     assert.ok(ts.length<=24&&ts.every(t=>t.selectionId&&t.cardDefId));
     assert.equal(new Set(ts.map(t=>t.cardInstanceId)).size,ts.length);
     assert.deepEqual(a.issues.map(i=>i.code),error?[error]:[]);

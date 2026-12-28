@@ -126,11 +126,12 @@ assert.equal(mixed.state.combat.enemyState.hp,97);
 assert.equal(mixed.state.combat.turnsRemaining,4);
 
 // #97 already used grading.0915.v1. Its old hits must remain unchanged
-// even though the next submission has the very same grammar policy.
+// when the next submission uses both the revised grammar and rune evidence.
 const transitional = resume(current,priorSave);
 const finalWords = 'a teacher saw games';
 const upgradedAttack = play(current,transitional,finalWords);
-assert.equal(previous.sentenceSnapshot.gradingPolicy,upgradedAttack.sentenceSnapshot.gradingPolicy);
+assert.equal(previous.sentenceSnapshot.gradingPolicy,'grading.0915.v1');
+assert.equal(upgradedAttack.sentenceSnapshot.gradingPolicy,'grading.0916.v1');
 assert.equal(previous.sentenceSnapshot.runePolicy,undefined);
 assert.equal(upgradedAttack.sentenceSnapshot.runePolicy,RUNE_POLICY_0915);
 assert.equal(triggers(upgradedAttack).length,1);
@@ -185,7 +186,7 @@ console.log(JSON.stringify({
   old:first.finalPower,
   sameTurn:[legacy,previous,r].map(a=>({grade:a.sentenceSnapshot.gradingPolicy,
     pre:a.preRuneScore, post:a.postRuneScore, hits:triggers(a).length, power:a.finalPower, hp:a.enemyHpAfter})),
-  third:third.finalPower, history:reward.state.stats.history.length, sameGrade:upgradedAttack.finalPower,
+  third:third.finalPower, history:reward.state.stats.history.length, upgraded:upgradedAttack.finalPower,
   offers:reward.state.reward.choices.map(c=>c.runeId), status:next.getState().status,
   battle:next.getState().progress.battleNumber, forgeries:Object.keys(forgeries).length,
 },null,2));

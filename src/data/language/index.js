@@ -3,7 +3,8 @@ import {betaLanguage,installGradingLanguage,finalGrading,propositionGrading} fro
 import {syntax095} from './syntax095.js';
 import {syntax098} from './syntax098.js';
 import {syntax0915} from './syntax0915.js';
-import {GRADING_POLICY,RUNE_POLICY_0915,GRADING_0911,hasGrammar0915,GRADING_0910,GRADING_098,GRADING_097,GRADING_095,hasFairness,GRADING_094,PREVIOUS_GRADING,isBeta,isSubmissionPolicy} from '../betaPolicy.js';
+import {syntax0916} from './syntax0916.js';
+import {GRADING_POLICY,RUNE_POLICY_0915,GRADING_0915,GRADING_0911,hasGrammar0915,GRADING_0910,GRADING_098,GRADING_097,GRADING_095,hasFairness,GRADING_094,PREVIOUS_GRADING,isBeta,isSubmissionPolicy} from '../betaPolicy.js';
 import {addClause014} from './clause014.js';
 import {addVocabulary019} from './vocabulary019.js';
 import {punctuationFromEditor,validatePunctuation} from '../../punctuation.js';
@@ -256,10 +257,13 @@ const senses0910=grading098.senses.map(s=>{
 export const grading0910=freeze({...grading098,gradingPolicy:GRADING_0910,
  lexemes:lexemes0910,lexemeById:index(lexemes0910),senses:senses0910,senseById:index(senses0910)});
 export const grading0911=freeze({...grading0910,gradingPolicy:GRADING_0911});
-const initial0915=freeze({...syntax0915(grading0911,index),gradingPolicy:GRADING_POLICY});
-export const gradingRegistry=freeze({...initial0915,runePolicy:RUNE_POLICY_0915});
+// Two 0915 builds share the same grammar identifier. Freeze both views:
+// earlier receipts have no marker, later ones include rune.0915.v1.
+const initial0915=freeze({...syntax0915(grading0911,index),gradingPolicy:GRADING_0915});
+export const grading0915=freeze({...initial0915,runePolicy:RUNE_POLICY_0915});
+export const gradingRegistry=freeze({...syntax0916(grading0915,index),gradingPolicy:GRADING_POLICY});
 // A classroom expedition keeps its own inventory, form IDs and prices.
-const byPolicy=new Map([grading092,grading093,grading094,grading095,grading097,grading098,grading0910,grading0911,gradingRegistry]
+const byPolicy=new Map([grading092,grading093,grading094,grading095,grading097,grading098,grading0910,grading0911,grading0915,gradingRegistry]
  .map(rules=>[rules.gradingPolicy,rules]));
 const viewsByPolicy=new Map([...byPolicy.values(),initial0915].map(rules=>[rules,new WeakMap()]));
 export function submissionRegistry(run,policy=GRADING_POLICY){
@@ -358,7 +362,7 @@ export function createSentenceSnapshot(slots,cardInstances,{sentenceId='sentence
 /** Replay validation must use the policy that authored this receipt, without rewriting it. */
 export function registryForReceipt(version,receipt){
  const policy=receipt?.sentenceSnapshot?.gradingPolicy??receipt?.analysis?.credit?.policy??receipt?.credit?.policy;
- if(policy===GRADING_POLICY && receipt.sentenceSnapshot?.runePolicy===undefined)
+ if(policy===GRADING_0915 && receipt.sentenceSnapshot?.runePolicy===undefined)
    return submissionView(version,policy,initial0915);
  if(isSubmissionPolicy(policy))return submissionRegistry(version,policy);
  return languageVersionFor(version)==='0.11.0'&&!(receipt?.analysis??receipt)?.adjectiveModifierPolicy?recoveryRegistry:registryForVersion(version);}

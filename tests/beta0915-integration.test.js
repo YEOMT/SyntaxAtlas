@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {GRADING_0911,GRADING_POLICY,hasGrammar0915,canFollowGrading} from '../src/data/betaPolicy.js';
+import {GRADING_0911,GRADING_0915,GRADING_POLICY,hasGrammar0915,canFollowGrading} from '../src/data/betaPolicy.js';
 import {versionLabel} from '../src/appVersion.js';
 import {makeToken,gradingRegistry,grading0911,submissionRegistry} from '../src/data/language/index.js';
 import {snapshotFromText} from '../src/engine/grammar/index.js';
@@ -15,7 +15,11 @@ import {send,resume,start} from './helpers/starter096.js';
 test('0.9.15 · release order and a 0.9.14 snapshot with an implicit noun/verb alias',()=>{
  const state=start('traveler').getState();
  assert.equal(GRADING_0911,'grading.0911.v1');
- assert.equal(GRADING_POLICY,'grading.0915.v1');
+ assert.equal(GRADING_0915,'grading.0915.v1');
+ assert.equal(GRADING_POLICY,'grading.0916.v1');
+ assert.ok(hasGrammar0915(GRADING_0915)&&hasGrammar0915(GRADING_POLICY));
+ assert.ok(canFollowGrading(GRADING_0911,GRADING_0915)&&canFollowGrading(GRADING_0915,GRADING_POLICY));
+ assert.ok(!canFollowGrading(GRADING_POLICY,GRADING_0915));
  assert.equal(versionLabel('0.90.14'),'0.9.14 베타');
  assert.equal(submissionRegistry(state,GRADING_0911),grading0911);
  assert.ok(!hasGrammar0915(GRADING_0911)&&canFollowGrading(GRADING_0911,GRADING_POLICY));

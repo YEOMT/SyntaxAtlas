@@ -1,0 +1,401 @@
+﻿suite,case,difficulty,text,before,after,was,now,oldRune,newRune,frame,spanOrRole,fields,판단,예문
+inner,C-have,1,My hobby is having a plan.,FULL,FULL,530,530,gerund,gerund,frame.svc.np,having a plan,,변화 없음,문맥 확인 전 보류
+inner,P-have,1,I am good at having a plan.,FULL,FULL,597,597,gerund,gerund,frame.svc.adj,having a plan,,변화 없음,문맥 확인 전 보류
+inner,C-like,1,My hobby is liking the idea.,FULL,FULL,483,483,gerund,gerund,frame.svc.np,liking the idea,,변화 없음,문맥 확인 전 보류
+inner,P-like,1,I am good at liking the idea.,FULL,FULL,550,550,gerund,gerund,frame.svc.adj,liking the idea,,변화 없음,문맥 확인 전 보류
+inner,C-want,1,My hobby is wanting a change.,FULL,FULL,506,506,gerund,gerund,frame.svc.np,wanting a change,,변화 없음,문맥 확인 전 보류
+inner,P-want,1,I am good at wanting a change.,FULL,FULL,572,572,gerund,gerund,frame.svc.adj,wanting a change,,변화 없음,문맥 확인 전 보류
+inner,C-need,1,My hobby is needing help.,FULL,FULL,436,436,gerund,gerund,frame.svc.np,needing help,,변화 없음,문맥 확인 전 보류
+inner,P-need,1,I am good at needing help.,FULL,FULL,505,505,gerund,gerund,frame.svc.adj,needing help,,변화 없음,문맥 확인 전 보류
+inner,C-see,1,My hobby is seeing the game.,FULL,FULL,483,483,gerund,gerund,frame.svc.np,seeing the game,,변화 없음,문맥 확인 전 보류
+inner,P-see,1,I am good at seeing the game.,FULL,FULL,550,550,gerund,gerund,frame.svc.adj,seeing the game,,변화 없음,문맥 확인 전 보류
+inner,C-feel,1,My hobby is feeling happy.,FULL,FULL,413,413,gerund,gerund,frame.svc.np,feeling happy,,변화 없음,문맥 확인 전 보류
+inner,P-feel,1,I am good at feeling happy.,FULL,FULL,482,482,gerund,gerund,frame.svc.adj,feeling happy,,변화 없음,문맥 확인 전 보류
+inner,C-become,1,My hobby is becoming a teacher.,FULL,FULL,483,483,gerund,gerund,frame.svc.np,becoming a teacher,,변화 없음,문맥 확인 전 보류
+inner,P-become,1,I am good at becoming a teacher.,FULL,FULL,550,550,gerund,gerund,frame.svc.adj,becoming a teacher,,변화 없음,문맥 확인 전 보류
+inner,C-know,1,My hobby is knowing the answer.,FULL,FULL,506,506,gerund,gerund,frame.svc.np,knowing the answer,,변화 없음,문맥 확인 전 보류
+inner,P-know,1,I am good at knowing the answer.,FULL,FULL,572,572,gerund,gerund,frame.svc.adj,knowing the answer,,변화 없음,문맥 확인 전 보류
+inner,C-enjoy,1,My hobby is enjoying a story.,FULL,FULL,461,461,gerund,gerund,frame.svc.np,enjoying a story,,변화 없음,문맥 확인 전 보류
+inner,P-enjoy,1,I am good at enjoying a story.,FULL,FULL,527,527,gerund,gerund,frame.svc.adj,enjoying a story,,변화 없음,문맥 확인 전 보류
+inner,C-admire,1,My hobby is admiring a teacher.,FULL,FULL,461,461,gerund,gerund,frame.svc.np,admiring a teacher,,변화 없음,문맥 확인 전 보류
+inner,P-admire,1,I am good at admiring a teacher.,FULL,FULL,527,527,gerund,gerund,frame.svc.adj,admiring a teacher,,변화 없음,문맥 확인 전 보류
+inner,C-expect,1,My hobby is expecting a change.,FULL,FULL,506,506,gerund,gerund,frame.svc.np,expecting a change,,변화 없음,문맥 확인 전 보류
+inner,P-expect,1,I am good at expecting a change.,FULL,FULL,572,572,gerund,gerund,frame.svc.adj,expecting a change,,변화 없음,문맥 확인 전 보류
+inner,C-have,2,My hobby is having a plan.,FULL,FULL,530,530,gerund,gerund,frame.svc.np,having a plan,,변화 없음,문맥 확인 전 보류
+inner,P-have,2,I am good at having a plan.,FULL,FULL,597,597,gerund,gerund,frame.svc.adj,having a plan,,변화 없음,문맥 확인 전 보류
+inner,C-like,2,My hobby is liking the idea.,FULL,FULL,483,483,gerund,gerund,frame.svc.np,liking the idea,,변화 없음,문맥 확인 전 보류
+inner,P-like,2,I am good at liking the idea.,FULL,FULL,550,550,gerund,gerund,frame.svc.adj,liking the idea,,변화 없음,문맥 확인 전 보류
+inner,C-want,2,My hobby is wanting a change.,FULL,FULL,506,506,gerund,gerund,frame.svc.np,wanting a change,,변화 없음,문맥 확인 전 보류
+inner,P-want,2,I am good at wanting a change.,FULL,FULL,572,572,gerund,gerund,frame.svc.adj,wanting a change,,변화 없음,문맥 확인 전 보류
+inner,C-need,2,My hobby is needing help.,FULL,FULL,436,436,gerund,gerund,frame.svc.np,needing help,,변화 없음,문맥 확인 전 보류
+inner,P-need,2,I am good at needing help.,FULL,FULL,505,505,gerund,gerund,frame.svc.adj,needing help,,변화 없음,문맥 확인 전 보류
+inner,C-see,2,My hobby is seeing the game.,FULL,FULL,483,483,gerund,gerund,frame.svc.np,seeing the game,,변화 없음,문맥 확인 전 보류
+inner,P-see,2,I am good at seeing the game.,FULL,FULL,550,550,gerund,gerund,frame.svc.adj,seeing the game,,변화 없음,문맥 확인 전 보류
+inner,C-feel,2,My hobby is feeling happy.,FULL,FULL,413,413,gerund,gerund,frame.svc.np,feeling happy,,변화 없음,문맥 확인 전 보류
+inner,P-feel,2,I am good at feeling happy.,FULL,FULL,482,482,gerund,gerund,frame.svc.adj,feeling happy,,변화 없음,문맥 확인 전 보류
+inner,C-become,2,My hobby is becoming a teacher.,FULL,FULL,483,483,gerund,gerund,frame.svc.np,becoming a teacher,,변화 없음,문맥 확인 전 보류
+inner,P-become,2,I am good at becoming a teacher.,FULL,FULL,550,550,gerund,gerund,frame.svc.adj,becoming a teacher,,변화 없음,문맥 확인 전 보류
+inner,C-know,2,My hobby is knowing the answer.,FULL,FULL,506,506,gerund,gerund,frame.svc.np,knowing the answer,,변화 없음,문맥 확인 전 보류
+inner,P-know,2,I am good at knowing the answer.,FULL,FULL,572,572,gerund,gerund,frame.svc.adj,knowing the answer,,변화 없음,문맥 확인 전 보류
+inner,C-enjoy,2,My hobby is enjoying a story.,FULL,FULL,461,461,gerund,gerund,frame.svc.np,enjoying a story,,변화 없음,문맥 확인 전 보류
+inner,P-enjoy,2,I am good at enjoying a story.,FULL,FULL,527,527,gerund,gerund,frame.svc.adj,enjoying a story,,변화 없음,문맥 확인 전 보류
+inner,C-admire,2,My hobby is admiring a teacher.,FULL,FULL,461,461,gerund,gerund,frame.svc.np,admiring a teacher,,변화 없음,문맥 확인 전 보류
+inner,P-admire,2,I am good at admiring a teacher.,FULL,FULL,527,527,gerund,gerund,frame.svc.adj,admiring a teacher,,변화 없음,문맥 확인 전 보류
+inner,C-expect,2,My hobby is expecting a change.,FULL,FULL,506,506,gerund,gerund,frame.svc.np,expecting a change,,변화 없음,문맥 확인 전 보류
+inner,P-expect,2,I am good at expecting a change.,FULL,FULL,572,572,gerund,gerund,frame.svc.adj,expecting a change,,변화 없음,문맥 확인 전 보류
+cross,MAKE-have,1,We make having a plan easy.,INVALID_CORE,FULL,0,1123,,gerund|svoc,frame.svoc,having a plan,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,EXPECT-have,1,We expect having a plan to be difficult.,INVALID_CORE,FULL,0,1985,,gerund|svoc,frame.svoc,having a plan,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,WANT-have,1,We want having a plan to be easy.,INVALID_CORE,FULL,0,1985,,gerund|svoc,frame.svoc,having a plan,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,SEE-have,1,We see having a plan as a good idea.,INVALID_CORE,FULL,0,1387,,gerund|svoc,frame.svoc,having a plan,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,MAKE-like,1,We make liking the idea easy.,INVALID_CORE,FULL,0,1025,,gerund|svoc,frame.svoc,liking the idea,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,EXPECT-like,1,We expect liking the idea to be difficult.,INVALID_CORE,FULL,0,1847,,gerund|svoc,frame.svoc,liking the idea,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,WANT-like,1,We want liking the idea to be easy.,INVALID_CORE,FULL,0,1847,,gerund|svoc,frame.svoc,liking the idea,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,SEE-like,1,We see liking the idea as a good idea.,INVALID_CORE,FULL,0,1290,,gerund|svoc,frame.svoc,liking the idea,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,MAKE-want,1,We make wanting a change easy.,INVALID_CORE,FULL,0,1079,,gerund|svoc,frame.svoc,wanting a change,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,EXPECT-want,1,We expect wanting a change to be difficult.,INVALID_CORE,FULL,0,1922,,gerund|svoc,frame.svoc,wanting a change,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,WANT-want,1,We want wanting a change to be easy.,INVALID_CORE,FULL,0,1922,,gerund|svoc,frame.svoc,wanting a change,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,SEE-want,1,We see wanting a change as a good idea.,INVALID_CORE,FULL,0,1334,,gerund|svoc,frame.svoc,wanting a change,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,MAKE-need,1,We make needing help easy.,INVALID_CORE,FULL,0,928,,gerund|svoc,frame.svoc,needing help,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,EXPECT-need,1,We expect needing help to be difficult.,INVALID_CORE,FULL,0,1710,,gerund|svoc,frame.svoc,needing help,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,WANT-need,1,We want needing help to be easy.,INVALID_CORE,FULL,0,1710,,gerund|svoc,frame.svoc,needing help,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,SEE-need,1,We see needing help as a good idea.,INVALID_CORE,FULL,0,1191,,gerund|svoc,frame.svoc,needing help,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,MAKE-see,1,We make seeing the game easy.,INVALID_CORE,FULL,0,1025,,gerund|svoc,frame.svoc,seeing the game,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,EXPECT-see,1,We expect seeing the game to be difficult.,INVALID_CORE,FULL,0,1847,,gerund|svoc,frame.svoc,seeing the game,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,WANT-see,1,We want seeing the game to be easy.,INVALID_CORE,FULL,0,1847,,gerund|svoc,frame.svoc,seeing the game,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,SEE-see,1,We see seeing the game as a good idea.,INVALID_CORE,FULL,0,1290,,gerund|svoc,frame.svoc,seeing the game,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,MAKE-feel,1,We make feeling happy easy.,INVALID_CORE,FULL,0,882,,gerund|svoc,frame.svoc,feeling happy,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,EXPECT-feel,1,We expect feeling happy to be difficult.,INVALID_CORE,FULL,0,1649,,gerund|svoc,frame.svoc,feeling happy,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,WANT-feel,1,We want feeling happy to be easy.,INVALID_CORE,FULL,0,1649,,gerund|svoc,frame.svoc,feeling happy,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,SEE-feel,1,We see feeling happy as a good idea.,INVALID_CORE,FULL,0,1137,,gerund|svoc,frame.svoc,feeling happy,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,MAKE-become,1,We make becoming a teacher easy.,INVALID_CORE,FULL,0,1025,,gerund|svoc,frame.svoc,becoming a teacher,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,EXPECT-become,1,We expect becoming a teacher to be difficult.,INVALID_CORE,FULL,0,1847,,gerund|svoc,frame.svoc,becoming a teacher,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,WANT-become,1,We want becoming a teacher to be easy.,INVALID_CORE,FULL,0,1847,,gerund|svoc,frame.svoc,becoming a teacher,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,SEE-become,1,We see becoming a teacher as a good idea.,INVALID_CORE,FULL,0,1290,,gerund|svoc,frame.svoc,becoming a teacher,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,MAKE-know,1,We make knowing the answer easy.,INVALID_CORE,FULL,0,1079,,gerund|svoc,frame.svoc,knowing the answer,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,EXPECT-know,1,We expect knowing the answer to be difficult.,INVALID_CORE,FULL,0,1922,,gerund|svoc,frame.svoc,knowing the answer,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,WANT-know,1,We want knowing the answer to be easy.,INVALID_CORE,FULL,0,1922,,gerund|svoc,frame.svoc,knowing the answer,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,SEE-know,1,We see knowing the answer as a good idea.,INVALID_CORE,FULL,0,1334,,gerund|svoc,frame.svoc,knowing the answer,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,MAKE-enjoy,1,We make enjoying a story easy.,INVALID_CORE,FULL,0,980,,gerund|svoc,frame.svoc,enjoying a story,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,EXPECT-enjoy,1,We expect enjoying a story to be difficult.,INVALID_CORE,FULL,0,1786,,gerund|svoc,frame.svoc,enjoying a story,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,WANT-enjoy,1,We want enjoying a story to be easy.,INVALID_CORE,FULL,0,1786,,gerund|svoc,frame.svoc,enjoying a story,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,SEE-enjoy,1,We see enjoying a story as a good idea.,INVALID_CORE,FULL,0,1235,,gerund|svoc,frame.svoc,enjoying a story,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,MAKE-admire,1,We make admiring a teacher easy.,INVALID_CORE,FULL,0,980,,gerund|svoc,frame.svoc,admiring a teacher,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,EXPECT-admire,1,We expect admiring a teacher to be difficult.,INVALID_CORE,FULL,0,1786,,gerund|svoc,frame.svoc,admiring a teacher,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,WANT-admire,1,We want admiring a teacher to be easy.,INVALID_CORE,FULL,0,1786,,gerund|svoc,frame.svoc,admiring a teacher,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,SEE-admire,1,We see admiring a teacher as a good idea.,INVALID_CORE,FULL,0,1235,,gerund|svoc,frame.svoc,admiring a teacher,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,MAKE-expect,1,We make expecting a change easy.,INVALID_CORE,FULL,0,1079,,gerund|svoc,frame.svoc,expecting a change,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,EXPECT-expect,1,We expect expecting a change to be difficult.,INVALID_CORE,FULL,0,1922,,gerund|svoc,frame.svoc,expecting a change,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,WANT-expect,1,We want expecting a change to be easy.,INVALID_CORE,FULL,0,1922,,gerund|svoc,frame.svoc,expecting a change,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,SEE-expect,1,We see expecting a change as a good idea.,INVALID_CORE,FULL,0,1334,,gerund|svoc,frame.svoc,expecting a change,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,MAKE-have,2,We make having a plan easy.,INVALID_CORE,FULL,0,1123,,gerund|svoc,frame.svoc,having a plan,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,EXPECT-have,2,We expect having a plan to be difficult.,INVALID_CORE,FULL,0,1985,,gerund|svoc,frame.svoc,having a plan,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,WANT-have,2,We want having a plan to be easy.,INVALID_CORE,FULL,0,1985,,gerund|svoc,frame.svoc,having a plan,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,SEE-have,2,We see having a plan as a good idea.,INVALID_CORE,FULL,0,1387,,gerund|svoc,frame.svoc,having a plan,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,MAKE-like,2,We make liking the idea easy.,INVALID_CORE,FULL,0,1025,,gerund|svoc,frame.svoc,liking the idea,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,EXPECT-like,2,We expect liking the idea to be difficult.,INVALID_CORE,FULL,0,1847,,gerund|svoc,frame.svoc,liking the idea,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,WANT-like,2,We want liking the idea to be easy.,INVALID_CORE,FULL,0,1847,,gerund|svoc,frame.svoc,liking the idea,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,SEE-like,2,We see liking the idea as a good idea.,INVALID_CORE,FULL,0,1290,,gerund|svoc,frame.svoc,liking the idea,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,MAKE-want,2,We make wanting a change easy.,INVALID_CORE,FULL,0,1079,,gerund|svoc,frame.svoc,wanting a change,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,EXPECT-want,2,We expect wanting a change to be difficult.,INVALID_CORE,FULL,0,1922,,gerund|svoc,frame.svoc,wanting a change,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,WANT-want,2,We want wanting a change to be easy.,INVALID_CORE,FULL,0,1922,,gerund|svoc,frame.svoc,wanting a change,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,SEE-want,2,We see wanting a change as a good idea.,INVALID_CORE,FULL,0,1334,,gerund|svoc,frame.svoc,wanting a change,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,MAKE-need,2,We make needing help easy.,INVALID_CORE,FULL,0,928,,gerund|svoc,frame.svoc,needing help,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,EXPECT-need,2,We expect needing help to be difficult.,INVALID_CORE,FULL,0,1710,,gerund|svoc,frame.svoc,needing help,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,WANT-need,2,We want needing help to be easy.,INVALID_CORE,FULL,0,1710,,gerund|svoc,frame.svoc,needing help,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,SEE-need,2,We see needing help as a good idea.,INVALID_CORE,FULL,0,1191,,gerund|svoc,frame.svoc,needing help,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,MAKE-see,2,We make seeing the game easy.,INVALID_CORE,FULL,0,1025,,gerund|svoc,frame.svoc,seeing the game,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,EXPECT-see,2,We expect seeing the game to be difficult.,INVALID_CORE,FULL,0,1847,,gerund|svoc,frame.svoc,seeing the game,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,WANT-see,2,We want seeing the game to be easy.,INVALID_CORE,FULL,0,1847,,gerund|svoc,frame.svoc,seeing the game,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,SEE-see,2,We see seeing the game as a good idea.,INVALID_CORE,FULL,0,1290,,gerund|svoc,frame.svoc,seeing the game,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,MAKE-feel,2,We make feeling happy easy.,INVALID_CORE,FULL,0,882,,gerund|svoc,frame.svoc,feeling happy,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,EXPECT-feel,2,We expect feeling happy to be difficult.,INVALID_CORE,FULL,0,1649,,gerund|svoc,frame.svoc,feeling happy,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,WANT-feel,2,We want feeling happy to be easy.,INVALID_CORE,FULL,0,1649,,gerund|svoc,frame.svoc,feeling happy,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,SEE-feel,2,We see feeling happy as a good idea.,INVALID_CORE,FULL,0,1137,,gerund|svoc,frame.svoc,feeling happy,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,MAKE-become,2,We make becoming a teacher easy.,INVALID_CORE,FULL,0,1025,,gerund|svoc,frame.svoc,becoming a teacher,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,EXPECT-become,2,We expect becoming a teacher to be difficult.,INVALID_CORE,FULL,0,1847,,gerund|svoc,frame.svoc,becoming a teacher,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,WANT-become,2,We want becoming a teacher to be easy.,INVALID_CORE,FULL,0,1847,,gerund|svoc,frame.svoc,becoming a teacher,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,SEE-become,2,We see becoming a teacher as a good idea.,INVALID_CORE,FULL,0,1290,,gerund|svoc,frame.svoc,becoming a teacher,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,MAKE-know,2,We make knowing the answer easy.,INVALID_CORE,FULL,0,1079,,gerund|svoc,frame.svoc,knowing the answer,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,EXPECT-know,2,We expect knowing the answer to be difficult.,INVALID_CORE,FULL,0,1922,,gerund|svoc,frame.svoc,knowing the answer,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,WANT-know,2,We want knowing the answer to be easy.,INVALID_CORE,FULL,0,1922,,gerund|svoc,frame.svoc,knowing the answer,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,SEE-know,2,We see knowing the answer as a good idea.,INVALID_CORE,FULL,0,1334,,gerund|svoc,frame.svoc,knowing the answer,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,MAKE-enjoy,2,We make enjoying a story easy.,INVALID_CORE,FULL,0,980,,gerund|svoc,frame.svoc,enjoying a story,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,EXPECT-enjoy,2,We expect enjoying a story to be difficult.,INVALID_CORE,FULL,0,1786,,gerund|svoc,frame.svoc,enjoying a story,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,WANT-enjoy,2,We want enjoying a story to be easy.,INVALID_CORE,FULL,0,1786,,gerund|svoc,frame.svoc,enjoying a story,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,SEE-enjoy,2,We see enjoying a story as a good idea.,INVALID_CORE,FULL,0,1235,,gerund|svoc,frame.svoc,enjoying a story,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,MAKE-admire,2,We make admiring a teacher easy.,INVALID_CORE,FULL,0,980,,gerund|svoc,frame.svoc,admiring a teacher,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,EXPECT-admire,2,We expect admiring a teacher to be difficult.,INVALID_CORE,FULL,0,1786,,gerund|svoc,frame.svoc,admiring a teacher,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,WANT-admire,2,We want admiring a teacher to be easy.,INVALID_CORE,FULL,0,1786,,gerund|svoc,frame.svoc,admiring a teacher,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,SEE-admire,2,We see admiring a teacher as a good idea.,INVALID_CORE,FULL,0,1235,,gerund|svoc,frame.svoc,admiring a teacher,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,MAKE-expect,2,We make expecting a change easy.,INVALID_CORE,FULL,0,1079,,gerund|svoc,frame.svoc,expecting a change,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,EXPECT-expect,2,We expect expecting a change to be difficult.,INVALID_CORE,FULL,0,1922,,gerund|svoc,frame.svoc,expecting a change,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,WANT-expect,2,We want expecting a change to be easy.,INVALID_CORE,FULL,0,1922,,gerund|svoc,frame.svoc,expecting a change,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+cross,SEE-expect,2,We see expecting a change as a good idea.,INVALID_CORE,FULL,0,1334,,gerund|svoc,frame.svoc,expecting a change,outcome|grade|frame|actual|span|runes|effects|power|issue|miss,실제 활동 범위와 별도의 바깥 보어가 성립. 상태나 선호를 활동으로 해석할 문맥이 필요,문맥 확인 전 보류
+outer,O003,1,I have reading a book,MINOR,MINOR,170,170,,,frame.svo,,,변화 없음,문맥 확인 전 보류
+outer,O003,2,I have reading a book,MINOR,MINOR,170,170,,,frame.svo,,,변화 없음,문맥 확인 전 보류
+outer,O004,1,I have carefully reading a book,MINOR,MINOR,193,193,,,frame.svo,,,변화 없음,문맥 확인 전 보류
+outer,O004,2,I have carefully reading a book,MINOR,MINOR,193,193,,,frame.svo,,,변화 없음,문맥 확인 전 보류
+outer,O005,1,I do reading a book,MINOR,MINOR,152,152,,,frame.svo,,,변화 없음,문맥 확인 전 보류
+outer,O005,2,I do reading a book,MINOR,MINOR,152,152,,,frame.svo,,,변화 없음,문맥 확인 전 보류
+outer,O006,1,I do carefully reading a book,MINOR,MINOR,175,175,,,frame.svo,,,변화 없음,문맥 확인 전 보류
+outer,O006,2,I do carefully reading a book,MINOR,MINOR,175,175,,,frame.svo,,,변화 없음,문맥 확인 전 보류
+outer,O007,1,I go reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O007,2,I go reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O008,1,I go carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O008,2,I go carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O009,1,I come reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O009,2,I come reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O010,1,I come carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O010,2,I come carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O011,1,I run reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O011,2,I run reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O012,1,I run carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O012,2,I run carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O013,1,I live reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O013,2,I live reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O014,1,I live carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O014,2,I live carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O015,1,I work reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O015,2,I work reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O016,1,I work carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O016,2,I work carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O017,1,I play reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O017,2,I play reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O018,1,I play carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O018,2,I play carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O019,1,I eat reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O019,2,I eat reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O020,1,I eat carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O020,2,I eat carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O021,1,I read reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O021,2,I read reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O022,1,I read carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O022,2,I read carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O025,1,I want reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O025,2,I want reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O026,1,I want carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O026,2,I want carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O027,1,I need reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O027,2,I need reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O028,1,I need carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O028,2,I need carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O029,1,I make reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O029,2,I make reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O030,1,I make carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O030,2,I make carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O031,1,I give reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O031,2,I give reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O032,1,I give carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O032,2,I give carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O033,1,I see reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O033,2,I see reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O034,1,I see carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O034,2,I see carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O035,1,I help reading a book,MINOR,MINOR,177,177,,,frame.svo,,,변화 없음,문맥 확인 전 보류
+outer,O035,2,I help reading a book,MINOR,MINOR,177,177,,,frame.svo,,,변화 없음,문맥 확인 전 보류
+outer,O036,1,I help carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O036,2,I help carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O037,1,I feel reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O037,2,I feel reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O038,1,I feel carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O038,2,I feel carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O041,1,I look reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O041,2,I look reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O042,1,I look carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O042,2,I look carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O043,1,I take reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O043,2,I take reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O044,1,I take carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O044,2,I take carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O047,1,I find reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O047,2,I find reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O048,1,I find carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O048,2,I find carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O049,1,I show reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O049,2,I show reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O050,1,I show carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O050,2,I show carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O051,1,I create reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O051,2,I create reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O052,1,I create carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O052,2,I create carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O053,1,I improve reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O053,2,I improve reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O054,1,I improve carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O054,2,I improve carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O055,1,I develop reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O055,2,I develop reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O056,1,I develop carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O056,2,I develop carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O057,1,I change reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O057,2,I change reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O058,1,I change carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O058,2,I change carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O059,1,I send reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O059,2,I send reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O060,1,I send carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O060,2,I send carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O063,1,I think reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O063,2,I think reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O064,1,I think carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O064,2,I think carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O065,1,I know reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O065,2,I know reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O066,1,I know carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O066,2,I know carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O067,1,I say reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O067,2,I say reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O068,1,I say carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O068,2,I say carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O075,1,I watch reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O075,2,I watch reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O076,1,I watch carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O076,2,I watch carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O077,1,I notice reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O077,2,I notice reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O078,1,I notice carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O078,2,I notice carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O085,1,I plan reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O085,2,I plan reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O086,1,I plan carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O086,2,I plan carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O087,1,I smile reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O087,2,I smile reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O088,1,I smile carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O088,2,I smile carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O089,1,I write reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O089,2,I write reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O090,1,I write carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O090,2,I write carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O091,1,I solve reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O091,2,I solve reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O092,1,I solve carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O092,2,I solve carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O093,1,I visit reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O093,2,I visit reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O094,1,I visit carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O094,2,I visit carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O095,1,I protect reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O095,2,I protect reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O096,1,I protect carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O096,2,I protect carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O097,1,I discover reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O097,2,I discover reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O098,1,I discover carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O098,2,I discover carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O099,1,I answer reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O099,2,I answer reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O100,1,I answer carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O100,2,I answer carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O101,1,I buy reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O101,2,I buy reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O102,1,I buy carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O102,2,I buy carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O103,1,I meet reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O103,2,I meet reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O104,1,I meet carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O104,2,I meet carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O105,1,I teach reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O105,2,I teach reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O106,1,I teach carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O106,2,I teach carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O107,1,I bring reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O107,2,I bring reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O108,1,I bring carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O108,2,I bring carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O109,1,I lend reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O109,2,I lend reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O110,1,I lend carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O110,2,I lend carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O111,1,I invite reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O111,2,I invite reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O112,1,I invite carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O112,2,I invite carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O113,1,I accept reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O113,2,I accept reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O114,1,I accept carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O114,2,I accept carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O115,1,I admire reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O115,2,I admire reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O116,1,I admire carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O116,2,I admire carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O117,1,I reject reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O117,2,I reject reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O118,1,I reject carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O118,2,I reject carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O119,1,I reduce reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O119,2,I reduce reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O120,1,I reduce carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O120,2,I reduce carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O121,1,I achieve reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O121,2,I achieve reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O122,1,I achieve carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O122,2,I achieve carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O123,1,I expect reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O123,2,I expect reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O124,1,I expect carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O124,2,I expect carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O125,1,I clean reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O125,2,I clean reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O126,1,I clean carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O126,2,I clean carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O127,1,I dream reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O127,2,I dream reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O128,1,I dream carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O128,2,I dream carefully reading a book,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O260,1,I allow his reading a story,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O260,2,I allow his reading a story,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O261,1,I allow him reading a story,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O261,2,I allow him reading a story,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O262,1,I picture his reading a story,FULL,FULL,425,425,svoc,svoc,frame.svoc,,,변화 없음,문맥 확인 전 보류
+outer,O262,2,I picture his reading a story,FULL,FULL,425,425,svoc,svoc,frame.svoc,,,변화 없음,문맥 확인 전 보류
+outer,O263,1,I picture him reading a story,FULL,FULL,425,425,svoc,svoc,frame.svoc,,,변화 없음,문맥 확인 전 보류
+outer,O263,2,I picture him reading a story,FULL,FULL,425,425,svoc,svoc,frame.svoc,,,변화 없음,문맥 확인 전 보류
+outer,O264,1,I accept his reading a story,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O264,2,I accept his reading a story,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O265,1,I accept him reading a story,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O265,2,I accept him reading a story,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O266,1,I admire his reading a story,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O266,2,I admire his reading a story,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O267,1,I admire him reading a story,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O267,2,I admire him reading a story,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O268,1,I reject his reading a story,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O268,2,I reject his reading a story,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O269,1,I reject him reading a story,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O269,2,I reject him reading a story,INVALID_CORE,INVALID_CORE,0,0,,,,,,변화 없음,문맥 확인 전 보류
+outer,O270,1,I want his reading a story,FULL,FULL,425,425,svoc,svoc,frame.svoc,,,변화 없음,문맥 확인 전 보류
+outer,O270,2,I want his reading a story,FULL,FULL,425,425,svoc,svoc,frame.svoc,,,변화 없음,문맥 확인 전 보류
+outer,O271,1,I want him reading a story,FULL,FULL,425,425,svoc,svoc,frame.svoc,,,변화 없음,문맥 확인 전 보류
+outer,O271,2,I want him reading a story,FULL,FULL,425,425,svoc,svoc,frame.svoc,,,변화 없음,문맥 확인 전 보류
+outer,O353,1,His hobby becomes reading books,FULL,FULL,391,391,gerund,gerund,frame.svc.np,SUBJECT_COMPLEMENT,,변화 없음,문맥 확인 전 보류
+outer,O353,2,His hobby becomes reading books,FULL,FULL,391,391,gerund,gerund,frame.svc.np,SUBJECT_COMPLEMENT,,변화 없음,문맥 확인 전 보류
+focus,KEEP-01,1,We keep playing games safe,FULL,FULL,368,368,"[""svoc""]","[""svoc""]",svoc,[],,변화 없음,문맥 확인 전 보류
+focus,KEEP-02,1,She keeps reading books interesting,FULL,FULL,368,368,"[""svoc""]","[""svoc""]",svoc,[],,변화 없음,문맥 확인 전 보류
+focus,KEEP-03,1,My teacher keeps solving problems interesting,MINOR,MINOR,426,426,"[""gerund""]","[""gerund""]",svo,"[{""role"":""OBJECT"",""index"":[3,4]}]",,변화 없음,문맥 확인 전 보류
+focus,KEEP-04,1,We keep writing stories a hobby,FULL,FULL,492,492,"[""gerund""]","[""gerund""]",svo,"[{""role"":""OBJECT"",""index"":[2,3,4,5]}]",,변화 없음,문맥 확인 전 보류
+focus,PICTURE-01,1,I picture playing games as my hobby,FULL,FULL,496,496,"[""svoc""]","[""svoc""]",svoc,[],,변화 없음,문맥 확인 전 보류
+focus,PICTURE-02,1,I picture writing books as my dream,FULL,FULL,518,518,"[""svoc""]","[""svoc""]",svoc,[],,변화 없음,문맥 확인 전 보류
+focus,PICTURE-03,1,We picture teaching children as our goal,FULL,FULL,476,476,"[""svoc""]","[""svoc""]",svoc,[],,변화 없음,문맥 확인 전 보류
+focus,THINK-01,1,I think helping people important,FULL,FULL,391,391,"[""svoc""]","[""svoc""]",svoc,[],,변화 없음,문맥 확인 전 보류
+focus,THINK-02,1,We think being honest necessary,ZERO,ZERO,0,0,[],[],null,[],,변화 없음,문맥 확인 전 보류
+focus,THINK-03,1,She thinks playing this game useful,LOCAL,LOCAL,84,84,[],[],null,[],,변화 없음,문맥 확인 전 보류
+focus,GIVE-01,1,I give reading a chance,ZERO,ZERO,0,0,[],[],null,[],,변화 없음,문맥 확인 전 보류
+focus,GIVE-02,1,We give playing the game a chance,ZERO,ZERO,0,0,[],[],null,[],,변화 없음,문맥 확인 전 보류
+focus,GIVE-03,1,They gave working at home a chance,ZERO,ZERO,0,0,[],[],null,[],,변화 없음,문맥 확인 전 보류
+focus,NEED-01,1,I need reading to be easy,FULL,FULL,797,797,"[""gerund""]","[""gerund""]",svo,"[{""role"":""OBJECT"",""index"":[2,3,4,5]}]",,변화 없음,문맥 확인 전 보류
+focus,NEED-02,1,We need playing the game to be safe,ZERO,ZERO,0,0,[],[],null,[],,변화 없음,문맥 확인 전 보류
+focus,KEEP-01,2,We keep playing games safe,FULL,FULL,368,368,"[""svoc""]","[""svoc""]",svoc,[],,변화 없음,문맥 확인 전 보류
+focus,KEEP-02,2,She keeps reading books interesting,FULL,FULL,368,368,"[""svoc""]","[""svoc""]",svoc,[],,변화 없음,문맥 확인 전 보류
+focus,KEEP-03,2,My teacher keeps solving problems interesting,MINOR,MINOR,426,426,"[""gerund""]","[""gerund""]",svo,"[{""role"":""OBJECT"",""index"":[3,4]}]",,변화 없음,문맥 확인 전 보류
+focus,KEEP-04,2,We keep writing stories a hobby,FULL,FULL,492,492,"[""gerund""]","[""gerund""]",svo,"[{""role"":""OBJECT"",""index"":[2,3,4,5]}]",,변화 없음,문맥 확인 전 보류
+focus,PICTURE-01,2,I picture playing games as my hobby,FULL,FULL,496,496,"[""svoc""]","[""svoc""]",svoc,[],,변화 없음,문맥 확인 전 보류
+focus,PICTURE-02,2,I picture writing books as my dream,FULL,FULL,518,518,"[""svoc""]","[""svoc""]",svoc,[],,변화 없음,문맥 확인 전 보류
+focus,PICTURE-03,2,We picture teaching children as our goal,FULL,FULL,476,476,"[""svoc""]","[""svoc""]",svoc,[],,변화 없음,문맥 확인 전 보류
+focus,THINK-01,2,I think helping people important,FULL,FULL,391,391,"[""svoc""]","[""svoc""]",svoc,[],,변화 없음,문맥 확인 전 보류
+focus,THINK-02,2,We think being honest necessary,ZERO,ZERO,0,0,[],[],null,[],,변화 없음,문맥 확인 전 보류
+focus,THINK-03,2,She thinks playing this game useful,LOCAL,LOCAL,84,84,[],[],null,[],,변화 없음,문맥 확인 전 보류
+focus,GIVE-01,2,I give reading a chance,ZERO,ZERO,0,0,[],[],null,[],,변화 없음,문맥 확인 전 보류
+focus,GIVE-02,2,We give playing the game a chance,ZERO,ZERO,0,0,[],[],null,[],,변화 없음,문맥 확인 전 보류
+focus,GIVE-03,2,They gave working at home a chance,ZERO,ZERO,0,0,[],[],null,[],,변화 없음,문맥 확인 전 보류
+focus,NEED-01,2,I need reading to be easy,FULL,FULL,797,797,"[""gerund""]","[""gerund""]",svo,"[{""role"":""OBJECT"",""index"":[2,3,4,5]}]",,변화 없음,문맥 확인 전 보류
+focus,NEED-02,2,We need playing the game to be safe,ZERO,ZERO,0,0,[],[],null,[],,변화 없음,문맥 확인 전 보류

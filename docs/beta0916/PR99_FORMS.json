@@ -1,0 +1,79 @@
+{
+  "examined": 306,
+  "compared": [
+    {
+      "id": "FIND-EXT-12",
+      "difficulty": 1,
+      "text": "I have found working with children interesting",
+      "forms": [
+        "form.i.subject",
+        "form.have.present",
+        "form.find.past",
+        "form.work.ing",
+        "form.with.base",
+        "form.child.plural",
+        "form.interesting.base"
+      ],
+      "changes": {
+        "2": "form.find.pp"
+      },
+      "pinned": {
+        "grade": "MINOR",
+        "issues": [
+          "AUXILIARY_FORM_REQUIRED"
+        ],
+        "power": 1106,
+        "runes": [
+          "gerund",
+          "svoc"
+        ]
+      },
+      "selected": {
+        "grade": "FULL",
+        "issues": [],
+        "power": 1739,
+        "runes": [
+          "gerund",
+          "svoc"
+        ]
+      }
+    },
+    {
+      "id": "FIND-EXT-12",
+      "difficulty": 2,
+      "text": "I have found working with children interesting",
+      "forms": [
+        "form.i.subject",
+        "form.have.present",
+        "form.find.past",
+        "form.work.ing",
+        "form.with.base",
+        "form.child.plural",
+        "form.interesting.base"
+      ],
+      "changes": {
+        "2": "form.find.pp"
+      },
+      "pinned": {
+        "grade": "MINOR",
+        "issues": [
+          "AUXILIARY_FORM_REQUIRED"
+        ],
+        "power": 1107,
+        "runes": [
+          "svoc",
+          "gerund"
+        ]
+      },
+      "selected": {
+        "grade": "FULL",
+        "issues": [],
+        "power": 1739,
+        "runes": [
+          "svoc",
+          "gerund"
+        ]
+      }
+    }
+  ]
+}

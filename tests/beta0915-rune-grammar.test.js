@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {gradingRegistry as registry,registryForReceipt} from '../src/data/language/index.js';
+import {gradingRegistry as registry,grading0915,registryForReceipt} from '../src/data/language/index.js';
 import {analyzeSentence,snapshotFromText} from '../src/engine/grammar/index.js';
 import {attack,resume,send,start} from './helpers/starter096.js';
 
@@ -114,7 +114,15 @@ test('0915 rune roles · independent activities agree in the plural, no invented
 });
 
 test('0915 rune roles · replay uses the analysis active before the rune patch',()=>{
- const old=registryForReceipt(start('traveler').getState(),{sentenceSnapshot:{gradingPolicy:registry.gradingPolicy}});
+ const run=start('traveler').getState();
+ const snapshot={gradingPolicy:'grading.0915.v1'};
+ const old=registryForReceipt(run,{sentenceSnapshot:snapshot});
+ const revised=registryForReceipt(run,{sentenceSnapshot:{...snapshot,runePolicy:'rune.0915.v1'}});
+ assert.equal(old.gradingPolicy,grading0915.gradingPolicy);
+ assert.equal(revised,grading0915);
+ assert.equal(grade('They allow he a chance',revised).credit.grade,'MINOR');
+ assert.equal(grade('She finds he a story',revised).mainFrameId,'frame.svoo');
+ assert.equal(grade('Running and reading is important',revised).credit.grade,'MINOR');
  assert.equal(old.runePolicy,undefined);
  assert.equal(grade('They allow he a chance',old).credit.grade,'ZERO');
  assert.equal(grade('She finds he a story',old).mainFrameId,'frame.svoc');

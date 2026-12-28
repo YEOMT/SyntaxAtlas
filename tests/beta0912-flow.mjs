@@ -53,7 +53,7 @@ function restore(c){
 }
 
 function jsonWithOldPracticeStamp(state){
-  return JSON.parse(JSON.stringify(state,(k,v)=>k==='practiceContext'&&['0.90.12','0.90.13','0.90.14','0.90.15'].includes(v?.appVersion)
+  return JSON.parse(JSON.stringify(state,(k,v)=>k==='practiceContext'&&['0.90.12','0.90.13','0.90.14','0.90.15','0.90.16'].includes(v?.appVersion)
     ? {...v,appVersion:'0.90.11'}:v));
 }
 function route(d,version){

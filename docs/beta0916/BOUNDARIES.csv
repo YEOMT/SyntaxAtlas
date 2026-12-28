@@ -1,0 +1,23 @@
+﻿suite,case,difficulty,text,phrase,before,after,role,판단,예문
+inner,O-go,1,I remember going to school.,going to school,going,going to school,GERUND/OBJECT,구 안에서 부사·방향·장소를 설명,문법 범위 설명용
+inner,C-go,1,My hobby is going to school.,going to school,going,going to school,GERUND/SUBJECT_COMPLEMENT,구 안에서 부사·방향·장소를 설명,문법 범위 설명용
+inner,P-go,1,I am good at going to school.,going to school,going,going to school,GERUND/PREPOSITION_OBJECT,구 안에서 부사·방향·장소를 설명,문법 범위 설명용
+inner,P-come,1,I am good at coming home.,coming home,coming,coming home,GERUND/PREPOSITION_OBJECT,구 안에서 부사·방향·장소를 설명,문법 범위 설명용
+inner,O-live,1,I remember living in a room.,living in a room,living,living in a room,GERUND/OBJECT,구 안에서 부사·방향·장소를 설명,문법 범위 설명용
+inner,C-live,1,My hobby is living in a room.,living in a room,living,living in a room,GERUND/SUBJECT_COMPLEMENT,구 안에서 부사·방향·장소를 설명,문법 범위 설명용
+inner,P-live,1,I am good at living in a room.,living in a room,living,living in a room,GERUND/PREPOSITION_OBJECT,구 안에서 부사·방향·장소를 설명,문법 범위 설명용
+inner,S-think,1,Thinking deeply is important.,thinking deeply,thinking,thinking deeply,GERUND/SUBJECT,구 안에서 부사·방향·장소를 설명,문법 범위 설명용
+inner,O-think,1,I remember thinking deeply.,thinking deeply,thinking,thinking deeply,GERUND/OBJECT,구 안에서 부사·방향·장소를 설명,문법 범위 설명용
+inner,C-think,1,My hobby is thinking deeply.,thinking deeply,thinking,thinking deeply,GERUND/SUBJECT_COMPLEMENT,구 안에서 부사·방향·장소를 설명,문법 범위 설명용
+inner,P-think,1,I am good at thinking deeply.,thinking deeply,thinking,thinking deeply,GERUND/PREPOSITION_OBJECT,구 안에서 부사·방향·장소를 설명,문법 범위 설명용
+inner,O-go,2,I remember going to school.,going to school,going,going to school,GERUND/OBJECT,구 안에서 부사·방향·장소를 설명,문법 범위 설명용
+inner,C-go,2,My hobby is going to school.,going to school,going,going to school,GERUND/SUBJECT_COMPLEMENT,구 안에서 부사·방향·장소를 설명,문법 범위 설명용
+inner,P-go,2,I am good at going to school.,going to school,going,going to school,GERUND/PREPOSITION_OBJECT,구 안에서 부사·방향·장소를 설명,문법 범위 설명용
+inner,P-come,2,I am good at coming home.,coming home,coming,coming home,GERUND/PREPOSITION_OBJECT,구 안에서 부사·방향·장소를 설명,문법 범위 설명용
+inner,O-live,2,I remember living in a room.,living in a room,living,living in a room,GERUND/OBJECT,구 안에서 부사·방향·장소를 설명,문법 범위 설명용
+inner,C-live,2,My hobby is living in a room.,living in a room,living,living in a room,GERUND/SUBJECT_COMPLEMENT,구 안에서 부사·방향·장소를 설명,문법 범위 설명용
+inner,P-live,2,I am good at living in a room.,living in a room,living,living in a room,GERUND/PREPOSITION_OBJECT,구 안에서 부사·방향·장소를 설명,문법 범위 설명용
+inner,S-think,2,Thinking deeply is important.,thinking deeply,thinking,thinking deeply,GERUND/SUBJECT,구 안에서 부사·방향·장소를 설명,문법 범위 설명용
+inner,O-think,2,I remember thinking deeply.,thinking deeply,thinking,thinking deeply,GERUND/OBJECT,구 안에서 부사·방향·장소를 설명,문법 범위 설명용
+inner,C-think,2,My hobby is thinking deeply.,thinking deeply,thinking,thinking deeply,GERUND/SUBJECT_COMPLEMENT,구 안에서 부사·방향·장소를 설명,문법 범위 설명용
+inner,P-think,2,I am good at thinking deeply.,thinking deeply,thinking,thinking deeply,GERUND/PREPOSITION_OBJECT,구 안에서 부사·방향·장소를 설명,문법 범위 설명용

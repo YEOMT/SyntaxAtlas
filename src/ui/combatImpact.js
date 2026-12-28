@@ -90,7 +90,15 @@ export function createCombatImpact(root,profile,settings={}){
   geometry={x,y,bodyWidth:body.width,bodyHeight:body.height,radius:Math.max(5,radius),origin,width:r.width,height:r.height};
   const key=JSON.stringify(safe);
   if(key!==lastClip){
-   clip.replaceChildren(...safe.map(s=>{const rect=doc.createElementNS(SVG,'rect');rect.setAttribute('x',s.left);rect.setAttribute('y',s.top);rect.setAttribute('width',s.right-s.left);rect.setAttribute('height',s.bottom-s.top);return rect;}));
+   // Reusing clip rectangles avoids invalidating every ancestor's :has()
+   // selectors during flight when only the score/HUD cut-outs have moved.
+   while(clip.childElementCount>safe.length)clip.lastElementChild.remove();
+   for(const [index,s] of safe.entries()){
+    const rect=clip.children[index]??doc.createElementNS(SVG,'rect');
+    rect.setAttribute('x',s.left);rect.setAttribute('y',s.top);
+    rect.setAttribute('width',s.right-s.left);rect.setAttribute('height',s.bottom-s.top);
+    if(!rect.parentNode)clip.append(rect);
+   }
    lastClip=key;
   }
   return true;
@@ -118,7 +126,13 @@ export function createCombatImpact(root,profile,settings={}){
   a?.finished.then(()=>{if(scenery===layer)clearScenery();},()=>{});
  }
  function start(next){
-  if(!ensure())return false;clearEffects();phase=next;host.dataset.phase=next;host.dataset.static=String(staticMode());return measure();
+  if(!ensure())return false;
+  // These absolutely positioned particles never affect the stage metrics.
+  // Read the incoming HUD and monster before removing the outgoing layer.
+  phase=next;
+  const ready=measure();
+  clearEffects();host.dataset.phase=next;host.dataset.static=String(staticMode());
+  return ready;
  }
  function reposition(){
   if(!host)return;
@@ -196,7 +210,7 @@ export function createCombatImpact(root,profile,settings={}){
    if(!start('recoil'))return;
    if(staticMode()){if(canHit()||defended())core();return;}
    if(!canHit()&&!defended())return;
-   shakeScenery(duration);
+   if(!settings.lowBudget)shakeScenery(duration);
    const scale=duration/profile.settle;
    const n=core(),tail=Math.min(duration,(shortLandscape()?230:mobile()?320:430)*scale);
    const flare=profile.bodyTier===6?280:Math.max(100,profile.flash*2);

@@ -83,7 +83,7 @@ export function cueOnce(audio,id,owner,opts={},fallback='operation'){
  if((!audio.cue||audio.cue(id,{owner,...opts})===false)&&fallback)audio.play?.(fallback);
 }
 
-export function presentRune(root,receipt,cmd,{audio,sourceRect,quiet,speed,owner,flash}){
+export function presentRune(root,receipt,cmd,{audio,sourceRect,quiet,speed,owner,flash,onDone}){
  const {level,definition:def,runeId,instanceId,from,to,condition,source,spent}=receipt;
  const profile=runeFxProfile(runeId,{runeLevel:level,runeRarity:def.rarity});
  const doc=root.ownerDocument,win=doc.defaultView;
@@ -145,6 +145,14 @@ export function presentRune(root,receipt,cmd,{audio,sourceRect,quiet,speed,owner
  const animate=(node,frames,duration)=>{
   if(!quiet&&node.animate)animations.push(node.animate(frames,{duration:duration/speed,easing:'linear'}));
  };
+ // Let the locked rank reach the screen before starting its reading clock.
+ // The transaction may be superseded or dismissed at any time.
+ const opened=win.performance.now();
+ let fade,remove,frame;
+ const fadeOut=()=>{
+  animate(panel,[{opacity:1},{opacity:0}],170);
+  remove=win.setTimeout(()=>{host.remove();onDone?.();},quiet?110:210);
+ };
  const pulse=()=>{
   if(panel.dataset.locked)return;
   panel.dataset.locked='true';
@@ -154,6 +162,10 @@ export function presentRune(root,receipt,cmd,{audio,sourceRect,quiet,speed,owner
    animate(node,[{transform:'scale(.87)'},{transform:'scale(1.2)',filter:'brightness(1.4)',offset:.32},{transform:'none'}],big?320:200);
   }
   if(slot)flash(slot);
+  frame=win.requestAnimationFrame(()=>{
+   const remaining=Math.max(720,1800-(win.performance.now()-opened));
+   fade=win.setTimeout(()=>{frame=win.requestAnimationFrame(fadeOut);},remaining);
+  });
  };
  let stop;
  if(level===1){
@@ -175,23 +187,25 @@ export function presentRune(root,receipt,cmd,{audio,sourceRect,quiet,speed,owner
     host.append(canvas);
     stop=animatePromotion(canvas,profile,level,!big,{x:origin.x-x0,y:origin.y-top},rect.width/2,duration/speed,pulse);
    }
-   cueOnce(audio,'upgrade_draw',owner,{priority:2},'charge');
+   // A restored reward can be claimed before either sample is decoded.
+   // Use the same owner and bus for the fallback. Do not replay on decode.
+   if(audio?.cue)audio.cue('upgrade_draw',{owner,priority:2,fallback:'charge'});
+   else audio?.play?.('charge',{owner});
   }
   const delayMs=quiet?0:at/speed;
-  const fallback=audio&&(!audio.cue||audio.cue('upgrade_lock',{delayMs,priority:5,owner})===false);
+  audio?.cue?.('upgrade_lock',{delayMs,priority:5,owner,fallback:'rune'});
   if(level===3)audio?.cue?.('max_wave',{delayMs:delayMs+(source==='reward'?120:70)/speed,priority:1,owner,gain:.25});
   const accent=accents[profile?.motif];
   if(accent)audio?.cue?.(accent,{delayMs,priority:1,owner,gain:.14});
   const timer=win.setTimeout(()=>{
    pulse();
-   if(fallback)audio.play?.('rune',{step:level});
+   if(!audio?.cue)audio?.play?.('rune',{step:level,owner});
   },delayMs);
   const cancel=stop;
   stop=()=>{win.clearTimeout(timer);cancel?.();};
  }
- const fade=win.setTimeout(()=>animate(panel,[{opacity:1},{opacity:0}],170),1800);
- const remove=win.setTimeout(()=>host.remove(),quiet?1910:2010);
  return ()=>{
+  win.cancelAnimationFrame(frame);
   stop?.();
   win.clearTimeout(fade);
   win.clearTimeout(remove);

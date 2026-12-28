@@ -173,15 +173,24 @@ try{
             if((await state()).status==='REWARD')break;
           }
           await loc('#skip-reward').waitFor();
+          // Opening taps skip the reveal, they never claim a reward. This
+          // flow checks a purchase-free claim in both recording modes.
+          await loc('dialog[open] .mixed-rewards:not([data-opening])').waitFor();
           if(liveRewards){
-            await loc('dialog[open] .mixed-rewards:not([data-opening])').waitFor();
             const {events,max}=await page.evaluate(()=>liveRewards);
             assert.equal(events.filter(s=>s.startsWith('reward-ink:')).length,n-1);
             assert.equal(max,1);
           }
           await shot('real-victory-'+n);
           if(n===2){
-            await loc('.reward-choice[data-rune-id] button').first().tap();
+            const reward=loc('.reward-choice[data-rune-id]').first();
+            const rune=await reward.getAttribute('data-rune-id');
+            const beforeRunes=(await state()).runes.orderedInstanceIds.length;
+            await reward.locator('button').tap();
+            await loc('#next-battle').waitFor();
+            const inventory=(await state()).runes;
+            assert.equal(inventory.orderedInstanceIds.length,beforeRunes+1);
+            assert.ok(inventory.orderedInstanceIds.some(id=>inventory.instances[id].runeId===rune));
             await tap('#next-battle');
           }else{
             await tap('#skip-reward');await loc('#leave-shop').waitFor();

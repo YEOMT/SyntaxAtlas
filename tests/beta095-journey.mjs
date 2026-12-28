@@ -60,7 +60,7 @@ for(const difficulty of [1,2]){
   },
   observe(s,r){
    const n=s.progress.battleNumber;
-   assert.equal(r.sentenceSnapshot.gradingPolicy,'grading.0915.v1');
+   assert.equal(r.sentenceSnapshot.gradingPolicy,'grading.0916.v1');
    assert.equal(r.analysis.credit.grade,'FULL','battle '+n);
    assert.deepEqual(r.analysis.issues,[],'battle '+n);
    if(n===47)assert.deepEqual(r.clauseThreadResult.unlockedThreads,['PARTICIPIAL','COUNTERFACTUAL']);

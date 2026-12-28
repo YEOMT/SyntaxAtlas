@@ -57,7 +57,7 @@ try{
      return {grade:r.analysis.credit.grade,policy:r.sentenceSnapshot.gradingPolicy,power:r.finalPower,
       recognized:r.turnEndReceipt?.evidenceIds?.length};
     },{key,text,before});
-    assert.equal(result.policy,before?'grading.097.v1':latest?'grading.0915.v1':'grading.098.v1');
+    assert.equal(result.policy,before?'grading.097.v1':latest?'grading.0916.v1':'grading.098.v1');
     if(key==='full')await press(page.locator('dialog[open] .dictionary-entry summary').first());
     else await press(page.locator('.credit-review'));
     const panel=page.locator('dialog[open] .credit-panel').first();

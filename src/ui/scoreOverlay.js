@@ -73,6 +73,7 @@ export function createScoreOverlay(root){
  const animations=new Set(),particles=new Set();
  let digitAnimation=null,peakLimit=1,confirmed=false,delta=null,counter=null,fromValue=0;
  let bounds=null,base=0,digits=null,lastCountFrame=-1;
+ let lastFit;
  const widths=new Map();
  let measureContext;
  let beatFrame=null;
@@ -136,6 +137,12 @@ export function createScoreOverlay(root){
   if(!host||!geometry)return;
   base||=parseFloat(win.getComputedStyle(host).getPropertyValue('--heat-base'))||46;
   const natural=base*scoreHeatVisual(value).scale;
+  const count=Math.max(String(fromValue).length,String(value).length);
+  // Width is tabular within a heat tier. A wrapped label can still change the
+  // available height, and a negative delta has its own independent layout.
+  const key=[natural,count,geometry.maxWidth,geometry.maxHeight].join('|');
+  if(!delta.textContent&&lastFit===key)return;
+  lastFit=delta.textContent?null:key;
   // Layout dimensions exclude transient WAAPI transforms. Allow for stroke and
   // integer offset rounding. Only shrink the type if the resting text won't fit.
   const room=()=>Math.min((geometry.maxWidth-5)/(number.offsetWidth+.5),(geometry.maxHeight-2)/(number.offsetHeight+.5));
@@ -150,7 +157,6 @@ export function createScoreOverlay(root){
    const tracking=parseFloat(style.letterSpacing)||0;
    widths.set(natural,Math.max(...Array.from('0123456789',n=>ctx.measureText(n).width))+tracking);
   }
-  const count=Math.max(String(fromValue).length,String(value).length);
   number.style.width=(count*widths.get(natural)/natural+.05)+'em';
   number.style.fontSize=natural+'px';
   const ratio=room();
@@ -186,7 +192,7 @@ export function createScoreOverlay(root){
   label.style.maxWidth=Math.max(1,bounds.labelMax)+'px';
   label.style.removeProperty('font-size');
   delta.style.fontSize='';
-  const deltaWidth=delta.offsetWidth;
+  const deltaWidth=delta.textContent?delta.offsetWidth:0;
   if(deltaWidth>bounds.maxWidth)delta.style.fontSize=Math.max(8,parseFloat(win.getComputedStyle(delta).fontSize)*bounds.maxWidth/deltaWidth*.95)+'px';
   geometry=reserveLabel(bounds,label);
   // Keep a wrapped boss explanation from squeezing out the power figure.
@@ -202,7 +208,7 @@ export function createScoreOverlay(root){
   }
   Object.assign(host.style,{left:geometry.x+'px',top:geometry.y+'px'});host.dataset.anchor=geometry.portrait?'portrait-guide':'row-top';fit();
  }
- function invalidate(){bounds=null;base=0;widths.clear();position();}
+ function invalidate(){lastFit=null;bounds=null;base=0;widths.clear();position();}
  function viewport(){stopEffects();invalidate();}
  function listen(enabled){
   const method=enabled?'addEventListener':'removeEventListener';
@@ -230,7 +236,7 @@ export function createScoreOverlay(root){
  }
  function clear(){
   if(beatFrame!=null)win.cancelAnimationFrame(beatFrame);
-  beatFrame=null;heat.reset();stopEffects();observer?.disconnect();observer=null;host?.remove();host=number=label=delta=digits=null;geometry=bounds=null;base=0;widths.clear();root.classList.remove('has-score-overlay');listen(false);}
+  lastFit=null;beatFrame=null;lastCountFrame=-1;heat.reset();stopEffects();observer?.disconnect();observer=null;host?.remove();host=number=label=delta=digits=null;geometry=bounds=null;base=0;widths.clear();root.classList.remove('has-score-overlay');listen(false);}
  return {
   get number(){return number;},get label(){return label;},
   pending(time){return beatFrame!==null||counter!==null||time<=lastCountFrame;},
@@ -284,7 +290,15 @@ export function createScoreOverlay(root){
    if(state.burst&&!staticMode())host.dataset.bursts=String(Number(host.dataset.bursts)+1);
    // A busy layout can outlive an entire scheduled flight. Pair the real
    // accent with the counter's first animation frame, never a wall-clock delay.
-   if(onPulse)beatFrame=win.requestAnimationFrame(time=>{
+   // A late card beat with no interpolated count already runs inside the
+   // timeline's paint callback. Start its pulse and tone together right here
+   // and fence this frame against replacement. Keep the separate lock and
+   // rune arrivals on their own animation clock.
+   if(onPulse&&cue.lowBudget&&!counter&&event.phase==='CARD_BASE'&&doc.timeline?.currentTime!=null){
+    lastCountFrame=doc.timeline.currentTime;
+    onPulse();
+    pulse(cue,state.burst,resonance);
+   }else if(onPulse)beatFrame=win.requestAnimationFrame(time=>{
     beatFrame=null;
     if(!host||confirmed||stale(cue)||doc.hidden)return;
     // On a missed deadline, paint this increment before the next one.
