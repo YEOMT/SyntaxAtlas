@@ -35,7 +35,7 @@ for(const difficulty of [1,2]){
    const practice=createPractice(oldRecord);
    assert.ok(practice,label);
    const {sentenceSnapshot,analysis}=practice.check();
-   assert.equal(sentenceSnapshot.gradingPolicy,'grading.0911.v1');
+   assert.equal(sentenceSnapshot.gradingPolicy,'grading.0915.v1');
    assert.equal(analysis.credit.grade,'FULL');
    assert.deepEqual(oldRecord,state.stats.lastAttack);
    assert.deepEqual(client.getState(),state);
@@ -72,7 +72,7 @@ for(const difficulty of [1,2]){
     assert.equal(loaded.getState().combat.sentenceSlots.at(-1).cardInstanceId,cardId);
    }
    const {resolution:r}=send(projected,'SUBMIT');
-   assert.equal(r.sentenceSnapshot.gradingPolicy,'grading.0911.v1');
+   assert.equal(r.sentenceSnapshot.gradingPolicy,'grading.0915.v1');
    assert.equal(r.finalPower,results[shots].power);
    assert.equal(r.actualHpLoss,results[shots].loss);
    const oldReceipt=before.stats.lastAttack;

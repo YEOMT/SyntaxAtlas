@@ -1,4 +1,4 @@
-import {hasFairness,hasGrammar098} from '../../data/betaPolicy.js';
+import {hasGrammar0915,hasFairness,hasGrammar098} from '../../data/betaPolicy.js';
 import {registry as defaultRegistry,makeToken,createSentenceSnapshot} from '../../data/language/index.js';
 import {gradeSubmission} from './credit.js';
 import {parseSupportedClause} from './parser.js';
@@ -25,14 +25,15 @@ export function snapshotFromText(text,{sentenceId='fixture',prefix='fixture',reg
  });
  return {schemaVersion:registry.participialAdjunctPolicy?2:1,...(registry.participialAdjunctPolicy?{punctuation}:{}),sentenceId,languageVersion:registry.languagePolicyVersion??registry.version,orderedTokens,...(['0.8.0','0.9.0','0.10.0'].includes(registry.version)&&/[.!?]\s*\S/.test(text)?{fixtureMultipleSentences:true}:{}),...(/[?]/.test(text)&&!['0.8.0','0.9.0','0.10.0'].includes(registry.version)?{fixtureCapabilityId:'cap.question'}:{})};
 }
-const fingerprint=(tokens,punctuation=[],policy)=>{
+const fingerprint=(tokens,punctuation=[],policy,harbor)=>{
  let value=2166136261;
  // The old automatic alias and a new explicit choice may share a form ID.
- const key=t=>`${t.cardInstanceId}:${t.lexemeId}:${t.selectionId}:${t.surface}`+(hasGrammar098(policy)&&t.fixedCase===true?':fixedCase':'');
- for(const char of tokens.map(key).join('|')+(punctuation.length?'#'+JSON.stringify(punctuation):'')){value^=char.charCodeAt(0);value=Math.imul(value,16777619);}
+ const key=t=>`${t.cardInstanceId}:${t.lexemeId}:${t.selectionId}:${t.surface}`+(hasGrammar098(policy)&&t.fixedCase===true?':fixedCase':'')+
+  (hasGrammar0915(policy)&&t.fixedTense===true?':fixedTense':'');
+ for(const char of tokens.map(key).join('|')+(hasGrammar0915(policy)&&harbor===true?'#harbor':'')+(punctuation.length?'#'+JSON.stringify(punctuation):'')){value^=char.charCodeAt(0);value=Math.imul(value,16777619);}
  return (value>>>0).toString(16).padStart(8,'0');
 };
-const emptyResult=(snapshot,policy)=>({schemaVersion:1,grammarVersion:GRAMMAR_VERSION,inputFingerprint:fingerprint(snapshot?.orderedTokens??[],snapshot?.punctuation??[],policy),
+const emptyResult=(snapshot,policy)=>({schemaVersion:1,grammarVersion:GRAMMAR_VERSION,inputFingerprint:fingerprint(snapshot?.orderedTokens??[],snapshot?.punctuation??[],policy,snapshot?.harborTarget),
  status:'ENGINE_ERROR',rootNodeId:null,mainClauseId:null,mainFrameId:null,nodes:[],clauses:[],resolvedTokenRoles:[],grammarHits:[],hits:[],issues:[],evidenceMarks:[],ambiguities:[],
  coverage:{consumedCardIds:[],issueAffectedCardIds:[],unlicensedCardIds:[]},excludedCardIds:[],diagnostics:{},messageKo:''});
 /** Pure, bounded analysis of registered current-tense card tokens.
@@ -67,7 +68,8 @@ export function analyzeSentence(snapshot,languageRegistry=defaultRegistry,{histo
    // Its stored form ID remains a contextual reading after an upgrade.
    const locked=languageRegistry.betaPolicy && def.id==='card.like' && selection.id!=='form.like.auto';
    const explicit=selection.selectableCase&&token.fixedCase===true||
-     hasFairness(languageRegistry.gradingPolicy)&&token.fixedTense&&lex.pos==='VERB';
+     hasFairness(languageRegistry.gradingPolicy)&&token.fixedTense&&
+       (hasGrammar0915(languageRegistry.gradingPolicy)?languageRegistry.lexemeById[selection.lexemeId]:lex).pos==='VERB';
    const available=locked||explicit?[selection]:[...active,...secondaryForms];
    const verbUsage=languageRegistry.languagePolicyVersion&&available.map(f=>languageRegistry.lexemeById[f.lexemeId]).find(l=>l.pos==='VERB');
    const usage=verbUsage||(locked?languageRegistry.lexemeById[selection.lexemeId]:lex);
@@ -75,7 +77,8 @@ export function analyzeSentence(snapshot,languageRegistry=defaultRegistry,{histo
   });
   if((snapshot.fixtureCapabilityId&&!(['0.8.0','0.9.0','0.10.0'].includes(languageRegistry.version)&&snapshot.fixtureCapabilityId==='cap.question'))||tokens.some(t=>t.unsupported))return {...result,status:'UNSUPPORTED',messageKo:'이 원정의 문법 범위에서는 아직 판정하지 않습니다.',diagnostics:{capabilityId:snapshot.fixtureCapabilityId??tokens.find(t=>t.unsupported)?.unsupportedCapabilityId??'cap.unregistered.lexeme'}};
   if(['0.8.0','0.9.0','0.10.0'].includes(languageRegistry.version)&&snapshot.fixtureMultipleSentences)return {...result,status:'INVALID_CORE',messageKo:'한 문장씩 제출하세요.'};
-  const parsed=parseSupportedClause(tokens,languageRegistry,{historicalReceipt,punctuation});
+  const harborTarget=hasGrammar0915(languageRegistry.gradingPolicy)&&snapshot.harborTarget===true;
+  const parsed=parseSupportedClause(tokens,languageRegistry,{historicalReceipt,punctuation,harborTarget});
   result={...result,...parsed,...(languageRegistry.betaPolicy?{betaPolicy:languageRegistry.betaPolicy}:{})};
   if(languageRegistry.languagePolicyVersion)result.languagePolicyVersion=languageRegistry.languagePolicyVersion;
   if(languageRegistry.adjectiveModifierPolicy&&!historicalReceipt)result.adjectiveModifierPolicy=languageRegistry.adjectiveModifierPolicy;
@@ -85,7 +88,7 @@ export function analyzeSentence(snapshot,languageRegistry=defaultRegistry,{histo
   if(result.relativeClauses)for(const r of result.relativeClauses)r.rootSentenceId=snapshot.sentenceId;
   result.hits=result.grammarHits;result.excludedCardIds=result.coverage.unlicensedCardIds;
   if(languageRegistry.gradingPolicy&&!skipCredit){
-   result=gradeSubmission(result,tokens,languageRegistry,punctuation);
+   result=gradeSubmission(result,tokens,languageRegistry,punctuation,harborTarget);
    // A one-card repair may be the first analysis to identify a relative clause.
    if(hasGrammar098(languageRegistry.gradingPolicy))for(const r of result.relativeClauses??[])r.rootSentenceId=snapshot.sentenceId;
    result.hits=result.grammarHits;

@@ -123,7 +123,7 @@ export function reviewUnsubmitted(state,analysis,shell){
  if(!toast)return;
  const language=submissionRegistry(state);
  const sentenceSnapshot=createSentenceSnapshot(state.combat.sentenceSlots,state.cardInstances,{
-  registry:language,languageVersion:language.languagePolicyVersion??language.version,punctuation:state.combat.punctuation
+  registry:language,harborTarget:state.progress.stageId==='stage.02',languageVersion:language.languagePolicyVersion??language.version,punctuation:state.combat.punctuation
  });
  const record={sentenceSnapshot,status:analysis.status,issues:analysis.issues,practiceContext:practiceContext(state)};
  const review=button('지난 문장 살펴보기',()=>{
@@ -250,6 +250,12 @@ function editor({sheet,owner,current},record,session){
    result.offer&&button('연습용 '+result.offer.word+' 추가',()=>edit(session.addSupport(),null),'secondary'),
    button(success?'다시 고치기':'계속 편집',()=>{revising=true;display();focus(slots[0].cardInstanceId);},'quiet'),
    copyButton(record,result)));
+  for(const issue of (a.issues??[]).slice(1)){
+   const at=orderLocation(issue,result.sentenceSnapshot.orderedTokens);
+   if(issue.messageKo)feedback.append(text([at,issue.messageKo].filter(Boolean).join(' · ')));
+  }
+  if(a.interpretation?.reasonKo)feedback.append(text([a.interpretation.reasonKo,
+   a.interpretation.exampleKo].filter(Boolean).join(' ')));
  }
  display();
  return bindCardDrag(sheet,({cardId,index})=>edit(session.move(cardId,index),null),

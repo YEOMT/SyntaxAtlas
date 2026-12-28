@@ -19,7 +19,7 @@ const LABELS={
  CAUSATIVE_BASE_REQUIRED:'사역동사 make 뒤에는 목적어와 동사원형을 사용하세요. to를 빼세요.',RECIPIENT_THEME_REQUIRED:'give 뒤에 받는 사람만 있습니다. 무엇을 주는지 덧붙이세요.',COMMA_POSITION:'쉼표가 문장 성분을 끊고 있습니다.',COMMA_MISSING:'분사구문 뒤에 쉼표를 넣어 주세요.',COMMA_SPLICE:'두 독립절 사이에는 접속사가 필요합니다.',PARTICIPIAL_STRUCTURE:'분사구문과 완전한 주절의 연결을 확인하세요.',RELATIVE_MARKER_ANTECEDENT:'선행사에 맞는 관계사를 확인하세요.',COMPARISON_FORM_MISMATCH:'이 단어의 비교 형태를 확인하세요.',DOUBLE_COMPARISON_MARKING:'비교 표지를 두 번 붙이지 않습니다.',AS_REQUIRES_POSITIVE_DEGREE:'as와 as 사이에는 원급을 씁니다.',SUPERLATIVE_FORM_OR_DETERMINER:'최상급 형태와 the 또는 소유 한정사를 확인하세요.',COMPARISON_STANDARD_REQUIRED:'비교 기준을 완성하세요.',ASPECT_USAGE:'know의 기본 뜻은 보통 진행형으로 쓰지 않습니다.',AUXILIARY_FORM_REQUIRED:'조동사 뒤의 동사 형태를 확인하세요.',INFINITIVE_BASE_REQUIRED:'부정사에는 동사 원형을 사용하세요.',BE_FORM_REQUIRED:'be동사 형태를 선택하세요: am / is / are.',SUBJECT_VERB_AGREEMENT:'주어-동사 일치를 확인하세요.',DETERMINER_REQUIRED:'단수 명사 앞에 한정사가 필요합니다.',DETERMINER_NUMBER_AGREEMENT:'한정사와 명사의 수가 맞지 않습니다.',ARTICLE_FORM:'a/an 형태를 확인하세요.',ARTICLE_COUNTABILITY_MISMATCH:'셀 수 없는 명사에는 a/an을 쓰지 않습니다.',PRONOUN_CASE:'대명사의 격을 확인하세요.',INVALID_ADVERB_TARGET:'이 very는 동사를 직접 수식할 수 없습니다.',MISSING_FINITE_VERB:'동사가 필요합니다.',CORE_WORD_ORDER:'문장 순서를 확인하세요.',MISSING_REQUIRED_COMPLEMENT:'동사에 필요한 목적어나 보어가 없습니다.',MISSING_SUBJECT:'주어가 필요합니다.'};
 const LIMITS={work:12000,depth:4,candidates:128};
 
-export function parseSupportedClause(tokens,registry,{historicalReceipt=false,punctuation=[]}={}) {
+export function parseSupportedClause(tokens,registry,{historicalReceipt=false,punctuation=[],harborTarget=false}={}) {
  const polished=registry.languagePolish024===true&&!historicalReceipt;
  const classroom=polished&&registry.languageClassroom243===true;
  const linked=classroom&&registry.languageLink244===true;
@@ -28,6 +28,7 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
  const syntax097=linked&&hasGrammar097(registry.gradingPolicy);
  const syntax098=linked&&hasGrammar098(registry.gradingPolicy);
  const syntax0911=linked&&hasGrammar0911(registry.gradingPolicy);
+ const syntax0915=syntax0911&&registry.syntax0915===true;
  const syntax0910=linked&&hasGrammar0910(registry.gradingPolicy);
  const fairGrading=linked&&hasPropositions(registry.gradingPolicy);
  const finalGrading=fairGrading||linked&&registry.gradingPolicy===GRADING_092;
@@ -90,7 +91,7 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
   return phrase('PP',i,i+1,i,{preposition:word(i),gapRole:'PREPOSITION_OBJECT',
    antecedentHead:antecedent.head,roles:[role(i,'PREPOSITION')],hits:[hit('PHRASE.PP',i,i+1)]});
  }
- const adjunctLicensed=(r,prep)=>['frame.sv','frame.svo'].includes(r.internalFrame)&&
+ const adjunctLicensed=(r,prep)=>!r.absolute&&['frame.sv','frame.svo'].includes(r.internalFrame)&&
    registry.strandedAdjuncts[word(prep)]?.includes(tok(r.verbIndex).lex.lemma);
  const merge=(a,b,extra={})=>({...a,...extra,issues:[...a.issues,...b.issues],hits:[...a.hits,...b.hits],roles:[...a.roles,...b.roles],children:[...a.children,b],...(desert?{interpretationPriority:(a.interpretationPriority??0)+(b.interpretationPriority??0)}:{})});
 
@@ -255,7 +256,7 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
    }
   }
   if(desert&&['SUBJECT','COMPLEMENT','PP_OBJECT'].includes(npRole)&&depth<limits.depth){
-   const kind=word(start)==='to'&&npRole!=='PP_OBJECT'?'TO':ingAt(start)?'ING':null;
+   const kind=word(start)==='to'&&npRole!=='PP_OBJECT'?'TO':startsGerund(start)?'ING':null;
    if(kind)for(const n of nonfiniteOptions(start,tokens.length,depth,{kind,function:({SUBJECT:'SUBJECT',COMPLEMENT:'SUBJECT_COMPLEMENT',PP_OBJECT:'PREPOSITION_OBJECT'})[npRole]}))out.push(phrase('NP',start,n.end,n.head,{npRole,features:{person:3,number:'SINGULAR'},issues:n.issues,hits:n.hits,roles:n.roles,children:[n],interpretationPriority:n.interpretationPriority??0}));
   }
   if(grading&&npRole==='SUBJECT'&&registry.timeSubjects.includes(word(start)))
@@ -548,6 +549,21 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
  const objectPerson=np=>hasRole(np.head,'NP_OBJECT')&&tok(np.head).lex.pos==='PRONOUN'&&tok(np.head).lex.lemma!=='it';
  const nounHas=(i,test)=>usageFor(i,'NOUN')?.senseIds.some(id=>test(registry.senseById[id]));
  const personHead=np=>objectPerson(np)||nounHas(np.head,s=>s.referent==='PERSON');
+ const beneficiary=n=>personHead(n)||nounHas(n.head,s=>s.collectiveRecipient||s.referent==='ANIMAL');
+ function licensesTransfer(binding,objects){
+  if(!binding.transfer)return true;
+  const {indirectObject:io,directObject:theme}=objects;
+  if(!eachHead(io,beneficiary)){
+   // Preserve the diagnostic of reversed participants where a dative
+   // alternation exists, but never use an inanimate gift as the receiver.
+   return !!binding.dativePreposition&&eachHead(theme,personHead)&&
+    (thing(io)||word(io?.head)==='it');
+  }
+  if(!theme)return true; // extraction, not an overt pair
+  if(binding.transfer==='CREATE')return !eachHead(theme,personHead);
+  if(binding.transfer==='PERMISSION'&&nominalAction(theme))return false;
+  return eachHead(theme,n=>nounHas(n.head,s=>binding.transfer==='OBTAIN'||s.referent!=='PERSON'));
+ }
  const personalSubject=np=>eachHead(np,n=>nounHas(n.head,s=>s.referent==='PERSON')||
   tok(n.head).lex.pos==='PRONOUN'&&hasRole(n.head,'NP_SUBJECT')&&!['it','this','that'].includes(word(n.head)));
  const thing=np=>eachHead(np,n=>nounHas(n.head,s=>s.referent==='THING'&&!s.collectiveRecipient));
@@ -617,13 +633,31 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
   return out;
  }
  const nonfiniteMemo=new Map();
- function nonfiniteOptions(start,end,depth,options){
-  if(depth>=limits.depth){if(options.kind==='TO'&&word(start)==='to'&&tok(start+1)?.lex.pos==='VERB'||options.kind==='ING'&&ingAt(start)){if(finalGrading){nonfiniteDepthExceeded=true;return [];}const e=new Error('NONFINITE_DEPTH');e.code='ENGINE_LIMIT';throw e;}return [];}const out=[];
-  for(let stop=start+1;stop<=end;stop++)out.push(...desertNonfinite(start,stop,depth,options));return out;
+ // The gerund owns its pre-verbal adverbs. Its start, not its lexical
+ // head, is the left edge of the NP and of the resulting bonus evidence.
+ const leadingModifiers=new Map();
+ function gerundPrefix(start){
+  if(!syntax0915||!usageFor(start,'ADVERB'))return null;
+  if(!leadingModifiers.has(start)){
+   const run=parseAdverbRun(start,'PRE_VERB').find(p=>p.end>start&&ingAt(p.end)&&
+    !(comma>start&&comma<=p.end)&&!p.children.some(a=>a.linkRole));
+   leadingModifiers.set(start,run??null);
+  }
+  return leadingModifiers.get(start);
  }
- function desertNonfinite(start,end,depth,{kind='TO',function:fn='OBJECT',interpretation=null,objectGap=null,complementGap=null,controller=null,adjectiveObjectGap=false,governorHead=null}={}){
+ const startsGerund=i=>ingAt(i)||!!gerundPrefix(i);
+ function nonfiniteOptions(start,end,depth,options){
+  if(syntax0915&&options.kind==='ING'&&(!options.interpretation||options.function==='OBJECT_COMPLEMENT')&&!ingAt(start)){
+   const leading=gerundPrefix(start);
+   if(!leading||leading.end>=end)return [];
+   options={...options,leading};
+  }
+  if(depth>=limits.depth){if(options.kind==='TO'&&word(start)==='to'&&tok(start+1)?.lex.pos==='VERB'||options.kind==='ING'&&ingAt(start)){if(finalGrading){nonfiniteDepthExceeded=true;return [];}const e=new Error('NONFINITE_DEPTH');e.code='ENGINE_LIMIT';throw e;}return [];}const out=[];
+  for(let stop=(options.leading?.end??start)+1;stop<=end;stop++)out.push(...desertNonfinite(start,stop,depth,options));return out;
+ }
+ function desertNonfinite(start,end,depth,{kind='TO',function:fn='OBJECT',interpretation=null,objectGap=null,complementGap=null,controller=null,adjectiveObjectGap=false,governorHead=null,leading=null}={}){
   tick();if(depth>=limits.depth||start>=end||kind==='TO'&&word(start)!=='to')return [];
-  const vi=start+(kind==='TO'?1:0);if(tok(vi)?.lex.pos!=='VERB'||kind==='ING'&&!ingAt(vi)||kind==='PP'&&!ppAt(vi))return [];
+  const vi=leading?.end??start+(kind==='TO'?1:0);if(tok(vi)?.lex.pos!=='VERB'||kind==='ING'&&!ingAt(vi)||kind==='PP'&&!ppAt(vi))return [];
   const key=JSON.stringify([start,end,depth,kind,fn,interpretation,objectGap?.head,controller?.head,...(polish061?[adjectiveObjectGap,governorHead]:[]),...(fairGrading?[objectGap?.relativeGap,objectGap?.marked]:[]),...(classroom?[objectGap?.start,objectGap?.end,objectGap?.interrogative,complementGap?.head,controller?.start,controller?.end]:[])]);if(nonfiniteMemo.has(key))return nonfiniteMemo.get(key);nonfiniteMemo.set(key,[]);
   const base=acceptsBase(vi),out=[];
   const dependency=grading&&adjectiveObjectGap&&objectGap?{...objectGap,adjectiveObjectGap:true}:objectGap;
@@ -640,7 +674,9 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
    if(beta&&extracted(objectGap)&&!dative&&!adjunctLicensed(r,end-1)&&!bindings(tok(r.verbIndex)).some(b=>b.frameId===r.internalFrame&&b.requiredPreposition===word(end-1)))continue;
    const gap=beta?openPP(end-1,objectGap):phrase('PP',end-1,end,end-1,{preposition:word(end-1),gapRole:'PREPOSITION_OBJECT',antecedentHead:objectGap.head,roles:[role(end-1,'PREPOSITION')]});results.push({...r,chunks:[...r.chunks,gap],nonfiniteGapRole:'PREPOSITION_OBJECT'});
   }
-  for(const r of results){const ownIssues=!['ING','PP'].includes(kind)&&!base?[issue('INFINITIVE_BASE_REQUIRED',[vi])]:[],interp=interpretation??(kind==='ING'?'GERUND':'INFINITIVE'),tag=interp==='PARTICIPLE'?(kind==='PP'?'PARTICIPLE.PAST':'PARTICIPLE.PRESENT'):interp==='GERUND'?'CLAUSE.GERUND':'CLAUSE.INFINITIVE';
+  for(const result of results){
+   const r=leading?{...result,chunks:[leading,...result.chunks]}:result;
+   const ownIssues=!['ING','PP'].includes(kind)&&!base?[issue('INFINITIVE_BASE_REQUIRED',[vi])]:[],interp=interpretation??(kind==='ING'?'GERUND':'INFINITIVE'),tag=interp==='PARTICIPLE'?(kind==='PP'?'PARTICIPLE.PAST':'PARTICIPLE.PRESENT'):interp==='GERUND'?'CLAUSE.GERUND':'CLAUSE.INFINITIVE';
    const valid=!ownIssues.length&&!r.issues.some(i=>i.code==='AUXILIARY_FORM_REQUIRED'||
     syntax0911&&i.code==='INFINITIVE_BASE_REQUIRED');
    const raw={...hit(tag,start,end,vi),comboImplemented:kind!=='BARE'&&(ember||interp!=='PARTICIPLE'),bonusEligible:kind!=='BARE'&&(ember||interp!=='PARTICIPLE')&&valid,validity:valid?'VALID':'RECOVERED',function:fn,interpretation:interp};
@@ -840,6 +876,10 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
    (tok(vi).lex.lemma==='be'||subject?.features.person===3&&subject.features.number==='SINGULAR');
   const agreementIssues=chains.length&&finite&&!plain?agreement(subject,vi,irrealis):[];
   for(const source of chains){
+  // A reduced passive starts at the lexical p.p. A bare p.p. is not a
+  // finite perfect auxiliary licensing a second participle. The perfect
+  // participial adjunct has an independent -ing head (having ...).
+  if(syntax0915&&nonfiniteKind==='PP'&&source.lexicalIndex!==vi)continue;
   const chain=plain?{...source,mood:'MANDATIVE',tenseFamily:null,chainWellFormed:!source.issues.length}:source;
   const lexicalIndex=chain.lexicalIndex,verb=tok(lexicalIndex);
   const intervening=chain.interveningAdverbIndices??[];
@@ -853,6 +893,7 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
    const internalFrame=binding.frameId,pos=post.end;
    const aspectIssues=sky&&registry.senseById[binding.senseId]?.aspectPolicy?.progressive==='ISSUE'&&chain.aspects?.includes('PROGRESSIVE')?[issue('ASPECT_USAGE',[lexicalIndex])]:[];
    if(pos>end||binding.governedLike&&word(pos)!=='like')continue;
+   if(binding.absolute&&(objectGap||stranded||word(pos)==='to'&&usageFor(pos+1,'VERB')))continue;
    // Do not let the intransitive reading turn an unlicensed infinitive
    // into a purpose clause (or a PP with a homographic participle).
    const toVerb=word(pos)==='to'&&tok(pos+1)?.lex.pos==='VERB'&&!availableFrames.includes('frame.svo.to');
@@ -1038,7 +1079,7 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
    if(beta&&objectGap?.interrogative){
     const insidePP=binding.governedLike&&verb.lex.lemma==='feel'&&ppStart(pos);
     const gerund=insidePP?pos+1:pos;
-    if((insidePP||internalFrame==='frame.svo.gerund')&&ingAt(gerund)){
+    if((insidePP||internalFrame==='frame.svo.gerund')&&startsGerund(gerund)){
      const args=nonfiniteOptions(gerund,end,depth,{kind:'ING',function:insidePP?'PREPOSITION_OBJECT':'OBJECT',objectGap});
      complements=args.map(n=>insidePP?phrase('PP',pos,n.end,pos,{npRole:'COMPLEMENT',preposition:word(pos),children:[n],
       issues:n.issues,hits:[...n.hits,hit('PHRASE.PP',pos,n.end)],roles:[role(pos,'PREPOSITION'),...n.roles],interpretationPriority:-3}):
@@ -1103,6 +1144,11 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
    }
    if(learning&&(!objectGap||throughActor)&&internalFrame.startsWith('frame.svoc.'))complements=np(pos,'OBJECT').flatMap(object=>{
     const kind=internalFrame.split('.').at(-1);
+    if(binding.rolePreposition){
+     if(word(object.end)!==binding.rolePreposition)return [];
+     return np(object.end+1,'COMPLEMENT').filter(n=>usageFor(n.head,'NOUN')).map(n=>wrap({
+      ...n,start:object.end,roles:[role(object.end,'PREPOSITION'),...n.roles]}));
+    }
     const cs=kind==='adj'?parseAP(object.end,{depth}):kind==='np'?np(object.end,'COMPLEMENT'):desert?nonfiniteOptions(object.end,end,depth,{kind:kind==='to'?'TO':kind==='ing'?'ING':kind==='pp'?'PP':'BARE',function:'OBJECT_COMPLEMENT',controller:object,...(throughActor?{objectGap}:{}),...(ember&&['ing','pp'].includes(kind)?{interpretation:'PARTICIPLE'}:{})}):parseNonfinite(object.end,end,depth,kind==='to');
     // The lower predicate must actually license the gap. In a chain of
     // infinitives only the innermost open argument owns the antecedent.
@@ -1121,7 +1167,17 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
    });
    if(ember&&!(linked&&objectGap)&&internalFrame.startsWith('frame.svc.')&&['to','ing','pp'].includes(internalFrame.split('.').at(-1))){const kind=internalFrame.split('.').at(-1).toUpperCase();complements=nonfiniteOptions(pos,end,depth,{kind,function:'SUBJECT_COMPLEMENT',controller:subject,...(kind!=='TO'?{interpretation:'PARTICIPLE'}:{})}).map(c=>({...c,npRole:'COMPLEMENT'}));}
    if(learning&&!objectGap&&['frame.svo.to','frame.svo.bare'].includes(internalFrame))complements=parseNonfinite(pos,end,depth,internalFrame==='frame.svo.to').map(c=>({...c,npRole:'OBJECT'}));
-   if(desert&&!objectGap&&internalFrame==='frame.svo.gerund')complements=nonfiniteOptions(pos,end,depth,{kind:'ING',function:'OBJECT',...(binding.nonfiniteObjectGap?{objectGap:subject??{head:vi}}:{})}).map(c=>({...c,npRole:'OBJECT'}));
+   if(desert&&!objectGap&&internalFrame==='frame.svo.gerund'){
+    if(binding.gerundActor){
+     // An explicit object-case actor belongs to the gerund object itself,
+     // unlike a state predicated of the matrix object (want/picture).
+     complements=np(pos,'OBJECT').flatMap(actor=>nonfiniteOptions(actor.end,end,depth,{
+      kind:'ING',function:'OBJECT',controller:actor
+     }).map(n=>phrase('NP',pos,n.end,n.head,{npRole:'OBJECT',children:[actor,n],
+      issues:[...actor.issues,...n.issues],roles:[...actor.roles,...n.roles],
+      hits:[...actor.hits,...n.hits],interpretationPriority:-1})));
+    }else complements=nonfiniteOptions(pos,end,depth,{kind:'ING',function:'OBJECT',...(binding.nonfiniteObjectGap?{objectGap:subject??{head:vi}}:{})}).map(c=>({...c,npRole:'OBJECT'}));
+   }
    if(complementGap){
     const target=complementGap.frontedAdjective?'frame.svc.adj':'frame.svc.np';
     complements=internalFrame===target&&!(beta&&word(pos)==='like'&&!stranded)?[phrase('GAP',pos,pos,complementGap.head,{gapRole:'COMPLEMENT'})]:[];
@@ -1159,6 +1215,20 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
    }
    for(const complement of complements) {
     if(complement.end>end)continue;
+    if(syntax0915&&!passive){
+     if(!licensesTransfer(binding,complement))continue;
+     // A verb-selected TO predicate must not disappear into the object
+     // NP or into an adjunct as a free directional PP with a gerund.
+     if(internalFrame==='frame.svo'&&(availableFrames.includes('frame.svoc.to')||
+        availableBindings.some(b=>b.construction==='PERCEPTION'))&&personHead(complement)&&
+        (word(complement.end)==='to'&&startsGerund(complement.end+1)||
+         complement.children.some(n=>n.preposition==='to'&&startsGerund(n.start+1))))continue;
+     if(binding.objectClass&&!eachHead(objectGap??complement,n=>nounHas(n.head,s=>s.objectClass===binding.objectClass)))continue;
+     if(binding.resultState&&!tok(complement.head)?.senses.some(s=>s.resultState))continue;
+     if(binding.roleNoun&&(!personalSubject(subject)||subject.features.number!==complement.features.number||
+        !eachHead(complement,n=>nounHas(n.head,s=>s.referent==='PERSON'))))continue;
+     if(binding.stativePredicate&&tok(complement.complement.head)?.lex.lemma!=='be')continue;
+    }
     // A recipient PP cannot be absorbed by the first object to license
     // yet another argument in the double-object construction.
     if(syntax0910&&internalFrame==='frame.svoo'&&binding.dativePreposition&&
@@ -1285,8 +1355,9 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
         messageKo:'받는 사람 '+name+' → 전달할 대상 순으로 놓아 보세요.'});
       }
      }
-     const activity=subject&&tok(subject.head)?.senses.some(s=>s.semanticTags?.includes('ACTIVITY_NAME'));
-     const beNominalIng=desert&&internalFrame==='frame.svc.np'&&ingAt(complement.start);
+     const activity=subject&&(syntax0915?nounHas(subject.head,s=>s.semanticTags?.includes('ACTIVITY_NAME')):
+      tok(subject.head)?.senses.some(s=>s.semanticTags?.includes('ACTIVITY_NAME')));
+     const beNominalIng=desert&&internalFrame==='frame.svc.np'&&startsGerund(complement.start);
      // A bare direction belongs to the moving predicate. An outer copula
      // cannot lend its locative licence to the preceding gerund.
      if(syntax0910&&beNominalIng&&suffix.children.some(n=>n.kind==='AdvP'&&hasRole(n.head,'PLACE_ADVERB')))continue;
@@ -1294,7 +1365,7 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
      // noun predicates identity, unlike a transferred gift. Only compare
      // already licensed frames; never synthesize an object or a predicate.
      const person=i=>hasRole(i,'NP_OBJECT')||tok(i)?.senses.some(s=>s.referent==='PERSON');
-     const predication=grading&&complement.object&&person(complement.object.head)&&
+     const predication=binding.roleNoun||grading&&complement.object&&person(complement.object.head)&&
       (internalFrame==='frame.svoc.to'||internalFrame==='frame.svoc.np'&&person(complement.complement?.head));
      // Break ties locally, including in embedded clauses. Prefer a
      // complete causative to a second gift, and the bare verb after
@@ -1304,7 +1375,7 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
        binding.construction==='PERCEPTION'&&bareAction(complement.complement.head)&&effort(complement.complement.head+1)||
        personHead(complement.object)&&ppAt(complement.complement.head)&&acceptsBase(complement.complement.head));
      const interpretationPriority=desert?(bare?-2:predication?-1:0)+(chain.futureMarker==='GOING_TO'?-2:0)+chunks.reduce((sum,n)=>sum+(n.interpretationPriority??0),0)+(beNominalIng?(activity?-2:2):0)+(ember&&binding.requiredPreposition?-1:0)+(ember&&passive&&complement.nonfinite?-1:0):0;
-     out.push({internalFrame,frameId:registry.frameById[internalFrame].schoolFrameId??internalFrame,chunks,issues,subject,verbIndex:lexicalIndex,complement,suffix,senseId:binding.senseId,...(ember?{sourceFrameId:binding.sourceFrameId??internalFrame,voice:passive?'PASSIVE':'ACTIVE',promotion:binding.promotion??null,construction:binding.construction??null}:{}),...(desert?{interpretationPriority}:{} ),...(grading&&complement.gapRole==='PREPOSITION_OBJECT'?{nonfiniteGapRole:complement.gapRole}:{})});
+     out.push({...(binding.absolute?{absolute:true}:{}),internalFrame,frameId:registry.frameById[internalFrame].schoolFrameId??internalFrame,chunks,issues,subject,verbIndex:lexicalIndex,complement,suffix,senseId:binding.senseId,...(ember?{sourceFrameId:binding.sourceFrameId??internalFrame,voice:passive?'PASSIVE':'ACTIVE',promotion:binding.promotion??null,construction:binding.construction??null}:{}),...(desert?{interpretationPriority}:{} ),...(grading&&complement.gapRole==='PREPOSITION_OBJECT'?{nonfiniteGapRole:complement.gapRole}:{})});
      if(out.length>limits.candidates){const e=new Error('CLAUSE_CANDIDATES');e.code='ENGINE_LIMIT';throw e;}
     }
    }
@@ -1376,7 +1447,8 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
      mismatch[0].messageKo='명령문에서 연결한 두 번째 동사도 원형으로 쓰세요.';
     }
     const issues=issueUnique([...left.issues,...right.issues,...mismatch]);
-    const priorities=desert?{interpretationPriority:(left.interpretationPriority??0)+(right.interpretationPriority??0)-(sharedObject&&!issues.length?1:0)}:{};
+    const parallelGerunds=syntax0915&&options.nonfiniteKind==='ING'&&ingAt(start);
+    const priorities=desert?{interpretationPriority:(left.interpretationPriority??0)+(right.interpretationPriority??0)-(sharedObject&&!issues.length||parallelGerunds?1:0)}:{};
     const group=phrase('VP_COORDINATION',vi,end,left.verbIndex,{issues,hits:[...left.chunks.flatMap(c=>c.hits),...right.chunks.flatMap(c=>c.hits),linkHit('LINK.PHRASE',vi,end,k,'PHRASE_COORDINATION')],roles:[...left.chunks.flatMap(c=>c.roles),linkRole(k,'PHRASE'),...right.chunks.flatMap(c=>c.roles)],children:[...left.chunks,...right.chunks],connectorIndex:k,linkRole:'PHRASE_COORDINATION',...priorities});
     out.push({...left,...(sharedObject?{complement:right.complement}:{}),chunks:[group],issues,...priorities});
    }
@@ -1573,7 +1645,10 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
       if(wh.head!==start&&word(wh.head)==='time')choices.push({whRole:'ADVERBIAL'});
      }
      for(const opt of choices)for(const r of parseSimpleRange(body,end,{...opt,depth}))add(r,wh,opt.whRole);
-    if(word(body)==='to')for(const n of nonfiniteOptions(body,end,depth,{kind:'TO',function:'OBJECT',...(nominal?{objectGap:wh}:{})}).filter(n=>n.end===end))add({...n.clauseData,chunks:[n],issues:n.issues},wh,whetherTo?'ALTERNATIVE':nominal?'OBJECT':'ADVERBIAL',{nonfinite:true});
+    // The implied object in an absolute lexical sense is not a WH
+    // witness. Embedded TO questions about choosing an object of
+    // perception still require a real object or a licensed extraction.
+    if(word(body)==='to')for(const n of nonfiniteOptions(body,end,depth,{kind:'TO',function:'OBJECT',...(nominal?{objectGap:wh}:{})}).filter(n=>n.end===end&&!n.clauseData.absolute))add({...n.clauseData,chunks:[n],issues:n.issues},wh,whetherTo?'ALTERNATIVE':nominal?'OBJECT':'ADVERBIAL',{nonfinite:true});
    }
   }
   questionMemo.set(key,out);return out;
@@ -1839,7 +1914,16 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
   const matching=adjunctCandidates.filter(c=>c.adjunctBoundary===comma);
   const uniqueBoundaries=new Set(adjunctCandidates.map(c=>c.adjunctBoundary));
   if(matching.length)candidates=matching;
-  else if(adjunctCandidates.length&&uniqueBoundaries.size===1&&!ordinary.some(c=>!c.issues.length))candidates=adjunctCandidates;
+  else if(adjunctCandidates.length&&uniqueBoundaries.size===1&&!ordinary.some(c=>!c.issues.length)){
+   // Without a comma, preserve a complete gerund subject with a local
+   // agreement, determiner or case error. Splitting off its own object as
+   // a new subject would manufacture a spurious missing-comma diagnosis.
+   const gerunds=syntax0915&&comma===null?ordinary.filter(c=>c.subject?.children.some(n=>
+     n.nonfinite?.interpretation==='GERUND'&&n.nonfinite.function==='SUBJECT')&&
+     c.issues.every(i=>['SUBJECT_VERB_AGREEMENT','DETERMINER_REQUIRED','PRONOUN_CASE','ARTICLE_FORM',
+       'DETERMINER_NUMBER_AGREEMENT','ARTICLE_COUNTABILITY_MISMATCH'].includes(i.code))):[];
+   candidates=gerunds.length?gerunds:adjunctCandidates;
+  }
   const preposedAtComma=n=>n.kind==='ADVERBIAL_CONNECTION'&&
    (n.children[0]?.kind==='CONNECTOR'&&n.children[1]?.end===comma||
     ['INVERTED_CONDITION','CORRELATIVE_COMPARISON'].includes(n.linkRole)&&n.children[0]?.end===comma);
@@ -1944,7 +2028,49 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
    })??best;
   }
  }
- if(sky)return skyEvidence(best,{tokens,registry,candidateCount:candidates.length,workUnits:work,limits,punctuation});const recovered=best.issues.length>0;
+ // Compare only complete nominal analyses of the same matrix arguments.
+ // A different dependency, PP attachment across the pair, or recovered
+ // reading is never an alternative way to earn the harbor bonus.
+ let interpretation;
+ if(syntax0915&&!best.issues.length&&['frame.svoo','frame.svoc.np'].includes(best.internalFrame)){
+  const pair=c=>[c.complement?.indirectObject??c.complement?.object,
+   c.complement?.directObject??c.complement?.complement];
+  const [first,second]=pair(best);
+  if(first?.kind==='NP'&&second?.kind==='NP'&&first.end===second.start){
+   const spans=n=>[n.start,n.end];
+   const boundaries=(n,out=[])=>{
+    if(n.clauseData)out.push(n.start,n.end,n.clauseData.verbIndex);
+    for(const child of n.children??[])boundaries(child,out);
+    return out.join(',');
+   };
+   const same=(a,b)=>a?.start===b?.start&&a?.end===b?.end&&a?.head===b?.head;
+   const role=eachHead(second,personHead);
+   const other=best.internalFrame==='frame.svoo'?'frame.svoc.np':'frame.svoo';
+   const alternative=role&&eachHead(first,beneficiary)&&candidates.find(c=>
+    c.internalFrame===other&&!c.issues.length&&c.verbIndex===best.verbIndex&&
+    c.mood===best.mood&&same(c.subject,best.subject)&&same(pair(c)[0],first)&&
+    same(pair(c)[1],second)&&boundaries(c.tree)===boundaries(best.tree));
+   if(alternative&&harborTarget&&other==='frame.svoo')best=alternative;
+   const recipient=best.internalFrame==='frame.svoo';
+   const surface=n=>tokens.slice(n.start,n.end).map(t=>t.surface).join(' ');
+   const a=surface(first),b=surface(second);
+   const explanation=recipient?
+    '받는 대상은 '+a+', 따로 제공되는 대상은 '+b+'입니다.':
+    a+'의 역할이나 상태를 나타내는 말이 '+b+'인 5형식입니다.';
+   const contrast=alternative?(recipient?
+    ' 역할을 설명하는 뜻도 있지만 항구에서는 받는 뜻을 골랐어요.':
+    ' 누군가를 위해 다른 사람을 찾아 주는 4형식으로도 읽을 수 있어요.'):
+    !recipient&&harborTarget?' 항구에서는 누가 무엇을 받는지 드러내 보세요.':'';
+   interpretation={selected:recipient?'SVOO':'SVOC',alternative:alternative?(recipient?'SVOC':'SVOO'):null,
+    context:harborTarget?'HARBOR':'GENERAL',recipient,objectRanges:[spans(first),spans(second)],
+    reasonKo:explanation+contrast,...(!recipient&&harborTarget?{exampleKo:'He makes children a book.'}:{})};
+  }
+ }
+ if(sky){
+  const evidence=skyEvidence(best,{tokens,registry,candidateCount:candidates.length,workUnits:work,limits,punctuation});
+  return interpretation?{...evidence,interpretation}:evidence;
+ }
+ const recovered=best.issues.length>0;
  const issues=best.issues.map((i,n)=>({...i,id:`issue.${n}`}));
  const unlicensed=[...new Set(issues.filter(i=>i.code==='INVALID_ADVERB_TARGET').flatMap(i=>i.cardIds))];
  const nodes=[];

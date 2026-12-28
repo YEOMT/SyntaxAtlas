@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {writeFileSync} from 'node:fs';
 import {analyzeSentence,snapshotFromText} from '../src/engine/grammar/index.js';
-import {grading095,grading097,grading098,registryForVersion,makeToken} from '../src/data/language/index.js';
+import {grading095,grading097,grading098,grading0911,registryForVersion,makeToken} from '../src/data/language/index.js';
 import {start,choose} from './helpers/grammar0244.js';
 
 // Each entry names a registered binding and an independent, constructible example.
@@ -179,7 +179,7 @@ test('0.9.8 • all 179 earlier verb readings plus intransitive finish',()=>{
 });
 
 test('0.9.10 • all 180 earlier readings plus watch, clean and plan with on',()=>{
- const current=registryForVersion(start().getState());
+ const current=grading0911;
  assert.equal(current.gradingPolicy,'grading.0911.v1');
  const additions={
   watch:{sv:'My friends watched at home'},
@@ -187,6 +187,24 @@ test('0.9.10 • all 180 earlier readings plus watch, clean and plan with on',()
   plan:{sv:'We plan on playing games'}
  };
  assert.equal(verifyVerbReadings(current,additions),183);
+});
+
+test('0.9.15 • verify every historical reading and the new frame inventory on the active policy',()=>{
+ const current=registryForVersion(start().getState());
+ assert.equal(current.gradingPolicy,'grading.0915.v1');
+ const readings={
+  watch:{sv:'My friends watched at home'},clean:{sv:'The students clean at school'},
+  plan:{sv:'We plan on playing games'},remember:{sv:'I remember clearly'},
+  see:{sv:'Can she see?','svoc.np':'They see me as their teacher'},
+  notice:{sv:'The students noticed quickly'},visit:{sv:'My friends visited often'},
+  accept:{sv:'The students will accept'},
+  allow:{svoo:'She allowed him a chance','svo.gerund':'They allow reading books'},
+  find:{svoo:'He found me a new picture'},run:{svo:'She runs the school'},
+  go:{'svc.adj':'The game goes bad'},want:{'svoc.ing':'I want him playing the game'},
+  picture:{'svoc.ing':'She pictured me working','svoc.np':'She pictured her friend as a teacher'},
+  make:{'svc.np':'The teachers make good friends'},know:{'svoc.to':'We know the teachers to be kind'}
+ };
+ assert.equal(verifyVerbReadings(current,readings),199);
 });
 
 test('0.9.1 • runtime primary bindings per lexical verb and auxiliaries',()=>{

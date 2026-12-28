@@ -1,7 +1,7 @@
 // Linguistic evidence only. The scorer owns all amounts, floors and rounding.
 // A trial never touches the editor, RNG or inventory. Insertions are unowned
 // grammatical slots (null), used only to prove a reading, never to score one.
-import {hasGrammar097,hasGrammar098,hasGrammar0910,hasGrammar0911,hasPropositions} from '../../data/betaPolicy.js';
+import {hasGrammar097,hasGrammar098,hasGrammar0910,hasGrammar0911,hasGrammar0915,hasPropositions} from '../../data/betaPolicy.js';
 import {formsForCard} from '../../data/language/index.js';
 import {incompleteFeedback,parallelFeedback} from './correction.js';
 import {parseSupportedClause} from './parser.js';
@@ -82,7 +82,7 @@ function attribute(a,tokens,extra,removed){
  return rows;
 }
 
-function trials(tokens,registry,punctuation){
+function trials(tokens,registry,punctuation,harborTarget){
  const cache=new Map();
  let count=0,limited=false;
  const remap=(list,p)=>list.filter(t=>t.position<p.gapIndex).length;
@@ -95,7 +95,7 @@ function trials(tokens,registry,punctuation){
   count++;
   const marks=punctuation.map(p=>({...p,gapIndex:remap(list,p)}));
   try{
-   const result=parseSupportedClause(list.map((t,i)=>({...t,position:i})),registry,{punctuation:marks});
+   const result=parseSupportedClause(list.map((t,i)=>({...t,position:i})),registry,{punctuation:marks,harborTarget});
    cache.set(key,result);
    return result;
   }catch(error){if(error.code!=='ENGINE_LIMIT')throw error;limited=true;}
@@ -120,9 +120,9 @@ function trials(tokens,registry,punctuation){
   const f=t.lex.formIds.map(k=>registry.formById[k]).find(f=>f.runtimeReady&&f.grammaticalFeatures.degree==='SUPERLATIVE');
   return f&&form(word(f),t.position,t);
  }
- function insert(at,surface){
+ function insert(at,surface,source=tokens){
   const slot=form(surface,at-.5);
-  return slot&&[...tokens.slice(0,at),slot,...tokens.slice(at)];
+  return slot&&[...source.slice(0,at),slot,...source.slice(at)];
  }
  return {registry,parse,form,insert,singular,superlative,example,attempts:()=>count,limited:()=>limited};
 }
@@ -158,7 +158,7 @@ function nounFeedback(a,ts,trial){
 }
 
 // A corrected example has to pass the same parser without any recovery.
-function corrections(a,ts,trial){
+function corrections(a,ts,trial,verify){
  const order=a.issues.find(i=>i.code==='DATIVE_ORDER');
  if(order){
   const {recipient,recipientEnd,start,preposition}=order;
@@ -218,7 +218,7 @@ function corrections(a,ts,trial){
    const at=issue.phraseStart?ts.findIndex(w=>id(w)===issue.phraseStart):ts.indexOf(t);
    if(at<0)continue;
    for(const article of ['a','an','the']){
-    const candidate=trial.insert(at,article);
+    const candidate=trial.insert(at,article,ts);
     if(!candidate)continue;
     const res=trial.parse(candidate);
     if(complete(res)&&!res.issues.some(i=>['ARTICLE_FORM','DETERMINER_REQUIRED'].includes(i.code)&&
@@ -232,7 +232,9 @@ function corrections(a,ts,trial){
    // A multipurpose card can be indexed by a noun or adjective even
    // when this predicate selected its verb. Reparse that same card.
    let source=t;
-   if(hasGrammar0911(trial.registry.gradingPolicy)&&issue.code==='INFINITIVE_BASE_REQUIRED'){
+   if(hasGrammar0915(trial.registry.gradingPolicy)&&issue.code==='SUBJECT_VERB_AGREEMENT'&&verb(t)){
+    source={...t,lexemeId:t.lex.id};
+   }else if(hasGrammar0911(trial.registry.gradingPolicy)&&issue.code==='INFINITIVE_BASE_REQUIRED'){
     const form=t.forms.find(f=>f.grammaticalFeatures.tense&&
      trial.registry.lexemeById[f.lexemeId]?.lemma===expected);
     if(form)source={...t,lexemeId:form.lexemeId,lex:trial.registry.lexemeById[form.lexemeId]};
@@ -249,7 +251,8 @@ function corrections(a,ts,trial){
   else if(after!==undefined)changed.splice(after,0,...changed.splice(at,1));
   else if(add)changed.splice(at,0,add);else changed[at]=replacement;
  }
- return trial.parse(changed)?.status==='VALID'?[trial.example(changed)]:[];
+ const proof=trial.parse(changed);
+ return proof?.status==='VALID'&&(!verify||verify(proof))?[trial.example(changed)]:[];
 }
 
 // Prefer one missing infinitive marker over a second, defective finite
@@ -464,6 +467,81 @@ function commandForm(ts,trial,punctuation){
  return {base,issues:[problem],examples:[trial.example(fixed)],praiseKo:connector.surface+'절을 잘 만들었어요.'};
 }
 
+// The only second edit allowed after recovering a selected participle is
+// one local diagnosis from the parser. No reordering, deletion or search
+// for an easier fragment. Every original card must keep its role.
+const companionCauses=new Set(['DETERMINER_REQUIRED','ARTICLE_FORM','PRONOUN_CASE',
+ 'SUBJECT_VERB_AGREEMENT','INFINITIVE_BASE_REQUIRED','AUXILIARY_FORM_REQUIRED']);
+function sameReading(before,after){
+ return !after.coverage.unlicensedCardIds.length&&before.clauses.length===after.clauses.length&&
+  before.clauses.every((c,i)=>{
+   const other=after.clauses[i];
+   return c.role===other.role&&c.parentClauseId===other.parentClauseId&&
+    c.verbCardId===other.verbCardId&&c.internalFrameId===other.internalFrameId&&
+    c.finiteVerbCardIds.every(cid=>other.finiteVerbCardIds.includes(cid));
+  })&&before.resolvedTokenRoles.every(r=>after.resolvedTokenRoles.some(x=>
+    x.cardInstanceId===r.cardInstanceId&&x.role===r.role));
+}
+
+// A separate clause can keep evidence verified on its own original tokens.
+// Never lift an embedded clause, a shorter prefix or a coordinate's FRAME.
+function independentPeer(ts,trial,partition,issues){
+ if(!partition.clauses.some(c=>c.role==='COORDINATE'&&!c.parentClauseId))return;
+ for(const c of partition.clauses){
+  if(c.parentClauseId||!['MAIN','COORDINATE'].includes(c.role))continue;
+  const members=partition.nodes.find(n=>n.id===c.nodeId)?.cardIds??[];
+  const list=ts.filter(t=>members.includes(id(t)));
+  if(!list.length||issues.some(i=>i.cardIds.some(cid=>members.includes(cid))))continue;
+  const offset=list[0].position;
+  if(!list.every((t,i)=>t.position===offset+i))continue;
+  const actual=trial.parse(list);
+  if(actual?.status!=='VALID'||actual.coverage.unlicensedCardIds.length||
+     actual.clauses[0]?.verbCardId!==c.verbCardId||actual.clauses[0].internalFrameId!==c.internalFrameId)continue;
+  if(c.role==='MAIN')return actual;
+  // Keep the normal independent score floor for complex peers. For a plain
+  // coordinate, carry its verified clause-local hits at the original offsets.
+  if(actual.clauses.length!==1)continue;
+  const grammarHits=actual.grammarHits.filter(h=>h.scope!=='MAIN_CLAUSE');
+  return {...actual,mainClauseId:null,mainScoreClauseId:null,primaryScoringClauseId:null,mainFrameId:null,
+   interpretation:undefined,clauses:[{...actual.clauses[0],role:c.role,id:c.id}],
+   nodes:actual.nodes.map(n=>n.clauseId?{...n,clauseId:c.id}:n),
+   verbPhrases:actual.verbPhrases.map(v=>({...v,clauseId:c.id,range:v.range.map(i=>offset+i),
+    finiteIndex:v.finiteIndex===null?null:offset+v.finiteIndex,lexicalIndex:offset+v.lexicalIndex})),
+   grammarHits,evidenceMarks:actual.evidenceMarks.filter(m=>grammarHits.some(h=>h.evidenceKey===m.evidenceKey))};
+ }
+}
+function finitePastRepair(ts,trial){
+ for(const t of ts){
+  if(!t.fixedTense||!verb(t)||finite(t))continue;
+  const selected=trial.registry.formById[t.selectionId];
+  if(selected.grammaticalFeatures.tense!=='PAST_PARTICIPLE')continue;
+  const past=trial.form(word(t),t.position,t,'PAST');
+  if(!past||past.lexemeId!==selected.lexemeId)continue;
+  const fixed=ts.slice();
+  fixed[t.position]={...t,selectionId:past.selectionId,forms:past.forms};
+  const proof=trial.parse(fixed);
+  if(!complete(proof)||proof.coverage.unlicensedCardIds.length||proof.issues.length>1||
+     !proof.clauses.some(c=>c.finiteVerbCardIds?.includes(id(t))))continue;
+  const prompt=(t.position+1)+'번째 '+t.surface+' · 철자는 같아요. 형태에서 과거분사 → 과거형으로 바꿔요.';
+  const issues=[mark('FINITE_PAST_REQUIRED',t,prompt,
+   {expected:t.surface,expectedFormId:past.selectionId,requiredTense:'PAST',level:'MINOR'})];
+  let examples=[];
+  if(proof.issues.length){
+   const problem=proof.issues[0];
+   if(!companionCauses.has(problem.code)||problem.cardIds.includes(id(t)))continue;
+   const cause={...problem,position:problem.position??ts.findIndex(x=>id(x)===problem.cardIds.at(-1))};
+   const repair={issues:[cause]};
+   nounFeedback(repair,fixed,trial);
+   examples=corrections(repair,fixed,trial,after=>sameReading(proof,after));
+   if(!examples.length)continue;
+   issues.push(cause);
+  }
+  const removed=proof.resolvedTokenRoles.filter(r=>r.role==='CLAUSE_CONNECTOR').map(r=>r.cardInstanceId);
+  const base=independentPeer(ts,trial,proof,issues);
+  return {base,creditPartition:proof,issues,removed,examples};
+ }
+}
+
 function recover(ts,raw,trial){
  const {parse,insert}=trial;
  // Remove misplaced modifiers only from the *evidence* projection. Require
@@ -550,7 +628,7 @@ function recover(ts,raw,trial){
  // A same-spelling participle is a recoverable form choice only if the
  // selected verb, as finite past, completes the whole sentence. A trial
  // can partition credit but cannot supply a tense, frame or boss hit.
- for(const t of ts){
+ if(!hasGrammar0915(trial.registry.gradingPolicy))for(const t of ts){
   if(!verb(t)||finite(t)||!t.forms.some(f=>f.grammaticalFeatures.tense==='PAST_PARTICIPLE'))continue;
   const past=trial.form(word(t),t.position,t,'PAST');
   if(!past)continue;
@@ -769,6 +847,11 @@ function complementRepair(ts,raw,trial){
   if(!head)continue;
   const gerund=accepts(head,'frame.svo.gerund')&&!accepts(head,'frame.svo.to')&&!accepts(head,'frame.svo.bare');
   const prep=!to&&pos(head,'PREPOSITION');
+  // Keep a real count-noun reading. A hypothetical -ing alternative must
+  // not displace a parser diagnosis of just a missing determiner.
+  if(prep&&hasGrammar0915(trial.registry.gradingPolicy)&&complete(raw)&&
+     v.forms.some(f=>f.allowedRoleCandidates.includes('NOUN_HEAD'))&&
+     raw.issues.some(e=>e.code==='DETERMINER_REQUIRED'&&e.cardIds.includes(id(v))))continue;
   if((gerund||prep)&&(raw.status!=='VALID'||gerund&&omitted||prep&&ambiguousPP)){
    const ing=v.lex.formIds.map(k=>trial.registry.formById[k]).find(f=>f.runtimeReady&&f.grammaticalFeatures.tense==='PRESENT_PARTICIPLE');
    const changed=ing&&trial.form(word(ing),i,v);
@@ -802,12 +885,13 @@ function complementRepair(ts,raw,trial){
  }
 }
 
-export function gradeSubmission(base,tokens,registry,punctuation){
+export function gradeSubmission(base,tokens,registry,punctuation,harborTarget=false){
  if(!complete(base)&&base.status!=='INVALID_CORE'&&!['cap.svoc','cap.svoo'].includes(base.diagnostics?.capabilityId))return base;
- const trial=trials(tokens,registry,punctuation);
+ const trial=trials(tokens,registry,punctuation,harborTarget&&hasGrammar0915(registry.gradingPolicy));
  const current=hasGrammar098(registry.gradingPolicy);
  const a={...base};
- const proposal=(hasGrammar0910(registry.gradingPolicy)&&(placeRepair(tokens,base,trial)||complementRepair(tokens,base,trial)))||
+ const proposal=(hasGrammar0915(registry.gradingPolicy)&&base.status==='INVALID_CORE'&&finitePastRepair(tokens,trial))||
+    (hasGrammar0910(registry.gradingPolicy)&&(placeRepair(tokens,base,trial)||complementRepair(tokens,base,trial)))||
     (complete(base)&&repeatedAdjuncts(tokens,base,trial))||
     (current&&['INVALID_CORE','VALID_WITH_ISSUES'].includes(base.status)&&commandForm(tokens,trial,punctuation))||
     (base.status!=='VALID'&&intrusion(tokens,base,trial))||
@@ -845,6 +929,17 @@ export function gradeSubmission(base,tokens,registry,punctuation){
  const attribution=projection?{...projection,issues:a.issues}:a;
  const clauses=attribute(attribution,tokens,extra,excluded);
  a.issues=attribution.issues;
+ // Keep the gerund analysis and the one agreement deduction. A subject
+ // that fails to agree with its own predicate has not earned the bonus
+ // for that use. Do not suppress valid objects or other clauses.
+ if(hasGrammar0915(registry.gradingPolicy))for(const issue of a.issues){
+  if(issue.code!=='SUBJECT_VERB_AGREEMENT'||!issue.subjectId)continue;
+  for(const hit of a.grammarHits)if(hit.tag==='CLAUSE.GERUND'&&hit.function==='SUBJECT'&&
+     hit.cardIds.includes(issue.subjectId)){
+   hit.validity='RECOVERED';
+   hit.bonusEligible=false;
+  }
+ }
  if(hasPropositions(registry.gradingPolicy)&&proposal?.interruption!=null)
   markInterrupted(a,a.issues.find(i=>i.position===proposal.interruption),tokens,hasGrammar0911(registry.gradingPolicy));
  if(!zero&&a.issues.length&&!examples.length)examples=corrections(a,tokens,trial);
@@ -878,6 +973,16 @@ export function gradeSubmission(base,tokens,registry,punctuation){
   a.issues[0]?.code==='MISPLACED_ADVERB'?'주어와 동사가 잘 맞아요.':'문장의 뜻을 파악할 수 있어요.');
  if(clauses.length===2&&clauses[0].grade==='FULL'&&clauses[1].role==='COORDINATE'&&clauses[1].grade!=='FRAGMENT'){
   for(const issue of a.issues)if(issue.clauseId===clauses[1].id)issue.messageKo='두 번째 절에서 '+issue.messageKo;
+ }
+ // A generic rejection covers the entire input. Unless incompleteFeedback
+ // found a specific cause, don't blame the final card or underline every word.
+ if(zero&&hasGrammar0915(registry.gradingPolicy)&&tokens.length>1){
+  for(const issue of a.issues)if(issue.cardIds.length===tokens.length&&
+    ['MISSING_FINITE_VERB','MISSING_REQUIRED_COMPLEMENT','MISSING_SUBJECT','CORE_WORD_ORDER'].includes(issue.code)){
+   issue.cardIds=[];
+   delete issue.position;
+   delete issue.displayPosition;
+  }
  }
  a.excludedCardIds=[...excluded];
  a.coverage={consumedCardIds:tokens.map(id),issueAffectedCardIds:[...new Set(a.issues.flatMap(i=>i.cardIds))],unlicensedCardIds:a.excludedCardIds};

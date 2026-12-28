@@ -105,7 +105,7 @@ function replay({deck,seed,difficulty,commands,results}){
   if(type!=='SUBMIT')continue;
   const old=results[count++],snap=r.sentenceSnapshot;
   const text=snap.orderedTokens.map((t,i)=>t.surface+(snap.punctuation?.[0]?.gapIndex===i+1?',':'')).join(' ');
-  assert.equal(snap.gradingPolicy,'grading.0911.v1');
+  assert.equal(snap.gradingPolicy,'grading.0915.v1');
   assert.equal(text,old.text);
   assert.equal(r.finalPower,old.power,text);
   assert.equal(r.actualHpLoss,old.loss,text);

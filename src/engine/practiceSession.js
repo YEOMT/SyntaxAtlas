@@ -11,9 +11,9 @@ function checkForm(def,id){
  if(typeof def!=='string'||typeof id!=='string'||!Object.hasOwn(registry.cardById,def)||
     !formsForCard(def,{registry}).some(f=>f.id===id))throw new Error('Unsupported practice form');
 }
-function snapshot({slots,anchor}){
+function snapshot({slots,anchor,harborTarget}){
  const instances=slots.map(({cardInstanceId:instanceId,cardDefId})=>({instanceId,cardDefId}));
- return createSentenceSnapshot(slots,instances,{registry,languageVersion:registry.languagePolicyVersion,
+ return createSentenceSnapshot(slots,instances,{registry,harborTarget,languageVersion:registry.languagePolicyVersion,
   punctuation:anchor===undefined?{}:{comma:{afterCardInstanceId:anchor}}});
 }
 
@@ -29,7 +29,8 @@ export function practiceOrigin(record){
    return {cardInstanceId:'practice.'+i,cardDefId:t.cardDefId,selection:selection(t)};
   });
   const [comma]=validatePunctuation(punctuation,slots.length);
-  const origin={slots,bank:[],anchor:comma?slots[comma.gapIndex-1]?.cardInstanceId??null:undefined};
+  const origin={slots,bank:[],...(record.sentenceSnapshot.harborTarget===true||
+    record.practiceContext?.stageId==='stage.02'?{harborTarget:true}:{}),anchor:comma?slots[comma.gapIndex-1]?.cardInstanceId??null:undefined};
   const restored=snapshot(origin);
   if(restored.orderedTokens.some((t,i)=>!same(selection(t),slots[i].selection)))return null;
   return origin;
@@ -103,7 +104,7 @@ export function createPractice(record){
    const s=state.slots.find(x=>ids(x,id));
    if(!s)return false;
    const slots=state.slots.filter(x=>x!==s);
-   return apply({slots,bank:[...state.bank,s],anchor:state.anchor===id||!slots.length?undefined:state.anchor});
+   return apply({...state,slots,bank:[...state.bank,s],anchor:state.anchor===id||!slots.length?undefined:state.anchor});
   },
   restore(id,index=state.slots.length){
    const s=state.bank.find(x=>ids(x,id));

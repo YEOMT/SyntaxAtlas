@@ -1,3 +1,5 @@
+import {hasGrammar0915} from '../../data/betaPolicy.js';
+
 // Bind feedback to the chosen constituent, not to every card with the same
 // surface. The original cause ID still identifies the grammatical relation.
 export function correction(tokens,registry,issue,indices,context={}){
@@ -22,6 +24,11 @@ export function correction(tokens,registry,issue,indices,context={}){
   const target=t.lex.lemma==='be'?
    (past?(number==='SINGULAR'&&person!==2?'was':'were'):third?'is':number==='SINGULAR'&&person===1?'am':'are')
    :formFor(f=>f.tense==='PRESENT'&&(third?f.person===3:f.number==='NON_3_SINGULAR'));
+  if(hasGrammar0915(registry.gradingPolicy)&&target&&third&&
+     context.children?.some(n=>n.nonfinite?.interpretation==='GERUND'&&n.nonfinite.function==='SUBJECT')){
+   const activity=context.start===0?subject[0].toUpperCase()+subject.slice(1):subject;
+   return {...point(target),messageKo:`${activity} 전체가 한 가지 활동이므로 ${i+1}번째 ${t.surface}를 ${target}로 바꿔요.`};
+  }
   return point(target,`이 절의 주어 ${subject}에 맞는 ${past?'과거':'현재'}형을 써요.`);
  }
  case 'GERUND_REQUIRED':{

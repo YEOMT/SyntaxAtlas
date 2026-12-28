@@ -59,8 +59,8 @@ function correction(record){
  const examples=(credit.examples??[]).filter(Boolean).slice(0,2);
  return el('div',{class:'learning-feedback'},
   credit.grade==='ZERO'&&!credit.praiseKo&&!causes.length&&note('누가 무엇을 하는지부터 만들어 볼까요?'),
-  causes.length>0?render(causes[0]):null,
-  causes.length>1&&el('details',{},el('summary',{text:'다른 부분도 보기'}),causes.slice(1).map(render)),
+  causes.slice(0,2).map(render),
+  causes.length>2&&el('details',{},el('summary',{text:'다른 부분도 보기'}),causes.slice(2).map(render)),
   examples.length>0&&el('div',{class:'credit-examples'},
     el('strong',{text:examples.length>1?'이런 뜻이라면 · 학습 예시':'학습 예시'}),
     examples.map(text=>el('p',{lang:'en',text}))));
@@ -75,6 +75,8 @@ export function creditPanel(record,{showSentence=true}={}){
  const hp=credit.hpAtTurnEnd;
  return el('section',{class:'credit-panel',dataset:{grade:credit.grade}},
   showSentence&&submitted(record),
+  record.interpretation?.reasonKo&&note(record.interpretation.reasonKo),
+  record.interpretation?.exampleKo&&note(record.interpretation.exampleKo),
   credit.praiseKo&&note(credit.praiseKo),
   (issues.length||credit.grade==='ZERO')?correction(record):null,
   parts.length>0&&(issues.length||credit.grade!=='FULL')?el('ol',{class:'credit-parts'},
@@ -89,7 +91,7 @@ export function creditPanel(record,{showSentence=true}={}){
 
 export function lastFeedback(state,mode){
  const r=state.stats?.lastAttack;
- if(!r?.analysis?.credit||r.status==='VALID'||r.battleId!==state.combat?.enemyState?.id)return null;
+ if(!r?.analysis?.credit||(r.status==='VALID'&&!r.analysis.interpretation)||r.battleId!==state.combat?.enemyState?.id)return null;
  const record=learningRecord(r);
  const title=studentStatus(record);
  if(mode==='result')return el('details',{class:'credit-result'},
