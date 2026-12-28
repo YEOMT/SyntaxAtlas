@@ -278,11 +278,22 @@ function showDeviceRetry(){
  panel.querySelector('.reward-footer').before(notice);
 }
 function persistRunResult(before,after,{restored=false}={}){
- if(!restored&&['CONTENT_COMPLETE','DEFEAT'].includes(after?.status))rememberProgress(after,true);
+ if(!restored&&after?.status==='CONTENT_COMPLETE')rememberProgress(after,true);
  if(!profile||!shouldCaptureHallResult(before,after,{restored}))return Promise.resolve();
  const frozen=structuredClone(after),owner=structuredClone(profile),session=controller,
    participate=localOnlyRun===false&&!restored&&recovery?.playerId===owner.playerId&&recovery.runId===after.runId;
- saveQueue=saveQueue.catch(()=>{}).then(()=>hall.capture(frozen,owner,{debug:debugSession,participate,restored})).then(candidate=>{
+ const defeated=frozen.status==='DEFEAT';
+ if(defeated&&recovery?.runId===frozen.runId)recovery.closed=true;
+ saveQueue=saveQueue.catch(()=>{}).then(async()=>{
+  // Retire local saves even if ranking participation is off or capture fails.
+  const [cleanup,capture]=await Promise.allSettled([
+   defeated&&store.available?store.retireDefeat(owner.playerId,frozen):null,
+   hall.capture(frozen,owner,{debug:debugSession,participate,restored})
+  ]);
+  if(cleanup.status==='rejected')throw cleanup.reason;
+  if(capture.status==='rejected')throw capture.reason;
+  return capture.value;
+ }).then(candidate=>{
   if(frozen.status==='DEFEAT'&&candidate&&controller===session){
    unsavedDefeat=hall.persistent?null:session;
    showDeviceRetry();
@@ -411,7 +422,7 @@ async function runCommand(command){
       }
     }
     if(result.needsTutorialExplanation){explainFirstAttack(()=>{controller.dispatch({type:'ACK_ATTACK_GUIDE'});runCommand(command);});return result;}
-    if(result.needsConfirmation&&command.type==='PREPARE')confirmDialog('마지막 행동 턴','이대로 넘기면 패배합니다. 마지막 턴을 준비에 사용하시겠습니까?','턴 넘기기',()=>runCommand({...command,confirmed:true}));
+    if(result.needsConfirmation&&command.type==='PREPARE')confirmDialog('마지막 행동 턴','턴을 넘기면 패배하고 이 원정의 저장본이 모두 사라집니다. 턴을 넘길까요?','턴 넘기기',()=>runCommand({...command,confirmed:true}));
     else if(!result.needsReplacement&&!result.needsConfirmation){toast(actionText(result.message)||'이 행동을 처리하지 못했습니다.');if(result.analysis)combatView?.showAnalysis(result.analysis);}
     return result;
   }
@@ -571,6 +582,7 @@ function showSaves(leaveAfterSave=false,quick=null){
        if(loaded.status==='REWARD')shownSaveHint.add(candidate);
      }else if(loaded.status!=='CONTENT_COMPLETE'){
        progress=await inspectProgress(owner.playerId);
+       if(await store.isDefeated(owner.playerId,loaded))throw Error('패배한 원정입니다.');
        if(progress)progress.last=checkpoint(loaded);
      }
      if(!valid())throw Error('화면이 변경되었습니다.');

@@ -87,7 +87,7 @@ try{
    eq(verdict({...record,practiceContext:{...record.practiceContext,appVersion:'0.90.10'}}).appVersion,'0.90.10','old label');
    eq(verdict({...record,practiceContext:{...record.practiceContext,appVersion:'9.99.99'}}).appVersion,null,'unknown version');
    const result=createPractice(record).check();
-   eq(verdict(record,result).appVersion,'0.90.13','practice version');
+   eq(verdict(record,result).appVersion,'0.90.14','practice version');
    eq(result.analysis.credit.grade,summary.grade,'practice grade');
    eq(JSON.stringify(record),prev,'record mutation');
    if(where==='polished'&&c.dispatch(polish).ok)throw Error('replayed polish');

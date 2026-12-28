@@ -6,8 +6,8 @@ import {APP_VERSION,versionLabel} from '../src/appVersion.js';
 import {AudioManager} from '../src/services/audio.js';
 
 test('0913 labels retain the original verdict version',()=>{
- assert.equal(APP_VERSION,'0.90.13');
- for(const n of [10,11,12,13])assert.equal(versionLabel('0.90.'+n),'0.9.'+n+' 베타');
+ assert.equal(APP_VERSION,'0.90.14');
+ for(const n of [10,11,12,13,14])assert.equal(versionLabel('0.90.'+n),'0.9.'+n+' 베타');
 });
 
 test('0913 spend existing particle slots on a killing ray without changing body response',()=>{

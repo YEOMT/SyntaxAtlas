@@ -36,7 +36,7 @@ for(const phrase of ['She run','I am happy because','I like music','I like games
    // The loaded bytes above must be identical. A *new* attack also carries
    // the local practice metadata introduced after the 0.90.0 archive.
    const practiceContext={
-    appVersion:'0.90.13',battleNumber:1,stageId:'stage.01',difficulty:1,commaUnlocked:false,
+    appVersion:'0.90.14',battleNumber:1,stageId:'stage.01',difficulty:1,commaUnlocked:false,
     support:['a','the','to','for','of','in','at','on','with','be','that','and','if','will'].map(id=>'card.'+id)
    };
    assert.deepEqual(current.resolution.practiceContext,practiceContext);
@@ -50,7 +50,7 @@ for(const phrase of ['She run','I am happy because','I like music','I like games
   n++;
  }
 }
-console.log('0.90.0 → 0.90.13 snapshots',n);
+console.log('0.90.0 → 0.90.14 snapshots',n);
 
 // Exercise the unmodified vendor checker on its original release as well
 // as this release. Require every historic rune and the exact three 0.9.9
@@ -63,11 +63,11 @@ const check=audit(process.cwd());
 assert.equal(check.status,1);
 assert.deepEqual(JSON.parse(check.stderr.trim()),{checks:1411,failed:3});
 assert.deepEqual(check.stdout.trim().split(/\r?\n/).map(row=>JSON.parse(row)),[
- {key:'app',got:'0.90.13',want:'0.90.0'},
+ {key:'app',got:'0.90.14',want:'0.90.0'},
  {key:'rune count',got:27,want:24},
  {key:'rune uniqueness',got:27,want:24}
 ]);
-assert.equal(APP_VERSION,'0.90.13');
+assert.equal(APP_VERSION,'0.90.14');
 const {start:currentRun}=await import('./helpers/grammar0244.js');
 assert.deepEqual(currentRun().getState().contentManifest.runeIds,[
  ...start().getState().contentManifest.runeIds,'rune.roseQuartz','rune.moonstone','rune.pinkDiamond'

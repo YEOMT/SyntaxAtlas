@@ -1,5 +1,5 @@
 import {validateBossPolicy} from '../game/bossPolicyState.js';
-import {publicRuleset,DIFFICULTY_RULESETS} from '../../shared/hallLocalContract.js';
+import {publicRuleset,DIFFICULTY_RULESETS,validateHallCandidate} from '../../shared/hallLocalContract.js';
 import {canSelectDifficulty,validateDifficulty} from '../game/difficulty.js';
 import {deriveCombatRules} from '../engine/runes.js';
 import {combatBalanceForVersion as baseCombat} from '../data/balance.js';
@@ -20,7 +20,7 @@ import {validateFinaleRun} from '../game/finaleState.js';
 import {hasFinaleCampaign} from '../data/campaignFeatures.js';
 import {FINALE_VERSIONS,LEARNING012_VERSIONS} from '../contracts.js';
 import {validateForesightRun} from '../engine/foresight.js';
-import {validateClearRecord,clearStorageKey,bestStorageKey,FINALE_SEQUENCE_KEY,topClearRecords,FINALE_RULESET_ID,CLAUSE_RULESET_ID} from './clearLeaderboard.js';
+import {rulesetForRun,validateClearRecord,clearStorageKey,bestStorageKey,FINALE_SEQUENCE_KEY,topClearRecords,FINALE_RULESET_ID,CLAUSE_RULESET_ID} from './clearLeaderboard.js';
 import {validateCorridorEntry} from '../game/starCorridor.js';
 import {CORRIDOR_PACK} from '../data/corridorPolicy.js';
 import {validateLibraryTurnEnds} from '../engine/libraryTurnEnd.js';
@@ -467,6 +467,27 @@ function isPrivateSave(row,playerId,run){
   return row?.localOnly!==false||proof?.localOnly!==false||proof.playerId!==playerId||
     proof.runId!==run.runId||proof.revision!==run.revision;
 }
+const defeatKey=(playerId,runId)=>'defeat:v1:'+JSON.stringify([playerId,runId]);
+// A closed checkpoint can also mean leaving a tutorial. Only a verified
+// terminal device record from the 50-battle campaign can prove a legacy loss.
+function recordedDefeat(row,playerId,run){
+  const c=row?.candidate;
+  if(row?.kind!=='DEVICE_RUN'||row.playerId!==playerId||!run?.runId||c?.runId!==run.runId||
+     !hasFinaleCampaign(run)||run.status==='CONTENT_COMPLETE'||!metadataOf(row).endedAt||
+     c.clearedBattles>=50||c.rulesetId!==rulesetForRun(run))return false;
+  try{return validateHallCandidate(c);}catch{return false;}
+}
+
+// Writes from another tab must check the marker inside the same transaction
+// as the slot write. Failure rolls back both blind and compare-and-swap saves.
+function guardManualSave(slots,record,abort){
+  const {playerId,run}=record;
+  const loss=slots.get(defeatKey(playerId,run.runId));
+  const prior=slots.get(deviceKey(playerId,run.runId));
+  prior.onsuccess=()=>{
+    if(loss.result||recordedDefeat(prior.result,playerId,run))abort(Error('패배한 원정은 다시 저장할 수 없습니다.'));
+  };
+}
 const recentKey=playerId=>'recent:v1:'+JSON.stringify(playerId);
 const range=prefix=>IDBKeyRange.bound(prefix,prefix+'\uffff');
 function metadataOf(row){
@@ -710,6 +731,44 @@ export class LocalStore {
   privateRun(playerId,run){
     return isPrivateSave(manualOrigins.get(run),playerId,run);
   }
+  async retireDefeat(playerId,run){
+    if(!playerId||!run?.runId||run.status!=='DEFEAT'||run.combat?.phase!=='DEFEAT')
+      throw Error('패배가 확정된 원정이 아닙니다.');
+    return this._removeDefeatedSaves(playerId,run.runId);
+  }
+
+  async _removeDefeatedSaves(playerId,runId){
+    // Read current owners in the write transaction. A manually resumed
+    // expedition need not be the one occupying the latest-progress slot.
+    return this._transaction('slots','readwrite',slots=>{
+      for(const slot of [1,2,3]){
+        const read=slots.get(playerId+':'+slot);
+        read.onsuccess=()=>{
+          const row=read.result;
+          if(row?.playerId===playerId&&row.slot===slot&&row.run?.runId===runId)
+            slots.delete(row.key);
+        };
+      }
+      const recent=slots.get(recentKey(playerId));
+      recent.onsuccess=()=>{
+        const row=recent.result;
+        if(row?.playerId===playerId&&row.runId===runId&&row.run?.runId===runId)
+          slots.put({...row,generation:uniqueId('recent'),closed:true,run:null});
+      };
+      return slots.put({key:defeatKey(playerId,runId),playerId,runId});
+    });
+  }
+
+  async isDefeated(playerId,run){
+    if(!run?.runId)return false;
+    const get=key=>this._transaction('slots','readonly',s=>s.get(key));
+    const [marker,device]=await Promise.all([get(defeatKey(playerId,run.runId)),get(deviceKey(playerId,run.runId))]);
+    if(!marker&&!recordedDefeat(device,playerId,run))return false;
+    // An older tab can still write the slot after a defeat. Physically
+    // release it so the next save can compare against an empty slot.
+    await this._removeDefeatedSaves(playerId,run.runId);
+    return true;
+  }
   async recentProgress(playerId){
     const row=await this._transaction('slots','readonly',s=>s.get(recentKey(playerId)));
     if(!row)return null;
@@ -720,7 +779,13 @@ export class LocalStore {
        row.run.status==='CONTENT_COMPLETE'||!canResumeRun(row.run))throw Error('최근 진행이 안전한 저장 지점이 아닙니다.');
     validateRunState(row.run,this.registry);
     row.localOnly=isPrivateSave(row,playerId,row.run);
-    if(await this._transaction('slots','readonly',s=>s.get(deviceKey(playerId,row.runId))))return {...row,closed:true,run:null,alreadyEnded:true};
+    const [ended,marker]=await Promise.all([deviceKey(playerId,row.runId),defeatKey(playerId,row.runId)]
+      .map(key=>this._transaction('slots','readonly',s=>s.get(key))));
+    if(marker||recordedDefeat(ended,playerId,row.run)){
+      await this._removeDefeatedSaves(playerId,row.runId);
+      return this.recentProgress(playerId);
+    }
+    if(ended)return {...row,closed:true,run:null,alreadyEnded:true};
     return row;
   }
 
@@ -738,6 +803,7 @@ export class LocalStore {
       version:SAVE_VERSION,savedAt:Date.now(),closed,localOnly,run:closed?null:clone(run)};
     return new Promise((resolve,reject)=>{
       const tx=this.db.transaction('slots','readwrite'),slots=tx.objectStore('slots'),read=slots.get(key);
+      const defeat=slots.get(defeatKey(playerId,run.runId));
       const ended=slots.get(deviceKey(playerId,run.runId));
       let failure;
       ended.onsuccess=()=>{
@@ -746,7 +812,7 @@ export class LocalStore {
           if(old?.playerId!==expected?.playerId||old?.runId!==expected?.runId||
              old?.generation!==expected?.generation||old?.revision!==expected?.revision||
              (old?.closed!==expected?.closed&&!expected?.alreadyEnded))throw Error('다른 창에서 진행이 바뀌었습니다. 저장 목록을 다시 확인하세요.');
-          if(!closed&&(ended.result||old?.runId===run.runId&&old.closed))throw Error('이미 종료된 원정입니다.');
+          if(defeat.result||(!closed&&(ended.result||old?.runId===run.runId&&old.closed)))throw Error('이미 종료된 원정입니다.');
           if(old?.runId===run.runId&&old.revision>run.revision)throw Error('더 최근 진행을 유지했습니다.');
           if(claim){
             if(!old?.run||JSON.stringify(old.run)!==JSON.stringify(run))throw Error('최근 진행이 바뀌었습니다.');
@@ -763,12 +829,25 @@ export class LocalStore {
       tx.onabort=()=>reject(failure??tx.error??Error('최근 진행을 저장하지 못했습니다.'));
     });
   }
-  async listSlots(playerId){const rows=(await this._transaction('slots','readonly',s=>s.getAll(range(playerId+':'))))??[];return [1,2,3].map(slot=>rows.find(r=>r.key===`${playerId}:${slot}`)??{slot,empty:true});}
+  async listSlots(playerId){
+    const rows=await this._transaction('slots','readonly',s=>s.getAll(range(playerId+':')))??[];
+    const checked=new Map();
+    return Promise.all([1,2,3].map(async slot=>{
+      const row=rows.find(r=>r.key===playerId+':'+slot);
+      if(row?.playerId===playerId&&row.slot===slot&&row.run?.runId){
+        const {runId}=row.run;
+        if(!checked.has(runId))checked.set(runId,this.isDefeated(playerId,row.run));
+        if(await checked.get(runId))return {slot,empty:true};
+      }
+      return row??{slot,empty:true};
+    }));
+  }
   async saveRun(playerId,slot,run,expected=undefined,{localOnly=true}={}){
     requireInteger(slot,'slot',1,3);if(!canSaveRun(run))throw Error('전투 시작 전이나 보상·전투 사이에서 저장할 수 있습니다.');validateRunState(run,this.registry);
     const record={key:`${playerId}:${slot}`,slot,playerId,savedAt:Date.now(),version:SAVE_VERSION,run:clone(run),
       localOnly:localOnly!==false,consent:consentStamp(playerId,run,localOnly)};
     if(expected===undefined)await this._transaction('slots','readwrite',slots=>{
+      if(slots.transaction)guardManualSave(slots,record,()=>slots.transaction.abort());
       const write=slots.put(record);
       if(slots.transaction){
         const check=slots.get(record.key);
@@ -780,6 +859,7 @@ export class LocalStore {
       // Compare the slot the player saw and replace it in the same transaction.
       const tx=this.db.transaction('slots','readwrite'),slots=tx.objectStore('slots'),read=slots.get(record.key);
       let failure;
+      guardManualSave(slots,record,e=>{failure=e;tx.abort();});
       read.onsuccess=()=>{
         try{
           if(expected!==undefined&&JSON.stringify(read.result??null)!==JSON.stringify(expected))throw Error('슬롯이 변경됐어요. 슬롯을 다시 읽어 주세요.');
@@ -799,6 +879,7 @@ export class LocalStore {
     if(expected!==undefined&&JSON.stringify(row)!==JSON.stringify(expected))throw Error('다른 창에서 슬롯이 변경됐어요.');
     validateRunState(row.run,this.registry);
     if(!canSaveRun(row.run))throw Error('안전 지점 저장이 아닙니다.');
+    if(await this.isDefeated(playerId,row.run))throw Error('패배한 원정입니다.');
     const run=clone(row.run);
     manualOrigins.set(run,{localOnly:row.localOnly,consent:row.consent});
     return run;

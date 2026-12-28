@@ -726,7 +726,9 @@ export function createDOMPresentation(root, { audio, hpMax } = {}) {
         current.sentenceSnapshot.orderedTokens?.find(t=>t.cardInstanceId===event.highlightCardIds[0]);
       const short=cue?.cueKind==='PIERCE'?`남은 저항 ${event.percent}%`
         :cue?.repeatTotal?`${(runeFxProfile(event.sourceId)?.name??label).replace(/ 룬$/,'')} ${cue.repeatIndex}/${cue.repeatTotal}`+(evidence?.surface?' · '+evidence.surface:'')
-        :token?.surface?token.surface+(event.polishBonus>0?` · 연마 +${event.polishBonus} 포함`:'')
+        :token?.surface?token.surface+(event.polishBonus>0?' · 연마':'')
+        :event.sourceId==='COMPLETE_SENTENCE'?'문장 완성!'
+        :feedback.delta>0&&event.operation==='ADD'?label.replace(/(?:\s*·)?\s*\+\d+$/,'')
         :feedback.kind==='defense'?label:creditLoss?'✎ '+scoreFeedbackLabel(event,label):detail;
       cue=sentenceCue(current,event,cue,celebration);
       let stitch;

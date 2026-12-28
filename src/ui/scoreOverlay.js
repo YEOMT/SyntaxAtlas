@@ -20,46 +20,36 @@ function availableBounds(root,launched=false){
   const l=Math.max(left,guide.left),r=Math.min(right,guide.right);
   return {x:(l+r)/2,rowTop:b.top,left:l,right:r,top:Math.max(safeTop,guide.top),bottom:Math.min(bottom,guide.bottom)-1,maxWidth:r-l-12,labelMax:r-l-8,portrait:true};
  }
- // Landscape's rune/HP HUD now flanks the stage. Keep the current score and
- // its label in the real central gap, immediately above the visible board.
- const runes=root.querySelector('.enemy-tactics')?.getBoundingClientRect(),hp=root.querySelector('.enemy-info')?.getBoundingClientRect();
- const hudBottom=Math.max(safeTop,runes?.bottom??0,hp?.bottom??0);
- const handheld=doc.documentElement?.dataset.handheld==='true';
- const visible=[...root.querySelectorAll('.combat-sentence .word-card')].map(n=>n.getBoundingClientRect()).filter(r=>r.width&&r.bottom>b.top&&r.top<b.bottom);
- const rowTop=visible.length?Math.max(b.top,Math.min(...visible.map(r=>r.top))):b.top+12;
+ // On desktop the tray, not the card count or the monster silhouette,
+ // anchors the entire sequence. Leave one line over the board for the caption.
+ if(doc.documentElement.dataset.handheld!=='true'){
+  const x=clamp(b.left+b.width/2,left+10,right-10);
+  const maxWidth=Math.min(b.width-12,2*Math.min(x-left,right-x));
+  return {x,y:b.top-34,rowTop:b.top,left,right,top:safeTop,bottom:Math.min(bottom,b.top-4),
+    maxWidth,labelMax:Math.min(520,maxWidth)};
+ }
  // Once the cards have converged, the landscape board has a clear left
  // wing. Show final damage there rather than over the incoming projectile.
- if(launched&&handheld&&b.width>320&&b.height>=64){
+ if(launched&&b.width>320&&b.height>=64){
   const width=Math.min(260,b.width*.38),x=b.left+b.width*.24;
-  return {x,y:b.top+b.height*.61,rowTop,left:x-width/2,right:x+width/2,
+  return {x,y:b.top+b.height*.61,rowTop:b.top,left:x-width/2,right:x+width/2,
    top:b.top+4,bottom:b.bottom-4,maxWidth:width,labelMax:width,landscape:true};
  }
- if(handheld||b.top<hudBottom+40){
-  let centerLeft=Math.max(left,runes?.right??left)+4,centerRight=Math.min(right,hp?.left??right)-4;
-  // In landscape the board starts directly below the monster. Prefer the
-  // wider side of its painted body, keeping the centre of the face unobscured.
-  const view=monsterViewFor(root.querySelector('[data-presentation="enemy"]'));
-  const body=view?.visibleRect();
-  if(body?.width){
-   const mid=body.left+body.width/2;
-   const half=Math.min(body.width*.5,Math.max(13,Math.max(mid-centerLeft,centerRight-mid)-108));
-   if(mid-centerLeft>=centerRight-mid)centerRight=mid-half;
-   else centerLeft=mid+half;
-  }
-  const x=(centerLeft+centerRight)/2,width=centerRight-centerLeft;
-  return {x,rowTop:handheld?b.top:rowTop,left:centerLeft,right:centerRight,top:safeTop,bottom:Math.min(bottom,handheld?b.top-2:rowTop-8),maxWidth:width,labelMax:Math.min(260,width),landscape:true};
+ // Keep the handheld landscape corridor between the two HUDs.
+ const runes=root.querySelector('.enemy-tactics')?.getBoundingClientRect(),hp=root.querySelector('.enemy-info')?.getBoundingClientRect();
+ let centerLeft=Math.max(left,runes?.right??left)+4,centerRight=Math.min(right,hp?.left??right)-4;
+ // In landscape the board starts directly below the monster. Prefer the
+ // wider side of its painted body, keeping the centre of the face unobscured.
+ const view=monsterViewFor(root.querySelector('[data-presentation="enemy"]'));
+ const body=view?.visibleRect();
+ if(body?.width){
+  const mid=body.left+body.width/2;
+  const half=Math.min(body.width*.5,Math.max(13,Math.max(mid-centerLeft,centerRight-mid)-108));
+  if(mid-centerLeft>=centerRight-mid)centerRight=mid-half;
+  else centerLeft=mid+half;
  }
- // A second desktop row can push the number up into the monster's face.
- // Borrow the empty space below the left HUD without moving the board.
- if(visible.some(r=>r.top>rowTop+32)){
-  const body=monsterViewFor(root.querySelector('[data-presentation="enemy"]'))?.visibleRect();
-  const l=Math.max(left,b.left+8),r=body?.left-12;
-  if(r-l>=230&&body.top+body.height>rowTop-130){
-   return {x:(l+r)/2,y:b.top+18,rowTop,left:l,right:r,top:hudBottom,bottom:Math.min(bottom,rowTop-8),maxWidth:r-l,labelMax:r-l};
-  }
- }
- const x=clamp(b.left+b.width/2,left+10,right-10),maxWidth=Math.min(b.width-12,2*Math.min(x-left,right-x));
- return {x,y:b.top+18,rowTop,left,right,top:hudBottom,bottom:Math.min(bottom,rowTop-8),maxWidth,labelMax:Math.min(520,maxWidth)};
+ const x=(centerLeft+centerRight)/2,width=centerRight-centerLeft;
+ return {x,rowTop:b.top,left:centerLeft,right:centerRight,top:safeTop,bottom:Math.min(bottom,b.top-2),maxWidth:width,labelMax:Math.min(260,width),landscape:true};
 }
 
 function reserveLabel(bounds,label){
@@ -121,14 +111,16 @@ export function createScoreOverlay(root){
   return a;
  };
  // One transform anchored at the bottom, even on a rare rune that crosses several tiers.
- function pulse(cue,burst=false,rune=null){
+ function pulse(cue,burst=false,rune=null,complete=false){
   const kind=cue.cueKind;
   if(kind==='NEUTRAL'||staticMode())return;
   const multiply=kind==='MULTIPLY',loss=kind==='LOSS',bonus=multiply||kind==='ADD';
   const emphasis=(burst&&bonus ? .02 : 0)+(bonus&&rune ? (rune.weight-1)*.02 : 0);
-  const peak=Math.min(1.18,peakLimit,cue.pulsePeak+emphasis);
+  // Give the number the accent formerly carried by a separate +N.
+  const accent=complete ? .06 : kind==='CARD' ? .025 : bonus&&rune ? .02 : 0;
+  const peak=Math.min(1.18,peakLimit,cue.pulsePeak+emphasis+accent);
   const duration=cue.actualDurationMs??cue.baseDurationMs/(settings.speed??1);
-  const glow=rune&&!cue.lowBudget?` drop-shadow(0 0 3px ${rune.color})`:'';
+  const glow=complete&&!cue.lowBudget?' drop-shadow(0 0 4px var(--heat-neon))':rune&&!cue.lowBudget?` drop-shadow(0 0 3px ${rune.color})`:'';
   const progress=bonus&&cue.bonusCount?cue.bonusOrdinal/cue.bonusCount:0;
   const rest={transform:'scale(1)',filter:'brightness(1)',easing:'ease-out'};
   const frames=loss?[rest,{transform:host.dataset.feedback==='defense'?'scale(.94)':'scale(.93)',offset:.45},rest]:[
@@ -266,14 +258,14 @@ export function createScoreOverlay(root){
    host.dataset.feedback=number.dataset.feedback=feedback.kind;
    const resonance=feedback.kind==='rune'?runeFxProfile(event.sourceId,event):null;
    tier(state.value,event.before);
-   const separate=event.operation==='MULTIPLY'||!feedback.amount||!detail?.includes(feedback.amount);
-   delta.textContent=state.delta&&detail!=null&&separate
-    ?(state.delta>0?'+':'−')+Math.abs(state.delta):'';
+   // Keep real reductions visible, including shield losses. The receipt
+   // retains every addition, even when it was folded into a multiplier.
+   delta.textContent=state.delta<0&&detail!=null&&!detail.includes(feedback.amount)?feedback.amount:'';
    delta.style.setProperty('--delta-color',resonance?.color??feedback.color);
    if(detail!=null){
-    const amount=feedback.amount;
+    const amount=event.operation==='MULTIPLY'?feedback.amount:'';
     const index=state.delta>0&&event.operation==='MULTIPLY'&&amount?detail.lastIndexOf(amount):-1;
-    if(resonance&&detail.includes(resonance.name)){
+    if(resonance&&amount&&detail.includes(resonance.name)){
      label.replaceChildren(runeGlyph(doc,resonance),resonance.name+' ');
      const factor=doc.createElement('b');factor.textContent=amount;label.append(factor);
     }else if(index<0)label.textContent=detail;
@@ -298,9 +290,9 @@ export function createScoreOverlay(root){
     // On a missed deadline, paint this increment before the next one.
     if(!counter)lastCountFrame=time;
     onPulse();
-    pulse(cue,state.burst,resonance);
+    pulse(cue,state.burst,resonance,event.sourceId==='COMPLETE_SENTENCE');
    });
-   else pulse(cue,state.burst,resonance);
+   else pulse(cue,state.burst,resonance,event.sourceId==='COMPLETE_SENTENCE');
    if(!cue.lowBudget&&!resonance)embers(state);
   },
   launched(){if(host){host.dataset.launched='true';invalidate();}},
