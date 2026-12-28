@@ -1,3 +1,5 @@
+**Syntax Atlas 0.9.15 베타** · [문법·원정 검수](docs/beta0915/REPORT.md) · [동사와 동명사 해석](docs/beta0915/contexts.md) · [연마·제거 화면 비교](docs/beta0915/picker/README.md)
+
 **Syntax Atlas 0.9.11 베타** · [검증 요약](docs/beta0911/REPORT.md) · [원정별 공개 동의와 이어하기](docs/beta0911/PRIVACY.md) · [내 문장 다시 고쳐보기](docs/beta0911/PRACTICE.md) · [시작 덱과 저장 호환](docs/beta0911/DECKS.md)
 
 **Syntax Atlas 0.9.10 베타** · [문법과 부분 점수 검증](docs/beta0910/REPORT.md) · [편집과 상점](docs/beta0910/INPUT.md) · [연출 전후 측정](docs/beta0910/FX.md) · [양 난이도 50전투](docs/beta0910/ROUTE.md)
