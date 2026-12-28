@@ -37,8 +37,9 @@ export function skyEvidence(best,{tokens,registry,candidateCount,workUnits,limit
  if(registry.languageLink244)for(const [clause,source] of clauseSources){
   // The moved object belongs to the child, even when its card is in the
   // parent question. A zero-length GAP has no physical node of its own.
-  if(source.complement?.kind==='GAP'&&source.complement.gapRole==='OBJECT'){
-   clause.objectNodeId=nodes.find(n=>n.headCardId===at(source.complement.antecedentHead)&&n.grammaticalRole==='OBJECT')?.id??clause.objectNodeId;
+  const gap=registry.syntax0916&&source.complement?.object?.kind==='GAP'?source.complement.object:source.complement;
+  if(gap?.kind==='GAP'&&gap.gapRole==='OBJECT'){
+   clause.objectNodeId=nodes.find(n=>n.headCardId===at(gap.antecedentHead)&&n.grammaticalRole==='OBJECT')?.id??clause.objectNodeId;
   }
  }
  if(!main)throw Error('Missing primary clause evidence');

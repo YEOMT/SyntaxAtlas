@@ -37,6 +37,11 @@ export function correction(tokens,registry,issue,indices,context={}){
   return {...issue,position:indices[0],messageKo:`${span(indices[0],i+1)} → ${ing} · 전치사 뒤에는 동명사를 써요.`};
  }
  case 'PRONOUN_CASE':{
+  if(context.role==='POSSESSIVE_DETERMINER'){
+   const owner=forms.find(f=>f.allowedRoleCandidates.includes(context.role));
+   return {...issue,position:i,expectedFormId:owner.id,expected:owner.surface,
+    messageKo:`${i+1}번째 ${t.surface} · 철자는 같아요. 명사 앞에서 소유를 나타낼 때는 소유격을 선택하세요.`};
+  }
   const subject=context.role==='SUBJECT';
   const target=forms.find(f=>f.allowedRoleCandidates.includes(subject?'NP_SUBJECT':'NP_OBJECT'))?.surface;
   if(context.role==='GERUND_ACTOR'){
@@ -46,7 +51,7 @@ export function correction(tokens,registry,issue,indices,context={}){
   return point(target,subject?'주어 자리에는 주격을 써요.':`${previous?.surface??'동사'} 뒤에는 목적격을 써요.`);
  }
  case 'INFINITIVE_BASE_REQUIRED':
-  return point(t.lex.lemma,'to부정사에는 동사원형을 써요.');
+  return point(t.lex.lemma,context.role==='BARE'?'이 자리에는 동사원형을 써요.':'to부정사에는 동사원형을 써요.');
  case 'AUXILIARY_FORM_REQUIRED':{
   const tense=context.required;
   const aux=indices.length>1?head:previous;
@@ -82,7 +87,9 @@ export function activityFeedback(analysis,tokens){
  for(const clause of analysis.clauses){
   if(clause.frameId!=='frame.svoc')continue;
   const object=node(clause.objectNodeId),predicate=node(clause.objectComplementNodeId);
-  if(!predicate||!analysis.nonfinitePhrases.some(p=>p.nodeId===object?.id&&p.interpretation==='GERUND'))continue;
+  if(!object||!predicate||!analysis.nonfinitePhrases.some(p=>p.interpretation==='GERUND'&&(
+   p.nodeId===object.id||p.function==='OBJECT'&&p.parentNodeId===object.id&&object.children.includes(p.controllerNodeId)
+  )))continue;
   return text(object)+' 전체가 목적어인 활동이에요. '+text(predicate)+' 부분은 그 활동을 설명해요.';
  }
 }

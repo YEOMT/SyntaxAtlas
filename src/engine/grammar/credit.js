@@ -845,6 +845,28 @@ function complementRepair(ts,raw,trial){
   if(!verb(v)||word(v)!==v.lex.lemma)continue;
   const head=ts[i-(to?2:1)];
   if(!head)continue;
+  // A participant may intervene before the activity. A single edit is
+  // evidence only if the reparse binds it to this exact gerund object.
+  if(trial.registry.syntax0916&&!complete(raw)){
+   const at=to?i-1:i;
+   const hosts=ts.slice(0,at-1).filter(t=>t.senses.some(s=>s.frameBindings.some(b=>b.gerundActor))&&
+    !accepts(t,'frame.svoc.to')&&!accepts(t,'frame.svoc.bare'));
+   if(hosts.length){
+    const ing=v.lex.formIds.map(k=>trial.registry.formById[k]).find(f=>f.runtimeReady&&f.grammaticalFeatures.tense==='PRESENT_PARTICIPLE');
+    const changed=ing&&trial.form(word(ing),i,v);
+    if(changed){
+     const fixed=[...ts.slice(0,at),changed,...ts.slice(i+1)];
+     for(const host of hosts){
+      const repair=proofFor(fixed,at,'GERUND_REQUIRED',
+       host.surface+' 뒤에서 누가 하는 활동인지 나타낼 때 '+ts.slice(at,i+1).map(t=>t.surface).join(' ')+' 대신 '+changed.surface+' 형태를 써요.',
+       a=>a.nonfinitePhrases.some(n=>n.headCardId===id(v)&&n.interpretation==='GERUND'&&n.function==='OBJECT'&&
+        n.controllerNodeId&&a.clauses.some(c=>c.verbCardId===id(host)&&c.internalFrameId==='frame.svo.gerund'&&c.objectNodeId===n.parentNodeId)),
+       {anchorId:id(host),cardIds:ts.slice(at,i+1).map(id),expected:changed.surface});
+      if(repair)return repair;
+     }
+    }
+   }
+  }
   const gerund=accepts(head,'frame.svo.gerund')&&!accepts(head,'frame.svo.to')&&!accepts(head,'frame.svo.bare');
   const prep=!to&&pos(head,'PREPOSITION');
   // Keep a real count-noun reading. A hypothetical -ing alternative must
