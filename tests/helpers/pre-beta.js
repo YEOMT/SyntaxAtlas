@@ -8,6 +8,7 @@ import {runesForVersion} from '../../src/data/runes.js';
 export function as098(state){
  delete state.balancePolicy;
  delete state.contentManifest.balancePolicy;
+ delete state.contentManifest.bossRunePolicy;
  const ids=runesForVersion(state).filter(r=>r.runtimeReady).map(r=>r.id);
  state.contentManifest.runeIds=ids;
  state.eligibility.runStartUnlockBaseline=state.eligibility.runStartUnlockBaseline.filter(id=>!id.startsWith('rune.')||ids.includes(id));

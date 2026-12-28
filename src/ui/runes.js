@@ -2,7 +2,7 @@ import {taskInstruction} from './bossGuideModel.js';
 import {runeArt} from './runeArt.js';
 import {bossImage} from './bossAssets.js';
 import {el,button,modal} from './dom.js';
-import {BALANCE_099,BETA_POLICY} from '../data/betaPolicy.js';
+import {BALANCE_099,BETA_POLICY,isBeta} from '../data/betaPolicy.js';
 import {runeForVersion,runesForVersion} from '../data/runes.js';
 import {comboEligibility} from '../engine/comboEligibility.js';
 import {runeDescription,runeCondition,runeValue} from './models.js';
@@ -10,7 +10,7 @@ import {installInputGuard,inputRevision,tapButton} from './inputGuard.js';
 const requiredPack={'rune.svoo':'pack.svoo','rune.past':'pack.time.past','rune.progressive':'pack.time.progressive','rune.svoc':'pack.svoc.basic','rune.presentPerfect':'pack.time.perfect','rune.clauseLink':'pack.clauseLink','rune.infinitive':'pack.infinitive','rune.gerund':'pack.gerund','rune.passive':'pack.passive','rune.relative':'pack.relative','rune.unrealPresent':'pack.corridor'};
 const grammarNames={svoo:'4형식',svoc:'5형식',past:'과거 시제',progressive:'진행형',presentPerfect:'현재완료',clauseLink:'절 연결',infinitive:'to부정사',gerund:'동명사',passive:'수동태',relative:'관계절',unrealPresent:'가정법 과거'};
 export function runeReadiness(id,run){
- if(!requiredPack[id]||!run?.eligibility||comboEligibility(run).unlocks.includes(requiredPack[id]))return '';
+ if(isBeta(run)||!requiredPack[id]||!run?.eligibility||comboEligibility(run).unlocks.includes(requiredPack[id]))return '';
  const name=grammarNames[id.slice(5)];
  return name+(['4형식','5형식','진행형','절 연결','관계절'].includes(name)?'을':'를')+' 배우면 발동합니다.';
 }

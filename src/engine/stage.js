@@ -1,4 +1,4 @@
-import {hasBalance099,hasFairness} from '../data/betaPolicy.js';
+import {hasBalance099,hasFairness,RUNE_POLICY_0915} from '../data/betaPolicy.js';
 import {validateWordPolishId} from '../data/wordPolishPolicy.js';
 import {resolveFateThreads} from './fateThreads.js';
 import {hasValidatedSubject,isVerifiedImperative} from './clauseSubject.js';
@@ -19,7 +19,7 @@ import { RUNE_VERSION } from '../data/runes.js';
 import { safeInteger, scoreEvent } from './numeric.js';
 import {creditedWords,contributorVersion} from './wordEvidence.js';
 import { scoreAttack, attackableAnalysis, mainFrameHit, validateCardScoringSnapshot, BALANCE_VERSION } from './scoring.js';
-import {buildRuneEvidence,passiveInfinitiveEvidence} from './runeEvidence.js';
+import {runeInputs,passiveInfinitiveEvidence} from './runeEvidence.js';
 import { applyRunes } from './runes.js';
 import { scoreableAnalysis } from './comboEligibility.js';
 
@@ -127,13 +127,16 @@ export function resolveAttack({ trackContributions=false, analysis, cards, equip
   sentenceSnapshot = null, syntheticBossFixture = null, policyVersion = null, comboEligibility = null,temporaryCardMeta={},wordPolishPolicy,
 }) {
   validateWordPolishId(wordPolishPolicy);
+  // Store the slots as submitted, including a disabled Deep rune or a zero attack.
+  const loadout=sentenceSnapshot?.runePolicy===RUNE_POLICY_0915
+    ? {equippedRuneSnapshot:equippedRunes.map(({instanceId,runeId,level})=>({instanceId,runeId,level}))} : {};
   const mirror=enemy.bossMechanic?.id==='FROST_CRYSTAL_LOCK'&&hasFairness(sentenceSnapshot?.gradingPolicy);
   const temporary=['0.6.0','0.6.1','0.7.0','0.8.0','0.8.1','0.9.0','0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(policyVersion)?{consumedTemporaryCardIds:cards.filter(c=>temporaryCardMeta[c.instanceId]?.battleId===battleId&&!(mirror&&temporaryCardMeta[c.instanceId]?.crystalBearing)).map(c=>c.instanceId)}:{};
   if (['0.2.2','0.3.0','0.4.0','0.5.0','0.5.1','0.6.0','0.6.1','0.7.0','0.8.0','0.8.1','0.9.0','0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(policyVersion) && analysis?.status === 'INVALID_CORE') {
     const cardScoringSnapshot=validateCardScoringSnapshot(cards,scoreBalanceForVersion(policyVersion),wordPolishPolicy);
     const hp=safeInteger(enemy.hp,'enemy hp',{min:0});
     return {schemaVersion:1,attackId,runId,battleId,expectedRevision,status:analysis.status,accepted:true,...temporary,...(wordPolishPolicy?{wordPolishPolicy}:{}),
-      sentenceSnapshot,analysis,cardScoringSnapshot,runeSnapshot:[],comboEligibility,scoreableHitIds:[],
+      sentenceSnapshot,analysis,cardScoringSnapshot,...loadout,runeSnapshot:[],comboEligibility,scoreableHitIds:[],
       versions:{...(wordPolishPolicy?{balance:wordPolishPolicy}:{}),grammar:analysis.grammarVersion,language:sentenceSnapshot.languageVersion,submission:policyVersion},
       scoreTimeline:[],preRuneScore:0,postRuneScore:0,postRegionScore:0,preBossScore:0,finalPower:0,actualHpLoss:0,overkill:0,
       enemyHpBefore:hp,enemyHpAfter:hp,killed:false,bossEffects:[],zeroReason:'INCOMPLETE_SENTENCE',
@@ -150,11 +153,13 @@ export function resolveAttack({ trackContributions=false, analysis, cards, equip
   const eligibleAnalysis=scoreableAnalysis(analysis,comboEligibility);
   const version=policyVersion==='0.5.1'?'0.5.0':policyVersion??analysis.grammarVersion;
   const scoring = scoreAttack(analysis, cardScoringSnapshot, { attackId, eligibleAnalysis,balance:scoreBalanceForVersion(version),wordPolishPolicy,sentenceSnapshot,comboEligibility });
-  const runeEvidence=['0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(version)?buildRuneEvidence(analysis,comboEligibility):{};
+  const {runeAnalysis,runeEvidence}=['0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(version)
+    ?runeInputs(analysis,eligibleAnalysis,comboEligibility,sentenceSnapshot)
+    :{runeAnalysis:eligibleAnalysis,runeEvidence:{}};
   const deepRelease=enemy.bossMechanic?.id==='FINALE_DEEP'?evaluateDeepRelease(analysis,scoring.preRuneScore,enemy.bossMechanic,{attackId,comboEligibility,submittedCards:cardScoringSnapshot}):null;
   const effectiveRunes=deepRelease?equippedRunes.filter(r=>!deepRelease.effectiveDisabledRuneIds.includes(r.instanceId)):equippedRunes;
-  const runeResult = applyRunes(eligibleAnalysis, scoring, effectiveRunes, cardScoringSnapshot, { attackId,version,runeEvidence });
-  const runeContributions=enemy.bossMechanic?.id==='FINALE_SURFACE'?measureRuneContributions(eligibleAnalysis,scoring,equippedRunes,cardScoringSnapshot,{attackId,version,runeEvidence}):null;
+  const runeResult = applyRunes(runeAnalysis, scoring, effectiveRunes, cardScoringSnapshot, { attackId,version,runeEvidence });
+  const runeContributions=enemy.bossMechanic?.id==='FINALE_SURFACE'?measureRuneContributions(runeAnalysis,scoring,equippedRunes,cardScoringSnapshot,{attackId,version,runeEvidence}):null;
   const punctuation=applyPunctuationPenalty(analysis,runeResult.postRuneScore,{attackId,eventOffset:scoring.events.length+runeResult.runeEvents.length});
   const encounter = resolveEncounter(eligibleAnalysis, punctuation.postPunctuationScore, enemy, {
     attackId, eventOffset: scoring.events.length + runeResult.runeEvents.length + punctuation.events.length, stage, syntheticBossFixture,originalAnalysis:analysis,submittedCards:cardScoringSnapshot,temporaryCardMeta,policyVersion:version,comboEligibility,deepRelease,
@@ -168,7 +173,7 @@ export function resolveAttack({ trackContributions=false, analysis, cards, equip
     schemaVersion: 1, attackId, runId, battleId, expectedRevision, status: analysis.status, accepted: true,...temporary,...(encounter.clauseThreadResult?{clauseThreadResult:encounter.clauseThreadResult,preventedDamage:encounter.preventedDamage}:{}),...(runeContributions?{runeContributions}:{}),...(encounter.surfaceResult?{surfaceResult:encounter.surfaceResult,preventedBySeal:encounter.preventedBySeal,preventedDamage:encounter.preventedBySeal}:{}),...(deepRelease?{deepRelease}:{}),...(encounter.relativeSealResult?{relativeSealResult:encounter.relativeSealResult,preventedDamage:encounter.preventedDamage}:{}),...(encounter.frostCrystalResult?{frostCrystalResult:encounter.frostCrystalResult,preventedDamage:encounter.preventedDamage}:{}),
     versions: { language: sentenceSnapshot?.languageVersion ?? analysis.grammarVersion ?? '0.2.0', grammar: analysis.grammarVersion ?? '0.2.0',
       balance: wordPolishPolicy??(['0.11.0','0.12.0','0.12.1','0.14.0'].includes(version)?'balance.0.10.2':version==='0.10.2'?'balance.0.10.2':version==='0.10.1'?'balance.0.10.1':version==='0.10.0'?'balance.0.10.0':version==='0.9.0'?'balance.0.9.0':version==='0.8.0'?'balance.0.8.0':version==='0.7.0'?'balance.0.7.0':['0.6.0','0.6.1','0.7.0','0.8.0','0.8.1','0.9.0','0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(version)?'balance.0.6.0':version==='0.5.0'?'balance.0.5.0':version==='0.4.0'?'balance.0.4.0':version==='0.3.0'?'balance.0.3.0':BALANCE_VERSION), runes: ['0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(version)?'runes.0.10.1':['0.9.0','0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(version)?'runes.0.9.0':['0.6.1','0.7.0','0.8.0','0.8.1','0.9.0','0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(version)?'runes.0.6.1':['0.3.0','0.4.0','0.5.0','0.5.1','0.6.0','0.6.1','0.7.0','0.8.0','0.8.1','0.9.0','0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(version)?'runes.0.3.0':RUNE_VERSION, stage: version==='0.14.0'?'stage.0.14.0':['0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(version)?'stage.0.10.1':version==='0.10.0'?'stage.0.10.0':version==='0.9.0'?'stage.0.9.0':version==='0.8.0'?'stage.0.8.0':version==='0.7.0'?'stage.0.7.0':['0.6.0','0.6.1','0.7.0','0.8.0','0.8.1','0.9.0','0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(version)?'stage.0.6.0':version==='0.5.0'?'stage.0.5.0':version==='0.4.0'?'stage.0.4.0':version==='0.3.0'?'stage.0.3.0':STAGE_VERSION, presentation: version==='0.14.0'?'presentation.0.14.0':version==='0.12.1'?'presentation.0.12.1':version==='0.12.0'?'presentation.0.12.0':['0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(version)?'presentation.0.10.1':version==='0.10.0'?'presentation.0.10.0':version==='0.9.0'?'presentation.0.9.0':version==='0.8.0'?'presentation.0.8.0':version==='0.7.0'?'presentation.0.7.0':['0.6.0','0.6.1','0.7.0','0.8.0','0.8.1','0.9.0','0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(version)?'presentation.0.6.0':'presentation.0.2.1' },
-    ...(wordPolishPolicy?{wordPolishPolicy}:{}),sentenceSnapshot, cardScoringSnapshot, runeSnapshot: runeResult.runeSnapshot, analysis, comboEligibility,
+    ...(wordPolishPolicy?{wordPolishPolicy}:{}),sentenceSnapshot, cardScoringSnapshot, ...loadout, runeSnapshot: runeResult.runeSnapshot, analysis, comboEligibility,
     scoreableHitIds:eligibleAnalysis.grammarHits.map(h=>h.id),...(['0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(version)?{runeEvidence}:{}),
     ...(['0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(version)?{suppressedScoreEvidence:eligibleAnalysis.suppressedScoreEvidence??[],resistanceResult:encounter.resistanceResult,preResistancePower:encounter.preResistancePower,postResistancePower:encounter.postResistancePower,preventedByResistance:encounter.preventedByResistance,...(encounter.foresightResult?{foresightResult:encounter.foresightResult}:{})}:{}),
     zeroReason:encounter.relativeSealResult&&encounter.actualHpLoss===0&&encounter.finalPower>0?'BOSS_BLOCKED':encounter.finalPower===0?(encounter.bossEffects.length?'BOSS_BLOCKED':'ACCURACY_ZERO'):null,

@@ -36,6 +36,9 @@ html body dialog.app-dialog.wide.records-dialog[open]>.dialog-body{padding:0;ove
 .records-dialog .record-history{margin:12px 0}
 .records-dialog .record-history button{margin:10px 8px 0 0}
 .records-dialog .records summary{cursor:pointer;min-height:44px;padding:6px 0}
+.records-dialog .records .rune-review :is(summary,b){color:var(--record-gold);font-size:15px;font-weight:700;word-break:keep-all}
+.records-dialog .records .rune-review section{padding:8px 0;border-top:1px solid var(--record-line)}
+.records-dialog .records .rune-review p{margin:2px 0;word-break:keep-all}
 .records-dialog .records .save-slots{margin-top:12px;grid-template-columns:minmax(0,1fr)}
 .records-dialog .records .dictionary-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
 .records-dialog .records .dictionary-entry p{font-size:14px;line-height:1.6;color:var(--scene-text)}

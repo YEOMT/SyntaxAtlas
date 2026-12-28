@@ -3,7 +3,7 @@ import {betaLanguage,installGradingLanguage,finalGrading,propositionGrading} fro
 import {syntax095} from './syntax095.js';
 import {syntax098} from './syntax098.js';
 import {syntax0915} from './syntax0915.js';
-import {GRADING_POLICY,GRADING_0911,hasGrammar0915,GRADING_0910,GRADING_098,GRADING_097,GRADING_095,hasFairness,GRADING_094,PREVIOUS_GRADING,isBeta,isSubmissionPolicy} from '../betaPolicy.js';
+import {GRADING_POLICY,RUNE_POLICY_0915,GRADING_0911,hasGrammar0915,GRADING_0910,GRADING_098,GRADING_097,GRADING_095,hasFairness,GRADING_094,PREVIOUS_GRADING,isBeta,isSubmissionPolicy} from '../betaPolicy.js';
 import {addClause014} from './clause014.js';
 import {addVocabulary019} from './vocabulary019.js';
 import {punctuationFromEditor,validatePunctuation} from '../../punctuation.js';
@@ -256,18 +256,21 @@ const senses0910=grading098.senses.map(s=>{
 export const grading0910=freeze({...grading098,gradingPolicy:GRADING_0910,
  lexemes:lexemes0910,lexemeById:index(lexemes0910),senses:senses0910,senseById:index(senses0910)});
 export const grading0911=freeze({...grading0910,gradingPolicy:GRADING_0911});
-export const gradingRegistry=freeze({...syntax0915(grading0911,index),gradingPolicy:GRADING_POLICY});
+const initial0915=freeze({...syntax0915(grading0911,index),gradingPolicy:GRADING_POLICY});
+export const gradingRegistry=freeze({...initial0915,runePolicy:RUNE_POLICY_0915});
 // A classroom expedition keeps its own inventory, form IDs and prices.
 const byPolicy=new Map([grading092,grading093,grading094,grading095,grading097,grading098,grading0910,grading0911,gradingRegistry]
  .map(rules=>[rules.gradingPolicy,rules]));
-const viewsByPolicy=new Map(Array.from(byPolicy.values(),rules=>[rules,new WeakMap()]));
+const viewsByPolicy=new Map([...byPolicy.values(),initial0915].map(rules=>[rules,new WeakMap()]));
 export function submissionRegistry(run,policy=GRADING_POLICY){
+ return submissionView(run,policy,byPolicy.get(policy));
+}
+function submissionView(run,policy,rules){
  const base=registryForVersion(run);
  if(run?.tutorialSession?.active||base.languagePolicyVersion!=='0.19.0'||!run?.contentManifest?.vocabularyPolicy)return base;
  // The original partial-credit build also wrote a policy to battle 47's
  // replay chain. It can only replay inside a run created with that policy.
  if(policy===PREVIOUS_GRADING&&base===previousGrading)return base;
- const rules=byPolicy.get(policy);
  if(!rules)throw new TypeError('지원하지 않는 제출 정책입니다.');
  if(isBeta(run))return rules;
  const submissionViews=viewsByPolicy.get(rules);
@@ -340,7 +343,7 @@ export function createSentenceSnapshot(slots,cardInstances,{sentenceId='sentence
  const current=registryForVersion(languageVersion).participialAdjunctPolicy===true;
  const marks=current?(Array.isArray(punctuation)?validatePunctuation(punctuation,slots.length):punctuationFromEditor(slots,punctuation)):[];
  if(!current&&punctuation&&(Array.isArray(punctuation)?punctuation.length:punctuation.comma))throw new TypeError('This language policy has no punctuation tool');
- return {schemaVersion:current?2:1,sentenceId,languageVersion,...(registry.gradingPolicy?{gradingPolicy:registry.gradingPolicy}:{}),...(harborTarget&&hasGrammar0915(registry.gradingPolicy)?{harborTarget:true}:{}),...(current?{punctuation:structuredClone(marks)}:{}),orderedTokens:slots.map((slot,position)=>{
+ return {schemaVersion:current?2:1,sentenceId,languageVersion,...(registry.runePolicy?{runePolicy:registry.runePolicy}:{}),...(registry.gradingPolicy?{gradingPolicy:registry.gradingPolicy}:{}),...(harborTarget&&hasGrammar0915(registry.gradingPolicy)?{harborTarget:true}:{}),...(current?{punctuation:structuredClone(marks)}:{}),orderedTokens:slots.map((slot,position)=>{
   const card=instances?.[slot.cardInstanceId];if(!card)throw new TypeError('Missing physical card');
   const formId=typeof slot.selection==='string'?slot.selection:slot.selection?.formId??slot.selection?.selectionId??slot.formId;
   // Old saves and generated witnesses also encode the default surface as a
@@ -355,5 +358,7 @@ export function createSentenceSnapshot(slots,cardInstances,{sentenceId='sentence
 /** Replay validation must use the policy that authored this receipt, without rewriting it. */
 export function registryForReceipt(version,receipt){
  const policy=receipt?.sentenceSnapshot?.gradingPolicy??receipt?.analysis?.credit?.policy??receipt?.credit?.policy;
+ if(policy===GRADING_POLICY && receipt.sentenceSnapshot?.runePolicy===undefined)
+   return submissionView(version,policy,initial0915);
  if(isSubmissionPolicy(policy))return submissionRegistry(version,policy);
  return languageVersionFor(version)==='0.11.0'&&!(receipt?.analysis??receipt)?.adjectiveModifierPolicy?recoveryRegistry:registryForVersion(version);}

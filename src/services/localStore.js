@@ -1,12 +1,13 @@
 import {validateBossPolicy} from '../game/bossPolicyState.js';
 import {publicRuleset,DIFFICULTY_RULESETS,validateHallCandidate} from '../../shared/hallLocalContract.js';
 import {canSelectDifficulty,validateDifficulty} from '../game/difficulty.js';
-import {deriveCombatRules} from '../engine/runes.js';
+import {runeInputs} from '../engine/runeEvidence.js';
+import {applyRunes,validateEquippedRunes,deriveCombatRules} from '../engine/runes.js';
 import {combatBalanceForVersion as baseCombat} from '../data/balance.js';
 import {victoryGold} from '../game/turnResources.js';
-import {validRegionalOffer} from '../game/rewards.js';
+import {BOSS_RUNE_POLICY,validRegionalOffer} from '../game/rewards.js';
 import {comboEligibility} from '../engine/comboEligibility.js';
-import {isBeta,validateBetaPolicy,hasRegionalRewards,isSubmissionPolicy,canFollowGrading} from '../data/betaPolicy.js';
+import {RUNE_POLICY_0915,isBeta,validateBetaPolicy,hasRegionalRewards,isSubmissionPolicy,canFollowGrading} from '../data/betaPolicy.js';
 import {APP_VERSION} from '../appVersion.js';
 import {validateVocabularyPolicy,hasVocabulary019} from '../data/vocabularyPolicy.js';
 import {WORD_RARITY_POLICY,validateWordPolishPolicy} from '../data/wordPolishPolicy.js';
@@ -51,7 +52,7 @@ import {learningRecord,reviewProfileLearning} from '../engine/learningRecords.js
 import { clone, requireInteger, assertSerializable,POLISH_VERSIONS,EMBER_VERSIONS,WATERWAYS_VERSIONS,PATCH081_VERSIONS,LIBRARY_VERSIONS,CORRIDOR_VERSIONS,PATCH0101_VERSIONS,RECOVERY_VERSIONS } from '../contracts.js';
 import { assertRng } from '../game/rng.js';
 import { runeForVersion,runesForVersion, RUNE_SLOT_LIMIT } from '../data/runes.js';
-import {registryForVersion,submissionRegistry,makeToken} from '../data/language/index.js';
+import {registryForVersion,registryForReceipt,submissionRegistry,makeToken} from '../data/language/index.js';
 import {receiptScore} from '../engine/wordEvidence.js';
 import {grantStarterDecks,mergeStarterDecks,acknowledgeStarterDecks,awardsFromSave,profileAwards} from '../game/starterUnlocks.js';
 import {analyzeSentence as verifyAnalysis} from '../engine/grammar/index.js';
@@ -141,8 +142,8 @@ export function canSaveRun(run) {
   return run.status==='BATTLE'&&run.combat?.phase==='EDIT'&&((!run.combat.battleDirty&&run.combat.turnIndex===1)||(['0.2.2','0.3.0','0.4.0','0.5.0','0.5.1','0.6.0','0.6.1','0.7.0','0.8.0','0.8.1','0.9.0','0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(run.version)&&!run.combat.sentenceSlots.length&&!run.combat.pendingAttackId));
 }
 /** Defense in depth on persisted plain data; never repairs unknown content. */
-// Historical receipts keep their original rules. Recompute only the new
-// pre-rune projection, using the inventory and unlocks captured at submission.
+// Replay each receipt with its original policy. Never use today's equipment
+// or stage unlocks to verify a historical score.
 function verifyCredit(run,r,analysis,registry){
  const mismatch=()=>{throw Error('저장된 공격의 부분 점수 근거가 일치하지 않습니다.');};
  const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -155,6 +156,11 @@ function verifyCredit(run,r,analysis,registry){
    cards.some((c,i)=>c.cardDefId!==ts[i].cardDefId||c.instanceId!==ts[i].cardInstanceId||
     c.baseScore!==registry.cardById[c.cardDefId].baseScore||
     c.rarity!==(run.wordPolishPolicy===WORD_RARITY_POLICY?registry.cardById[c.cardDefId].rarity:undefined)))mismatch();
+ if(registry.runePolicy===RUNE_POLICY_0915){
+  const slots=r.equippedRuneSnapshot;
+  if(!Array.isArray(slots)||new Set(slots.map(s=>s.instanceId)).size!==slots.length||
+    !equal(validateEquippedRunes(slots,{version:run.version,policy:run}),slots))mismatch();
+ }
  if(r.status==='INVALID_CORE'){
   if(r.credit||r.preRuneScore||r.finalPower||r.scoreTimeline.length)mismatch();
   return;
@@ -164,12 +170,20 @@ function verifyCredit(run,r,analysis,registry){
  if(!equal(score.credit,r.credit)||score.preRuneScore!==r.preRuneScore||
     !equal(score.events,r.scoreTimeline.slice(0,score.events.length))||
     !equal(eligibleAnalysis.grammarHits.map(h=>h.id),r.scoreableHitIds))mismatch();
+ if(registry.runePolicy===RUNE_POLICY_0915){
+  const {runeAnalysis,runeEvidence}=runeInputs(analysis,eligibleAnalysis,r.comboEligibility,r.sentenceSnapshot);
+  const disabled=r.deepRelease?.effectiveDisabledRuneIds??[];
+  const active=r.equippedRuneSnapshot.filter(s=>!disabled.includes(s.instanceId));
+  const result=applyRunes(runeAnalysis,score,active,cards,{attackId:r.attackId,version:run.version,runeEvidence});
+  if(!equal(runeEvidence,r.runeEvidence)||!equal(result.runeSnapshot,r.runeSnapshot)||
+     result.postRuneScore!==r.postRuneScore||!equal(result.runeEvents,r.scoreTimeline.filter(e=>e.sourceType==='RUNE')))mismatch();
+ }
 }
 function verifyBetaReceipts(run,original){
  if(!run.betaPolicy&&submissionRegistry(run)===original)return;
  const records=run.stats?.history??[];
  if(run.gradingPolicy&&new Set(records.map(r=>r.attackId)).size!==records.length)throw Error('중복된 공격 기록입니다.');
- let previous=run.gradingPolicy;
+ let previous=run.gradingPolicy,previousRunePolicy;
  for(const r of [...records].reverse().concat(run.stats?.lastAttack)){
   if(!r?.accepted)continue;
   if(r.comboEligibility?.balancePolicy!==run.balancePolicy ||
@@ -182,7 +196,11 @@ function verifyBetaReceipts(run,original){
    throw Error('이전 채점 방식으로 바꿀 수 없습니다.');
   previous=snapshot.gradingPolicy;
   const registry=isSubmissionPolicy(snapshot.gradingPolicy)
-   ?submissionRegistry(run,snapshot.gradingPolicy):original;
+   ?registryForReceipt(run,r):original;
+  if(snapshot.runePolicy!==registry.runePolicy||(previousRunePolicy&&!snapshot.runePolicy)||
+    (!snapshot.runePolicy&&r.equippedRuneSnapshot!==undefined))
+   throw Error('공격의 룬 적용 정책이 다릅니다.');
+  previousRunePolicy=snapshot.runePolicy;
   if(snapshot.gradingPolicy!==registry.gradingPolicy||r.analysis.credit?.policy!==registry.gradingPolicy)
    throw Error('공격의 부분 점수 정책이 다릅니다.');
   if(!registry.gradingPolicy&&(!run.betaPolicy||!snapshot.orderedTokens.some(t=>t.cardDefId==='card.like')))continue;
@@ -233,6 +251,7 @@ export function validateRunState(run,registry) {
   if(currentCampaign&&run.status==='BETWEEN_BATTLES'&&progress.roundIndex>=stage.rounds.length-1)fail('지역 마지막 전투 이후 진행이 잘못되었습니다.');
   if(currentCampaign){
     const manifest=record(run.contentManifest,'콘텐츠 목록');
+    if(manifest.bossRunePolicy!==undefined&&manifest.bossRunePolicy!==BOSS_RUNE_POLICY)fail('지원하지 않는 지역 보스 룬 정책입니다.');
     if(manifest.id!==(run.version==='0.14.0'?'campaign.0.14.0':run.version==='0.12.1'?'campaign.0.12.1':run.version==='0.12.0'?'campaign.0.12':finale?'campaign.0.11':corridor?'campaign.0.10':library?'campaign.0.9':waterways?'campaign.0.8':ember?'campaign.0.7':hasPolishCampaign(run)?'campaign.0.6.1':snow?'campaign.0.6':desert?'campaign.0.5':sky?'campaign.0.4':time?'campaign.0.3':'campaign.0.2'))fail('지원하지 않는 콘텐츠 목록입니다.');
     ids(manifest.cardDefIds,'콘텐츠 카드');ids(manifest.runeIds,'콘텐츠 룬');ids(manifest.stageIds,'콘텐츠 지역');
     if(hasPolishCampaign(run)){

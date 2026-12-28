@@ -1,10 +1,22 @@
 import {skyShieldReleaseHits} from './skyShield.js';
 import {hasStructure} from './clauseCredit.js';
-import {eligibleGrammarAnalysis} from './comboEligibility.js';
+import {eligibleGrammarAnalysis,scoreableAnalysis,SCORE_PACKS} from './comboEligibility.js';
 import {attackableAnalysis} from './scoring.js';
-import {hasBalance099} from '../data/betaPolicy.js';
+import {hasBalance099,hasGrammar0915,isBeta,RUNE_POLICY_0915} from '../data/betaPolicy.js';
 import {structuralEvidence} from './runeStructures099.js';
 export {passiveInfinitiveEvidence} from './runeStructures099.js';
+
+// A compatible beta can still use its older base score, regional objectives
+// and rune values. Only the evidence passed to its worn runes is unfiltered.
+export function runeInputs(analysis,scored,eligibility,snapshot){
+ const open=isBeta(analysis)&&hasGrammar0915(snapshot?.gradingPolicy)&&
+   snapshot.runePolicy===RUNE_POLICY_0915&&eligibility&&!hasBalance099(eligibility);
+ const permissions=open?{...eligibility,unlocks:SCORE_PACKS}:eligibility;
+ return {
+   runeAnalysis:open?scoreableAnalysis(analysis,permissions):scored,
+   runeEvidence:buildRuneEvidence(analysis,permissions)
+ };
+}
 
 /** Read-only eligibility before numeric replacement. No grammar tags are invented here. */
 export function buildRuneEvidence(analysis,eligibility){

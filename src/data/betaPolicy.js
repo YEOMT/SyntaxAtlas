@@ -12,6 +12,8 @@ export const GRADING_098 = 'grading.098.v1';
 export const GRADING_0910 = 'grading.0910.v1';
 export const GRADING_0911 = 'grading.0911.v1';
 export const GRADING_POLICY = 'grading.0915.v1';
+// PR #97 already wrote grading.0915 receipts. Only new snapshots carry this revision.
+export const RUNE_POLICY_0915 = 'rune.0915.v1';
 export const hasGrammar0915 = policy => policy===GRADING_POLICY;
 export const hasGrammar0911 = policy => policy===GRADING_0911 || hasGrammar0915(policy);
 export const hasGrammar0910 = policy => policy===GRADING_0910 || hasGrammar0911(policy);

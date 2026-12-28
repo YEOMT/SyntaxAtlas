@@ -161,7 +161,11 @@ function upgrades(run){
 
 // Each new slot draws a grade, then a single definition within that grade.
 // The upgrade is a separate uniform draw among actual eligible instances.
-const bossWeights=Object.freeze({UNCOMMON:65,RARE:35});
+// The previous release also used grading.0915.v1, so grading and app
+// versions cannot distinguish its 65/35 expeditions from new ones.
+export const BOSS_RUNE_POLICY='boss-runes.70-30.v1';
+const previousBossWeights=Object.freeze({UNCOMMON:65,RARE:35});
+const bossWeights=Object.freeze({UNCOMMON:70,RARE:30});
 function bossPools(run){
  const owned=new Map(equipped(run).map(instance=>[instance.runeId,instance]));
  const fresh=[],targets=[];
@@ -176,8 +180,9 @@ function bossPools(run){
 
 function drawBossRunes(run,choices,trace,runeChoice){
  const {fresh,targets,count}=bossPools(run);
+ const rates=run.contentManifest.bossRunePolicy===BOSS_RUNE_POLICY?bossWeights:previousBossWeights;
  for(let slot=0;slot<count;slot++){
-  const weights=Object.fromEntries(Object.entries(bossWeights).filter(([grade])=>fresh.some(r=>r.rarity===grade)));
+  const weights=Object.fromEntries(Object.entries(rates).filter(([grade])=>fresh.some(r=>r.rarity===grade)));
   const rarity=weightedPick(run.rng.reward,weights);
   const def=pick(run.rng.reward,fresh.filter(r=>r.rarity===rarity));
   trace.push({kind:'RUNE_RARITY_DRAW',context:runeDropContext(run),weights,rarity,eligibleRuneIds:fresh.map(r=>r.id)});
