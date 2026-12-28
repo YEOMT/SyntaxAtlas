@@ -1,0 +1,414 @@
+{
+  "before": {
+    "revision": "ce6981a5b533bacafb2d9c6017984db850c0ccc9",
+    "app": "0.90.15",
+    "policy": "grading.0915.v1",
+    "grammar": {
+      "inner": {
+        "rows": 634,
+        "required": 590,
+        "failed": 126,
+        "review": 44
+      },
+      "cross": {
+        "rows": 504,
+        "required": 416,
+        "failed": 416,
+        "review": 88
+      },
+      "outer": {
+        "rows": 706,
+        "required": 468,
+        "failed": 112,
+        "review": 238
+      },
+      "focus": {
+        "rows": 306,
+        "required": 276,
+        "failed": 122,
+        "review": 30
+      }
+    },
+    "failed": 776,
+    "reviewReady": false,
+    "unexpected": [
+      "feel-1"
+    ],
+    "runs": 3,
+    "browser": [
+      "134.0.6998.35"
+    ],
+    "timing": {
+      "long-1.elapsed": {
+        "ms": [
+          7182,
+          6187,
+          8874
+        ],
+        "median": 7182,
+        "max": 8874
+      },
+      "long-1.peakGap": {
+        "ms": [
+          316,
+          253,
+          596
+        ],
+        "median": 316,
+        "max": 596
+      },
+      "reward-1.lockedSpanMs": {
+        "ms": [
+          1398,
+          1365,
+          1376
+        ],
+        "median": 1376,
+        "max": 1398
+      },
+      "shop-1.lockedSpanMs": {
+        "ms": [
+          1661,
+          1662,
+          1633
+        ],
+        "median": 1661,
+        "max": 1662
+      },
+      "long-2.elapsed": {
+        "ms": [
+          9976,
+          9845,
+          9792
+        ],
+        "median": 9845,
+        "max": 9976
+      },
+      "long-2.peakGap": {
+        "ms": [
+          678,
+          1123,
+          1059
+        ],
+        "median": 1059,
+        "max": 1123
+      },
+      "reward-2.lockedSpanMs": {
+        "ms": [
+          1366,
+          1300,
+          1359
+        ],
+        "median": 1359,
+        "max": 1366
+      },
+      "shop-2.lockedSpanMs": {
+        "ms": [
+          1631,
+          1635,
+          1632
+        ],
+        "median": 1632,
+        "max": 1635
+      }
+    },
+    "node": "v24.19.0",
+    "os": "Windows-AMD64",
+    "versionMatch": false,
+    "scopePass": false,
+    "scope": "node+browser",
+    "strictMiss": []
+  },
+  "after": {
+    "revision": "ade9910f763d6073c5d3ee8aa6e916324a524a29",
+    "app": "0.90.16",
+    "policy": "grading.0916.v1",
+    "grammar": {
+      "inner": {
+        "rows": 634,
+        "required": 590,
+        "failed": 0,
+        "review": 44
+      },
+      "cross": {
+        "rows": 504,
+        "required": 416,
+        "failed": 0,
+        "review": 88
+      },
+      "outer": {
+        "rows": 706,
+        "required": 468,
+        "failed": 0,
+        "review": 238
+      },
+      "focus": {
+        "rows": 306,
+        "required": 276,
+        "failed": 2,
+        "review": 30
+      }
+    },
+    "failed": 2,
+    "reviewReady": true,
+    "unexpected": [],
+    "runs": 3,
+    "browser": [
+      "134.0.6998.35"
+    ],
+    "timing": {
+      "long-1.elapsed": {
+        "ms": [
+          5620,
+          5665,
+          5929
+        ],
+        "median": 5665,
+        "max": 5929
+      },
+      "long-1.peakGap": {
+        "ms": [
+          157,
+          162,
+          248
+        ],
+        "median": 162,
+        "max": 248
+      },
+      "reward-1.lockedSpanMs": {
+        "ms": [
+          1366,
+          1375,
+          1378
+        ],
+        "median": 1375,
+        "max": 1378
+      },
+      "shop-1.lockedSpanMs": {
+        "ms": [
+          1661,
+          1673,
+          1657
+        ],
+        "median": 1661,
+        "max": 1673
+      },
+      "long-2.elapsed": {
+        "ms": [
+          6273,
+          6703,
+          6551
+        ],
+        "median": 6551,
+        "max": 6703
+      },
+      "long-2.peakGap": {
+        "ms": [
+          364,
+          410,
+          432
+        ],
+        "median": 410,
+        "max": 432
+      },
+      "reward-2.lockedSpanMs": {
+        "ms": [
+          1350,
+          1391,
+          1383
+        ],
+        "median": 1383,
+        "max": 1391
+      },
+      "shop-2.lockedSpanMs": {
+        "ms": [
+          1624,
+          1651,
+          1640
+        ],
+        "median": 1640,
+        "max": 1651
+      }
+    },
+    "node": "v24.19.0",
+    "os": "Windows-AMD64",
+    "versionMatch": true,
+    "scopePass": false,
+    "scope": "node+browser",
+    "strictMiss": [
+      "focus"
+    ]
+  },
+  "comparison": {
+    "failedBefore": 776,
+    "failedAfter": 2,
+    "reportReady": true,
+    "timing": {
+      "long-1.elapsed": [
+        {
+          "ms": [
+            7182,
+            6187,
+            8874
+          ],
+          "median": 7182,
+          "max": 8874
+        },
+        {
+          "ms": [
+            5620,
+            5665,
+            5929
+          ],
+          "median": 5665,
+          "max": 5929
+        }
+      ],
+      "long-1.peakGap": [
+        {
+          "ms": [
+            316,
+            253,
+            596
+          ],
+          "median": 316,
+          "max": 596
+        },
+        {
+          "ms": [
+            157,
+            162,
+            248
+          ],
+          "median": 162,
+          "max": 248
+        }
+      ],
+      "reward-1.lockedSpanMs": [
+        {
+          "ms": [
+            1398,
+            1365,
+            1376
+          ],
+          "median": 1376,
+          "max": 1398
+        },
+        {
+          "ms": [
+            1366,
+            1375,
+            1378
+          ],
+          "median": 1375,
+          "max": 1378
+        }
+      ],
+      "shop-1.lockedSpanMs": [
+        {
+          "ms": [
+            1661,
+            1662,
+            1633
+          ],
+          "median": 1661,
+          "max": 1662
+        },
+        {
+          "ms": [
+            1661,
+            1673,
+            1657
+          ],
+          "median": 1661,
+          "max": 1673
+        }
+      ],
+      "long-2.elapsed": [
+        {
+          "ms": [
+            9976,
+            9845,
+            9792
+          ],
+          "median": 9845,
+          "max": 9976
+        },
+        {
+          "ms": [
+            6273,
+            6703,
+            6551
+          ],
+          "median": 6551,
+          "max": 6703
+        }
+      ],
+      "long-2.peakGap": [
+        {
+          "ms": [
+            678,
+            1123,
+            1059
+          ],
+          "median": 1059,
+          "max": 1123
+        },
+        {
+          "ms": [
+            364,
+            410,
+            432
+          ],
+          "median": 410,
+          "max": 432
+        }
+      ],
+      "reward-2.lockedSpanMs": [
+        {
+          "ms": [
+            1366,
+            1300,
+            1359
+          ],
+          "median": 1359,
+          "max": 1366
+        },
+        {
+          "ms": [
+            1350,
+            1391,
+            1383
+          ],
+          "median": 1383,
+          "max": 1391
+        }
+      ],
+      "shop-2.lockedSpanMs": [
+        {
+          "ms": [
+            1631,
+            1635,
+            1632
+          ],
+          "median": 1632,
+          "max": 1635
+        },
+        {
+          "ms": [
+            1624,
+            1651,
+            1640
+          ],
+          "median": 1640,
+          "max": 1651
+        }
+      ]
+    },
+    "performanceMiss": [],
+    "requiresProfile": [
+      "long-2.peakGap"
+    ],
+    "fullSamples": true
+  }
+}

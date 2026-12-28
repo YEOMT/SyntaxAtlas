@@ -1,0 +1,26 @@
+﻿ID,분야,대상,방법,기대,상태,기기 및 커밋,증거,메모
+M01,문법,기본 활동 네 자리,다른 단어와 부사 위치로 변경,모든 필수 성분과 동명사 근거 일치,PASS,Windows · Node 24.19 / Chromium 134 · ade9910,QA/inner · tests/beta0916-grammar.test.js,주어·직접목적어·주격보어·전치사 목적어의 부사 및 구 범위와 물리 카드를 확인.
+M02,문법,목적어 활동 다섯 구조,각각 신규 정상 5개와 반례 3개,완전 판정과 잘못된 과인정 차단,PASS,Windows · Node 24.19 / Chromium 134 · ade9910,tests/beta0916-grammar.test.js · GRAMMAR.md,신규 정문 25·반례 15 양 난이도. 별개의 원본 FIND-EXT-12 선택 어형 충돌 두 건은 보고서에 분리.
+M03,문법,절 경계,that절 관계절 간접의문 to부정사 내부,주절 전용 룬의 하위절 오발동 없음,PASS,Windows · Node 24.19 / Chromium 134 · ade9910,tests/beta0916-grammar.test.js,that절·관계절·간접의문·to 안쪽에서 주절용 가넷과 토파즈가 붙지 않음. 4형식 간접목적어와 중복 직접목적어 대조.
+M04,문법,행동 주체,목적격 소유격 her 두 어형 주격 오류,교정 위치 정확하고 선택 어형 보존,PASS,Windows · Node 24.19 / Chromium 134 · ade9910,QA/outer · tests/beta0916-corrections.mjs,목적격·소유격·명사구·중간 부사·두 her ID. 주격 오류 한 곳과 교정 후의 원본 보존.
+M05,문법,경합과 분사,명사 수식 지각동사 진행형 이동 표현,분사와 동명사 이중 보상 없음,PASS,Windows · Node 24.19 / Chromium 134 · ade9910,QA/focus · tests/beta0916-grammar.test.js,지각·분사·명사 수식·진행 및 go/come 이동 표현 분리.
+M06,문법,범위 22행 및 검토 400행,변경 사례별 근거와 권장 예문 여부 분류,의미 어색함만으로 기계적 감점 금지,PASS,Windows · Node 24.19 / Chromium 134 · ade9910,REVIEW_CASES.csv · BOUNDARIES.csv,동일 입력·어형 400건과 수식 범위 22건을 비교. 검토용은 교사용 권장 문장에서 제외.
+M07,문법,경미 오류,한정사 수 일치 격 한 곳씩,추가 가짜 오류 없음,PASS,Windows · Node 24.19 / Chromium 134 · ade9910,tests/beta0916-corrections.mjs,10회. 한 원인 MINOR에서 실제 카드 수정 후 FULL. 연습이 프로필과 전투 기록을 바꾸지 않음.
+M08,문법,합법 문형의 장막,항구 4형식 5형식 경합 및 명확한 예문,역할 근거와 보호막·위력·피해 일치,PASS,Windows · Node 24.19 / Chromium 134 · ade9910,LEGACY/QA/harbor · tests/beta0916-grammar.test.js,장막 자동 82건 및 문맥 검토 8건. 역할·지역·룬·보호 상태·정산 대조.
+M09,문법,제한 입력,24장 중첩문·고의 실패·복잡한 결합,교착이나 예외로 학생에게 0점 처리 금지,PASS,Windows · Node 24.19 / Chromium 134 · ade9910,tests/beta0916-bounds.mjs,24장 두 절 중첩·잘린 입력·반복 3종 각 12회. 실행 시간과 메모리는 보고서 참조.
+M10,룬,조기 발동,1지역과 후반 동일 카드·룬 순서 반전·미장착,해금 전후 문법 같고 장착 순서 일치,PASS,Windows · Node 24.19 / Chromium 134 · ade9910,tests/beta0916-grammar.test.js,"첫 전투와 42번 전투, 정순·역순·미장착, 두 난이도 300회. 구문과 안쪽 근거가 동일."
+M11,저장,이전 영수증,PR 97과 PR 98의 옛 원정 열람 및 재개,옛 정산 불변 신규 판정 정책 구분,PASS,Windows · Node 24.19 / Chromium 134 · ade9910,SAVES.md · tests/beta0916-saves.mjs,"#97과 #98 유지, 기존 정산 재생 및 새 제출·재접속·연습 대조."
+M12,저장,첫 보스,세 보상 각각·가득 참·강화·건너뛰기,선택·다음 화면·저장 후 복구 한 번,PASS,Windows · Node 24.19 / Chromium 134 · ade9910,LEGACY/QA/flow · tests/first-boss-reward-browser.mjs,세 선택지·건너뛰기·가득 참·보유 강화 대조. 다음 상점 및 입장으로 한 번만 이동.
+M13,저장,실패 주입,보상 저장 실패·상점 재진입,중복 보상 없음 진행 가능,PASS,Windows · Node 24.19 / Chromium 134 · ade9910,tests/turn-checkpoints-browser.mjs · tests/recovery0243-browser.mjs --shop,"지연 및 실패 주입, 낡은 쓰기 차단, 보상·상점·재개 검증."
+M14,저장,전투 편집과 패배,연속 드래그·형태 변경·패배 후 재접속,편집 저장 없음 해당 원정만 삭제,PASS,Windows · Node 24.19 / Chromium 134 · ade9910,tests/beta0914-defeat-browser.mjs · tests/beta0910-input-browser.mjs,형태 복원 및 편집 중 추가 자동저장 없음. 패배 후 해당 원정만 정리.
+M15,연출,PC 1920×1080,24장 1배속 2배속 각 확인,조합대 위 중앙 숫자 및 룬음·타격 1회,PASS,Windows · Node 24.19 / Chromium 134 · ade9910,tests/beta0916-feel-browser.mjs · FEEL.md,"PC 24장 1배속·2배속, 점수 위치, 소리와 타격 횟수."
+M16,연출,CPU 감속,같은 장비에서 전후 각 3회 측정,공백 추적과 개선 근거 제출,PASS,Windows · Node 24.19 / Chromium 134 · ade9910,REPORT.md · FEEL.md,"1배·감속 2 각 3회. 일반 최대 간격 중앙값 316→162ms. 감속 1,059→410ms. 250ms 초과 잔여 구간 분석."
+M17,연출,375×667 보상 및 상점,강화 직후 저장·다른 창·이동·다음 강화,가독성과 클릭 유지 중복 비용 없음,PASS,Windows · Node 24.19 / Chromium 134 · ade9910,QA/feel · tests/beta0916-feel-browser.mjs,"토파즈와 비취 보상 및 상점 강화, 저장과 다음 이동. 선택 화면과 연속 강화 비용 확인."
+M18,연출,앱 일시중지,탭 숨김·화면 잠금·복귀·회전,입력 복귀 잔상 중복 소리 없음,부분 확인,Windows · Node 24.19 / Chromium 134 · ade9910,tests/beta0916-feel-browser.mjs,자동화 탭 숨김·복귀·리사이즈. 실기기 화면 잠금·회전은 NOT RUN.
+M19,연출,지원 제한,음소거·자동재생 거절·모션 감소·진동 미지원,필수 점수 읽기와 진행 보존,PASS,Windows · Node 24.19 / Chromium 134 · ade9910,tests/beta0916-feel-browser.mjs · FEEL.md,지원 제약 검사 단독 재실행 성공. 동시 부하 첫 시간 초과 및 재검사 내용 FEEL.md.
+M20,조작,PC 및 태블릿 가로 세로,드래그 직후 탭·룬 순서·연마 대상,터치 누락 없음 원본 카드 표시 유지,PASS,Windows · Node 24.19 / Chromium 134 · ade9910,tests/beta0910-input-browser.mjs · LEGACY/QA/ui,"7화면 연속 입력 140회·삽입 직후 탭 21회, 룬 순서, 연마·제거 전체 카드 접근."
+M21,조작,모바일 375×667 390×844 및 가로,24장 기록과 확인 요청·수동 복사·키보드,스크롤·포커스·닫기 접근 가능,PASS,Windows · Node 24.19 / Chromium 134 · ade9910,REVIEW.md · tests/beta0916-review-browser.mjs,"24장 판정과 좁은 화면에서의 수동 선택, 키보드, 스크롤 및 포커스 복구."
+M22,확인 요청,원본과 고쳐보기,여섯 사유·복사 성공·권한 거절·취소,기존 v1 보존 원정 변경 없음,PASS,Windows · Node 24.19 / Chromium 134 · ade9910,REVIEW.md · QA/reporting,"원본과 연습, 6개 사유, 성공·거절·취소. 원정과 원본 불변."
+M23,확인 요청,개인정보 제한,비정상 속성·임의 사유·네트워크 패널 확인,허용 필드만 복사 외부 요청 없음,PASS,Windows · Node 24.19 / Chromium 134 · ade9910,REVIEW.md · tests/beta0916-review.test.js,"허용 항목만 복사, 비정상 속성과 사유 제외. 자동 전송 없음."
+M24,실기기,저사양 Android 태블릿,장문 공격·강화·효과음·실제 조작,모델과 OS 및 미검수 항목 기록,NOT RUN,미보유,실기기 없음,"Android 태블릿의 실제 터치, 소리, 진동 및 장기 사용 확인 필요."
+M25,실기기,iOS와 설치형 앱,복사·세이프 영역·백그라운드 복귀,실제 확인한 범위만 제출,NOT RUN,미보유,실기기 없음,"실제 iOS·설치형 앱의 권한, 화면 안전 영역, 복귀 확인 필요."
