@@ -1,5 +1,11 @@
 # 0.9.15 베타
 
+## 룬 적용과 구형 원정 이어하기
+
+- [통합 검증 및 재현](beta0915/runes/REPORT.md) · [혼합 저장](beta0915/runes/MIXED.md) · [보스 룬](beta0915/runes/OFFERS.md)
+- PR #97과 같은 표시 버전과 문법 버전이다. 새 제출은 스냅샷의 `runePolicy`로 식별하고, 이전 공격은 원래 해석을 유지한다. 구형 원정의 판정 확인에는 `registryForReceipt`를 사용한다.
+- 기존 원정의 보상 정책은 바꾸지 않는다. 신규 보스 추첨은 새 원정의 `contentManifest.bossRunePolicy`에만 연결한다. 상점·해금·공개한 후보·진행 중인 전투는 갱신하지 않는다.
+
 기준판은 PR #96까지 병합된 `0bec897`이다. 다음 제출의 채점 정책은 `grading.0915.v1`이다. 과거 기록은 확정 당시의 정책으로 읽는다. 원정 자체의 버전과 기존 전투 진행 상태는 바꾸지 않는다.
 
 - [검수 결과와 재현 방법](beta0915/REPORT.md) · [인수표](beta0915/REVIEW/acceptance.csv) · [항구 경합 판독](beta0915/REVIEW/harbor.csv)

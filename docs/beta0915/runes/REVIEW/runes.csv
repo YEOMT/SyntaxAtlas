@@ -1,0 +1,28 @@
+이름,내부 키,검수 종류,발동 기대,비발동 기대,누락,오발동,현행 해금 전후 차이,구형 모사 대표 정문,패치 후 상태,새 정문·반례,발동·근거·점수 변화,복원·화면 검증 자료
+호박 룬,short,공격,144,588,0,0,0,발동,PASS,성립 E001 I run. / 대조 E005 It is a hard game.,누락·과잉·값·해금 차이 0. Lv.1–3 144 양성·588 음성. current 71→99 / before099 71→99,runes/effects.csv · sentences.csv · resumed.csv
+루비 룬,sv,공격,180,552,0,0,0,발동,PASS,성립 E001 I run. / 대조 E002 She is kind.,누락·과잉·값·해금 차이 0. Lv.1–3 180 양성·552 음성. current 71→113 / before099 71→113,runes/effects.csv · sentences.csv · resumed.csv
+사파이어 룬,svc,공격,72,660,0,0,0,발동,PASS,성립 E002 She is kind. / 대조 E001 I run.,누락·과잉·값·해금 차이 0. Lv.1–3 72 양성·660 음성. current 112→179 / before099 112→179,runes/effects.csv · sentences.csv · resumed.csv
+에메랄드 룬,svo,공격,420,312,0,0,0,발동,PASS,성립 E003 I read books. / 대조 E001 I run.,누락·과잉·값·해금 차이 0. Lv.1–3 420 양성·312 음성. current 117→187 / before099 117→187,runes/effects.csv · sentences.csv · resumed.csv
+수정 룬,perfectSentence,공격,720,12,0,0,0,발동,PASS,성립 E001 I run. / 대조 X049 He was happy with book.,누락·과잉·값·해금 차이 0. Lv.1–3 720 양성·12 음성. current 117→147 / before099 117→137,runes/effects.csv · sentences.csv · resumed.csv
+비취 룬,adverbs,공격,144,612,18,0,0,발동,PASS,성립 E004 He works hard. / 대조 E001 I run.,누락·과잉·값·해금 차이 0. Lv.1–3 144 양성·612 음성. current 149→164 / before099 149→154,runes/effects.csv · sentences.csv · resumed.csv
+철 룬,polished,공격,12,726,0,0,0,발동,PASS,성립 X001 I read books. / 대조 E001 I run.,누락·과잉·값·해금 차이 0. Lv.1–3 12 양성·726 음성. current 84→89 / before099 84→89,runes/effects.csv · sentences.csv · resumed.csv
+토파즈 룬,svoo,공격,72,708,24,0,0,해금으로 차단,PASS,성립 E008 I give you a book. / 대조 E001 I run.,누락·과잉·값·해금 차이 0. Lv.1–3 72 양성·708 음성. current 209→355 / before099 95→161,runes/effects.csv · sentences.csv · resumed.csv
+다이아몬드 룬,longSentence,공격,588,144,0,0,0,발동,PASS,성립 E005 It is a hard game. / 대조 E001 I run.,누락·과잉·값·해금 차이 0. Lv.1–3 588 양성·144 음성. current 176→316 / before099 176→316,runes/effects.csv · sentences.csv · resumed.csv
+화석 룬,past,공격,186,546,0,0,0,해금으로 차단,PASS,성립 E011 I ran. / 대조 E001 I run.,누락·과잉·값·해금 차이 0. Lv.1–3 186 양성·546 음성. current 85→115 / before099 71→101,runes/effects.csv · sentences.csv · resumed.csv
+석영 룬,progressive,공격,36,786,0,6,0,해금으로 차단,PASS,성립 E012 I am running. / 대조 E001 I run.,누락·과잉·값·해금 차이 0. Lv.1–3 36 양성·786 음성. current 118→148 / before099 91→121,runes/effects.csv · sentences.csv · resumed.csv
+가넷 룬,svoc,공격,42,738,0,6,0,해금으로 차단,PASS,성립 E026 I make you happy. / 대조 E001 I run.,누락·과잉·값·해금 차이 0. Lv.1–3 42 양성·738 음성. current 225→382 / before099 90→153,runes/effects.csv · sentences.csv · resumed.csv
+백금 룬,presentPerfect,공격,144,630,0,0,0,해금으로 차단,PASS,성립 E013 I have finished my work. / 대조 E001 I run.,누락·과잉·값·해금 차이 0. Lv.1–3 144 양성·630 음성. current 264→422 / before099 189→264,runes/effects.csv · sentences.csv · resumed.csv
+라피스 룬,clauseLink,공격,210,564,0,0,0,해금으로 차단,PASS,성립 E017 I run and you work. / 대조 E001 I run.,누락·과잉·값·해금 차이 0. Lv.1–3 210 양성·564 음성. current 196→294 / before099 123→172,runes/effects.csv · sentences.csv · resumed.csv
+아쿠아마린 룬,infinitive,공격,144,612,0,0,0,해금으로 차단,PASS,성립 E023 I want to run. / 대조 E001 I run.,누락·과잉·값·해금 차이 0. Lv.1–3 144 양성·612 음성. current 277→401 / before099 198→267,runes/effects.csv · sentences.csv · resumed.csv
+자수정 룬,gerund,공격,90,744,30,0,0,해금으로 차단,PASS,성립 E025 I like running. / 대조 E001 I run.,누락·과잉·값·해금 차이 0. Lv.1–3 90 양성·744 음성. current 201→331 / before099 144→194,runes/effects.csv · sentences.csv · resumed.csv
+흑요석 룬,passive,공격,156,588,0,0,0,해금으로 차단,PASS,성립 E047 The book was written by her. / 대조 E001 I run.,누락·과잉·값·해금 차이 0. Lv.1–3 156 양성·588 음성. current 274→520 / before099 133→252,runes/effects.csv · sentences.csv · resumed.csv
+아다만티움 룬,relative,공격,198,570,0,0,0,해금으로 차단,PASS,성립 E052 I see a dog that runs. / 대조 E001 I run.,누락·과잉·값·해금 차이 0. Lv.1–3 198 양성·570 음성. current 396→831 / before099 198→415,runes/effects.csv · sentences.csv · resumed.csv
+미스릴 룬,unrealPresent,공격,186,570,0,0,0,해금으로 차단,PASS,"성립 E083 Seeing you, I smiled. / 대조 E001 I run.",누락·과잉·값·해금 차이 0. Lv.1–3 186 양성·570 음성. current 486→972 / before099 270→540,runes/effects.csv · sentences.csv · resumed.csv
+장미석 룬,roseQuartz,공격,228,504,0,0,0,당시 미존재,PASS,성립 E002 She is kind. / 대조 E001 I run.,누락·과잉·값·해금 차이 0. Lv.1–3 228 양성·504 음성. current 104→116,runes/effects.csv · sentences.csv · resumed.csv
+월장석 룬,moonstone,공격,132,648,0,0,0,당시 미존재,PASS,"성립 E083 Seeing you, I smiled. / 대조 E001 I run.",누락·과잉·값·해금 차이 0. Lv.1–3 132 양성·648 음성. current 211→316,runes/effects.csv · sentences.csv · resumed.csv
+핑크다이아몬드 룬,pinkDiamond,공격,246,570,0,0,0,당시 미존재,PASS,성립 E050 The book has been written by her. / 대조 E001 I run.,누락·과잉·값·해금 차이 0. Lv.1–3 246 양성·570 음성. current 654→981,runes/effects.csv · sentences.csv · resumed.csv
+금빛 룬,openingHand,운영 12쌍,,,,,0,적용,PASS,initialHand · 현재/이전 각 난이도 1/2 × Lv.1–3,"12/12. D1 6→8, 6→9, 6→10",runes/utility.csv · tests/beta099-economy.test.js
+옥 룬,handSize,운영 12쌍,,,,,0,적용,PASS,handLimit · 현재/이전 각 난이도 1/2 × Lv.1–3,"12/12. D1 10→12, 10→13, 10→14",runes/utility.csv · tests/beta099-economy.test.js
+구리 룬,discards,운영 12쌍,,,,,0,적용,PASS,discardActions · 현재/이전 각 난이도 1/2 × Lv.1–3,"12/12. D1 4→5, 4→6, 4→7",runes/utility.csv · tests/beta099-economy.test.js
+타파이트 룬,taaffeite,운영 12쌍,,,,,0,적용,PASS,turnLimit · 현재/이전 각 난이도 1/2 × Lv.1–3,"12/12. D1 6→7, 6→7, 6→8",runes/utility.csv · tests/beta099-economy.test.js
+공작석 룬,malachite,운영 12쌍,,,,,0,적용,PASS,turnDraw · 현재/이전 각 난이도 1/2 × Lv.1–3,"12/12. D1 3→4, 3→5, 3→6",runes/utility.csv · tests/beta099-economy.test.js
