@@ -8,6 +8,14 @@ import {mountCombatQA} from './helpers/combat-ui-browser.js';
 
 process.env.VITE_HALL_FIRESTORE_ENABLED='false';
 const out='.local-validation/beta0916/homograph';
+// The pack uses a legacy adjective. Also exercise a sentence made
+// entirely from vocabulary still available in new expeditions.
+const cases=[
+ {text:'I have found working with children interesting',words:['i','have','find','work','with','child','interesting'],
+  forms:[[3,'form.work.ing'],[5,'form.child.plural']],legacy:true},
+ {text:'I have found reading books useful',words:['i','have','find','read','book','useful'],
+  forms:[[3,'form.read.ing'],[4,'form.book.plural']],legacy:false}
+];
 await mkdir(out,{recursive:true});
 const server=await createServer({base:'/',logLevel:'error',server:{host:'127.0.0.1',port:0,watch:null,hmr:false}});
 await server.listen();
@@ -28,7 +36,8 @@ try{
    const {GUIDED_VERSION}=await import('/src/game/guidedTutorial.js');
    const {submissionRegistry}=await import('/src/data/language/index.js');
    await document.fonts.ready;
-   q.assign=difficulty=>{
+   const {vocabularySupplyAllowed,hasVocabulary019}=await import('/src/data/vocabularyPolicy.js');
+   q.assign=({difficulty,words,legacy})=>{
     q.c=new RunController({profile:{...newProfile('UI QA'),guidedTutorialCompletedVersion:GUIDED_VERSION,
      firstRuneIntroSeen:true,storyClearCount:1,difficulty2Unlocked:true,finalClearIds:['qa.final']}});
     q.f.checked(q.c,{type:'NEW_RUN',config:{seed:'qa-activity-916',difficulty,vocabularyMode:'FREE',starterDeckId:'traveler'}});
@@ -42,7 +51,9 @@ try{
      return instanceId;
     });
     const registry=submissionRegistry(state);
-    const words=['i','have','find','work','with','child','interesting'];
+    if(!hasVocabulary019(state))throw Error('Missing current vocabulary policy');
+    const excluded=words.filter(w=>!vocabularySupplyAllowed('card.'+w,state));
+    if(excluded.join(',')!==(legacy?'interesting':''))throw Error('Supply mismatch');
     const ids=[...handIds,...drawIds].slice(0,words.length);
     for(const [i,id] of ids.entries()){
      const def=registry.cardById['card.'+words[i]];
@@ -56,21 +67,21 @@ try{
   const press=l=>touch?l.tap():l.click();
   const board=page.locator('.combat-sentence .word-card');
   const choice=id=>page.locator('dialog[open] [data-form-id="'+id+'"]');
-  for(const difficulty of [1,2])for(const kind of ['past','pp']){
-   await page.evaluate(d=>q.assign(d),difficulty);
+  for(const scenario of cases)for(const difficulty of [1,2])for(const kind of ['past','pp']){
+   await page.evaluate(options=>q.assign(options),{difficulty,...scenario});
    const form='form.find.'+kind;
-   for(let i=0;i<7;i++){
+   for(let i=0;i<scenario.words.length;i++){
     await press(page.locator('.hand-cards>.word-card:not([hidden]) .card-body').first());
     await board.nth(i).waitFor();
    }
-   for(const [index,id] of [[2,form],[3,'form.work.ing'],[5,'form.child.plural']]){
+   for(const [index,id] of [[2,form],...scenario.forms]){
     await press(board.nth(index).locator('.form-button'));
     if(index===2){
      const labels=await Promise.all(['past','pp'].map(t=>choice('form.find.'+t).innerText()));
      assert.match(labels[0],/found\s+과거/);
      assert.doesNotMatch(labels[0],/분사/);
      assert.match(labels[1],/found\s+과거분사/);
-     if(kind==='past'&&difficulty===1)await page.screenshot({path:out+'/'+width+'-choices.png'});
+     if(scenario.legacy&&kind==='past'&&difficulty===1)await page.screenshot({path:out+'/'+width+'-choices.png'});
     }
     await press(choice(id));
     await page.waitForFunction(([i,expected])=>q.c.getState().combat.sentenceSlots[i].selection?.formId===expected,[index,id]);
@@ -86,7 +97,7 @@ try{
      runes:r.scoreTimeline.filter(e=>e.phase==='RUNES').map(e=>e.sourceId)};
    });
    console.log(width,difficulty,JSON.stringify(result));
-   assert.equal(result.sentence,'I have found working with children interesting');
+   assert.equal(result.sentence,scenario.text);
    assert.equal(result.form,form);
    assert.equal(result.fixed,true);
    assert.equal(result.grade,kind==='past'?'MINOR':'FULL');
