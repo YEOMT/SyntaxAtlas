@@ -36,7 +36,7 @@ for(const difficulty of [1,2]){
     saved.add(n);
     const next=load(c);
     const {resolution:r}=send(next,type,cmd);
-    assert.equal(r.sentenceSnapshot.gradingPolicy,'grading.0915.v1');
+    assert.equal(r.sentenceSnapshot.gradingPolicy,'grading.0916.v1');
     send(next,'FINISH_PRESENTATION',{attackId:r.attackId});
     assert.equal(next.getState().gradingPolicy,'grading.0911.v1');
     for(const receipt of next.getState().stats.history){
@@ -52,7 +52,7 @@ for(const difficulty of [1,2]){
  const end=load(c);
  const last=end.getState().stats.lastAttack;
  assert.equal(verdict(last).appVersion,'0.90.14');
- assert.equal(verdict(last,createPractice(last).check()).appVersion,'0.90.15');
+ assert.equal(verdict(last,createPractice(last).check()).appVersion,'0.90.16');
  assert.equal(end.getState().progress.contentBoundary,'FINAL50_CLEAR');
  assert.equal(restored,50);
  console.log({difficulty,restored,ending:end.getState().progress.contentBoundary});

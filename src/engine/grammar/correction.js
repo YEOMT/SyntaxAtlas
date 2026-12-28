@@ -39,6 +39,10 @@ export function correction(tokens,registry,issue,indices,context={}){
  case 'PRONOUN_CASE':{
   const subject=context.role==='SUBJECT';
   const target=forms.find(f=>f.allowedRoleCandidates.includes(subject?'NP_SUBJECT':'NP_OBJECT'))?.surface;
+  if(context.role==='GERUND_ACTOR'){
+   const owner=forms.find(f=>f.allowedRoleCandidates.includes('POSSESSIVE_DETERMINER'))?.surface;
+   return point(target,'활동의 주체를 목적격'+(owner?'이나 소유격 '+owner:'')+'로 써요.');
+  }
   return point(target,subject?'주어 자리에는 주격을 써요.':`${previous?.surface??'동사'} 뒤에는 목적격을 써요.`);
  }
  case 'INFINITIVE_BASE_REQUIRED':
@@ -70,6 +74,19 @@ export function correction(tokens,registry,issue,indices,context={}){
 
 // A missing word has no card of its own. Point to the actual unfinished
 // constituent, without inventing a noun, verb, or punctuation in its place.
+// Describe the winning tree only. The lower verb may have its own
+// object and a whole clause may surround this predicate.
+export function activityFeedback(analysis,tokens){
+ const node=id=>analysis.nodes.find(n=>n.id===id);
+ const text=n=>tokens.filter(t=>n.cardIds.includes(t.cardInstanceId)).map(t=>t.surface).join(' ');
+ for(const clause of analysis.clauses){
+  if(clause.frameId!=='frame.svoc')continue;
+  const object=node(clause.objectNodeId),predicate=node(clause.objectComplementNodeId);
+  if(!predicate||!analysis.nonfinitePhrases.some(p=>p.nodeId===object?.id&&p.interpretation==='GERUND'))continue;
+  return text(object)+' 전체가 목적어인 활동이에요. '+text(predicate)+' 부분은 그 활동을 설명해요.';
+ }
+}
+
 export function incompleteFeedback(analysis,tokens,punctuation){
  const issue=analysis.issues[0];
  if(!issue)return;

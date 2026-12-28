@@ -44,7 +44,7 @@ export function createScoreEffects(root,display=()=>({})){
      const gap=Math.min(24,.34*total/Math.max(1,row.cards.length-1));
      row.cards.forEach((card,i)=>{
        const visual=card.querySelector('.card-motion')??card;
-       animate(visual,[{transform:'none'},{transform:'translateY(-4%)',filter:'brightness(1.13)',offset:.46},{transform:'none'}],
+       animate(visual,[{transform:'none'},{transform:'translateY(-4%)',...(!cue.lowBudget&&{filter:'brightness(1.13)'}),offset:.46},{transform:'none'}],
          {duration:total-gap*(row.cards.length-1),delay:i*gap});
      });
      const draw=(cls,style,frames)=>{
@@ -64,11 +64,12 @@ export function createScoreEffects(root,display=()=>({})){
    });
    return firstLine;
  };
- const clear=()=>{for(const a of animations)a.cancel();animations.clear();for(const n of particles)n.remove();particles.clear();root.querySelectorAll('.evidence-static,.combo-static').forEach(n=>n.classList.remove('evidence-static','combo-static'));root.querySelectorAll('[data-feedback]').forEach(n=>{delete n.dataset.feedback;delete n.dataset.comboTier;n.style.removeProperty('color');n.style.removeProperty('text-shadow');});};
+ const clear=()=>{cards.clear();for(const a of animations)a.cancel();animations.clear();for(const n of particles)n.remove();particles.clear();root.querySelectorAll('.evidence-static,.combo-static').forEach(n=>n.classList.remove('evidence-static','combo-static'));root.querySelectorAll('[data-feedback]').forEach(n=>{delete n.dataset.feedback;delete n.dataset.comboTier;n.style.removeProperty('color');n.style.removeProperty('text-shadow');});};
  return {
+  card(id){return cards.get(id);},
   begin(options){
    clear();seen.clear();settings=options;
-   cards.clear();
+   // The board is locked until the replay ends.
    for(const n of root.querySelectorAll('.combat-sentence [data-card-id]'))cards.set(n.dataset.cardId,n);
   },
   score(event,count,cue){
@@ -97,6 +98,7 @@ export function createScoreEffects(root,display=()=>({})){
     const role=event.phase==='MAIN_FRAME'&&card.dataset.argumentRole;
     const delay=role==='IO'?0:role==='DO'?Math.min(100,(cue?.actualDurationMs??270)*(settings.speed??1)*.38):Math.min(90,i*18);
     if(role)animate(card,[{filter:'brightness(1)'},{filter:'brightness(1.14) drop-shadow(0 0 4px '+(role==='IO'?'#ffc767':'#60e8ff')+')'},{filter:'brightness(1)'}],{duration:155,delay});
+    if(cue?.lowBudget&&ids.length>5&&!role)return; // retain every outline, avoid 24 simultaneous layers
     animate(visual,[{transform:'translateY(0) scale(1) rotate(0)'},{transform:'translateY(1px) scale(.97)',offset:.18},{transform:`translateY(${meaningful?-4:-2}px) scale(${meaningful?1.045:1.02}) rotate(${meaningful?(i%2?1.2:-1.2):0}deg)`,offset:.46},{transform:'translateY(1px) scale(.99) rotate(0)',offset:.72},{transform:'translateY(0) scale(1) rotate(0)'}],{duration:role?160:280,delay});
    });
    const summary=root.querySelector('[data-presentation="sentence-summary"]');if(hidden&&summary){summary.classList.add('evidence-static');summary.dataset.evidenceCount=String(hidden);}

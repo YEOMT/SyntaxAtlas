@@ -66,7 +66,7 @@ export function verdict(record,practice=null){
  });
  const hits=list(a.grammarHits??a.scoreableTags).map(h=>h?.tag??h).filter(tag=>tags.has(tag));
  return {schema:'syntax-atlas-verdict-v1',source:practice?'practice':'record',
-  appVersion:practice?APP_VERSION:allowed(context.appVersion,[APP_VERSION,'0.90.14','0.90.13','0.90.12','0.90.11','0.90.10']),
+  appVersion:practice?APP_VERSION:allowed(context.appVersion,[APP_VERSION,'0.90.15','0.90.14','0.90.13','0.90.12','0.90.11','0.90.10']),
   gradingPolicy:isSubmissionPolicy(policy)||policy===PREVIOUS_GRADING?policy:null,
   languagePolicy:version(s.languageVersion??a.languagePolicyVersion,/^0\.(?:[1-9]|1[01249])\.[012]$/),
   stageId:version(context.stageId,/^stage\.(?:0[1-9]|10|final)$/),
@@ -76,4 +76,20 @@ export function verdict(record,practice=null){
   grade:allowed(a.credit?.grade,['FULL','MINOR','LOCAL','FRAGMENT','ZERO']),
   issues,...reading(a.interpretation,tokens.length),grammarHits:[...new Set(hits)],
   ...(!practice?{regionCount:int(record.regionCount,0,1),suppressed:bool(record.turnEndReceipt?.suppressed)}:{})};
+}
+
+export const reviewReasons=Object.freeze({
+ ZERO:'0점이 이상해요',DEDUCTION:'감점 이유가 궁금해요',FRAME:'문장 형식이 달라요',
+ RUNE:'룬이 안 터졌어요',TARGET:'목표 문법이 안 나왔어요',OTHER:'기타'
+});
+// A practice result needs its own frame. Never fall back to the original
+// attack's interpretation, or include free text from the surrounding record.
+const frameIds=new Set(['frame.svc','frame.svoc',...Object.keys(registry.frameById)]);
+export function reviewVerdict(record,practice=null,reason){
+ if(typeof reason!=='string'||!Object.hasOwn(reviewReasons,reason))return null;
+ if(practice&&!practiceOrigin(record))return null;
+ const body=verdict(record,practice);
+ if(!body)return null;
+ const frame=practice?practice.analysis?.mainFrameId:record.mainFrameId;
+ return {schema:'syntax-atlas-review-v1',reason,mainFrameId:frameIds.has(frame)?frame:null,verdict:body};
 }

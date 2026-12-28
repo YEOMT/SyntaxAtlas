@@ -1,4 +1,5 @@
-.practice-actions{display:grid;justify-items:start;gap:3px;margin-block:.5rem}
+.practice-actions{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-block:.5rem}
+.practice-actions button+button{margin:0}
 @media (orientation:landscape) and (max-height:450px){
  .app-dialog[data-size="grammar"] .credit-panel:has(+.practice-actions){line-height:1.35;gap:2px}
  .app-dialog[data-size="grammar"] .credit-panel+.practice-actions{margin-block:3px 0}
@@ -16,6 +17,22 @@ dialog.app-dialog.practice-open[open]{display:block;width:min(55rem,96vw);height
 .practice-sheet button:not(.form-button){padding:.5rem .65rem;white-space:nowrap}
 .practice-copy textarea::selection{color:white;background:#1c4074}
 .practice-copy textarea{width:100%;flex:1;min-height:0;overflow:auto;resize:none;padding:.75rem;color:inherit;background:#080e1966;font:14px/1.4 monospace;user-select:text;-webkit-user-select:text;touch-action:pan-y}
+.review-content{display:flex;flex-direction:column;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;padding:4px clamp(4px,2vw,24px);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.review-content>*{flex:none}
+.practice-sheet .review-source{margin:.25rem 0;overflow-wrap:anywhere}
+.review-source strong,.review-content>strong{color:var(--gold,#ffe5aa);font-size:.92rem}
+.review-source span{display:block;line-height:1.4;margin-block:3px}
+.review-content .review-source span{font-size:clamp(17px,3vw,23px)}
+.review-content p{margin:5px 0;font-size:.9rem}
+.review-content label{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-block:12px}
+.review-content select{font-size:16px;min-height:44px;min-width:0;width:min(100%,18rem);color:inherit;background:var(--stage-base,#152537);border:1px solid var(--battle-edge,#c1ad85);border-radius:6px;padding-inline:8px}
+.review-content ol{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px;padding:0;list-style:none}
+.review-content li{display:grid;gap:1px;padding:4px 8px;text-align:center;background:#03151e57;border-radius:6px}
+.review-content li small{font-size:.77rem;line-height:1.25}
+.review-content textarea{flex:1 0 8rem;margin-top:4px;box-sizing:border-box;font-size:16px;word-break:normal;overflow-wrap:anywhere}
+.review-sheet .practice-row{flex-wrap:nowrap;gap:6px;margin:0}
+.review-sheet .practice-row p{flex:1;min-width:0;font-size:.86rem;line-height:1.35;margin:0}
+.review-sheet .practice-row button{margin:0}
 .practice-tools,.practice-feedback,.practice-board{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
 .practice-feedback:empty{display:none}
 .practice-feedback{max-height:24%;min-height:48px;font-size:.9rem;line-height:1.4}

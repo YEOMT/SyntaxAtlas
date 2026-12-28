@@ -3,7 +3,7 @@
 // grammatical slots (null), used only to prove a reading, never to score one.
 import {hasGrammar097,hasGrammar098,hasGrammar0910,hasGrammar0911,hasGrammar0915,hasPropositions} from '../../data/betaPolicy.js';
 import {formsForCard} from '../../data/language/index.js';
-import {incompleteFeedback,parallelFeedback} from './correction.js';
+import {activityFeedback,incompleteFeedback,parallelFeedback} from './correction.js';
 import {parseSupportedClause} from './parser.js';
 
 const id=t=>t.cardInstanceId;
@@ -964,7 +964,8 @@ export function gradeSubmission(base,tokens,registry,punctuation,harborTarget=fa
  }
  const grade=zero?'ZERO':rateOrder[Math.max(0,...clauses.map(c=>rateOrder.indexOf(c.grade)))];
  const parallel=current&&!zero&&a.issues.length?parallelFeedback(a,tokens,clauses):null;
- const praiseKo=proposal?.praiseKo??parallel??(zero?(current?'':'누가 무엇을 하는지부터 만들어 볼까요?'):
+ const activity=registry.syntax0916&&grade==='FULL'?activityFeedback(a,tokens):null;
+ const praiseKo=proposal?.praiseKo??activity??parallel??(zero?(current?'':'누가 무엇을 하는지부터 만들어 볼까요?'):
   grade==='FULL'?'문장 구조가 완성됐어요.':
   clauses.length>1&&clauses[0].grade==='FULL'&&grade==='FRAGMENT'?
    sentence(tokens.filter(t=>!excluded.has(id(t)))).slice(0,-1)+'까지 인정했어요.':

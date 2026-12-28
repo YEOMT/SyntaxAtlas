@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {writeFileSync} from 'node:fs';
 import {analyzeSentence,snapshotFromText} from '../src/engine/grammar/index.js';
-import {grading095,grading097,grading098,grading0911,registryForVersion,makeToken} from '../src/data/language/index.js';
+import {grading0915,grading095,grading097,grading098,grading0911,registryForVersion,makeToken} from '../src/data/language/index.js';
 import {start,choose} from './helpers/grammar0244.js';
 
 // Each entry names a registered binding and an independent, constructible example.
@@ -189,10 +189,7 @@ test('0.9.10 • all 180 earlier readings plus watch, clean and plan with on',()
  assert.equal(verifyVerbReadings(current,additions),183);
 });
 
-test('0.9.15 • verify every historical reading and the new frame inventory on the active policy',()=>{
- const current=registryForVersion(start().getState());
- assert.equal(current.gradingPolicy,'grading.0915.v1');
- const readings={
+const readings0915={
   watch:{sv:'My friends watched at home'},clean:{sv:'The students clean at school'},
   plan:{sv:'We plan on playing games'},remember:{sv:'I remember clearly'},
   see:{sv:'Can she see?','svoc.np':'They see me as their teacher'},
@@ -204,7 +201,17 @@ test('0.9.15 • verify every historical reading and the new frame inventory on 
   picture:{'svoc.ing':'She pictured me working','svoc.np':'She pictured her friend as a teacher'},
   make:{'svc.np':'The teachers make good friends'},know:{'svoc.to':'We know the teachers to be kind'}
  };
- assert.equal(verifyVerbReadings(current,readings),199);
+test('0.9.15 • verify every historical reading and the new frame inventory on the historical policy',()=>{
+ assert.equal(grading0915.gradingPolicy,'grading.0915.v1');
+ assert.equal(verifyVerbReadings(grading0915,readings0915),199);
+});
+
+test('0.9.16 • 199 preserved readings plus an imagined activity as a direct object',()=>{
+ const current=registryForVersion(start().getState());
+ assert.equal(current.gradingPolicy,'grading.0916.v1');
+ assert.equal(verifyVerbReadings(current,{...readings0915,
+  picture:{...readings0915.picture,'svo.gerund':'She pictures working with the teacher'}
+ }),200);
 });
 
 test('0.9.1 • runtime primary bindings per lexical verb and auxiliaries',()=>{

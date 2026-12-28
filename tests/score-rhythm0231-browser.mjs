@@ -44,7 +44,7 @@ try{
      // The first SVO rune and the first polished card retain 320/360 ms.
      // From the second polished card the previous dwell is 260/220/200 ms.
      const prior=expected.indexOf(prev.eventId);
-     const runeDelay=['grading.0910.v1','grading.0911.v1','grading.0915.v1'].includes(r.sentenceSnapshot.gradingPolicy)&&prior>=2
+     const runeDelay=['grading.0910.v1','grading.0911.v1','grading.0915.v1','grading.0916.v1'].includes(r.sentenceSnapshot.gradingPolicy)&&prior>=2
       ?prior===2?55:prior===3?35:25
       :prev.eventId===expected[0]?85:105;
      const expectedDelay=prev.sourceType==='RUNE'?runeDelay:Math.round(({COMPLETE_BONUS:280,MAIN_FRAME:320}[prev.phase]??295)/2)-75;

@@ -104,7 +104,7 @@ const newReplayId=()=>'replay.'+(++replaySequence);
  * @param {Object} resolution committed, immutable attack result
  * @param {Object} viewContext callbacks begin/onScore/highlight/pulseRune/setPower/charge/lunge/impact/finish/setLocked
  * @param {{speed?:number,effectsOff?:boolean,reducedMotion?:boolean,signal?:AbortSignal,document?:Document,wait?:Function}} options
- * @returns {Promise<{status:string,reason:string|null,attackId:string|undefined}>}
+ * @returns {Promise<{status:string,reason:string|null,lastEventId:string|null,attackId:string|undefined}>}
  */
 export async function playAttack(resolution, viewContext = {}, options = {}) {
   options = { ...options, reducedMotion: options.reducedMotion ?? globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false };
@@ -142,6 +142,9 @@ export async function playAttack(resolution, viewContext = {}, options = {}) {
   // Credit is bounded (1s/callback, at most one timeline), never granted to an
   // async wait or a stalled phase; the original active-time allowance is intact.
   const started=now();let watchdog=null;
+  // Bounded replay-local diagnostics. Nothing here is added to a save or receipt.
+  const phases={};
+  let lastEventId=null,lastFrame=started,peakGapMs=0,peakPhase=null;
   const native=!options.guided&&!options.wait;
   const win=native&&document?.defaultView;
   let deadline=started,slow=false,healthy=0;
@@ -155,6 +158,8 @@ export async function playAttack(resolution, viewContext = {}, options = {}) {
       function tick(time){
         const t=now();
         worst=Math.max(worst,t-last);last=t;
+        if(t-lastFrame>peakGapMs){peakGapMs=t-lastFrame;peakPhase=step.kind;}
+        lastFrame=t;
         // A RAF stamp can be much older than the callback when the renderer is
         // busy. Only WAAPI travel must wait for the document timeline itself.
         const elapsed=step.flight||step.kind==='RUNE_FLIGHT'?time:t;
@@ -203,6 +208,9 @@ export async function playAttack(resolution, viewContext = {}, options = {}) {
       }
       const step=timeline[timelineIndex];
       const beatStart=now();
+      const metric=step.event?.sourceType==='RUNE'?'RUNE':step.kind;
+      const phase=phases[metric]??={steps:0,workMs:0,elapsedMs:0};
+      phase.steps++;
       deadline+=step.duration;
       const remaining=()=>native?deadline-now():step.duration;
       const lowBudget=slow||!!options.lowBudget;
@@ -211,8 +219,9 @@ export async function playAttack(resolution, viewContext = {}, options = {}) {
         if(cue.leadHz)lastLeadHz=cue.leadHz;
         invoke('clearHighlights');
         const mainFrame=step.event.phase==='MAIN_FRAME';
-        invoke('highlight', step.event.highlightCardIds ?? step.event.cardIds ?? [], mainFrame ? resolution.analysis?.resolvedTokenRoles ?? [] : [], mainFrame ? resolution.analysis?.nodes?.filter(node=>['INDIRECT_OBJECT','DIRECT_OBJECT'].includes(node.grammaticalRole))??[] : []);
+        invoke('highlight', step.event.highlightCardIds ?? step.event.cardIds ?? [], mainFrame ? resolution.analysis?.resolvedTokenRoles ?? [] : [], mainFrame ? resolution.analysis?.nodes?.filter(node=>['INDIRECT_OBJECT','DIRECT_OBJECT'].includes(node.grammaticalRole))??[] : [], lowBudget);
         invoke('onScore', step.event, { step: scoreStep++, intensity,combo:step.combo,cue });
+        lastEventId=step.event.eventId??cue?.displayEventKey??null;
 
       } else if (step.kind === 'POWER') {
         invoke('setPower', resolution.finalPower);
@@ -245,6 +254,9 @@ export async function playAttack(resolution, viewContext = {}, options = {}) {
         const fraction=step.kind==='SCORE'?.64:step.kind==='LOCK'?0:.88;
         until=Math.max(deadline,beatStart+step.duration*fraction);
       }
+      const workMs=now()-beatStart;
+      phase.workMs+=workMs;
+      phase.elapsedMs+=workMs;
       if(reason)break;
       if(!dwell&&step.kind==='SCORE')continue;
       if(options.guided){
@@ -262,6 +274,7 @@ export async function playAttack(resolution, viewContext = {}, options = {}) {
           paintOverrunMs=Math.min(plannedDuration,paintOverrunMs+Math.min(250,overrun));
         }
       }
+      phase.elapsedMs+=now()-beatStart-workMs;
       const cueId=step.kind==='SCORE'&&step.event.phase==='CARD_BASE'&&timeline[timelineIndex+1]?.event?.phase!=='CARD_BASE'?'T26':step.kind==='SCORE'&&step.event.phase==='COMPLETE_BONUS'?'T27':step.kind==='POWER'?'T28':null;
       if(options.guided&&options.waitForGate&&cueId&&!reason){
         clock.pause(true);
@@ -284,7 +297,8 @@ export async function playAttack(resolution, viewContext = {}, options = {}) {
     ]) { try { safeCall(viewContext, method, ...args); } catch { reason ??= 'view-error'; } }
     if(ownsView())playbacks.delete(owner);
   }
-  return { status: reason ? options.guided?'INTERRUPTED':'FAST_FORWARDED' : 'FINISHED', reason, attackId: resolution.attackId,plannedDuration,watchdogMs,viewWorkMs,paintOverrunMs };
+  return { status: reason ? options.guided?'INTERRUPTED':'FAST_FORWARDED' : 'FINISHED', reason, lastEventId,
+    attackId: resolution.attackId,plannedDuration,watchdogMs,viewWorkMs,paintOverrunMs,phases,peakGapMs,peakPhase };
 }
 
 const find = (root, name) => root.querySelector(`[data-presentation="${name}"]`);
@@ -323,6 +337,7 @@ export function connect(root, fromCardId, toCardIds) {
 export function createDOMPresentation(root, { audio, hpMax } = {}) {
   if (!root?.querySelector) throw new TypeError('Presentation root element required');
   const overlay=createScoreOverlay(root);
+  const cardFor=id=>scoreEffects.card(id)??findCard(root,id);
   const scoreEffects=createScoreEffects(root,()=>({score:overlay.number,label:overlay.label}));
   const runeEffects=createRuneEffects(root,{score:()=>overlay.number,audio});
   let current = null, settings = {}, animations = [],effectNodes=[],lungeAnimation=null,attackBody=null,attackLayer=null,visualSnapshot=null;
@@ -386,26 +401,33 @@ export function createDOMPresentation(root, { audio, hpMax } = {}) {
     const rect={left,top,width:Math.max(...boxes.map(r=>r.right))-left,height:Math.max(...boxes.map(r=>r.bottom))-top},body=root.ownerDocument.createElement('div');body.className='core-attack-body';body.inert=true;body.setAttribute('aria-hidden','true');
     // A submitted board never changes its text. Cache computed paint only
     // within this snapshot. Engravings on equal frames share no text metrics.
-    const paint=new Map();
+    const paint=new Map(),templates=new Map();
     for(const [index,source] of sources.entries()){
-      const box=boxes[index],copy=source.cloneNode(true);
-      const frame=[source.className,source.style.cssText,box.width,box.height].join('|');
+      const box=boxes[index];
+      const frame=[source.className,source.dataset.polish,source.dataset.rarity,source.style.cssText,box.width,box.height].join('|');
       const face=frame+'|'+source.dataset.definition+'|'+source.dataset.form+'|'+source.textContent;
-      const originals=[source,...source.querySelectorAll('*')],copies=[copy,...copy.querySelectorAll('*')];
-      originals.forEach((node,i)=>{
-        const target=copies[i];
-        const decoration=node.matches('.card-rarity-finish,.card-engraving,.engraving-corner,.engraving-line');
-        const key=[decoration?frame:face,i,node.className,node.style.cssText].join('|');
-        let css=paint.get(key);
-        if(!css){
-          const style=getComputedStyle(node);
-          css=paintKeys.map(prop=>prop+':'+style.getPropertyValue(prop)).join(';');
-          paint.set(key,css);
-        }
-        target.style.cssText+=';'+css;
-        for(const attr of [...target.attributes])if(attr.name==='id'||attr.name.startsWith('data-')||attr.name==='tabindex')target.removeAttribute(attr.name);
-        target.removeAttribute('aria-label');if('tabIndex'in target)target.tabIndex=-1;target.style.animation='none';target.style.transition='none';target.style.transform='none';target.style.pointerEvents='none';
-      });
+      const template=templates.get(face);
+      const copy=(template??source).cloneNode(true);
+      if(!template){
+        const originals=[source,...source.querySelectorAll('*')],copies=[copy,...copy.querySelectorAll('*')];
+        originals.forEach((node,i)=>{
+          const target=copies[i];
+          if(!copy.contains(target))return;
+          const decoration=node.matches('.card-rarity-finish,.card-engraving,.engraving-corner,.engraving-line');
+          const key=[decoration?frame:face,i,node.className,node.style.cssText].join('|');
+          let css=paint.get(key);
+          if(!css){
+            const style=getComputedStyle(node);
+            if(i&&style.display==='none'){target.remove();return;}
+            css=paintKeys.map(prop=>prop+':'+style.getPropertyValue(prop)).join(';');
+            paint.set(key,css);
+          }
+          target.style.cssText+=';'+css+';animation:none;transition:none;transform:none;pointer-events:none';
+          for(const attr of [...target.attributes])if(attr.name==='id'||attr.name.startsWith('data-')||attr.name==='tabindex')target.removeAttribute(attr.name);
+          target.removeAttribute('aria-label');if('tabIndex'in target)target.tabIndex=-1;
+        });
+        templates.set(face,copy);
+      }
       Object.assign(copy.style,{position:'absolute',left:`${box.left-rect.left}px`,top:`${box.top-rect.top}px`,width:`${box.width}px`,height:`${box.height}px`,margin:'0'});body.append(copy);
     }
     return {body,rect,sources};
@@ -678,7 +700,6 @@ export function createDOMPresentation(root, { audio, hpMax } = {}) {
       viewportKey=viewportSignature();viewportHost=root.ownerDocument.fullscreenElement??root.ownerDocument.body; showHp(resolution.enemyHpBefore);showBossState(resolution.bossStateBefore);
       overlay.begin(resolution.attackId,options);runeEffects.begin(options,resolution);text('score', '0'); text('label', '문장을 펼칩니다'); text('power', '');
       const enemy = find(root, 'enemy');monsterViewFor(enemy)?.begin(options,resolution);bossViewFor(root)?.begin(resolution); if (enemy) { enemy.style.opacity = '1'; enemy.dataset.defeated = 'false'; }
-      root.style.setProperty('--attack-intensity', String(options.intensity));
     },
     onScore(event, { step, combo=0, cue }) {
       // Reject stale callbacks before changing the label, number or heat.
@@ -691,14 +712,14 @@ export function createDOMPresentation(root, { audio, hpMax } = {}) {
       effectNodes.forEach(n=>n.remove());effectNodes=[];
       if(event.sourceId==='CLAUSE.RELATIVE')for(const r of current.analysis.relativeClauses??[]){
         const line=connect(root,r.antecedentHeadCardId,[r.cardIds[0]]);line?.querySelectorAll('path').forEach(p=>{p.setAttribute('stroke','#b8985d');p.setAttribute('stroke-width','1.5');});
-        const head=findCard(root,r.antecedentHeadCardId);if(head)head.dataset.relativeAntecedent='true';
-        for(const id of r.cardIds){const card=findCard(root,id);if(card)card.dataset.relativeRole=r.relativeRole;}
-        const first=findCard(root,r.cardIds[0]);if(first){const label=root.ownerDocument.createElement('span');label.dataset.relativeLabel='true';label.textContent=({SUBJECT:'주격 관계절',OBJECT:'목적격 관계절',ADVERBIAL:'관계부사절'})[r.relativeRole]+(r.markerOmitted?' · 관계사 생략':'');first.append(label);}
+        const head=cardFor(r.antecedentHeadCardId);if(head)head.dataset.relativeAntecedent='true';
+        for(const id of r.cardIds){const card=cardFor(id);if(card)card.dataset.relativeRole=r.relativeRole;}
+        const first=cardFor(r.cardIds[0]);if(first){const label=root.ownerDocument.createElement('span');label.dataset.relativeLabel='true';label.textContent=({SUBJECT:'주격 관계절',OBJECT:'목적격 관계절',ADVERBIAL:'관계부사절'})[r.relativeRole]+(r.markerOmitted?' · 관계사 생략':'');first.append(label);}
       }
       if(event.phase==='LINKS'){
-        for(const [i,c]of (current.analysis.clauses??[]).entries()){const ids=current.analysis.nodes.find(n=>n.id===c.nodeId)?.cardIds??[];for(const id of ids){const card=findCard(root,id);if(card)card.dataset.clauseGroup=String(i%3);}}
-        for(const n of current.analysis.nodes.filter(n=>n.type==='CONTENT_CLAUSE'))for(const id of n.cardIds){const card=findCard(root,id);if(card)card.dataset.contentObject='true';}
-        for(const id of event.connectToCardIds??[]){const card=findCard(root,id);if(card){card.classList.add('connector-bridge');animate(card,[{filter:'brightness(1)'},{filter:'brightness(2)',boxShadow:'0 0 18px #a4edff'},{filter:'brightness(1)'}],500);}}
+        for(const [i,c]of (current.analysis.clauses??[]).entries()){const ids=current.analysis.nodes.find(n=>n.id===c.nodeId)?.cardIds??[];for(const id of ids){const card=cardFor(id);if(card)card.dataset.clauseGroup=String(i%3);}}
+        for(const n of current.analysis.nodes.filter(n=>n.type==='CONTENT_CLAUSE'))for(const id of n.cardIds){const card=cardFor(id);if(card)card.dataset.contentObject='true';}
+        for(const id of event.connectToCardIds??[]){const card=cardFor(id);if(card){card.classList.add('connector-bridge');animate(card,[{filter:'brightness(1)'},{filter:'brightness(2)',boxShadow:'0 0 18px #a4edff'},{filter:'brightness(1)'}],500);}}
       }
       if(event.sourceId==='boss.skyShield.release')animate(find(root,'boss-veil'),[{filter:'brightness(2)',transform:'scale(1.08)'},{filter:'brightness(1)',transform:'scale(1)'}],500);
       const label=event.sourceId==='stage.01'?(event.labelKo??event.phase).replace('기본 문형','1·2·3형식'):(effectLabel(event.labelKo)??event.phase);
@@ -709,7 +730,7 @@ export function createDOMPresentation(root, { audio, hpMax } = {}) {
         // Follow the real card sequence, never flatten a child clause into the parent's range.
         const index=credit.clauses.findIndex(c=>c.cardIds.includes(event.sourceId));
         if(index>=0)for(const id of credit.clauses[index].cardIds){
-          const n=findCard(root,id);if(n)n.dataset.creditClause=String(index+1);
+          const n=cardFor(id);if(n)n.dataset.creditClause=String(index+1);
         }
       }
       const correction=feedback.kind==='grammar-loss'&&current?.analysis?.issues?.find(i=>
@@ -746,13 +767,13 @@ export function createDOMPresentation(root, { audio, hpMax } = {}) {
       if(!atPulse)playTone();
       stitch=scoreEffects.score(event,combo,cue);
       if(feedback.kind==='grammar-loss'){
-        for(const id of event.highlightCardIds??[]){const card=findCard(root,id);if(card){card.classList.remove('presentation-highlight');card.classList.add('grammar-error');}}
+        for(const id of event.highlightCardIds??[]){const card=cardFor(id);if(card){card.classList.remove('presentation-highlight');card.classList.add('grammar-error');}}
         if(event.sourceId==='PUNCTUATION.COMMA')root.querySelector('.comma-marker')?.classList.add('grammar-error');
         if(creditLoss){
           const tokens=current.sentenceSnapshot.orderedTokens;
           for(const gap of event.gaps??[]){
             const token=tokens[gap]??tokens[gap-1];
-            const card=token&&findCard(root,token.cardInstanceId);
+            const card=token&&cardFor(token.cardInstanceId);
             if(!card)continue;
             const mark=root.ownerDocument.createElement('span');
             mark.className='credit-gap';mark.setAttribute('aria-hidden','true');
@@ -762,14 +783,14 @@ export function createDOMPresentation(root, { audio, hpMax } = {}) {
         }else errorTimer=setTimeout(()=>root.querySelectorAll('.grammar-error').forEach(n=>n.classList.remove('grammar-error')),350);
       }
     },
-    highlight(cardIds, roles = [], argumentsByNode=[]) {
+    highlight(cardIds, roles = [], argumentsByNode=[],lowBudget=false) {
       for (const id of cardIds) {
-        const card = findCard(root, id); if (!card) continue;
+        const card = cardFor(id); if (!card) continue;
         card.classList.add('presentation-highlight');
-        animate(card, [{ filter: 'brightness(1)' }, { filter: 'brightness(1.025)' }, { filter: 'brightness(1)' }], 180/(settings.speed??1));
+        if(!lowBudget||cardIds.length<5)animate(card, [{ filter: 'brightness(1)' }, { filter: 'brightness(1.025)' }, { filter: 'brightness(1)' }], 180/(settings.speed??1));
       }
       for (const role of roles) {
-        const card = findCard(root, role.cardInstanceId ?? role.cardId); if (!card) continue;
+        const card = cardFor(role.cardInstanceId ?? role.cardId); if (!card) continue;
         const mark = root.ownerDocument.createElement('span'); mark.dataset.presentationRole = 'true';
         const key = role.role ?? role.functionRole;
         mark.textContent = role.labelKo ?? role.roleKo ?? ({ S: 'S · 주어', V: 'V · 동사', O: 'O · 목적어', C: 'C · 보어', SUBJECT: 'S · 주어', VERB: 'V · 동사', OBJECT: 'O · 목적어', COMPLEMENT: 'C · 보어',INDIRECT_OBJECT:'간접목적어 IO',DIRECT_OBJECT:'직접목적어 DO' })[key] ?? key ?? '';
@@ -778,7 +799,7 @@ export function createDOMPresentation(root, { audio, hpMax } = {}) {
       }
       for(const node of argumentsByNode){
         node.cardIds.forEach((id,index)=>{
-          const card=findCard(root,id);if(!card)return;
+          const card=cardFor(id);if(!card)return;
           card.dataset.argumentRole=node.grammaticalRole==='INDIRECT_OBJECT'?'IO':'DO';
           card.classList.toggle('argument-start',index===0);card.classList.toggle('argument-end',index===node.cardIds.length-1);
         });
@@ -798,7 +819,7 @@ export function createDOMPresentation(root, { audio, hpMax } = {}) {
     },
     turnEnd(receipt){showHp(receipt.hpAfterTurnEnd);syncBossStatus(find(root,'boss-status'),{turnEnd:receipt,...bossMotion()});if(receipt.suppressed&&!receipt.killed&&receipt.actualDamage>0&&receipt.actionType==='ATTACK'){
        const ids=current.scoreTimeline.find(e=>e.phase==='REGION')?.highlightCardIds;
-       const source=ids?.map(id=>findCard(root,id)).find(n=>n&&!n.hidden);
+       const source=ids?.map(id=>cardFor(id)).find(n=>n&&!n.hidden);
        const book=root.querySelector('.boss-book');
        if(source&&book&&!settings.effectsOff&&!settings.reducedMotion){
          const a=source.getBoundingClientRect(),b=book.getBoundingClientRect();
@@ -848,8 +869,8 @@ export function createDOMPresentation(root, { audio, hpMax } = {}) {
       attackBody?.querySelector('.attack-core')?.classList.remove('in-flight');
       const feedback=bossFeedback(current);
       if(actualHpLoss>0&&!feedback?.dedicated&&!monsterViewFor(find(root,'enemy')))animate(find(root,'enemy'),[{filter:'brightness(1.25)'},{filter:'brightness(1)'}],200);
-      combatImpact?.impact({dedicated:feedback?.dedicated});
-      for(const id of current?.consumedTemporaryCardIds??[]){const card=findCard(root,id);if(card){card.dataset.shattered='true';animateCore(card,[{filter:'brightness(1)'},{filter:'brightness(2)',opacity:.5},{filter:'brightness(1)',opacity:.25}],280);}}
+
+      for(const id of current?.consumedTemporaryCardIds??[]){const card=cardFor(id);if(card){card.dataset.shattered='true';animateCore(card,[{filter:'brightness(1)'},{filter:'brightness(2)',opacity:.5},{filter:'brightness(1)',opacity:.25}],280);}}
       showHp(hpAfter); text('label', actualHpLoss === 0 ? (zeroReason==='INCOMPLETE_SENTENCE'?feedbackKo:zeroReason==='ACCURACY_ZERO'?'형태를 확인해 보세요 · 피해 0':'방어에 막힘 · 피해 0') : killed ? `격파! · ${actualHpLoss} 피해` : `${actualHpLoss} 피해!`, !actualHpLoss);
       if(feedback?.label)text('label',feedback.label);
       if(current?.bossStateAfter?.id==='TIME_GOLEM'){
@@ -865,6 +886,7 @@ export function createDOMPresentation(root, { audio, hpMax } = {}) {
       const guard=current.preventedDamage>0&&remaining>0?`빙결핵 ${remaining}개 남음`:null;
       if(guard)text('label',guard+' · HP 1 보호');
       overlay.damage(actualHpLoss,{killed,overkill,prevented:current.preventedDamage,transition:profile.transition,mechanic:guard||feedback?.progress});
+      combatImpact?.impact({dedicated:feedback?.dedicated});
       if(zeroReason==='INCOMPLETE_SENTENCE'){animate(attackBody,[{opacity:1},{opacity:.4},{opacity:1}],500);return;}
       const enemy=find(root,'enemy');monsterViewFor(enemy)?.impact({attackId:current.attackId,actualHpLoss,killed,bossStateAfter:current.bossStateAfter,phaseBreak:current.phaseBreak,staticMotion:settings.effectsOff||settings.reducedMotion,coordinated:true,profile});if(enemy)enemy.dataset.defeated=String(killed);
       if(current.phaseId==='PAST'&&actualHpLoss>0&&attackBody&&lungeAnimation){
