@@ -106,12 +106,24 @@ export function openDictionary(state) {
   return modal('사전',[el('div',{class:'dictionary-toolbar'},search,count),grid],{size:'dictionary'});
 }
 
+function runeReview(record){
+ if(!record.inactiveRunes?.length)return null;
+ return el('details',{class:'rune-review'},el('summary',{text:'룬 적용 내역'}),
+  record.inactiveRunes.map(({nameKo,level,messageKo,cardIds})=>{
+   const related=record.sentenceSnapshot.orderedTokens.flatMap((t,i)=>
+    cardIds.includes(t.cardInstanceId)?[(i+1)+'번 '+t.surface]:[]);
+   return el('section',{},el('b',{text:nameKo+' Lv.'+level+' · 미발동'}),
+    el('p',{text:messageKo}),related.length?small(related.join(' · ')):null);
+  }));
+}
+
 function learningBlock(record,feedback,{review=true}={}){
  if(!record)return small('이전 문장 기록이 없습니다.');
  if(!record.sentenceSnapshot?.orderedTokens?.length)return practiceActions(record);
  return el('section',{class:'learning-evidence'},el('strong',{text:studentStatus(record)}),
   record.credit&&creditPanel(record),
   review&&practiceActions(record),
+  review&&runeReview(record),
   ...(record.lexicalUses??[]).map(r=>el('p',{class:'lexical-use',text:(record.sentenceSnapshot.orderedTokens.find(t=>t.cardInstanceId===r.cardInstanceId)?.surface??'')+' · '+POS_LABELS[r.selectedPos]})),
   el('div',{class:'grammar-badges'},...(record.scoreableTags??[]).filter(tag=>GRAMMAR_GUIDE[tag]).map(tag=>el('span',{class:'badge',text:GRAMMAR_GUIDE[tag].label}))),
   ...(record.clauses?.length?record.clauses.map(c=>el('section',{class:'clause-learning'+(c.parentClauseId?' nested-clause':''),style:'--clause-depth:'+Math.min(c.level,3)},el('strong',{text:(c.id===record.primaryScoringClauseId&&record.clauses.some(x=>x.role==='COORDINATE'&&!x.parentClauseId)?'첫 번째 절 · 계산 기준':CLAUSE_ROLES[c.role]??'절')}),el('p',{class:'player-sentence',text:c.cardIds.map(id=>record.sentenceSnapshot.orderedTokens.find(t=>t.cardInstanceId===id)?.surface??'').join(' ')}),...(record.roles??[]).filter(r=>r.clauseId===c.id&&ROLE_GUIDE[r.role]).map(r=>el('p',{text:r.text+' · '+ROLE_GUIDE[r.role].label})))):(record.roles??[]).filter(r=>ROLE_GUIDE[r.role]).map(r=>el('p',{text:r.text+' · '+ROLE_GUIDE[r.role].label,title:ROLE_GUIDE[r.role].description}))),

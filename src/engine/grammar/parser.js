@@ -29,6 +29,7 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
  const syntax098=linked&&hasGrammar098(registry.gradingPolicy);
  const syntax0911=linked&&hasGrammar0911(registry.gradingPolicy);
  const syntax0915=syntax0911&&registry.syntax0915===true;
+ const revisedRoles=syntax0915&&!!registry.runePolicy;
  const syntax0910=linked&&hasGrammar0910(registry.gradingPolicy);
  const fairGrading=linked&&hasPropositions(registry.gradingPolicy);
  const finalGrading=fairGrading||linked&&registry.gradingPolicy===GRADING_092;
@@ -117,7 +118,17 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
   const out=expandCoordination(parseNPAtom(start,npRole,options),i=>parseNPAtom(i,npRole,options),{allowBut:false});npMemo.set(key,out);return out;
  }
  function parsePP(start,options={}){return expandCoordination(parsePPAtom(start,options),i=>parsePPAtom(i,options));}
- function parseAdvP(start,position,modal){const base=parseAdvPAtom(start,position,modal);if(!base||!sky)return base;const out=expandCoordination([base],i=>{const p=parseAdvPAtom(i,position);return p?[p]:[];});return out.sort((a,b)=>b.end-a.end)[0];}
+ function parseAdvP(start,position,modal,end=tokens.length){
+  const base=parseAdvPAtom(start,position,modal);
+  if(!base||!sky)return base;
+  // A predicate boundary can fall between a trailing adverb and the
+  // next verb's leading adverb. Do not merge across that boundary.
+  const out=expandCoordination([base],i=>{
+   if(revisedRoles&&i>=end)return [];
+   const p=parseAdvPAtom(i,position);return p?[p]:[];
+  });
+  return out.sort((a,b)=>b.end-a.end)[0];
+ }
  function asClause(result,start,end,clauseRole='MAIN'){
   return phrase('CLAUSE',start,end,result.verbIndex,{issues:result.issues,hits:result.chunks.flatMap(c=>c.hits),roles:result.chunks.flatMap(c=>c.roles),children:result.chunks,clauseData:result,clauseRole,...(desert?{interpretationPriority:result.interpretationPriority??0}:{})});
  }
@@ -490,7 +501,7 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
   const visit=(p,combined,location)=>{
    tick();if(p>end)return;if(out.length>limits.candidates){const e=new Error('ADJUNCT_CANDIDATES');e.code='ENGINE_LIMIT';throw e;}
    if(p===end){if(!requireLocation||location)out.push(combined);return;}
-   const adverb=parseAdvP(p,'END',modal);if(adverb)visit(adverb.end,merge(combined,adverb,{end:adverb.end}),location);
+   const adverb=parseAdvP(p,'END',modal,end);if(adverb)visit(adverb.end,merge(combined,adverb,{end:adverb.end}),location);
    for(const pp of parsePP(p,desert?{depth}:{}))visit(pp.end,merge(combined,pp,{end:pp.end}),location||['in','on','at','with'].includes(pp.preposition)||experience&&pp.preposition==='to');
    if(desert&&allowPurpose&&depth<limits.depth&&word(p)==='to')for(const n of nonfiniteOptions(p,end,depth,{kind:'TO',function:'PURPOSE'}))visit(n.end,merge(combined,n,{end:n.end}),location);
    // The place noun licenses its own bare use. A transitively licensed
@@ -549,7 +560,10 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
  const objectPerson=np=>hasRole(np.head,'NP_OBJECT')&&tok(np.head).lex.pos==='PRONOUN'&&tok(np.head).lex.lemma!=='it';
  const nounHas=(i,test)=>usageFor(i,'NOUN')?.senseIds.some(id=>test(registry.senseById[id]));
  const personHead=np=>objectPerson(np)||nounHas(np.head,s=>s.referent==='PERSON');
- const beneficiary=n=>personHead(n)||nounHas(n.head,s=>s.collectiveRecipient||s.referent==='ANIMAL');
+ // A personal pronoun in subject case still identifies a recipient.
+ // Keep the NP's PRONOUN_CASE issue and the original selected form.
+ const beneficiary=n=>personHead(n)||nounHas(n.head,s=>s.collectiveRecipient||s.referent==='ANIMAL')||
+  revisedRoles&&n.issues.some(i=>i.code==='PRONOUN_CASE')&&personalSubject(n);
  function licensesTransfer(binding,objects){
   if(!binding.transfer)return true;
   const {indirectObject:io,directObject:theme}=objects;
@@ -674,7 +688,14 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
    if(beta&&extracted(objectGap)&&!dative&&!adjunctLicensed(r,end-1)&&!bindings(tok(r.verbIndex)).some(b=>b.frameId===r.internalFrame&&b.requiredPreposition===word(end-1)))continue;
    const gap=beta?openPP(end-1,objectGap):phrase('PP',end-1,end,end-1,{preposition:word(end-1),gapRole:'PREPOSITION_OBJECT',antecedentHead:objectGap.head,roles:[role(end-1,'PREPOSITION')]});results.push({...r,chunks:[...r.chunks,gap],nonfiniteGapRole:'PREPOSITION_OBJECT'});
   }
+  // Two complete gerunds joined as subjects require plural agreement. Do
+  // not absorb the second verb as a noun modifier in a competing singular
+  // reading. A shared object can still belong to one coordinated VP.
+  const subjectHeads=revisedRoles&&fn==='SUBJECT'&&kind==='ING'?
+   results.filter(r=>r.independentHead&&!r.issues.length).map(r=>r.independentHead):[];
   for(const result of results){
+   if(subjectHeads.length&&(result.independentHead||result.chunks.some(c=>c.hits.some(h=>
+    h.function==='NOUN_MODIFIER'&&subjectHeads.includes(h.headCardId)))))continue;
    const r=leading?{...result,chunks:[leading,...result.chunks]}:result;
    const ownIssues=!['ING','PP'].includes(kind)&&!base?[issue('INFINITIVE_BASE_REQUIRED',[vi])]:[],interp=interpretation??(kind==='ING'?'GERUND':'INFINITIVE'),tag=interp==='PARTICIPLE'?(kind==='PP'?'PARTICIPLE.PAST':'PARTICIPLE.PRESENT'):interp==='GERUND'?'CLAUSE.GERUND':'CLAUSE.INFINITIVE';
    const valid=!ownIssues.length&&!r.issues.some(i=>i.code==='AUXILIARY_FORM_REQUIRED'||
@@ -1450,7 +1471,9 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
     const parallelGerunds=syntax0915&&options.nonfiniteKind==='ING'&&ingAt(start);
     const priorities=desert?{interpretationPriority:(left.interpretationPriority??0)+(right.interpretationPriority??0)-(sharedObject&&!issues.length||parallelGerunds?1:0)}:{};
     const group=phrase('VP_COORDINATION',vi,end,left.verbIndex,{issues,hits:[...left.chunks.flatMap(c=>c.hits),...right.chunks.flatMap(c=>c.hits),linkHit('LINK.PHRASE',vi,end,k,'PHRASE_COORDINATION')],roles:[...left.chunks.flatMap(c=>c.roles),linkRole(k,'PHRASE'),...right.chunks.flatMap(c=>c.roles)],children:[...left.chunks,...right.chunks],connectorIndex:k,linkRole:'PHRASE_COORDINATION',...priorities});
-    out.push({...left,...(sharedObject?{complement:right.complement}:{}),chunks:[group],issues,...priorities});
+    const independentActivities=revisedRoles&&parallelGerunds&&!sharedObject&&word(k)==='and';
+    out.push({...left,...(sharedObject?{complement:right.complement}:{}),chunks:[group],issues,...priorities,
+     ...(independentActivities?{independentHead:tok(start).cardInstanceId}:{})});
    }
   }return out;
  }
@@ -1918,8 +1941,9 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
    // Without a comma, preserve a complete gerund subject with a local
    // agreement, determiner or case error. Splitting off its own object as
    // a new subject would manufacture a spurious missing-comma diagnosis.
-   const gerunds=syntax0915&&comma===null?ordinary.filter(c=>c.subject?.children.some(n=>
-     n.nonfinite?.interpretation==='GERUND'&&n.nonfinite.function==='SUBJECT')&&
+   const gerundSubject=n=>n.nonfinite?.interpretation==='GERUND'&&n.nonfinite.function==='SUBJECT'||
+     revisedRoles&&n.kind==='NP'&&n.children.some(gerundSubject);
+   const gerunds=syntax0915&&comma===null?ordinary.filter(c=>c.subject?.children.some(gerundSubject)&&
      c.issues.every(i=>['SUBJECT_VERB_AGREEMENT','DETERMINER_REQUIRED','PRONOUN_CASE','ARTICLE_FORM',
        'DETERMINER_NUMBER_AGREEMENT','ARTICLE_COUNTABILITY_MISMATCH'].includes(i.code))):[];
    candidates=gerunds.length?gerunds:adjunctCandidates;

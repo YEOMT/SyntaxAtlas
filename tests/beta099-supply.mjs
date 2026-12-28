@@ -35,8 +35,8 @@ for(const slots of [2,3]){
   assert.equal(s.rng.reward.cursor,cursor);
  }
  console.log({slots,trials,rareBySlot:counts,anyRare:any});
- assert.ok(counts.every(n=>Math.abs(n/trials-.35)<=.005));
- assert.ok(Math.abs(any/trials-(1-.65**slots))<=.0075);
+ assert.ok(counts.every(n=>Math.abs(n/trials-.30)<=.005));
+ assert.ok(Math.abs(any/trials-(1-.70**slots))<=.0075);
 }
 const stages=['stage.02','stage.04','stage.06','stage.08','stage.10','stage.final'];
 const s=shop099({runes:{}}).getState();
