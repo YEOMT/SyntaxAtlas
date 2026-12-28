@@ -39,6 +39,22 @@ for(const d of [1,2])test('0.9.16 D'+d+' coordinated objects keep local GERUND e
  }
 });
 
+test('0916 · a new nominative owns the missing copula, a valid actor stays in the coordinated object',()=>{
+ for(const d of [1,2]){
+  const runes=['gerund','svoc','svoo'];
+  const clean=attack(d,1,'She likes books',{runes});
+  const incomplete=attack(d,1,'She likes books and I writing a story',{runes});
+  assert.equal(incomplete.credit.grade,'LOCAL');
+  assert.equal(incomplete.credit.floor,clean.preRuneScore);
+  assert.deepEqual(incomplete.analysis.issues.map(i=>i.code),['MISSING_COPULA']);
+  assert.deepEqual(gerunds(incomplete.analysis),[]);
+  assert.ok(!incomplete.scoreTimeline.some(e=>e.phase==='RUNES'));
+  const object=attack(d,1,'She likes books and my writing a story',{runes});
+  assert.equal(object.credit.grade,'FULL');
+  assert.deepEqual(gerunds(object.analysis).map(h=>h.function),['OBJECT']);
+ }
+});
+
 test('0.9.16 mixed coordination respects object licensing, complements, modifiers and local errors',()=>{
  for(const text of ['I enjoy solving and music.','I enjoy a book and solving.',
   'I find music and solving a problem.','I play music and solving a problem.']){

@@ -759,6 +759,10 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
     // Keep an unfinished finite clause available to recovery. An
     // embedded object's case error still belongs to that activity.
     if([left,right].some(n=>n.kind==='NP'&&!n.activityNominal&&n.issues.some(i=>i.code==='PRONOUN_CASE')))continue;
+    // A new nominative after the linker starts its own clause. Keep
+    // the preceding clause's floor when that predicate is missing BE.
+    const actor=right.children.find(n=>n.npRole==='GERUND_ACTOR');
+    if(actor?.issues.some(i=>i.code==='PRONOUN_CASE'))continue;
     const features=word(k)==='or'?right.features??{person:3,number:'SINGULAR'}:{person:3,number:'PLURAL'};
     out.push(phrase('NP',start,right.end,left.head,{
      npRole:'OBJECT',features,activityNominal:true,issues,children:[left,right],
