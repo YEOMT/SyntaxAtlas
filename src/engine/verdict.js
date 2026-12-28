@@ -27,6 +27,22 @@ const list=v=>Array.isArray(v)?v:[];
 const bool=v=>typeof v==='boolean'?v:null;
 const version=(value,mask)=>typeof value==='string'&&mask.test(value)?value:null;
 
+// Expose the decision, not free text from imported saves. Ranges index the
+// two independent constituents in the original token array, end exclusive.
+function reading(value,n){
+ if(!value)return {};
+ const {selected,alternative,context,objectRanges}=value;
+ const frames=['SVOO','SVOC'];
+ if(!frames.includes(selected)||!['GENERAL','HARBOR'].includes(context)||
+    !Array.isArray(objectRanges)||objectRanges.length!==2||
+    !objectRanges.every(r=>Array.isArray(r)&&r.length===2&&int(r[0],0,n-1)!==null&&int(r[1],r[0]+1,n)!==null)||
+    objectRanges[0][1]>objectRanges[1][0])return {};
+ return {interpretation:{selected,alternative:allowed(alternative,frames),context,
+    recipient:bool(value.recipient),objectRanges:objectRanges.map(([start,end])=>[start,end]),
+    reason:selected==='SVOC'?'OBJECT_PREDICATION':
+      (alternative==='SVOC'&&context==='HARBOR'?'HARBOR_RECIPIENT_THEME':'RECIPIENT_THEME')}};
+}
+
 export function verdict(record,practice=null){
  const source=practice??record;
  const origin=practiceOrigin(source);
@@ -50,7 +66,7 @@ export function verdict(record,practice=null){
  });
  const hits=list(a.grammarHits??a.scoreableTags).map(h=>h?.tag??h).filter(tag=>tags.has(tag));
  return {schema:'syntax-atlas-verdict-v1',source:practice?'practice':'record',
-  appVersion:practice?APP_VERSION:allowed(context.appVersion,[APP_VERSION,'0.90.13','0.90.12','0.90.11','0.90.10']),
+  appVersion:practice?APP_VERSION:allowed(context.appVersion,[APP_VERSION,'0.90.14','0.90.13','0.90.12','0.90.11','0.90.10']),
   gradingPolicy:isSubmissionPolicy(policy)||policy===PREVIOUS_GRADING?policy:null,
   languagePolicy:version(s.languageVersion??a.languagePolicyVersion,/^0\.(?:[1-9]|1[01249])\.[012]$/),
   stageId:version(context.stageId,/^stage\.(?:0[1-9]|10|final)$/),
@@ -58,6 +74,6 @@ export function verdict(record,practice=null){
   sentence:text.charAt(0).toUpperCase()+text.slice(1)+'.',tokens,punctuation,
   status:allowed(a.status,['VALID','INVALID_CORE','VALID_WITH_ISSUES','UNSUPPORTED','ENGINE_ERROR']),
   grade:allowed(a.credit?.grade,['FULL','MINOR','LOCAL','FRAGMENT','ZERO']),
-  issues,grammarHits:[...new Set(hits)],
+  issues,...reading(a.interpretation,tokens.length),grammarHits:[...new Set(hits)],
   ...(!practice?{regionCount:int(record.regionCount,0,1),suppressed:bool(record.turnEndReceipt?.suppressed)}:{})};
 }

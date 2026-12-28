@@ -1,4 +1,4 @@
-// node tests/beta0913-restore-browser.mjs ../beta0913-base ../beta0912-base
+// node tests/beta0913-restore-browser.mjs ../beta0913-base ../beta0912-base [../beta0915-base]
 // Replay in unmodified historical engines, cross the JSON/IndexedDB boundary,
 // and compare the very next hand with the old engine. No user profile required.
 import {createServer} from 'vite';
@@ -47,9 +47,14 @@ async function saves(dir,version){
  return snapshots.map(x=>({...x,polish,after,steps:next.slice(({battle:prefix+1,reward:steps.length,
    unspent:steps.length+1,polished:steps.length+2,entrance:steps.length+3})[x.where])}));
 }
-const [v12,v11]=process.argv.slice(2);
+const [v12,v11,v14]=process.argv.slice(2);
 const packets=[...await saves(v12,'0.90.12'),...await saves(v11,'0.90.11')];
 assert.equal(packets.length,10);
+if(v14){
+ const extra=await saves(v14,'0.90.14');
+ assert.equal(extra.length,5);
+ packets.push(...extra);
+}
 const server=await createServer({base:'/',logLevel:'error',server:{port:5348,host:'127.0.0.1',strictPort:true,watch:null,hmr:false}});
 await server.listen();
 const browser=await chromium.launch();
@@ -76,8 +81,9 @@ try{
     await db.writeProgress(id,null,state);
     run=(await db.recentProgress(id)).run;
    }else{
-    await db.saveRun(id,1,state);
-    run=await db.loadRun(id,1);
+    const slot=where==='reward'?2:where==='polished'?3:1;
+    await db.saveRun(id,slot,state);
+    run=await db.loadRun(id,slot);
    }
    if(!c.restoreRun(run).ok)throw Error('restore '+label);
    eq(c.getState(),state,'restored state: '+label);
@@ -87,7 +93,7 @@ try{
    eq(verdict({...record,practiceContext:{...record.practiceContext,appVersion:'0.90.10'}}).appVersion,'0.90.10','old label');
    eq(verdict({...record,practiceContext:{...record.practiceContext,appVersion:'9.99.99'}}).appVersion,null,'unknown version');
    const result=createPractice(record).check();
-   eq(verdict(record,result).appVersion,'0.90.14','practice version');
+   eq(verdict(record,result).appVersion,'0.90.15','practice version');
    eq(result.analysis.credit.grade,summary.grade,'practice grade');
    eq(JSON.stringify(record),prev,'record mutation');
    if(where==='polished'&&c.dispatch(polish).ok)throw Error('replayed polish');
@@ -104,6 +110,6 @@ try{
   db.db.close();
   return out;
  },packets);
- assert.equal(rows.length,10);
+ assert.equal(rows.length,v14?15:10);
  console.table(rows);
 }finally{await browser.close();await server.close()}

@@ -430,7 +430,7 @@ export class RunController {
         }else if(type==='SUBMIT'){
           if(nc.phase!=='EDIT'||!nc.sentenceSlots.length)return fail('문장 카드를 먼저 놓아 주세요.');if(next.tutorial.visible&&next.tutorial.tutorialVersion==='0.1.1'&&!next.tutorial.actions.explained)return fail('첫 공격 전에 점수 흐름을 확인하세요.',{needsTutorialExplanation:true});this.busy=true;
           const grading=submissionRegistry(next);
-          const snapshot=createSentenceSnapshot(nc.sentenceSlots,next.cardInstances,{sentenceId:`${next.runId}.${next.progress.battleNumber}.${nc.actionSequence+1}`,registry:grading,languageVersion:grading.languagePolicyVersion??grading.version,punctuation:nc.punctuation});
+          const snapshot=createSentenceSnapshot(nc.sentenceSlots,next.cardInstances,{sentenceId:`${next.runId}.${next.progress.battleNumber}.${nc.actionSequence+1}`,registry:grading,languageVersion:grading.languagePolicyVersion??grading.version,punctuation:nc.punctuation,harborTarget:next.progress.stageId==='stage.02'});
           if(command.displayedCards){
             const rows=command.displayedCards;
             if(rows.length!==snapshot.orderedTokens.length||snapshot.orderedTokens.some((t,i)=>{

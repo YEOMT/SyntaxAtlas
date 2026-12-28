@@ -1,7 +1,7 @@
 import { BETA_POLICY, hasFairness } from '../data/betaPolicy.js';
 import { operationCardsForVersion } from '../data/operationSpec.js';
 import { STARTER_DECK_POLICY, STARTER_POSITIONS, starterDeckById } from '../data/starterDecks.js';
-import { registry, registryForVersion, learning012Registry, polish0121Registry, campaign021Registry, campaign04Registry, formsForCard, lexemeForCard, createSentenceSnapshot } from '../data/language/index.js';
+import { registry, registryForVersion, learning012Registry, polish0121Registry, campaign021Registry, campaign04Registry, formsForCard, lexemeForCard, createSentenceSnapshot, explicitSecondaryVerb } from '../data/language/index.js';
 import { analyzeSentence } from '../engine/grammar/index.js';
 import { createRng, createStream, pick, shuffle, weightedPick, assertStream } from './rng.js';
 import { BALANCE } from '../data/balance.js';
@@ -24,6 +24,7 @@ const getFrames = row => row.lexeme.frameIds || [];
 export function explicitFormSelection(card, formId, language) {
   const form = language.formById[formId];
   if (form?.selectableCase) return { formId, fixedCase: true };
+  if (explicitSecondaryVerb(form, language)) return { formId, fixedTense: true };
   const tense = form?.grammaticalFeatures.tense;
   const fixedTense = tense && hasFairness(language.gradingPolicy) &&
     formsForCard(card, { registry: language }).some(f => f.surface === form.surface &&

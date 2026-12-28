@@ -87,6 +87,38 @@ function strike(c,target){
 test('099 L02 · physical rune contribution, Deep seal and same-hit release, Universal cleanup and JSON resume',()=>{
  const c=assigned(),equipment=c.getState().runes;
  assert.equal(c.getState().progress.battleNumber,48);
+ // Exercise a failed branch on a detached copy at the start of each real
+ // phase. Use the same inventory, quest, seals and RNG as the winning path.
+ function checkFailureBranch(){
+  const fork=new c.constructor({profile:c.getProfile(),initialState:structuredClone(c.getState())});
+  const state=fork.getState(),n=state.progress.battleNumber;
+  const placeText=text=>{
+   const {orderedTokens}=snapshotFromText(text,{registry:registryForVersion(state)});
+   place(fork,{witnessCardDefIds:orderedTokens.map(t=>t.cardDefId),
+    witnessSlots:orderedTokens.map(t=>({selection:{formId:t.selectionId}}))});
+   const r=send(fork,'SUBMIT').resolution;
+   send(fork,'FINISH_PRESENTATION',{attackId:r.attackId});
+   assert.equal(fork.dispatch({type:'FINISH_PRESENTATION',attackId:r.attackId}).ok,false);
+   return r;
+  };
+  const minor=placeText('I reads books');
+  assert.equal(minor.credit.grade,'MINOR');
+  assert.ok(minor.preBossScore>0);
+  if(n===50)assert.equal(minor.bossEffects.length,0);
+  const bad=placeText('the I book');
+  assert.equal(bad.finalPower,0);
+  assert.ok(!bad.surfaceResult?.layerBroken&&!bad.deepRelease?.unsealedNow);
+  resume(fork);
+  for(let turns=fork.getState().combat.turnsRemaining;turns>1;turns--)send(fork,'PREPARE');
+  assert.equal(placeText('the I book').finalPower,0);
+  const failed=fork.getState();
+  assert.equal(failed.status,'DEFEAT');
+  assert.equal(failed.finale.phaseClearReceipts.length,n-48);
+  assert.notEqual(failed.clearKind,'FINAL_CLEAR');
+  assert.equal(failed.progress.battleNumber,n);
+  assert.deepEqual(c.getState(),state);
+ }
+ checkFailureBranch();
  const start=strike(c,'PRESENT_PERFECT');
  const eligible=scoreableAnalysis(start.analysis,start.comboEligibility);
  const score={events:[],preRuneScore:start.preRuneScore,contributingCardIds:start.cardScoringSnapshot.map(t=>t.instanceId)};
@@ -106,6 +138,7 @@ test('099 L02 · physical rune contribution, Deep seal and same-hit release, Uni
  resume(c);
  send(c,'NEXT_BATTLE');
  resume(c);
+ checkFailureBranch();
  const targets=mechanism(c).orderedSealTargets;
  assert.equal(targets.length,2);
  const leader=c.getState().finale.runeContributions;
@@ -135,6 +168,7 @@ test('099 L02 · physical rune contribution, Deep seal and same-hit release, Uni
  assert.equal(mechanism(c).id,'FINALE_UNIVERSAL');
  assert.equal(mechanism(c).sealedRuneInstanceId,undefined);
  assert.deepEqual(c.getState().runes,equipment);
+ checkFailureBranch();
  const end=strike(c,'PRESENT_PERFECT');
  assert.ok(end.killed);
  assert.equal(c.getState().clearKind,'FINAL_CLEAR');

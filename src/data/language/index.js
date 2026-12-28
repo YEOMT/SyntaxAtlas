@@ -2,7 +2,8 @@ import {fairnessLanguage} from './fairness094.js';
 import {betaLanguage,installGradingLanguage,finalGrading,propositionGrading} from './beta.js';
 import {syntax095} from './syntax095.js';
 import {syntax098} from './syntax098.js';
-import {GRADING_POLICY,GRADING_0910,GRADING_098,GRADING_097,GRADING_095,hasFairness,GRADING_094,PREVIOUS_GRADING,isBeta,isSubmissionPolicy} from '../betaPolicy.js';
+import {syntax0915} from './syntax0915.js';
+import {GRADING_POLICY,GRADING_0911,hasGrammar0915,GRADING_0910,GRADING_098,GRADING_097,GRADING_095,hasFairness,GRADING_094,PREVIOUS_GRADING,isBeta,isSubmissionPolicy} from '../betaPolicy.js';
 import {addClause014} from './clause014.js';
 import {addVocabulary019} from './vocabulary019.js';
 import {punctuationFromEditor,validatePunctuation} from '../../punctuation.js';
@@ -254,9 +255,10 @@ const senses0910=grading098.senses.map(s=>{
 });
 export const grading0910=freeze({...grading098,gradingPolicy:GRADING_0910,
  lexemes:lexemes0910,lexemeById:index(lexemes0910),senses:senses0910,senseById:index(senses0910)});
-export const gradingRegistry=freeze({...grading0910,gradingPolicy:GRADING_POLICY});
+export const grading0911=freeze({...grading0910,gradingPolicy:GRADING_0911});
+export const gradingRegistry=freeze({...syntax0915(grading0911,index),gradingPolicy:GRADING_POLICY});
 // A classroom expedition keeps its own inventory, form IDs and prices.
-const byPolicy=new Map([grading092,grading093,grading094,grading095,grading097,grading098,grading0910,gradingRegistry]
+const byPolicy=new Map([grading092,grading093,grading094,grading095,grading097,grading098,grading0910,grading0911,gradingRegistry]
  .map(rules=>[rules.gradingPolicy,rules]));
 const viewsByPolicy=new Map(Array.from(byPolicy.values(),rules=>[rules,new WeakMap()]));
 export function submissionRegistry(run,policy=GRADING_POLICY){
@@ -312,25 +314,33 @@ export function formsForCard(card,{includeUnsupported=false,registry=languageReg
  return ids.map(id=>registry.formById[id]).filter(f=>includeUnsupported||f.runtimeReady);
 }
 /** Build an immutable-value token; one token is exactly one physical card/word. */
+// A secondary verb has its own selectable paradigm. The primary noun/adjective
+// of an untouched card must still be open to a contextual reading.
+export function explicitSecondaryVerb(selected,registry){
+ if(!hasGrammar0915(registry.gradingPolicy)||!selected?.grammaticalFeatures.tense)return false;
+ const usage=registry.lexemeById[selected.lexemeId];
+ return usage?.pos==='VERB'&&usage.secondaryOnly===true;
+}
 export function makeToken(cardInstanceId,cardDefId,formId,position=0,registry=languageRegistry,explicit=!!formId) {
  if(typeof cardInstanceId!=='string'||!cardInstanceId)throw new TypeError('Card instance ID required');
  const lex=lexemeForCard(cardDefId,registry);const selected=registry.formById[formId??lex.defaultFormId];
  if(!selected||!formsForCard(cardDefId,{registry,includeUnsupported:true}).some(f=>f.id===selected.id))throw new TypeError('Form does not belong to card');
- const lock=explicit&&hasFairness(registry.gradingPolicy)&&lex.pos==='VERB'&&
-  lex.formIds.some(id=>{const f=registry.formById[id];return f.surface===selected.surface&&
-   f.grammaticalFeatures.tense&&selected.grammaticalFeatures.tense&&f.grammaticalFeatures.tense!==selected.grammaticalFeatures.tense;});
+ const chosen=hasGrammar0915(registry.gradingPolicy)?registry.lexemeById[selected.lexemeId]:lex;
+ const lock=explicit&&hasFairness(registry.gradingPolicy)&&chosen.pos==='VERB'&&
+  (explicitSecondaryVerb(selected,registry)||chosen.formIds.some(id=>{const f=registry.formById[id];return f.surface===selected.surface&&
+   f.grammaticalFeatures.tense&&selected.grammaticalFeatures.tense&&f.grammaticalFeatures.tense!==selected.grammaticalFeatures.tense;}));
  return {cardInstanceId,cardDefId,lexemeId:lex.id,selectionId:selected.id,surface:selected.surface,...(lock?{fixedTense:true}:{}),
   ...(explicit&&selected.selectableCase?{fixedCase:true}:{}),
   allowedFormCandidates:formsForCard(cardDefId,{registry,includeUnsupported:true}).filter(f=>f.surface.toLowerCase()===selected.surface.toLowerCase()).map(f=>f.id),position};
 }
 /** @param {Array<{cardInstanceId:string,selection?:{formId?:string}|string}>} slots */
-export function createSentenceSnapshot(slots,cardInstances,{sentenceId='sentence',languageVersion=LANGUAGE_VERSION,punctuation,registry=registryForVersion(languageVersion)}={}) {
+export function createSentenceSnapshot(slots,cardInstances,{sentenceId='sentence',languageVersion=LANGUAGE_VERSION,punctuation,harborTarget=false,registry=registryForVersion(languageVersion)}={}) {
  if(!Array.isArray(slots))throw new TypeError('Sentence slots must be an array');
  const instances=Array.isArray(cardInstances)?Object.fromEntries(cardInstances.map(c=>[c.instanceId,c])):cardInstances;
  const current=registryForVersion(languageVersion).participialAdjunctPolicy===true;
  const marks=current?(Array.isArray(punctuation)?validatePunctuation(punctuation,slots.length):punctuationFromEditor(slots,punctuation)):[];
  if(!current&&punctuation&&(Array.isArray(punctuation)?punctuation.length:punctuation.comma))throw new TypeError('This language policy has no punctuation tool');
- return {schemaVersion:current?2:1,sentenceId,languageVersion,...(registry.gradingPolicy?{gradingPolicy:registry.gradingPolicy}:{}),...(current?{punctuation:structuredClone(marks)}:{}),orderedTokens:slots.map((slot,position)=>{
+ return {schemaVersion:current?2:1,sentenceId,languageVersion,...(registry.gradingPolicy?{gradingPolicy:registry.gradingPolicy}:{}),...(harborTarget&&hasGrammar0915(registry.gradingPolicy)?{harborTarget:true}:{}),...(current?{punctuation:structuredClone(marks)}:{}),orderedTokens:slots.map((slot,position)=>{
   const card=instances?.[slot.cardInstanceId];if(!card)throw new TypeError('Missing physical card');
   const formId=typeof slot.selection==='string'?slot.selection:slot.selection?.formId??slot.selection?.selectionId??slot.formId;
   // Old saves and generated witnesses also encode the default surface as a
