@@ -5,6 +5,16 @@ import {resolvePresentationRegion} from '../services/presentationRegion.js';
 import {stageDisplayName} from './displayText.js';
 
 export const checkpoint = run => run && JSON.stringify([run.runId, run.revision, run.combat?.returnedForms]);
+
+// Manual saves and exit warnings still use the exact revision. During combat
+// only a new turn or a committed draw/cost advances automatic recovery.
+export function progressCheckpoint(run){
+  if(run?.status!=='BATTLE'||run.tutorialSession?.active)return checkpoint(run);
+  const {turnIndex,exchangesRemaining,operationSequence}=run.combat;
+  return JSON.stringify([run.runId,'BATTLE',run.progress.battleNumber,turnIndex,
+    exchangesRemaining,operationSequence]);
+}
+
 export const unsaved = (run, saved) => !!run && !['DEFEAT','CONTENT_COMPLETE'].includes(run.status)
   && checkpoint(run) !== saved;
 

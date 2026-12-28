@@ -12,8 +12,8 @@ for(let i=0;i<5;i++)send(c,'PREPARE');
 const last=c.getState();
 send(c,'PREPARE',{confirmed:true});
 const lost=c.getState();
-// Save with a word already on the tray. Editing after manual load would
-// intentionally make this the new automatic checkpoint before the defeat.
+// A manual slot can include a word on the tray. Editing a loaded slot no
+// longer displaces another expedition's quick resume before a losing attack.
 send(c,'RESUME_RUN',{state:last});
 send(c,'ADD_CARD',{cardId:last.combat.handIds[0]});
 const ready=c.getState();
@@ -87,8 +87,8 @@ try{
     other:(await db.loadRun('other-player',1)).runId,retry:(await db.loadRun(id,3)).runId,
     decks:owner.unlockedStarterDeckIds};
   },{id:profile.playerId,last});
-  assert.deepEqual(result,{empty:true,recent:mode==='attack'?retry.runId:null,stale:[true,true,true,true],
-   closed:mode!=='attack',record:last.runId,other:last.runId,retry:retry.runId,decks:profile.unlockedStarterDeckIds});
+  assert.deepEqual(result,{empty:true,recent:mode==='pass'?null:retry.runId,stale:[true,true,true,true],
+   closed:mode==='pass',record:last.runId,other:last.runId,retry:retry.runId,decks:profile.unlockedStarterDeckIds});
   await p.reload();
   await p.locator('#load-run').tap();
   await p.locator('[aria-label="슬롯 3 불러오기"]:enabled').waitFor();

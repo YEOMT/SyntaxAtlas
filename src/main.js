@@ -87,7 +87,7 @@ import {createMusicDirector} from './services/musicContext.js';
 import { registry } from './data/language/index.js';
 import { RunController } from './game/runController.js';
 import {actionText} from './ui/displayText.js';
-import {checkpoint,unsaved} from './ui/saveSummary.js';
+import {checkpoint,progressCheckpoint,unsaved} from './ui/saveSummary.js';
 import { LocalStore, newProfile, applyProfileEvent, canSaveRun } from './services/localStore.js';
 
 installViewport();syncFullscreenButtons();installOrientationGate();watchTitleWeight();
@@ -202,14 +202,19 @@ function rememberProgress(state,closed=false){
   const session=recovery;
   if(!session||session.playerId!==profile?.playerId||session.closed||!state)return;
   if(!closed&&(!canSaveRun(state)||state.status==='CONTENT_COMPLETE'))return;
-  const key=checkpoint(state);
+  const key=progressCheckpoint(state);
   if(!closed&&session.last===key)return;
   session.last=key;
   session.closed=closed;
   const localOnly=localOnlyRun!==false||!!session.runId&&state.runId!==session.runId;
   // Queue the controller's immutable snapshot. No re-dispatch, RNG or UI state.
   saveQueue=saveQueue.catch(()=>{}).then(async()=>{
-    session.prior=await store.writeProgress(session.playerId,session.prior,state,{closed,localOnly});
+    // If the previous write stalled or failed, catch up with the newest
+    // queued checkpoint. Never drop a close or claim a newer generation.
+    if(session.warned&&!closed&&key!==session.last)return;
+    session.prior=closed
+      ?await store.writeProgress(session.playerId,session.prior,state,{closed,localOnly})
+      :await store.writeAutoProgress(session.playerId,session.prior,state,{localOnly:localOnly||session.warned});
     session.warned=false;
   }).catch(error=>{
     if(!session.warned||closed)toast((closed?'종료 상태를 저장하지 못했습니다. ':'최근 진행 저장 실패. 수동 슬롯을 사용하세요. ')+error.message);
@@ -378,7 +383,7 @@ async function startRun(config,{sameSeed=false}={}){
         throw Error('최근 진행이 바뀌었어요. 다시 확인해 주세요.');
       if(playerId!==profile?.playerId)throw Error('여행자가 바뀌었어요.');
       const prior=await store.writeProgress(playerId,previous,initial,{localOnly});
-      progress={playerId,runId:initial.runId,prior,last:checkpoint(initial)};
+      progress={playerId,runId:initial.runId,prior,last:progressCheckpoint(initial)};
     }
     newController(candidate);localOnlyRun=localOnly;recovery=progress;
     void clearCompletionReturn();
@@ -547,7 +552,10 @@ function leaveToLobby(){
  const state=controller?.getState();
  if(isGuided(state)){confirmDialog('튜토리얼 나가기','완료나 보상 없이 로비로 돌아갑니다.','튜토리얼 나가기',()=>interruptTutorial('exit'));return;}
  if(!unsaved(state,savedCheckpoint)){changeRoute('lobby');return;}
- const view=modal('로비로 돌아가기',el('p',{text:recovery?'최근 진행은 새 원정을 시작하면 교체됩니다. 이 원정을 남기려면 슬롯에 저장하세요.':'저장하지 않은 진행은 사라집니다.'}),{actions:[
+ const notice=!recovery?'저장하지 않은 진행은 사라집니다.':
+   state.status==='BATTLE'?'이어하기는 마지막 자동 저장 시점부터 시작해요. 지금 조합까지 남기려면 슬롯에 저장하세요.':
+   '최근 진행은 새 원정을 시작하면 교체됩니다. 이 원정을 남기려면 슬롯에 저장하세요.';
+ const view=modal('로비로 돌아가기',el('p',{text:notice}),{actions:[
    button('계속하기',()=>view.close(),'secondary',{autofocus:true}),
    canSaveRun(savePoint(state))&&store.available&&profile?button('저장하기',()=>{view.close();showSaves(true);},'primary'):null,
    button('로비로',()=>{view.close();changeRoute('lobby');},'secondary')
@@ -578,12 +586,12 @@ function showSaves(leaveAfterSave=false,quick=null){
      if(!valid())throw Error('화면이 변경되었습니다.');
      if(recent){
        const prior=await store.writeProgress(owner.playerId,recent,loaded,{claim:true});
-       progress={playerId:owner.playerId,prior,last:checkpoint(loaded)};
+       progress={playerId:owner.playerId,prior,last:progressCheckpoint(loaded)};
        if(loaded.status==='REWARD')shownSaveHint.add(candidate);
      }else if(loaded.status!=='CONTENT_COMPLETE'){
        progress=await inspectProgress(owner.playerId);
        if(await store.isDefeated(owner.playerId,loaded))throw Error('패배한 원정입니다.');
-       if(progress)progress.last=checkpoint(loaded);
+       if(progress)progress.last=progressCheckpoint(loaded);
      }
      if(!valid())throw Error('화면이 변경되었습니다.');
      profile=next;profiles=profiles.map(p=>p.playerId===owner.playerId?next:p);

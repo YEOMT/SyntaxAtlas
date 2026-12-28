@@ -325,7 +325,9 @@ export function openSaves({ store, profile, state, onLoad, onSaved, localOnly=tr
   }},travelers.map(p=>el('option',{value:p.playerId,selected:p===owner,text:p.displayName})));
   const reload=button('저장 목록 새로고침',refresh,'quiet');
   const view=modal('저장 · 불러오기',[
-    small('이 브라우저에서 이어 할 수 있어요. 패배하면 해당 원정의 모든 저장본이 사라집니다.'),choose,message,list,reload]);
+    small(state?.status==='BATTLE'&&canSave
+      ?'턴이 바뀌면 자동 저장돼요. 지금 조합은 슬롯에 저장하세요. 패배하면 이 원정의 저장본은 모두 사라져요.'
+      :'이 브라우저에서 이어 할 수 있어요. 패배하면 해당 원정의 모든 저장본이 사라집니다.'),choose,message,list,reload]);
   const current=()=>view.dialog.open && view.dialog.isConnected;
   const reason=present?'연출이 끝난 뒤 저장하거나 불러올 수 있습니다.':
     state&&!canSave?'지금은 저장할 수 없습니다. 전투 편집이나 보상 선택 등 안전한 시점에 저장하세요.':'';

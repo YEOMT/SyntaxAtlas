@@ -789,9 +789,28 @@ export class LocalStore {
     return row;
   }
 
+  // Only background checkpoints have a deadline. Never abandon a manual
+  // save, an ownership claim, a new expedition or a terminal transaction.
+  async writeAutoProgress(playerId,expected,run,{localOnly=true}={}){
+    const controller=new AbortController();
+    let timer;
+    const deadline=new Promise((_,reject)=>{
+      timer=setTimeout(()=>{
+        controller.abort();
+        reject(Error('기기 응답이 늦어 이번 자동 저장 확인을 중단했습니다.'));
+      },5000);
+    });
+    try{
+      return await Promise.race([
+        this.writeProgress(playerId,expected,run,{localOnly,signal:controller.signal}),deadline
+      ]);
+    }finally{clearTimeout(timer);}
+  }
+
   // A stamp belongs to one open controller, never re-read it on a failed write.
   // Closing keeps a small tombstone so an older tab cannot recreate a missing row.
-  async writeProgress(playerId,expected,run,{closed=false,claim=false,localOnly=true}={}){
+  async writeProgress(playerId,expected,run,{closed=false,claim=false,localOnly=true,signal}={}){
+    if(signal?.aborted)throw Error('자동 저장 대기 시간이 지났습니다.');
     if(!playerId||!run?.runId||!Number.isSafeInteger(run.revision)||
        (expected&&expected.playerId!==playerId))throw Error('최근 진행의 여행자와 원정을 확인하세요.');
     if(!closed){
@@ -805,6 +824,12 @@ export class LocalStore {
       const tx=this.db.transaction('slots','readwrite'),slots=tx.objectStore('slots'),read=slots.get(key);
       const defeat=slots.get(defeatKey(playerId,run.runId));
       const ended=slots.get(deviceKey(playerId,run.runId));
+      // Cancelling just the promise would let a late transaction overwrite
+      // the previous record after the caller has moved on to another turn.
+      const cancel=()=>{
+        try{tx.abort();}catch{/* The transaction has already committed or aborted. */}
+      };
+      signal?.addEventListener('abort',cancel,{once:true});
       let failure;
       ended.onsuccess=()=>{
         try{
