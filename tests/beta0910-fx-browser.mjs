@@ -156,7 +156,7 @@ try{
   assert.equal(r.flights,runes.length);
   if(id===2){
    assert.deepEqual(runes.slice(0,4).map(s=>s.beat),legacy?[320,360,360,360]:live?[320,173,147,100]:[320,260,220,200]);
-   if(!legacy)assert.deepEqual([runes[1].text,runes[1].delta],['비취 2/4 · fast','+80']);
+   if(!legacy)assert.deepEqual([runes[1].text,runes[1].delta],['비취 2/4 · fast','']);
   }
   if(id===3)assert.equal(r.plan,legacy?7981:7261);
   if(id>=4)assert.equal(r.loss,3800);

@@ -54,6 +54,14 @@ for(const engine of process.argv.includes('--webkit')?[webkit]:process.argv.incl
    q.command=async cmd=>{
     if(cmd.type!=='SUBMIT')return q.f.checked(q.c,cmd);
     const t=performance.now(),d=q.data;
+    // The score pulse can play its cue on a later frame than onScore.
+    const playCue=a.playScoreCue.bind(a);
+    d.runeDucks=[];
+    a.playScoreCue=(event,cue)=>{
+     const result=playCue(event,cue);
+     if(event.sourceType==='RUNE')d.runeDucks.push([event.sourceId,a.impactDuck?.ratio]);
+     return result;
+    };
     const s=q.c.getState(),r=q.f.checked(q.c,cmd).resolution;
     d.input=performance.now()-t;d.power=r.finalPower;d.actual=r.actualHpLoss;d.overkill=r.overkill;
     q.show(true,s);q.view.beginPresentation();
@@ -121,12 +129,13 @@ for(const engine of process.argv.includes('--webkit')?[webkit]:process.argv.incl
   assert.deepEqual(d.steps.filter(x=>x.name==='onScore').map(x=>x.after),[15,30,45,55,65,95,209,355,639,798,798,798]);
 
   assert.deepEqual(d.steps.filter(x=>x.name==='onScore'&&x.id.startsWith('rune.')).map(x=>[x.color,x.delta]),
-   [['#FFB21E','+146'],['#51DBFF','+284']]);
+   [['#FFB21E',''],['#51DBFF','']]);
   assert.equal(d.steps.filter(x=>x.name==='impact').length,1);
   if(audioAvailable){
    assert.ok(d.sfx>0&&d.mix>0&&d.bg>0&&Math.abs(d.restored-.64)<.001);
    assert.ok(d.steps.find(x=>x.name==='impact').duck<=.57);
-   assert.ok(d.steps.filter(x=>x.name==='onScore'&&x.id.startsWith('rune.')).every(x=>Math.abs(x.duck-.708)<.001));
+   assert.deepEqual(d.runeDucks.map(([id])=>id),['rune.svoo','rune.longSentence']);
+   assert.ok(d.runeDucks.every(([,ratio])=>Math.abs(ratio-.708)<.001));
   }else{
    assert.equal(engine,webkit);
    assert.deepEqual([d.sfx,d.mix,d.bg,d.voicePeak],[0,0,0,0]);

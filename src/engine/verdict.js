@@ -50,7 +50,7 @@ export function verdict(record,practice=null){
  });
  const hits=list(a.grammarHits??a.scoreableTags).map(h=>h?.tag??h).filter(tag=>tags.has(tag));
  return {schema:'syntax-atlas-verdict-v1',source:practice?'practice':'record',
-  appVersion:practice?APP_VERSION:allowed(context.appVersion,[APP_VERSION,'0.90.12','0.90.11','0.90.10']),
+  appVersion:practice?APP_VERSION:allowed(context.appVersion,[APP_VERSION,'0.90.13','0.90.12','0.90.11','0.90.10']),
   gradingPolicy:isSubmissionPolicy(policy)||policy===PREVIOUS_GRADING?policy:null,
   languagePolicy:version(s.languageVersion??a.languagePolicyVersion,/^0\.(?:[1-9]|1[01249])\.[012]$/),
   stageId:version(context.stageId,/^stage\.(?:0[1-9]|10|final)$/),
