@@ -3,7 +3,7 @@ import {getEncounter} from '../data/stages.js';
 import {canSupport,callableSupport,recovery} from '../game/bossSupport.js';
 import {buildBossPaths} from '../game/bossPaths.js';
 import {createFrostSupply} from '../game/frostCards.js';
-import {teachingExample} from './targetGrammar.js';
+import {exampleList,teachingExample} from './targetGrammar.js';
 import {relativeExample,skyExamples} from '../data/battleLearningGuide.js';
 import {describeBoss} from './bossGuideModel.js';
 import {crystalOrder} from './bossLabels.js';
@@ -129,21 +129,22 @@ function supportView(plan,{run,preview,command},close){
   needed.length>0&&el('p',{text:'부족한 카드만 이번 전투에서 지원합니다. '+needed.join(' · ')}),
   rescue&&el('p',{text:rescue.possible?'이전 저장 복구 · 공략에 필요한 카드를 더미에서 바로 놓을 수 있습니다.':'남은 턴에 모든 조건을 풀기 어렵습니다. 전투 시작 기록이 없어 이전 점수와 진행을 유지합니다. 기존 저장을 보존하세요.'}),
   calls.length>0&&el('div',{class:'support-actions'},calls),
-  plan.paths.map(p=>el('div',{class:'boss-guide-example'},
-   el('strong',{text:goals[p.goal]??(p.goal.startsWith('CRYSTAL')?'빙결핵 '+p.result.length+'개':p.result[0])}),
-   el('blockquote',{lang:'en',text:p.text}),
-   p.changes.length>0&&el('small',{text:p.changes.join(' · ')}))),
-  plan.issues.length>0&&el('p',{text:'현재 사용할 수 있는 조합을 확인하지 못했습니다. 저장을 유지하고 다음 턴의 봉인과 남은 카드를 확인하세요.'}));
+  plan.issues.length>0&&el('p',{text:'현재 사용할 수 있는 조합을 확인하지 못했습니다. 저장을 유지하고 다음 턴의 봉인과 남은 카드를 확인하세요.'}),
+  exampleList(plan.paths.flatMap(p=>[
+   el('div',{class:'boss-guide-example'},
+    el('strong',{text:goals[p.goal]??(p.goal.startsWith('CRYSTAL')?'빙결핵 '+p.result.length+'개':p.result[0])}),
+    el('blockquote',{lang:'en',text:p.text})),
+   ...(p.changes.length?[el('small',{text:p.changes.join(' · ')})]:[])
+  ])));
 }
 function content(model,options={},close){
  const plan=pathsFor(options);
- if(plan&&model.mechanicId==='DUAL_RELATIVE_SEAL')model.cautions=options.run?.config?.bossPolicy&&options.run.config.difficulty===1?['두 역할은 서로 다른 턴에 달성해도 됩니다. 목적격 관계대명사는 생략할 수 있습니다.']:['주격 관계절과 목적격 관계절을 같은 문장에 넣으세요. 목적격 관계대명사는 생략할 수 있습니다.'];
  return el('section',{class:'boss-guide',dataset:{bossMechanic:model.mechanicId,preview:String(model.preview)}},
   el('section',{class:'boss-guide-mechanism'},el('strong',{text:model.strategy}),
    model.sections.flatMap(s=>s.paragraphs.map(text=>el('p',{text})))),
+  model.cautions.length>0&&el('section',{class:'boss-guide-cautions'},model.cautions.map(text=>el('p',{text}))),
   supportView(plan,options,close),
-  !plan&&model.examples.length>0&&el('section',{class:'boss-guide-examples'},model.examples.map(e=>el('div',{class:'boss-guide-example'},exampleView(model,e)))),
-  model.cautions.length>0&&el('section',{class:'boss-guide-cautions'},model.cautions.map(text=>el('p',{text}))));
+  !plan&&model.examples.length>0&&el('section',{class:'boss-guide-examples'},exampleList(model.examples.map(e=>el('div',{class:'boss-guide-example'},exampleView(model,e))))));
 }
 
 /** Preparation and combat use the same read-only model and modal. */

@@ -65,3 +65,34 @@ html[data-handheld=true] .panorama-preparation .preparation-actions.reward-foote
 html[data-handheld=true] .panorama-preparation .preparation-actions button{min-height:44px;padding:4px 18px;font-size:13px}
 
 .preparation-identity .preparation-boss-badge{color:#ff796f;font-weight:800}
+
+/* The panorama keeps its original height. Keep the two actions before the
+   sample, and delegate alternate topics and examples to the same lesson dialog. */
+#app .panorama-preparation .preparation-guide {
+  grid-template-columns:minmax(0,1fr);align-items:center;text-align:center;
+  & .student-lesson {gap:4px}
+  & .lesson-directive {font-size:clamp(14px,1.2vw,18px);text-wrap:balance}
+  & .preparation-bonus strong {font-size:inherit}
+  & .preparation-links button {min-height:42px;white-space:nowrap}
+  & .target-example {gap:8px 15px;margin:2px 0 0;padding:6px;color:#fff1cc;background:#02141955;border-radius:8px;font-size:clamp(16px,1.5vw,21px)}
+}
+@media(orientation:landscape) and (max-height:540px) {
+  #app .panorama-preparation .preparation-guide {
+    grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:6px 8px;
+    & .student-lesson {grid-column:1;gap:3px;text-align:start}
+    & .lesson-directive {font-size:13px}
+    & .preparation-links {grid-column:2;gap:6px}
+    & .preparation-links button {min-width:80px;min-height:44px;font-size:13px;padding-inline:8px}
+    & .target-example {display:none}
+  }
+  #app .panorama-preparation .preparation-resources {margin-top:4px}
+  #app .preparation-resources .starter-run {display:inline-flex;margin:0 0 0 12px;vertical-align:middle}
+}
+@media(orientation:portrait) and (max-height:650px) {
+  #app .panorama-preparation .preparation-guide {padding:8px;gap:6px}
+  #app .panorama-preparation .preparation-guide .target-example {display:none}
+  #app .panorama-preparation .preparation-scroll {padding-block:7px}
+  #app .panorama-preparation .preparation-identity {margin-bottom:5px;column-gap:4px}
+  #app .panorama-preparation .preparation-identity h1 {font-size:21px}
+  #app .panorama-preparation .preparation-actions.flow-actions button {padding-inline:6px;min-width:0;font-size:13px}
+}

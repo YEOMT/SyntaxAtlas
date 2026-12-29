@@ -61,7 +61,7 @@ try{
    },kind);
    await page.locator('dialog[open]').waitFor();let geometry=await measure();bounded(geometry);
    if(kind==='dictionary'){await page.getByLabel('원정 사전 검색').fill('be');await expect(page.locator('.dictionary-word')).toHaveCount(1);await page.getByLabel('원정 사전 검색').fill('');}
-   if(kind==='settings'){const input=page.getByLabel('배경음악 음량');await input.focus();await page.keyboard.press('Home');await expect(input).toHaveValue('0');assert.equal(await page.evaluate(()=>q.setting.bgmVolume),0);await page.locator('summary',{hasText:'홈 화면·접속 안내'}).click();await page.locator('.link-settings').scrollIntoViewIfNeeded();}
+   if(kind==='settings'){const input=page.getByLabel('배경음 음량');await input.focus();await page.keyboard.press('Home');await expect(input).toHaveValue('0');assert.equal(await page.evaluate(()=>q.setting.bgmVolume),0);await page.locator('summary',{hasText:'홈 화면·접속 안내'}).click();await page.locator('.link-settings').scrollIntoViewIfNeeded();}
    await page.locator('.dialog-body').evaluate(n=>n.scrollTop=n.scrollHeight);bounded(await measure());rows.push({kind,geometry});await close();
   }
   assert.equal(await page.evaluate(()=>JSON.stringify(q.c.getState())===q.before&&JSON.stringify([...q.selected])===JSON.stringify(q.selectionBefore)),true);return rows;

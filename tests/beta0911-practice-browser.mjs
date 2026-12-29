@@ -83,11 +83,11 @@ try{
    return {height,overflow:n.scrollWidth-n.clientWidth,bottom:innerHeight-controls.bottom};
   });
   assert.ok(fit.height>=64&&fit.overflow<2&&fit.bottom>=0,JSON.stringify(fit));
-  await press(b('판정 정보 복사'));
+  await press(b('선생님께 보여 주기'));await press(b('판정 정보 복사'));
   assert.equal(await p.evaluate(()=>q.clip),undefined);
   await press(b('연습으로'));
   assert.equal(await p.evaluate(()=>q.clip),undefined);
-  await press(b('판정 정보 복사'));
+  await press(b('선생님께 보여 주기'));await press(b('판정 정보 복사'));
   await p.evaluate(()=>q.reject=true);
   await press(b('복사'));
   await p.getByText(/선택한 내용을 직접 복사/).waitFor();
@@ -98,7 +98,7 @@ try{
   await press(b('연습으로'));
   await p.keyboard.press('Escape');
   await board.waitFor({state:'detached'});
-  await press(b('판정 정보 복사'));await press(b('복사'));
+  await press(b('선생님께 보여 주기'));await press(b('판정 정보 복사'));await press(b('복사'));
   assert.equal(await p.evaluate(()=>JSON.parse(q.clip).source),'record');
   await press(b('기록으로'));
   assert.ok(await p.evaluate(()=>q.serial()===q.before));
@@ -213,7 +213,7 @@ async function stress(p,touch,press,b,card,board,shot){
  await press(p.locator('.credit-result summary'));
  await press(p.locator('.credit-result .practice-actions').getByRole('button',{name:'고쳐보기'}));
  await press(b('문장 확인'));await shot('defeat');
- await press(b('판정 정보 복사'));
+ await press(b('선생님께 보여 주기'));await press(b('판정 정보 복사'));
  await p.evaluate(()=>{q.reject=false;navigator.clipboard.writeText=()=>new Promise((_,reject)=>{q.rejectLater=reject;});});
  await press(b('복사'));
  await p.evaluate(async()=>{

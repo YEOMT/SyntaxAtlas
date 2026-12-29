@@ -21,7 +21,7 @@ async function grant(page,{selected='traveler',ids=decks.slice(1),ack=false,retr
     const db=new LocalStore();
     await db.init();
     const p=newProfile('시험 원정');
-    // Each fixture is a different owner. The first IndexedDB key is selected on restart.
+    // 0.9.19 resolves a selected owner by ID, independent of IndexedDB order.
     p.playerId='ui-fixture-'+(99-(await db.listProfiles()).length);
     p.selectedStarterDeckId=selected;
     p.guidedTutorialCompletedVersion='0.2.1';
@@ -30,6 +30,8 @@ async function grant(page,{selected='traveler',ids=decks.slice(1),ack=false,retr
     p.settings={...p.settings,muted,effectsOff};
     const profile=grantStarterDecks(p,ids.map(id=>({id,source:'UI fixture',retroactive})));
     await db.saveProfile(ack?acknowledgeStarterDecks(profile,ids):profile);
+    const {rememberTraveler}=await import('/src/services/recentTraveler.js');
+    rememberTraveler(p.playerId);
     return p.playerId;
   },{selected,ids,ack,retroactive,muted,effectsOff});
 }
@@ -90,10 +92,11 @@ async function privacy(browser){
         catch(error){await p.screenshot({path:output+'/'+tag+'-masked-failure.png'});throw error;}
         await item.click();
         assert.equal(await item.getAttribute('aria-pressed'),'true');
-        assert.equal(await item.locator('b').textContent(),'??');
+        assert.equal(await item.locator('b').textContent(),'잠김');
         assert.equal(await item.locator('.starter-mystery').textContent(),'??');
-        assert.equal(await picker.locator('h3').textContent(),'??');
-        assert.equal(await picker.locator('.starter-details p').first().textContent(),'??');
+        assert.equal(await picker.locator('h3').textContent(),'잠긴 덱');
+        assert.equal(await picker.locator('.starter-details p').count(),1);
+        assert.equal(await picker.locator('.starter-confirm').textContent(),'잠김');
         assert.equal(await picker.locator('.starter-stats,.starter-benefit,.starter-equipment,.starter-info .starter-emblem').count(),0);
         assert(!/전령|편집자|수집가|이야기꾼|herald|editor|collector|storyteller/i.test(await picker.innerHTML()));
         try{await reachable(picker.locator('.starter-confirm'),tag);}
@@ -122,6 +125,7 @@ async function previewSeed(browser){
     await grant(p,{selected:'collector',ack:true});
     const start=async times=>{
       await p.goto(base+'?debug=1&preview-check='+times);
+      if(times)await p.locator('#new-run-settings').click();
       await p.locator('#choose-starter[data-deck=collector]').waitFor();
       await p.locator('#difficulty').selectOption('2');
       await p.locator('.seed-details summary').click();
@@ -136,6 +140,7 @@ async function previewSeed(browser){
         await p.locator('.starter-picker').waitFor({state:'detached'});
       }
       await p.locator('#start-run').click();
+      if(times)await p.getByRole('button',{name:'새 원정 시작',exact:true}).click();
       await p.locator('#start-battle').click();
       await p.locator('#first-battle-start').click();
       await p.locator('.hand-section').waitFor();
@@ -175,7 +180,7 @@ async function offlineRotation(browser){
       await p.setViewportSize({width,height});
       await p.waitForFunction(()=>document.documentElement.dataset.portrait===String(innerHeight>innerWidth));
       const title=p.locator('.starter-picker h3');
-      assert.equal(await title.textContent(),'??');
+      assert.equal(await title.textContent(),'잠긴 덱');
       assert.equal(await p.locator('.starter-medallion .starter-mystery').textContent(),'??');
       const confirm=p.locator('.starter-picker .starter-confirm');
       await reachable(confirm,tag);
@@ -201,7 +206,7 @@ async function offlineRotation(browser){
     // That gesture must not change the viewed card, but a fresh tap must work.
     if(first.some(([type])=>type==='pointercancel')){
       assert(await p.locator('.starter-picker .starter-confirm').isDisabled());
-      assert.equal(await p.locator('.starter-picker h3').textContent(),'??');
+      assert.equal(await p.locator('.starter-picker h3').textContent(),'잠긴 덱');
       await traveler.tap();
     }
     await p.locator('.starter-confirm:enabled').waitFor({timeout:3000});
@@ -239,7 +244,7 @@ async function run(browser,width,height){
     await shot('lobby');
     await reachable(choose,tag+' picker');
     await reachable(p.locator('#start-run'),tag+' start');
-    assert.equal(await p.locator('.difficulty-lock').textContent(),'난이도 1에서 50번째 전투를 클리어하면 열립니다.');
+    assert.equal(await p.locator('.difficulty-lock').textContent(),'난이도 1 완주 시 난이도 2 해금');
     await press(choose);
     await reachable(confirm,tag+' confirm');
     const art=await option('traveler').locator('.starter-emblem').evaluate(async n=>{
@@ -251,12 +256,13 @@ async function run(browser,width,height){
       return [img.naturalWidth,img.naturalHeight,style.backgroundPosition,Math.round(r.width-r.height),new URL(img.src).pathname];
     });
     assert.deepEqual(art,[1536,1024,'0% 0%',0,new URL('assets/lobby/deck-emblems.png',base).pathname]);
-    assert.deepEqual(await picker.locator('[data-locked=true] b').allTextContents(),['??','??','??','??']);
+    assert.deepEqual(await picker.locator('[data-locked=true] b').allTextContents(),['잠김','잠김','잠김','잠김']);
     assert.deepEqual(await picker.locator('.starter-options .starter-mystery').allTextContents(),['??','??','??','??']);
     await press(option('collector'));
     assert(await confirm.isDisabled());
-    assert.equal(await picker.locator('h3').textContent(),'??');
-    assert.equal(await picker.locator('.starter-details p').first().textContent(),'??');
+    assert.equal(await picker.locator('h3').textContent(),'잠긴 덱');
+    assert.equal(await picker.locator('.starter-details p').count(),1);
+    assert.equal(await confirm.textContent(),'잠김');
     assert.equal(await picker.locator('.starter-stats,.starter-benefit,.starter-equipment,.starter-info .starter-emblem').count(),0);
     assert(!/전령|편집자|수집가|이야기꾼|herald|editor|collector|storyteller/i.test(await picker.innerHTML()));
     assert.equal(await picker.locator('.starter-reason').textContent(),'해금 조건한 원정에서 영구 카드 40장을 동시에 보유하세요.');
@@ -270,6 +276,7 @@ async function run(browser,width,height){
       await p.locator('.intro-page [data-starter-deck=traveler]').waitFor();
       await shot('fresh');
       await p.goto(base+'?fresh-profile');
+      await p.locator('#new-run-settings').click();
       await choose.waitFor();
       assert.equal(await p.locator('[aria-label="로컬 프로필 선택"] option:checked').textContent(),'새로운 여행자');
       assert.equal(await choose.getAttribute('data-deck'),'traveler');
@@ -322,6 +329,7 @@ async function run(browser,width,height){
     await p.locator('.hand-cards .word-card').first().waitFor();
     await shot('combat');
     await p.goto(base+'?profile-test=1');
+    await p.locator('#new-run-settings').click();
     await choose.waitFor();
     await grant(p,{ids:['storyteller','editor'],muted:touch});
     await p.reload();

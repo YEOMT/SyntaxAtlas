@@ -62,8 +62,13 @@ try{
       const expectBoss=[7,12,17,22,27,32,37,42,47,48,49].includes(n);
       const links=q.root.querySelectorAll('.preparation-boss,.boss-guide-button');
       if(links.length!==Number(expectBoss)||!!boss!==expectBoss)throw Error('boss button '+n);
-      if(!preview)q.root.querySelector('.target-grammar').click();
-      const scope=preview?q.root:document.querySelector('dialog[open]');
+      // 0.9.19 keeps one example in preparation. All choices remain in its goal dialog.
+      if(preview){
+       if(q.root.querySelector('.lesson-directive')?.textContent.endsWith(boss?.strategy??guide.topics[guide.index]?.instruction??guide.instruction)!==true)throw Error('preview action '+n);
+       if(q.root.querySelector('.target-example')?.getAttribute('aria-label')!==guide.topics[guide.index]?.example)throw Error('preview example '+n);
+      }
+      q.root.querySelector(preview?'.preparation-target':'.target-grammar').click();
+      const scope=document.querySelector('dialog[open]');
       const text=scope.querySelector('.lesson-directive')?.textContent;
       const choices=guide.topics;
       if(!text||text!==(choices[guide.index]?.instruction??guide.instruction))throw Error('instruction '+n);
@@ -79,7 +84,7 @@ try{
        if(/정상 판정|정상 공격|엔진|해금 상태|판정 근거|undefined|NaN|학습 구문/.test(copy))throw Error('copy '+n+' '+copy);
       };
       inspect(scope.querySelector('.student-lesson'));
-      if(!preview)scope.close();
+      scope.close();
       if(boss){
        links[0].click();
        const dlg=document.querySelector('dialog[open]');

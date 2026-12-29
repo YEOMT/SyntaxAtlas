@@ -78,3 +78,11 @@ dialog.service-picker .dialog-header h2{font-size:17px}
 .defeat-summary .record-grid>:nth-child(3):last-child{grid-column:1/-1}
 .defeat-summary h2{font-size:15px;color:#f7d893}
 .defeat-summary p{margin:6px auto;max-width:52em;overflow-wrap:anywhere}
+.defeat-summary .defeat-tip{font-weight:650;color:var(--scene-title)}
+@media(orientation:landscape) and (max-height:540px){
+ #app .defeat-summary .record-grid:has(>:nth-child(3)){
+  grid-template-columns:repeat(3,minmax(0,1fr));margin-block:6px;
+  & >:nth-child(3):last-child{grid-column:auto}
+ }
+ #app .defeat-summary .reward-footer button{min-height:44px}
+}

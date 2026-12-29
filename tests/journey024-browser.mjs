@@ -89,7 +89,7 @@ async function expedition(){
   await click('.prepare-button');if(i===1)await btn('턴 넘기기').last().click();
   await page.waitForFunction(i=>__SB_DEV__.getState().combat.turnsRemaining===i-1,i);
  }
- await btn('같은 시드로 재도전').click();await loc('#start-battle').waitFor();const retry=await read();
+ await btn('같은 시드로 다시 시작').click();await loc('#start-battle').waitFor();const retry=await read();
  assert.equal(retry.config.seed,seed);assert.notEqual(retry.runId,checkpoint.runId);
  await click('#start-battle');await click('#first-battle-start');await loc('#attack-submit').waitFor();
  assert.equal((await read()).progress.battleNumber,1);await btn('로비').click();

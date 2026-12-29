@@ -21,14 +21,14 @@ export function runeNotice(id,run){
 function levels(rune,version){
  return [1,2,3].map(level=>el('p',{text:'Lv.'+level+' · '+runeValue(rune,level,version)}));
 }
-const participleNote='분사가 한 개이고 그 자체가 분사구문이면 단독 배율만 적용합니다. 동명사와 진행·완료·수동을 만드는 어형은 제외합니다.';
+export const participleNote='분사가 한 개이고 그 자체가 분사구문이면 단독 배율만 적용합니다. 동명사와 진행·완료·수동을 만드는 어형은 제외합니다.';
 export function runeCatalogBody(run,unlocks=[]){
   const version=run?.version??'0.10.2';
   const owned=Object.values(run?.runes?.instances??{});
   return el('div',{class:'dictionary-grid'},runesForVersion(run??{version,betaPolicy:BETA_POLICY,balancePolicy:BALANCE_099,gradingPolicy:GRADING_POLICY}).map(r=>{
     const equipped=owned.find(instance=>instance.runeId===r.id);
     const status=equipped?`보유 · Lv.${equipped.level}`:run?.runes?'미보유':unlocks.includes(r.id)?'해금됨':null;
-    return el('article',{class:'dictionary-entry rune-catalog-entry',dataset:{runeId:r.id,rarity:r.rarity}},
+    return el('article',{class:'dictionary-entry rune-catalog-entry',dataset:{runeId:r.id,rarity:r.rarity,used:!!equipped}},
       runeArt(r,{size:'catalog'}),el('h3',{text:r.nameKo}),
       status&&el('p',{class:'rune-ownership',text:status}),
       el('p',{text:({COMMON:'일반',UNCOMMON:'고급',RARE:'희귀'})[r.rarity]+' · '+runeCondition(r)}),

@@ -120,7 +120,9 @@ html[data-portrait=true] #app .responsive-battle .portrait-discard-cancel:not([h
 }
 html[data-portrait=true] #app .responsive-battle .selection-tip{left:4px;right:auto;top:41px;font-size:10px}
 html[data-portrait=true] #app .responsive-battle .hand-section:has(.selection-tip:not([hidden])) .pager-hand-title{display:none}
-html[data-portrait=true] #app .responsive-battle #clear-sentence{font-size:10px}
+html[data-portrait=true] #app .responsive-battle #clear-sentence{font-size:11px}
+html[data-portrait=true] #app .responsive-battle .board-edit-actions{gap:8px}
+html[data-portrait=true] #app .responsive-battle .board-edit-actions :is(#clear-sentence,#undo-edit){min-width:32px;min-height:32px}
 @media(max-height:510px){
  html[data-portrait=true] #app .responsive-battle .portrait-discard-cancel:not([hidden]){top:30px}
  html[data-portrait=true] #app .responsive-battle .selection-tip{top:33px}

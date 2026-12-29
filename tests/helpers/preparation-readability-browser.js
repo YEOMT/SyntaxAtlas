@@ -71,6 +71,7 @@ async function swipe(page, cdp, x, y) {
   await frames(page);
   return page.evaluate(() => ({
     ...window.gestureHit,
+    overflow: document.querySelector('.preparation-scroll').scrollHeight - document.querySelector('.preparation-scroll').clientHeight,
     scrolled: document.querySelector('.preparation-scroll').scrollTop,
     actions: {...q.actions}
   }));
@@ -99,6 +100,13 @@ export async function checkPreparationReadability(browser, out, captures, {base=
           ['above-save', layout.save.x + layout.save.width / 2, layout.info.bottom - 3],
           ['above-next', layout.next.x + layout.next.width / 2, layout.info.bottom - 3]
         ]) row.swipes.push({label, x, y, ...await swipe(page, cdp, x, y)});
+        // The 0.9.19 summary fits at default size. Keep a real scrolling
+        // gesture under enlarged text, in addition to the three default swipes.
+        const enlarged=await page.addStyleTag({content:'#app .preparation-guide .student-lesson p{font-size:32px}'});
+        row.swipes.push({label:'large-text', ...await swipe(page,cdp,layout.info.x+40,layout.info.bottom-4)});
+        await enlarged.evaluate(node=>node.remove());
+        await page.evaluate(()=>q.mountPreview());
+        await frames(page);
         assert.equal(await page.evaluate(()=>JSON.stringify(q.c.getState())===q.previewState),true,'scrolling never mutates state or RNG');
         await page.locator('.preparation-actions').getByRole('button', {name:'저장하기', exact:true}).tap();
         await page.locator('#next-battle').tap();
@@ -129,7 +137,8 @@ export async function checkPreparationReadability(browser, out, captures, {base=
       for (const gesture of swipes) {
         assert.equal(gesture.domGuide, true, `${width} ${gesture.label}: swipe starts inside guide`);
         assert.equal(gesture.button, null, `${width} ${gesture.label}: action captured guide touch`);
-        assert.ok(gesture.scrolled > 0, `${width} ${gesture.label}: guide did not scroll`);
+        if(gesture.label==='large-text'||gesture.overflow>0)assert.ok(gesture.scrolled>0,`${width} ${gesture.label}: guide did not scroll`);
+        else assert.equal(gesture.scrolled,0,'no extra scrolling when the summary fits');
         assert.deepEqual(gesture.actions, {save:0, next:0});
       }
       assert.deepEqual(actions, {save:1, next:1, enemy:'boss.stage2'});

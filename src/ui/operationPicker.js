@@ -1,5 +1,5 @@
 import {button,el,modal} from './dom.js';
-import {cardModel} from './models.js';
+import {cardModel,operationText} from './models.js';
 import './operationPicker.css';
 
 // The dialog owns only ephemeral IDs. Even the exchange cost is still in hand.
@@ -8,9 +8,12 @@ export function pickOperation({state,model,opened,request,command}){
  const exchange=model.operation.type==='EXCHANGE',retrieve=model.operation.type==='RETRIEVE';
  let cost=null,pending=false,committed=false;
  const chosen=[];
- const caption=id=>{
+ const labels=new Map();
+ const caption=id=>labels.get(id)??describe(id);
+ const describe=id=>{
   const c=cardModel(state.cardInstances[id],null,state,state.wordPolishPolicy);
-  return c.surface+(c.polish?' ✦ +'+c.polish:' +0');
+  const limit=c.cardKind==='OPERATION'?' · '+operationText(c).limit:c.temporary?' · 이번 전투 전용':'';
+  return c.surface+(c.polish?' ✦ +'+c.polish:'')+limit;
  };
  const list=el('div',{class:'beta-options'}),summary=el('div',{role:'status',class:'beta-summary'});
  const cancel=button('취소',()=>view.close(),'quiet');
@@ -60,7 +63,9 @@ export function pickOperation({state,model,opened,request,command}){
  }
  function draw(){
   const paying=exchange&&!cost;
-  list.replaceChildren(...(paying?costs:candidates.map(c=>c.cardInstanceId)).map((id,i)=>{
+  const ids=paying?costs:candidates.map(c=>c.cardInstanceId);
+  const names=ids.map(describe);
+  list.replaceChildren(...ids.map((id,i)=>{
    const item=button('',()=>{
     if(pending)return;
     if(paying){cost=id;draw();return;}
@@ -70,7 +75,9 @@ export function pickOperation({state,model,opened,request,command}){
     else if(chosen.length<count)chosen.push(id);
     sync();
    },'secondary beta-target',{dataset:paying?{costId:id}:{targetId:id}});
-   item.append(el('small',{text:'#'+(i+1)}),el('span',{text:caption(id)}),el('strong'));
+   const label=names[i],same=names.indexOf(label)!==names.lastIndexOf(label);
+   if(same)labels.set(id,label+' #'+(i+1));
+   item.append(el('small',{text:same?'#'+(i+1):''}),el('span',{text:label}),el('strong'));
    return item;
   }));
   sync();view.content.scrollTop=0;list.firstChild?.focus({preventScroll:true});

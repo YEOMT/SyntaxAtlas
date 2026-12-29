@@ -1,4 +1,4 @@
-import {BALANCE_099,BETA_POLICY,hasGrammar098,hasIndividualParticiples} from '../data/betaPolicy.js';
+import {GRADING_POLICY,BALANCE_099,BETA_POLICY,hasGrammar098,hasIndividualParticiples} from '../data/betaPolicy.js';
 import {impactHaptics} from '../services/haptics.js';
 import {effectLabel} from './displayText.js';
 import {dativeExamples} from '../data/battleLearningGuide.js';
@@ -8,13 +8,14 @@ import {PLAY_FEEDBACK_POLICY} from '../data/playFeedbackPolicy.js';
 import {rulesetForRun} from '../services/clearLeaderboard.js';
 import {recordTabs,trackRecordBack} from './recordTabs.js';
 import './records.css';
-import {creditPanel} from './creditFeedback.js';
+import {creditPanel,firstCorrection,submitted} from './creditFeedback.js';
 import {practiceActions} from './practice.js';
 import {formatSentence} from '../punctuation.js';
 import {cardPager} from './viewport.js';
 import {fullscreenButton,linkSettings} from './immersive.js';
 import {APP_VERSION,versionLabel} from '../appVersion.js';
 import {CORRIDOR_GRAMMAR_DISPLAY,CLAUSE_GRAMMAR_DISPLAY} from '../data/grammarDisplay.js';
+import {libraryTargetEvidence} from '../engine/libraryEvidence.js';
 import {NOMINAL_GUIDE,NOMINAL_CATALOG} from '../data/grammarGuideData.js';
 import {SNOW_GRAMMAR_DISPLAY as GRAMMAR_DISPLAY,EMBER_GRAMMAR_DISPLAY,WATERWAYS_GRAMMAR_DISPLAY} from '../data/grammarDisplay.js';
 import {visibleForms,formLabel,dictionaryForms} from './formView.js';
@@ -24,15 +25,15 @@ import {learningRecord,reviewProfileLearning,studentStatus,displayLearningRecord
 import {GRAMMAR_GUIDE,recordGrammarLabel,ROLE_GUIDE,DATIVE_GUIDE,LOCATION_GUIDE,TIME_ROLE_LABELS,formMeaning,verbUsage,ING_FORM_GUIDE,nonfiniteUsageNotes,nonfiniteLabel} from '../data/grammarGuideData.js';
 import { el, button, modal, toast } from './dom.js';
 import { wordCard, POS_LABELS } from './cards.js';
-import { cardModel, operationText, operationPolishSummary } from './models.js';
+import { permanentWordCounts, cardModel, operationText, operationPolishSummary } from './models.js';
 import {displayedLexemes,displayedPos,verbNotes} from './partsOfSpeech.js';
-import { registry, registryForVersion, submissionRegistry, grammarTags } from '../data/language/index.js';
+import { registryForVersion, submissionRegistry, grammarTags } from '../data/language/index.js';
 import { canSaveRun, profileRecordsForVersion } from '../services/localStore.js';
 import {runBadge} from './starterDeckArt.js';
 
 const locked = state => ['RESOLVING', 'PRESENTING', 'OPERATION_PRESENTING', 'TURN_START'].includes(state?.combat?.phase);
 const number = value => Number.isFinite(value) ? value.toLocaleString('ko-KR') : '0';
-import {saveSummary} from './saveSummary.js';
+import {savedLocation,travelerLabel} from './saveSummary.js';
 const sentenceText = resolution => formatSentence(resolution?.sentenceSnapshot)||resolution?.sentenceText||resolution?.sentence||'원문 없음';
 const small = text => el('p', { class: 'muted', text });
 
@@ -59,18 +60,20 @@ export function openDeck(state, kind = 'all', viewer = null) {
     return cardModel(state.cardInstances[id], selection,state,state.wordPolishPolicy);
   });
   if (!isDiscard) models.sort((a, b) => (a.lexeme?.lemma??a.surface).localeCompare(b.lexeme?.lemma??b.surface, 'en') || b.polish - a.polish);
-  const countByLexeme = new Map();
-  for (const id of state.activeCardIds) {
-    const def = registry.cardById[state.cardInstances[id]?.cardDefId];
-    if (def) countByLexeme.set(def.lexemeId, (countByLexeme.get(def.lexemeId) ?? 0) + 1);
-  }
-  const title = isDraw ? `뽑을 카드 ${models.length}장 · 순서는 공개하지 않음` : isDiscard ? `버린 카드 ${models.length}장` : isExhausted ? `사용 완료 ${models.length}장 · 다음 전투에 복귀` : `나의 덱 ${models.length}장`;
-  const grid = el('div', { class: 'deck-grid' }, models.map((model, index) => el('div', { class: 'deck-entry' },
-    wordCard(model, { readonly: true,displayMode:normalized==='all'?'deck':'pile' }),
-    el('small', { text: `${isDiscard && index === 0 ? '최근 버린 카드 · ' : ''}${zoneOf(state, model.id)} · ${model.cardKind==='OPERATION'?'운영 · '+operationText(model).limit:(model.temporary?'이번 전투 전용 · 영구 보유 ':'같은 단어 보유 ')+(countByLexeme.get(model.lexemeId)??0)+'장'}` }),
-  )));
-  return modal(title, [small(isDraw ? '단어 이름순으로 정렬한 목록입니다. 다음에 뽑을 카드는 알 수 없습니다.' : isDiscard ? '가장 최근에 버린 카드부터 표시합니다. 이 화면에서는 카드를 이동하지 않습니다.' : '현재 원정에 남아 있는 실제 카드와 영역입니다. 이 화면에서는 카드를 이동하지 않습니다.'),
-    normalized==='all'&&runBadge(state,viewer),models.length ? grid : small('현재 이 영역에 카드가 없습니다.')], { wide: true });
+  const counts=permanentWordCounts(state);
+  const title=isDraw?'뽑을 카드':isDiscard?'버린 카드':isExhausted?'사용 완료':'나의 덱';
+  const grid=el('div',{class:'deck-grid'},models.map((model,index)=>{
+    const detail=model.cardKind==='WORD'
+      ? (model.temporary?'이번 전투 전용 · 영구 보유 ':'같은 단어 보유 ')+(counts.get(model.lexemeId)??0)+'장'
+      : model.cardKind==='OPERATION'?'운영 · '+operationText(model).limit:'이번 전투 전용';
+    const location=isDraw||isExhausted?'':isDiscard?(index===0?'최근 버린 카드':''):zoneOf(state,model.id);
+    return el('div',{class:'deck-entry'},
+      wordCard(model,{readonly:true,displayMode:normalized==='all'?'deck':'pile'}),
+      el('small',{text:[location,detail].filter(Boolean).join(' · ')}));
+  }));
+  return modal(title+' '+models.length+'장'+(isDraw?' · 단어순':''),
+    [isDraw&&small('뽑기 순서 비공개'),isExhausted&&small('다음 전투에 복귀'),
+     normalized==='all'&&runBadge(state,viewer),models.length?grid:small('현재 이 영역에 카드가 없습니다.')],{wide:true});
 }
 
 /** Only words encountered during this run are visible, including words removed later. */
@@ -117,12 +120,12 @@ function runeReview(record){
   }));
 }
 
-function learningBlock(record,feedback,{review=true}={}){
+function learningBlock(record,feedback,{review=true,details=false}={}){
  if(!record)return small('이전 문장 기록이 없습니다.');
- if(!record.sentenceSnapshot?.orderedTokens?.length)return practiceActions(record);
- return el('section',{class:'learning-evidence'},el('strong',{text:studentStatus(record)}),
-  record.credit&&creditPanel(record),
-  review&&practiceActions(record),
+ if(!record.sentenceSnapshot?.orderedTokens?.length)return details?null:practiceActions(record);
+ return el('section',{class:'learning-evidence'},!details&&el('strong',{text:studentStatus(record)}),
+  record.credit&&creditPanel(record,{showSentence:!details,reviewDetails:details}),
+  review&&!details&&practiceActions(record),
   review&&runeReview(record),
   ...(record.lexicalUses??[]).map(r=>{
    const t=record.sentenceSnapshot.orderedTokens.find(t=>t.cardInstanceId===r.cardInstanceId);
@@ -142,7 +145,7 @@ function learningBlock(record,feedback,{review=true}={}){
   // Use the committed explanation. Never infer missing parts from old receipts.
   ...(record.credit?[]:record.status==='INVALID_CORE'
     ? [el('p',{class:'learning-feedback',text:'피드백 · '+(feedback||'문장을 완성하지 못하면 데미지를 줄 수 없습니다. 주어와 동사의 위치를 다시 확인해 보세요.')})]
-    : (record.issues??[]).filter(i=>i.messageKo).map(i=>el('p',{class:'learning-feedback',text:'피드백 · '+i.messageKo}))));
+    : (record.issues??[]).filter(i=>i.messageKo).slice(details?1:0).map(i=>el('p',{class:'learning-feedback',text:'피드백 · '+i.messageKo}))));
 }
 function submittedExplanation(resolution){
  if(resolution.analysis?.status!=='VALID')return null;
@@ -163,6 +166,25 @@ function runeSources(event,resolution){
  return small([count,groups.join(' · '),words.join(' ')].filter(Boolean).join(' — '));
 }
 function attackRecord(resolution) {
+  const record=resolution.analysis?learningRecord(resolution):resolution;
+  const tokens=record.sentenceSnapshot?.orderedTokens;
+  const sentence=tokens?.length?submitted(record):el('span',{text:sentenceText(record)});
+  const score=record.credit?.score?.clauses;
+  const status=score?.length===1&&score[0].rate>0&&score[0].rate<100
+    ? '부분 점수 · '+score[0].rate+'% 인정'+(record.zeroReason==='BOSS_BLOCKED'?' · 방어에 막힘':'')
+    : studentStatus(record);
+  const feedback=tokens?.length&&firstCorrection(record);
+  const actions=practiceActions(record);
+  const rewards=record.complete&&[...new Set((resolution.scoreTimeline??[])
+    .filter(event=>['REGION','RUNES'].includes(event.phase)&&event.after>event.before)
+    .map(event=>effectLabel(event.labelKo)).filter(Boolean))];
+  const primary=record.scoreableTags?.find(tag=>GRAMMAR_GUIDE[tag]);
+  const result=[Number.isFinite(record.finalPower)&&'최종 위력 '+number(record.finalPower),
+    Number.isFinite(record.actualHpLoss)&&'실제 피해 '+number(record.actualHpLoss)].filter(Boolean).join(' · ');
+  const jump=feedback&&button('고칠 곳으로',()=>{
+    const target=sentence.querySelector('.credit-missing,u');
+    target?.scrollIntoView({block:'nearest',inline:'center'});
+  },'quiet correction-jump');
   const table = el('table', { class: 'timeline-table' },
     el('thead', {}, el('tr', {}, ['순서', '효과', '이전', '이후'].map(text => el('th', { text })))),
     el('tbody', {}, (resolution.scoreTimeline ?? []).map((event, index) => el('tr', {},
@@ -170,22 +192,45 @@ function attackRecord(resolution) {
       el('td', { text: number(event.before) }), el('td', { text: number(event.after) }),
     ))),
   );
-  return el('details', { class: 'dictionary-entry' },
-    el('summary', {},el('span',{class:'player-sentence',text:sentenceText(resolution)}),el('small',{class:'record-metadata',text:`최종 위력 ${number(resolution.finalPower)} · 실제 피해 ${number(resolution.actualHpLoss)}`})),
-    small(`실제 피해 ${number(resolution.actualHpLoss)} · ${resolution.phaseId?'부위 초과 '+number(resolution.phaseExcess)+' (이월 없음)':'오버킬 '+number(resolution.overkill)} · 적 HP ${number(resolution.enemyHpBefore)} → ${number(resolution.enemyHpAfter)}`),
-    resolution.resistanceResult?.applied&&small(`저항 전 ${number(resolution.preResistancePower)} → 저항 후 ${number(resolution.postResistancePower)} · ${resolution.resistanceResult.breakthrough?resolution.resistanceResult.labelKo:'저항 '+resolution.resistanceResult.percent+'%'}`),
-    resolution.foresightResult&&small(effectLabel(resolution.foresightResult.labelKo)),
-    resolution.clauseThreadResult&&small(effectLabel(resolution.clauseThreadResult.labelKo)),
-    submittedExplanation(resolution),learningBlock(learningRecord(resolution),resolution.feedbackKo),table,
-  );
+  const item=el('details',{class:'dictionary-entry attack-receipt'},
+    el('summary',{},el('span',{class:'player-sentence'},sentence),el('small',{class:'record-status',text:status}),
+      el('small',{class:'collapsed-power',text:result})),
+    el('div',{class:'review-quick'},feedback||
+      (record.complete&&small([primary&&recordGrammarLabel(primary,record),...(rewards||[])].filter(Boolean).join(' · '))),
+      jump,actions),
+    el('div',{class:'review-power'},small(result),healthLine(resolution,record)),
+    el('details',{class:'review-details'},el('summary',{text:'점수와 문장 구조'}),
+      Number.isFinite(record.phaseExcess)&&record.phaseId?small('부위 초과 '+number(record.phaseExcess)+' (이월 없음)'):
+        Number.isFinite(resolution.overkill)&&small('초과 위력 '+number(resolution.overkill)),
+      resolution.resistanceResult?.applied&&small(`저항 전 ${number(resolution.preResistancePower)} → 저항 후 ${number(resolution.postResistancePower)} · ${resolution.resistanceResult.breakthrough?resolution.resistanceResult.labelKo:'저항 '+resolution.resistanceResult.percent+'%'}`),
+      resolution.foresightResult&&small(effectLabel(resolution.foresightResult.labelKo)),
+      resolution.clauseThreadResult&&small(effectLabel(resolution.clauseThreadResult.labelKo)),
+      submittedExplanation(resolution),learningBlock(record,resolution.feedbackKo,{details:true}),
+      !!resolution.scoreTimeline?.length&&table));
+  if(jump){
+    // A long answer may wrap after rotation even if it didn't at opening.
+    jump.hidden=!sentence.querySelector('.credit-missing,u')||tokens.length<=6;
+  }
+  return item;
 }
 
-function catalogEntry({dataset,name,pattern,description,entries,eligible}){
+// Only show HP transitions present in this receipt, never the current battle HP or a heal cap.
+function healthLine(resolution,record){
+  const turn=record.turnEndReceipt;
+  const before=resolution.enemyHpBefore??record.credit?.enemyHpBefore??turn?.hpBefore;
+  const after=resolution.enemyHpAfter??record.credit?.enemyHpAfter??turn?.hpAfterAttack;
+  if(!Number.isFinite(before)||!Number.isFinite(after))return null;
+  const heal=turn?.actualHeal>0&&Number.isFinite(turn.hpAfterTurnEnd)
+    ?' · 턴 종료 회복 +'+number(turn.actualHeal)+' → '+number(turn.hpAfterTurnEnd):'';
+  return small('적 HP '+number(before)+' → '+number(after)+heal);
+}
+
+function catalogEntry({dataset,name,pattern,description,entries,eligible,used}){
   const count=entries.reduce((sum,r)=>sum+r.count,0);
   const examples=entries.flatMap(entry=>['first','best'].map(kind=>({
     kind,value:displayLearningRecord(entry[kind+'Complete']??entry[kind+'Learning'])
   }))).filter(({value})=>value?.complete&&eligible(value));
-  return el('details',{class:'dictionary-entry grammar-entry',dataset:{...dataset,used:count>0}},
+  return el('details',{class:'dictionary-entry grammar-entry',dataset:{...dataset,used:used??(count>0)}},
     el('summary',{},el('span',{class:'grammar-heading'},el('span',{text:name}),el('span',{class:'grammar-pattern',text:'('+pattern+')'})),
       el('span',{class:'grammar-count',text:count?'✓ 누적 사용 '+number(count)+'회':'미사용 · 0회'})),
     el('p',{class:'grammar-description',text:description}),
@@ -196,6 +241,10 @@ function catalogEntry({dataset,name,pattern,description,entries,eligible}){
 }
 
 function grammarCatalog(profile,state){
+  // Profile totals span expeditions. Filter by this run's evidence only.
+  // Nominals are learning-only structures with no per-run counter.
+  const stats=state.stats;
+  const nominalUses=new Set((stats?.history??[]).flatMap(r=>libraryTargetEvidence(r.analysis).map(n=>n.kind)));
   const available=state.version==='0.14.0'?CLAUSE_GRAMMAR_DISPLAY:
     ['0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1'].includes(state.version)||profile.highestCompletedStage>=10?CORRIDOR_GRAMMAR_DISPLAY:
     state.milestoneIds?.includes('STAGE7_CLEAR')||profile.highestCompletedStage>=7?WATERWAYS_GRAMMAR_DISPLAY:
@@ -204,11 +253,12 @@ function grammarCatalog(profile,state){
     const tags=[guide.tag,...(guide.relatedTags??[])];
     const expanded=state===currentRules||hasIndividualParticiples(state);
     return catalogEntry({dataset:{grammarTag:guide.tag},name:guide.titleKo,pattern:guide.pattern,
+      used:stats&&tags.some(tag=>stats.grammarUseCounts?.[tag]>0),
       description:expanded&&guide.adjunctDescriptionKo||guide.shortDescriptionKo,
       entries:tags.map(tag=>profile.grammarRecords?.[tag]).filter(Boolean),eligible:value=>value.scoreableTags?.some(tag=>tags.includes(tag))});
   }));
   if(['0.9.0','0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(state.version)||profile.nominalRecords){
-    for(const guide of NOMINAL_CATALOG)catalog.append(catalogEntry({dataset:{nominalKind:guide.kind},
+    for(const guide of NOMINAL_CATALOG)catalog.append(catalogEntry({dataset:{nominalKind:guide.kind},used:stats&&nominalUses.has(guide.kind),
       name:NOMINAL_GUIDE[guide.kind],pattern:guide.pattern,description:guide.description,entries:[profile.nominalRecords?.[guide.kind]].filter(Boolean),
       eligible:value=>value.nominalStructures?.some(n=>n.kind===guide.kind&&n.validity==='VALID')}));
   }
@@ -219,13 +269,34 @@ function grammarCatalog(profile,state){
   return catalog;
 }
 
-function submittedAttack(record){
-  if(record.analysis)return attackRecord(record);
-  return el('details',{class:'dictionary-entry'},el('summary',{},el('span',{class:'player-sentence',text:sentenceText(record)}),
-    el('small',{class:'record-metadata',text:'위력 '+number(record.finalPower)+' · 실제 피해 '+number(record.actualHpLoss)})),learningBlock(record));
+function addIndex(panel,grid,label,run){
+  const search=el('input',{type:'search',placeholder:label+' 도감 검색','aria-label':label+' 도감 검색'});
+  const used=el('input',{type:'checkbox'});
+  const total=el('small',{role:'status'});
+  const entries=[...grid.children].map(node=>({
+    node,name:node.querySelector('h3,.grammar-heading,summary')?.textContent.toLowerCase()??'',
+    active:node.dataset.used==='true'
+  }));
+  // Keep the original list complete. Bring learned / equipped entries to the top.
+  if(run)for(const item of entries.filter(item=>item.active).reverse())grid.prepend(item.node);
+  function filter(){
+    const term=search.value.trim().toLowerCase();
+    let visible=0;
+    for(const {node,name,active} of entries){
+      node.hidden=!!((used.checked&&!active)||!name.includes(term));
+      if(!node.hidden)visible++;
+    }
+    total.textContent=visible+'개';
+    panel.scrollTop=0;
+  }
+  search.addEventListener('input',filter);
+  used.addEventListener('change',filter);
+  panel.append(el('div',{class:'catalog-search'},search,
+    run&&el('label',{},used,label==='룬'?'보유 룬':'이번 원정에서 사용'),total),grid);
+  filter();
 }
 
-const currentRules={version:VERSIONS.game,betaPolicy:BETA_POLICY,balancePolicy:BALANCE_099,playFeedbackPolicy:PLAY_FEEDBACK_POLICY};
+const currentRules={version:VERSIONS.game,gradingPolicy:GRADING_POLICY,betaPolicy:BETA_POLICY,balancePolicy:BALANCE_099,playFeedbackPolicy:PLAY_FEEDBACK_POLICY};
 function recordData(player,state){
   const selected=profileRecordsForVersion(player??{},state.version,state.playFeedbackPolicy);
   // educationalReview on the root profile describes pre-0.14 examples only.
@@ -253,11 +324,14 @@ function personalSummary(data,{getOwnBest,onDevice,showAll}){
     state.stats&&runBadge(state,profile),
     el('div',{class:'record-grid'},metric('최고 공격 위력',number(profile.bestAttack)),progress,metric('누적 위력',number(profile.totalPower??0))),
     sentence,
-    el('div',{class:'record-section'},el('h3',{text:state.stats?'이번 원정 · 최근 공격':'최근 공격'}),button('전체 보기',showAll,'quiet')),
+    el('div',{class:'record-section'},el('h3',{text:state.stats?'이번 원정 · 최근 공격':'최근 공격'}),attacks.length>0&&button('전체 보기',showAll,'quiet')),
     attacks.length?attacks.slice(0,2).map(r=>el('div',{class:'record-preview'},el('span',{text:sentenceText(r)}),el('small',{text:'위력 '+number(r.finalPower)+' · 실제 피해 '+number(r.actualHpLoss)}))):small(empty),
     el('div',{class:'record-section'},small(`프로필 전체 · 초원 완료 원정 ${number(profile.qualifiedRunIds?.length)}회 · 완주 ${number(profile.storyClearCount)}회`),
       onDevice&&button('내 기기 기록',onDevice,'secondary')),
-    small('누적 위력은 0.9.17 적용 이후부터 기록합니다. 튜토리얼과 연습은 제외합니다.'));
+    (state.stats?.powerStartAttack>0||profile.totalActualDamage>profile.totalPower||
+      profile.recentSubmissions?.some(r=>!hasIndividualParticiples(r)))&&
+     el('details',{},el('summary',{text:'누적 위력 기록 범위'}),
+       small('누적 위력은 0.9.17 적용 이후부터 기록합니다. 튜토리얼과 연습은 제외합니다.')));
   const rulesetId=rulesetForRun(state);
   if(profile.playerId&&getOwnBest)void getOwnBest({playerId:profile.playerId,rulesetId}).then(own=>{
     if(!summary.isConnected||!own)return;
@@ -285,11 +359,11 @@ export function openRecords(player,run,{initialTab='summary',getOwnBest,onDevice
           onDevice:onDevice&&(()=>onDevice(view,rulesetForRun(state)))}));
       }
       if(key==='recent')panel.append(el('h3',{text:(state.stats?'이번 원정 · ':'')+'최근 제출 '+data.attacks.length+'회'}),
-        data.attacks.length?el('div',{class:'save-slots'},data.attacks.map(submittedAttack)):small(data.empty));
-      if(key==='grammar')panel.append(grammarCatalog(data.profile,state));
+        data.attacks.length?el('div',{class:'save-slots'},data.attacks.map(attackRecord)):small(data.empty));
+      if(key==='grammar')addIndex(panel,grammarCatalog(data.profile,state),'문장',!!state.stats);
       if(key==='runes'){
         if(!state.runes)panel.append(small('보유 룬과 레벨은 원정 중에 확인할 수 있습니다.'));
-        panel.append(runeCatalogBody(state,player?.unlocks));
+        addIndex(panel,runeCatalogBody(state,player?.unlocks),'룬',!!state.runes);
       }
     });
     body.replaceChildren(tabs.list,...tabs.panels.values());
@@ -321,7 +395,7 @@ export function openSettings(settings = {}, onChange, onGuide) {
   const links=linkSettings();links.querySelector('summary').textContent='홈 화면·접속 안내';
   let view;
   const groups=el('div',{class:'settings-groups'},
-    el('section',{class:'settings-group'},el('h3',{text:'소리'}),volumeRow('bgmVolume','배경음악','배경음악 음량'),volumeRow('sfxVolume','효과음','효과음 음량'),toggle('muted','음소거')),
+    el('section',{class:'settings-group'},el('h3',{text:'소리'}),volumeRow('bgmVolume','배경음','배경음 음량'),volumeRow('sfxVolume','효과음','효과음 음량'),toggle('muted','음소거')),
     el('section',{class:'settings-group'},el('h3',{text:'화면·연출'}),el('div',{class:'settings-row'},el('span',{text:'화면'}),fullscreenButton()),el('label',{class:'settings-row'},el('span',{text:'연출 속도'}),speed),
       toggle('effectsOff','효과 감소',!!value.effectsOff,next=>{if(next)impactHaptics.cancel();update({effectsOff:next});}),
       impactHaptics.supported()&&toggle(null,'타격 진동',impactHaptics.enabled(),impactHaptics.setEnabled),
@@ -337,32 +411,45 @@ export function openSaves({ store, profile, state, onLoad, onSaved, localOnly=tr
   const present = locked(state), canSave = canSaveRun(state) && !present;
   const travelers=profiles.filter(Boolean);
   let recent=null;
-  let owner=profile??travelers[0], busy=false, slots=[], loaded=false, request=0, confirming=false;
-  const choose=travelers.length>1 && el('select',{'aria-label':'저장한 여행자',onchange:e=>{
+  let owner=profile, busy=false, slots=[], loaded=false, request=0, confirming=false;
+  const choose=(travelers.length>1||!owner) && el('select',{'aria-label':'저장한 여행자',onchange:e=>{
     owner=travelers.find(p=>p.playerId===e.target.value);void refresh();
-  }},travelers.map(p=>el('option',{value:p.playerId,selected:p===owner,text:p.displayName})));
+  }},!owner&&el('option',{value:'',text:'저장한 여행자 선택',disabled:true,selected:true}),
+    travelers.map(p=>el('option',{value:p.playerId,selected:p.playerId===owner?.playerId,text:travelerLabel(p,travelers)})));
   const reload=button('저장 목록 새로고침',refresh,'quiet');
   const view=modal('저장 · 불러오기',[
-    small(state?.status==='BATTLE'&&canSave
-      ?'턴이 바뀌면 자동 저장돼요. 지금 조합은 슬롯에 저장하세요. 패배하면 이 원정의 저장본은 모두 사라져요.'
-      :'이 브라우저에서 이어 할 수 있어요. 패배하면 해당 원정의 모든 저장본이 사라집니다.'),choose,message,list,reload]);
+    small('같은 기기와 브라우저에서 이어 할 수 있어요. 설치 앱과 브라우저는 저장을 공유하지 않을 수 있어요.'),
+    small((state?.status==='BATTLE'&&canSave?'지금 조합은 슬롯에 저장하세요. ':'')+'패배하면 해당 원정의 모든 저장본이 사라집니다.'),choose,message,list,reload]);
   const current=()=>view.dialog.open && view.dialog.isConnected;
   const reason=present?'연출이 끝난 뒤 저장하거나 불러올 수 있습니다.':
     state&&!canSave?'지금은 저장할 수 없습니다. 전투 편집이나 보상 선택 등 안전한 시점에 저장하세요.':'';
+  function description(title,row){
+    const info=el('div',{class:'slot-description'},el('strong',{text:title}));
+    if(!row)return info;
+    const {run,savedAt}=row;
+    const date=Number.isFinite(savedAt)?new Date(savedAt).toLocaleString('ko-KR',{dateStyle:'short',timeStyle:'short'}):'시각 미상';
+    info.append(
+      el('p',{},el('b',{text:travelerLabel(owner,travelers)}),' ',
+        el('span',{class:'slot-location',text:'· '+savedLocation(run)})),
+      el('small',{class:'slot-details'},
+        el('span',{text:date}),runBadge(run,profile??null),
+        el('span',{text:'덱 '+(run.activeCardIds?.length??'—')+'장 · '+(run.economy?.gold??'—')+'골드'})));
+    if(submissionRegistry(run)!==registryForVersion(run))info.append(small('이전 전투 기록과 원정의 룬 배율을 유지합니다.'));
+    return info;
+  }
   function render(){
     confirming=false;
     if(choose)choose.disabled=busy;
-    reload.disabled=busy;
+    reload.disabled=busy||!owner;
+    if(!owner){
+      message.textContent='저장한 여행자를 선택하세요.';
+      list.replaceChildren();
+      return;
+    }
     list.replaceChildren(...[1,2,3].map(slot=>{
       const saved=slots.find(row=>row.slot===slot&&!row.empty);
-      const date=saved&&Number.isFinite(saved.savedAt)?new Date(saved.savedAt).toLocaleString('ko-KR'):'시각 미상';
-      const run=saved?.run;
-      const info=el('div',{},el('strong',{text:'슬롯 '+slot+(saved?'':loaded?' · 비어 있음':' · 확인 중')}),
-        saved && el('p',{text:saveSummary(run)}),
-        run&&runBadge(run,profile??null),
-        run&&submissionRegistry(run)!==registryForVersion(run)&&small('이전 전투 기록과 원정의 룬 배율을 유지합니다.'),
-        saved && el('small',{text:date+' · 덱 '+(run?.activeCardIds?.length??'—')+'장 · '+(run?.economy?.gold??'—')+'골드'}));
-      const save=state && button('저장하기',()=>{
+      const info=description('슬롯 '+slot+(saved?'':loaded?' · 비어 있음':busy?' · 확인 중':' · 확인 실패'),saved);
+      const save=state && button(saved?'덮어쓰기':'저장하기',()=>{
         const write=()=>perform(async()=>{
           const record=await store.saveRun(owner.playerId,slot,state,saved??null,{localOnly});
           if(!current())return;
@@ -373,7 +460,8 @@ export function openSaves({ store, profile, state, onLoad, onSaved, localOnly=tr
         });
         if(saved)ask('슬롯 '+slot+'의 기록을 덮어쓸까요?',info,'덮어쓰기',write,true);
         else void write();
-      },'secondary',{disabled:busy||!loaded||!canSave,'aria-label':'슬롯 '+slot+' 저장'});
+      },'secondary',{disabled:busy||!loaded||!canSave,'aria-label':'슬롯 '+slot+' 저장',
+        'aria-description':saved?'기존 기록을 덮어쓸지 확인합니다.':null});
       const load=button('불러오기',()=>{
         const read=()=>perform(async()=>{
           const run=await store.loadRun(owner.playerId,slot,saved??undefined);
@@ -389,11 +477,7 @@ export function openSaves({ store, profile, state, onLoad, onSaved, localOnly=tr
     }));
     if(recent?.run){
       const run=recent.run;
-      const suffix=['SHOP','STAGE_CLEAR'].includes(run.status)?' · '+run.progress.battleNumber+'전':'';
-      const info=el('div',{},el('strong',{text:'최근 진행'}),
-        el('p',{text:saveSummary(run)+suffix}),
-        runBadge(run,profile??null),
-        submissionRegistry(run)!==registryForVersion(run)&&small('이전 전투 기록과 원정의 룬 배율을 유지합니다.'),small(new Date(recent.savedAt).toLocaleString('ko-KR')));
+      const info=description('최근 진행',recent);
       const resume=button('이어하기',()=>perform(async()=>{
         await onLoad(run,owner,current,recent);
         view.close();
@@ -432,6 +516,7 @@ export function openSaves({ store, profile, state, onLoad, onSaved, localOnly=tr
   }
   async function refresh(){
     const ticket=++request;
+    if(!owner){busy=false;render();return;}
     loaded=false;busy=true;slots=[];recent=null;message.textContent='저장 목록을 확인하고 있습니다.';render();
     try{
       if(!store?.available||!owner?.playerId)throw Error('저장소 또는 여행자 정보를 확인할 수 없어요.');
@@ -442,8 +527,10 @@ export function openSaves({ store, profile, state, onLoad, onSaved, localOnly=tr
         catch(error){notice='최근 진행 조회 실패 · '+error.message+' 수동 슬롯을 확인하세요.';}
       }
       if(ticket!==request||!current())return;
+      if(result.some(row=>!row.empty&&(!row.run||row.playerId!==owner.playerId))||latest?.run&&latest.playerId!==owner.playerId)
+        throw Error('저장한 여행자를 확인할 수 없습니다.');
       recent=latest;slots=result;loaded=true;message.textContent=notice;
-    }catch(error){if(current())message.textContent='저장 목록을 읽지 못했습니다. '+error.message;}
+    }catch(error){if(ticket===request&&current())message.textContent='저장 목록을 읽지 못했습니다. '+error.message;}
     finally{if(ticket===request&&current()){busy=false;render();}}
   }
   void refresh();return view;

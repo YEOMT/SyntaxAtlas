@@ -47,7 +47,9 @@ try{
   if([390,1440,320,667].includes(width))await p.screenshot({path:out+'/lobby-'+width+'.jpg',quality:90,fullPage:true});
   const bounds=await p.evaluate(()=>[...document.querySelectorAll('.lobby-topbar button')].filter(n=>n.offsetWidth).map(n=>{const r=n.getBoundingClientRect();return [r.left,r.right];}));
   assert.ok(bounds.every(([l,r])=>l>=-1&&r<=width+1),JSON.stringify(bounds));
-  await act(loc('.lobby-menu'));await act(btn('QR 공유하기'));
+  const trigger=loc(width>1000?'.quick-qr':'.lobby-menu');
+  await act(trigger);
+  if(width<=1000)await act(btn('QR 공유하기'));
   await expect(dialog.getByRole('heading')).toHaveText('QR 공유하기');
   await expect(dialog.locator('input')).toHaveValue(url);
   const image=dialog.locator('img');
@@ -73,7 +75,7 @@ try{
    assert.equal(await dialog.locator('input').evaluate(e=>e.selectionEnd-e.selectionStart),url.length);
   }
   await p.keyboard.press('Escape');await expect(dialog).toHaveCount(0);
-  await expect(loc('.lobby-menu')).toBeFocused();await expect(loc('#player-name')).toHaveValue('별명');
+  await expect(trigger).toBeFocused();await expect(loc('#player-name')).toHaveValue('별명');
   await expect(loc('#run-seed')).toHaveValue('my seed');await expect(loc('#share-best')).toBeChecked();
   if(width===390){
    await loc('#player-name').focus();

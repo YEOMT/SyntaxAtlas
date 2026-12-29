@@ -88,7 +88,7 @@ export function observeBoard(zone){
    const groups=portraitRows(items,columns),key='portrait:'+groups.map(group=>group.map(({card})=>card.dataset.cardId).join(',')).join('|');
    if(key!==layoutKey&&cards.length){const scroll=zone.scrollTop;zone.replaceChildren(...groups.map(group=>{const row=el('div',{class:'sentence-row'});row.append(...group.map(({card})=>card));return row;}));zone.scrollTop=scroll;}layoutKey=key;
    for(const group of groups){const reserve=group.some(({card})=>hasComma(card))?commaSpace:0;const units=group.reduce((n,item)=>n+item.span,0);for(const {card,span} of group)card.style.setProperty('--portrait-card-width',`${base*span+gap*(span-1)-reserve*span/units}px`);}
-   const overflow=groups.length>Number(css.getPropertyValue('--portrait-visible-rows')||3);
+   const overflow=zone.scrollHeight>zone.clientHeight+1;
    zone.dataset.columns=String(columns);zone.dataset.rows=String(groups.length);zone.dataset.portraitOverflow=String(overflow);
    controls.hidden=true;zone.dataset.mobileScrollControls='false';zone.dataset.mobileOverflow=String(overflow);
    fitWords();return;

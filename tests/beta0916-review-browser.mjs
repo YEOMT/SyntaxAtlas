@@ -85,7 +85,7 @@ try{
    await page.waitForFunction(id=>(history.state?.atlasPractice??null)===id,previous);
    await page.waitForFunction(()=>document.activeElement.matches('.review-button'),null,{timeout:3000});
   };
-  const request=button('판정 확인 요청');
+  const request=button('선생님께 보여 주기');
   const beforeRequests=requests.length;
   console.log('start',width,height);
   await open('I give you a book and you give me a book and they give her a book and we give him a good book.');
@@ -110,6 +110,7 @@ try{
    await reason.selectOption(code);
    const value=JSON.parse(await preview.inputValue());
    assert.equal(value.reason,code);
+   assert.equal(await review.locator('.verdict-button:visible').count(),0);
    assert.equal(value.verdict.tokens.length,24);
    assert.equal(value.verdict.source,'record');
    assert.equal(await page.evaluate(()=>q.attempts),0);

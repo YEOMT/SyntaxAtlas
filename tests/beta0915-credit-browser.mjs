@@ -44,7 +44,7 @@ try{
   const copy=async source=>{
    const owner=await page.evaluate(()=>history.state?.atlasPractice??null);
    await page.evaluate(()=>{q.clip=undefined;});
-   await press(button('판정 정보 복사'));
+   await press(button('선생님께 보여 주기'));await press(button('판정 정보 복사'));
    const preview=await dialog.locator('.practice-copy textarea').inputValue();
    assert.equal(await page.evaluate(()=>q.clip),undefined);
    await press(button('복사'));
@@ -73,11 +73,13 @@ try{
    console.log(width,name);
    await page.evaluate(input=>q.open(input),{text,form,battle});
    await press(dialog.locator('.dictionary-entry summary').first());
-   const panel=dialog.locator('.credit-panel:visible').first();
+   const receipt=dialog.locator('.attack-receipt[open]');
+   await press(receipt.locator('.review-details > summary'));
+   const panel=receipt.locator('.credit-panel:visible').first();
    await panel.scrollIntoViewIfNeeded();
    assert.equal(await panel.getAttribute('data-grade'),grade);
-   assert.equal(await panel.locator('.credit-cause:visible').count(),grade==='FULL'?0:grade==='LOCAL'?2:1);
-   const message=await panel.innerText();
+   assert.equal(await receipt.locator('.credit-cause:visible').count(),grade==='FULL'?0:grade==='LOCAL'?2:1);
+   const message=await receipt.innerText();
    if(name==='book-pp'){
     assert.match(message,/2번째 had.*과거분사 → 과거형/);
     assert.match(message,/5번째와 6번째 사이.*book 앞/);

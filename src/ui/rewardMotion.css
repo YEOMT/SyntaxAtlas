@@ -8,7 +8,7 @@ dialog.reward-pack .reward-choice[data-unseen] > :not(.word-card,.rune-art,.serv
 dialog.reward-pack .reward-ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;contain:paint;z-index:3}
 dialog.reward-pack .victory-summary{display:flex;align-items:center;justify-content:space-between;gap:10px}
 dialog.reward-pack .victory-detail{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text,#fff6d4);text-align:right}
-dialog.reward-pack .reward-choice small{color:var(--rune-color,#ffe2a2);font-size:12px}
+dialog.reward-pack .reward-choice>small{color:var(--rune-color,#ffe2a2);font-size:12px}
 dialog.reward-pack .mixed-rewards:not([data-opening]) .reward-choice:has(>button:focus-visible)>:is(.word-card,.rune-art,.service-symbol){filter:brightness(1.08)}
 @media(prefers-reduced-motion:no-preference){
  body:not(.effects-off) dialog.reward-pack .mixed-rewards:not([data-opening]) .reward-choice> :is(.word-card,.rune-art,.service-symbol){transition:translate .14s ease,filter .14s ease}
@@ -39,7 +39,7 @@ dialog.reward-pack .mixed-rewards:not([data-opening]) .reward-choice:has(>button
   & .reward-choice>.word-card{margin-bottom:5px}
   & .reward-choice .rune-art{--rune-art-size:44px}
   & .reward-choice>button{min-height:40px;font-size:13px;padding-block:4px}
-  & .reward-choice p,& .reward-choice small,& .reward-choice details{font-size:12px;min-height:0;line-height:1.18}
+  & .reward-choice p,& .reward-choice>small,& .reward-choice details{font-size:12px;min-height:0;line-height:1.18}
   & .reward-choice h3{font-size:14px}
  }
 }

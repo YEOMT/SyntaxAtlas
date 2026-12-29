@@ -19,7 +19,7 @@ try{
   await page.goto('http://127.0.0.1:5173/');await page.locator('#start-run').waitFor();
   const before=await page.evaluate(async()=>{const{audio}=await import('/src/services/audio.js');return audio.context?.state??'NONE';});assert.notEqual(before,'running');
   await page.locator('.sound-toggle').tap();await page.waitForFunction(async()=>{const{audio}=await import('/src/services/audio.js');return audio.context?.state==='running';});
-  await page.getByRole('slider',{name:'배경음'}).fill('0');await page.getByRole('checkbox',{name:'전체 음소거'}).check();
+  await page.getByRole('slider',{name:'배경음'}).fill('0');await page.getByRole('checkbox',{name:'음소거'}).check();
   await page.evaluate(async()=>{const{audio}=await import('/src/services/audio.js');await audio.context.suspend();});await page.getByRole('button',{name:'소리 확인',exact:true}).tap();await expect(page.locator('.sound-notice')).toContainText('음소거');
   const after=await page.evaluate(async()=>{const{audio}=await import('/src/services/audio.js');return {state:audio.context.state,muted:audio.muted,gain:audio.bgmBus.gain.value};});assert.deepEqual(after,{state:'running',muted:true,gain:0});pass('E first trusted emulated touch, suspended context retry, mute/zero preserved',{before,after,listening:'NOT RUN'});
  }else if(process.argv.includes('--production')){

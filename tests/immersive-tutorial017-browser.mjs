@@ -11,9 +11,10 @@ const browser=await chromium.launch();
 const report={kind:'ACTUAL_TUTORIAL_UI_CHROMIUM_TOUCH_EMULATION',physicalDevices:'NOT RUN',checks:[],errors:[]};
 let context,page;
 const portrait=process.argv.includes('--portrait');
+const student=process.argv.includes('--student');
 const review=process.argv.includes('--review');
 try {
- for(const [width,height,touch] of process.argv.some(x=>['--interrupts','--safe-area'].includes(x))?[]:review?[[1280,720,false],[1024,768,true],[844,390,true],[390,844,true]]:portrait?[[360,600,true],[390,690,true]]:[[844,390,true],[844,310,true],[1280,720,false]]) {
+ for(const [width,height,touch] of process.argv.some(x=>['--interrupts','--safe-area'].includes(x))?[]:student?[[1440,900,false],[1024,768,true],[768,1024,true],[390,844,true],[667,375,true]]:review?[[1280,720,false],[1024,768,true],[844,390,true],[390,844,true]]:portrait?[[360,600,true],[390,690,true]]:[[844,390,true],[844,310,true],[1280,720,false]]) {
   context=await browser.newContext({viewport:{width,height},hasTouch:touch,isMobile:touch});
   page=await context.newPage();page.setDefaultTimeout(18000);
   page.on('pageerror',e=>report.errors.push(e.message));
@@ -59,7 +60,7 @@ try {
    const r=await cards.nth(Math.min(index,count-1)).boundingBox();assert.ok(r);
    return {x:index<count?r.x+2:r.x+r.width-2,y:r.y+r.height/2};
   };
-  await page.goto(base+'?debug=1#lobby');await page.locator('#player-name').fill('모바일 실습 검사');
+  await page.goto(base+'?debug=1#lobby',{timeout:180000});await page.locator('#player-name').fill('모바일 실습 검사');
   await activate(page.locator('#start-run'));await activate(page.locator('#start-battle'));
   await inspect(1);const initial=await state();await activate(page.locator('#guided-confirm'));
   await inspect(2);await activate(card(0));
@@ -73,15 +74,17 @@ try {
   await inspect(7);await activate(card(0,'.card-select'));
   await inspect(8);await activate(page.locator('#discard-selected'));
   await inspect(9);await activate(card(6));
-  await inspect(10);if(portrait)await activate(page.locator('#guided-move'));else await drag(card(6),()=>boundary(0));
+  await inspect(10);if(student)assert.ok((await page.locator('.guided-copy').innerText()).includes(touch?'누른 채 끌어서':'드래그해서'));if(portrait)await activate(page.locator('#guided-move'));else await drag(card(6),()=>boundary(0));
   await inspect(11);await page.screenshot({path:`${out}/${width}x${height}-first-submit.png`});await activate(page.locator('#attack-submit'));
   // v0.18.5's saved rarity policy makes this fixed-card attack 60 (HP 17).
   // Legacy runs retain the original 40-point attack (HP 37); do not rescore them.
-  const firstAttackHp=initial.tutorialSession.lesson==='music.1'?21:initial.wordPolishPolicy==='word-polish.0.18.5'?17:37;
-  await inspect(13);await expect(page.locator('.enemy-hp')).toContainText(`${firstAttackHp} / 77`);await activate(page.locator('#guided-confirm'));
+  const maxHp=75; // Difficulty 1 since 0.9.6. Keep checking the exact damage of the lesson.
+  assert.equal(initial.combat.enemyState.hp,maxHp);
+  const firstAttackHp=maxHp-(initial.tutorialSession.lesson==='music.1'?56:initial.wordPolishPolicy==='word-polish.0.18.5'?60:40);
+  await inspect(13);await expect(page.locator('.enemy-hp')).toContainText(`${firstAttackHp} / ${maxHp}`);await activate(page.locator('#guided-confirm'));
   await inspect(20);for(const i of [7,8,9])await activate(card(i));
   await inspect(21);await activate(page.locator('.prepare-button'));
-  await inspect(22);if(portrait)await activate(page.locator('#guided-insert'));else await drag(card(10),()=>boundary(1));
+  await inspect(22);if(student)assert.ok((await page.locator('.guided-copy').innerText()).includes(touch?'누른 채 끌어서':'드래그해서'));if(portrait)await activate(page.locator('#guided-insert'));else await drag(card(10),()=>boundary(1));
   await inspect(23);await activate(card(10,'.form-button'));
   const runs=page.locator('dialog.form-dialog[open][data-form-card-id="tutorial.021.10"] [data-form-id="form.run.third"]');
   if(review){
@@ -99,7 +102,7 @@ try {
   await expect(page.locator('dialog[open]')).toBeVisible();await activate(runs);
   await expect(page.locator('.guided-form-tip,.guided-form-target')).toHaveCount(0);
   await inspect(25);await page.screenshot({path:`${out}/${width}x${height}-second-submit.png`});await activate(page.locator('#attack-submit'));
-  await inspect(31);await expect(page.locator('.enemy-hp')).toContainText('0 / 77');await expect(page.locator('#guided-gate-confirm')).toHaveCount(0);
+  await inspect(31);await expect(page.locator('.enemy-hp')).toContainText(`0 / ${maxHp}`);await expect(page.locator('#guided-gate-confirm')).toHaveCount(0);
   assert.deepEqual((await state()).rng,initial.tutorialSession.parked.rng);await activate(page.locator('#guided-confirm'));
   await page.locator('.reward-access').waitFor();const final=await state();
   assert.equal(final.activeCardIds.length,28);assert.equal(final.economy.gold,5);assert.equal(final.tutorialSession.active,false);assert.equal(final.stats.attacks,0);
@@ -136,10 +139,10 @@ try {
   context=await browser.newContext({viewport:{width:1366,height:768}});page=await context.newPage();page.setDefaultTimeout(18000);page.on('pageerror',e=>report.errors.push(e.message));
   await page.goto(base+'?debug=1');await page.evaluate(async()=>{const {RunController}=await import('/tests/helpers/legacy-0121-controller.js'),{LocalStore}=await import('/src/services/localStore.js'),{registry}=await import('/src/data/language/index.js');const store=new LocalStore({registry});await store.init();const profile=await store.createProfile('구 정책 실습'),c=new RunController({profile});if(!c.dispatch({type:'NEW_RUN',config:{seed:'legacy.guided.017'}}).ok||!c.dispatch({type:'START_BATTLE'}).ok)throw Error('legacy setup');await store.saveRun(profile.playerId,1,c.getState());});
   await page.reload();await page.getByRole('button',{name:'불러오기',exact:true}).click();await page.getByRole('button',{name:'슬롯 1 불러오기',exact:true}).click();await page.locator('#guided-confirm').waitFor();
-  let restarted=false;try {await playGuided(page,{onGate:async step=>{if(step!==26)return;const before=await page.evaluate(()=>__SB_DEV__.getState());await page.getByRole('button',{name:'튜토리얼 메뉴',exact:true}).click();await page.locator('#guided-restart').click();await page.getByRole('button',{name:'다시 시작',exact:true}).click();await page.locator('[data-tutorial-step="1"]').waitFor();const after=await page.evaluate(()=>__SB_DEV__.getState());assert.equal(after.tutorialSession.attempt,before.tutorialSession.attempt+1);assert.equal(after.combat.enemyState.hp,77);assert.equal(after.economy.gold,0);assert.equal(after.combat.pendingAttackId,null);restarted=true;throw Error('EXPECTED_RESTART');}});}catch(error){assert.equal(error.message,'EXPECTED_RESTART');}
+  let restarted=false;try {await playGuided(page,{onGate:async step=>{if(step!==26)return;const before=await page.evaluate(()=>__SB_DEV__.getState());await page.getByRole('button',{name:'튜토리얼 메뉴',exact:true}).click();await page.locator('#guided-restart').click();await page.getByRole('button',{name:'다시 시작',exact:true}).click();await page.locator('[data-tutorial-step="1"]').waitFor();const after=await page.evaluate(()=>__SB_DEV__.getState());assert.equal(after.tutorialSession.attempt,before.tutorialSession.attempt+1);assert.equal(after.combat.enemyState.hp,75);assert.equal(after.economy.gold,0);assert.equal(after.combat.pendingAttackId,null);restarted=true;throw Error('EXPECTED_RESTART');}});}catch(error){assert.equal(error.message,'EXPECTED_RESTART');}
   assert.ok(restarted);report.checks.push({legacyScoreGateRestart:'PASS'});
   const beforeSkip=await page.evaluate(()=>__SB_DEV__.getState());await page.getByRole('button',{name:'튜토리얼 메뉴',exact:true}).click();await page.locator('#guided-skip').click();await page.getByRole('button',{name:'취소',exact:true}).click();assert.deepEqual(await page.evaluate(()=>__SB_DEV__.getState()),beforeSkip);
-  await page.getByRole('button',{name:'튜토리얼 메뉴',exact:true}).click();await page.locator('#guided-skip').click();await page.getByRole('button',{name:'건너뛰기',exact:true}).click();await page.waitForFunction(()=>!__SB_DEV__.getState().tutorialSession.active);const normal=await page.evaluate(()=>__SB_DEV__.getState());assert.equal(normal.activeCardIds.length,28);assert.equal(normal.economy.gold,0);assert.equal(normal.combat.enemyState.hp,77);assert.equal(normal.combat.turnsRemaining,6);assert.equal(normal.combat.exchangesRemaining,4);await expect(page.locator('.guided-coach,.guided-spotlight,.guided-arrow,.guided-destination,.drag-ghost')).toHaveCount(0);report.checks.push({cancelAndSkip:'PASS',normalCards:28,reward:0});await context.close();
+  await page.getByRole('button',{name:'튜토리얼 메뉴',exact:true}).click();await page.locator('#guided-skip').click();await page.getByRole('button',{name:'건너뛰기',exact:true}).click();await page.waitForFunction(()=>!__SB_DEV__.getState().tutorialSession.active);const normal=await page.evaluate(()=>__SB_DEV__.getState());assert.equal(normal.activeCardIds.length,28);assert.equal(normal.economy.gold,0);assert.equal(normal.combat.enemyState.hp,75);assert.equal(normal.combat.turnsRemaining,6);assert.equal(normal.combat.exchangesRemaining,4);await expect(page.locator('.guided-coach,.guided-spotlight,.guided-arrow,.guided-destination,.drag-ghost')).toHaveCount(0);report.checks.push({cancelAndSkip:'PASS',normalCards:28,reward:0});await context.close();
   context=await browser.newContext({viewport:{width:844,height:310},hasTouch:true,isMobile:true});page=await context.newPage();page.setDefaultTimeout(18000);await page.goto(base+'?debug=1');await page.locator('#player-name').fill('중단 확인');await page.locator('#start-run').tap();await page.locator('#start-battle').tap();await page.locator('#guided-confirm').tap();await page.locator('[data-card-id="tutorial.021.00"] .card-body').tap();await page.getByRole('button',{name:'튜토리얼 메뉴',exact:true}).tap();await page.locator('#guided-exit').tap();await page.getByRole('button',{name:'튜토리얼 나가기',exact:true}).tap();await page.locator('#start-run').waitFor();await expect(page.locator('.guided-coach,.guided-spotlight,.guided-arrow,.guided-destination,.drag-ghost')).toHaveCount(0);assert.equal(await page.evaluate(()=>__SB_DEV__.getProfile().guidedTutorialCompletedVersion),undefined);report.checks.push({touchExitWithoutCompletion:'PASS'});
  }
  assert.deepEqual(report.errors,[]);report.status='PASS';

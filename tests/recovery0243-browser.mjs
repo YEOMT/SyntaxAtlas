@@ -220,7 +220,7 @@ try{
         await tap('.prepare-button');if(i===1)await button('턴 넘기기').last().tap();
         await page.waitForFunction(i=>__SB_DEV__.getState().combat.turnsRemaining===i-1,i);
       }
-      await button('같은 시드로 재도전').tap();
+      await button('같은 시드로 다시 시작').tap();
       await loc('#start-battle').waitFor();
       assert.notEqual((await state()).runId,before.runId);
       await page.reload();await expect(loc('#load-run')).toBeDisabled();

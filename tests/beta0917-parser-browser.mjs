@@ -42,6 +42,7 @@ try{
   const shot=name=>page.screenshot({path:dir+'/'+width+'-'+name+'.png'});
   const record=dialog.locator('.dictionary-entry').first();
   await press(record.locator('summary').first());
+  await press(record.locator('.review-details > summary'));
   assert.ok((await record.innerText()).includes(canonical));
   assert.match(await record.innerText(),/수동 분사구문/);
   await press(button('고쳐보기'));
@@ -51,7 +52,7 @@ try{
   assert.ok((await feedback.innerText()).includes(canonical));
   assert.ok(await feedback.evaluate(n=>n.scrollWidth<=n.clientWidth+1));
   await shot('practice');
-  await press(button('판정 정보 복사'));
+  await press(button('선생님께 보여 주기'));await press(button('판정 정보 복사'));
   const copied=JSON.parse(await dialog.locator('.practice-copy textarea').inputValue());
   assert.deepEqual(copied.participles.map(p=>[p.position,p.role,p.target,p.valid]),[
    [1,'ADVERBIAL_ADJUNCT',7,true],[5,'NOUN_MODIFIER',6,true]]);

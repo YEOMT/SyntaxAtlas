@@ -9,7 +9,7 @@ const mysteryColor='#c0d1e7';
 function describe(deck,locked){
   if(locked)return [
     el('div',{class:'starter-medallion'},mysteryEmblem()),
-    el('div',{class:'starter-details'},el('h3',{text:'??'}),el('p',{text:'??'}),
+    el('div',{class:'starter-details'},el('h3',{text:'잠긴 덱'}),
       el('p',{class:'starter-reason'},el('strong',{text:'해금 조건'}),deck.unlock.instruction))
   ];
   const art=el('div',{class:'starter-medallion','aria-hidden':'true'},emblem(deck.id));
@@ -56,15 +56,15 @@ function openPicker(profile,chosen,apply,trigger){
     details.replaceChildren(...describe(deck,locked));
     details.scrollTop=0;
     confirm.disabled=locked;
-    confirm.textContent=locked?'?? · 잠김':deck.name+' 선택 확정';
+    confirm.textContent=locked?'잠김':deck.name+' 선택 확정';
   }
   const options=el('div',{class:'starter-options',role:'group','aria-label':'시작 덱'},
     STARTER_DECKS.map((deck,index)=>{
       const locked=!unlocked.includes(deck.id),selected=chosen.id===deck.id;
       return el('button',{type:'button',dataset:{index,locked,selected,...(!locked&&{deck:deck.id})},
         style:'--tint:'+(locked?mysteryColor:deck.accent),
-        'aria-label':locked?'?? 잠김 · '+deck.unlock.instruction:deck.name+(selected?' 선택됨':' 사용 가능'),
-        onclick:()=>inspect(deck)},locked?mysteryEmblem():emblem(deck.id),el('b',{text:locked?'??':deck.name}),
+        'aria-label':locked?'잠긴 덱 · '+deck.unlock.instruction:deck.name+(selected?' 선택됨':' 사용 가능'),
+        onclick:()=>inspect(deck)},locked?mysteryEmblem():emblem(deck.id),el('b',{text:locked?'잠김':deck.name}),
         locked&&el('span',{class:'starter-lock','aria-hidden':'true'}),
         selected&&el('span',{class:'starter-check','aria-hidden':'true',text:'✓'}));
     }));

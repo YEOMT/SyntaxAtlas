@@ -91,6 +91,7 @@ import { RunController } from './game/runController.js';
 import {actionText} from './ui/displayText.js';
 import {checkpoint,progressCheckpoint,unsaved} from './ui/saveSummary.js';
 import { LocalStore, newProfile, applyProfileEvent, canSaveRun } from './services/localStore.js';
+import { recentTraveler, rememberTraveler } from './services/recentTraveler.js';
 
 installViewport();syncFullscreenButtons();installOrientationGate();watchTitleWeight();
 warmStarterArt();
@@ -173,17 +174,20 @@ async function recoverDecks(owner){
 async function selectLobbyProfile(id){
   const epoch=++hallNetworkEpoch;
   const form=root.querySelector('.setup-card');
-  if(form)form.inert=true;
+  // Leave the owner picker usable during slow storage reads, but never let
+  // a visible selection start or resume the previously rendered owner.
+  for(const item of form.querySelectorAll('.setup-fields > :not(.profile-row),.setup-actions'))item.inert=true;
   await saveQueue.catch(()=>{});
   const owner=await recoverDecks(profiles.find(p=>p.playerId===id));
-  if(form)form.inert=false;
-  if(epoch!==hallNetworkEpoch||starting)return;
+  if(epoch!==hallNetworkEpoch||starting||!form.isConnected)return;
   profile=owner??null;
+  rememberTraveler(profile?.playerId);
   if(!profile)sessionSettings={...defaultSettings};
   else profiles=profiles.map(p=>p.playerId===profile.playerId?profile:p);
   applySettings();
   controller=null;
   render();
+  root.querySelector(profile?'[aria-label="로컬 프로필 선택"]':'#player-name')?.focus({preventScroll:true});
 }
 function persistProfile(next){profile=next;profiles=profiles.filter(p=>p.playerId!==next.playerId).concat(next);applySettings();if(!store.available)return Promise.resolve();const frozen=structuredClone(next);saveQueue=saveQueue.catch(()=>{}).then(()=>store.saveProfile(frozen)).catch(error=>{toast(`개인 기록을 저장하지 못했습니다. 플레이는 계속할 수 있습니다. ${error.message}`);});return saveQueue;}
 function persistFinalClear(next,record,{restored=false}={}){
@@ -228,15 +232,12 @@ async function availableSaves(){
   if(!store.available)return false;
   const playerId=profile?.playerId;
   await saveQueue.catch(()=>{});
-  const rows=await Promise.all(profiles.map(async p=>{
-    const manual=await store.listSlots(p.playerId);
-    const recent=await store.recentProgress(p.playerId).catch(()=>({damaged:true}));
-    return {id:p.playerId,manual:manual.some(s=>!s.empty),recent};
-  }));
-  const recent=rows.find(p=>p.id===playerId)?.recent;
-  if(recent?.damaged)throw Error('최근 진행을 확인할 수 없습니다.');
-  // The pristine intro belongs to quick resume, not to the manual slot list.
-  return {available:rows.some(p=>p.manual||canSaveRun(p.recent?.run)),recent};
+  // Other owners can be selected in the slot dialog. Their progress must
+  // never block this student's actions or populate the quick-resume button.
+  if(!playerId)return {available:profiles.length>0};
+  const recent=await store.recentProgress(playerId);
+  const available=profiles.length>1||canSaveRun(recent?.run)||(await store.listSlots(playerId)).some(s=>!s.empty);
+  return {available,recent};
 }
 function makeController(owner){return new RunController({profile:owner,onProfileEvent:(event,next)=>{if(event.type==='FINAL50_CLEAR')void persistFinalClear(next,event.clearRecord);else void persistProfile(next);}});}
 function newController(next=makeController(profile)){
@@ -407,6 +408,7 @@ async function startRun(config,{sameSeed=false}={}){
       progress={playerId,runId:initial.runId,prior,last:progressCheckpoint(initial)};
     }
     newController(candidate);localOnlyRun=localOnly;recovery=progress;
+    rememberTraveler(playerId);
     void clearCompletionReturn();
     selected.clear();changeRoute('game');
   }catch(error){
@@ -617,6 +619,7 @@ function showSaves(leaveAfterSave=false,quick=null){
      }
      if(!valid())throw Error('화면이 변경되었습니다.');
      profile=next;profiles=profiles.map(p=>p.playerId===owner.playerId?next:p);
+     rememberTraveler(owner.playerId);
      newController(candidate);selected.clear();
      recovery=progress;
      if(progress)progress.runId=loaded.runId;
@@ -724,7 +727,7 @@ function render(fresh=false){
   renderLobby(root,{storageAvailable:store.available,profiles,activeProfile:profile,hall,hasSaves:availableSaves,
     onContinue:(recent,current)=>showSaves(false,{recent,current}),onStart:startRun,onLoad:()=>openOverlay('saves'),onHallOfFame:showHallOfFame,onSettings:()=>openOverlay('settings'),onRecords:()=>openOverlay('records'),onSandbox:import.meta.env.DEV?()=>changeRoute('sandbox'):null,
     onStarterChoice:id=>{if(profile)void persistProfile({...profile,selectedStarterDeckId:id});},
-    onProfile:selectLobbyProfile,onCreateProfile:()=>{profile=null;sessionSettings={...defaultSettings};applySettings();controller=null;render();}});
+    onProfile:selectLobbyProfile,onCreateProfile:()=>selectLobbyProfile('')});
   void revealPendingDecks(true);
 }
 window.addEventListener('hashchange',event=>{
@@ -745,8 +748,15 @@ const inputGuard=installInputGuard();
 window.addEventListener('error',event=>{console.error('Application error',event.error);toast('화면 처리에 문제가 생겼습니다. 로비로 돌아가 다시 시도할 수 있습니다.');});
 if(import.meta.env.DEV&&new URLSearchParams(location.search).get('debug')==='1')Object.defineProperty(window,'__SB_DEV__',{value:{getState:()=>controller?.getState(),getProfile:()=>profile},writable:false});
 root.replaceChildren(el('main',{class:'intro-page'},el('h1',{text:'신택스 아틀라스'}),el('p',{text:'원정 기록을 불러오고 있습니다…'})));
-try{await store.init();profiles=await store.listProfiles();profile=await recoverDecks(profiles[0]||null);
- if(profile)profiles[0]=profile;
- if(location.hash==='#game'){const saved=await store.getCompletedReturn();if(saved){const p=profiles.find(p=>p.playerId===saved.playerId);if(p){profile=p;newController();const restored=continueJourney(controller,{type:'RESUME_RUN',state:saved.run});if(!restored.ok)controller=null;else persistedEndingRunId=saved.run.runId;}}}
+try{await store.init();profiles=await store.listProfiles();profile=await recoverDecks(recentTraveler(profiles));
+ if(profile)profiles=profiles.map(p=>p.playerId===profile.playerId?profile:p);
+ if(profile&&location.hash==='#game'){
+   const saved=await store.getCompletedReturn();
+   if(saved?.playerId===profile.playerId){
+     newController();
+     const restored=continueJourney(controller,{type:'RESUME_RUN',state:saved.run});
+     if(!restored.ok)controller=null;else persistedEndingRunId=saved.run.runId;
+   }
+ }
 }catch(error){memoryWarning=true;console.warn('Local persistence unavailable',error);}
 render();if(memoryWarning)toast('로컬 저장소를 사용할 수 없습니다. 현재 탭에서 플레이는 계속할 수 있습니다.');

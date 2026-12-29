@@ -124,7 +124,12 @@ export function openHallOfFame(service,{profile,rulesetId=PLAY_FEEDBACK_RULESET,
       try{
         const {runs,best:own,clears}=await service.deviceSummary(profile?.playerId);
         if(!current()||request!==generation)return;
-        footer.textContent=own?(profile.displayName||'여행자')+'의 최고 기록 · '+stats(own):'아직 이 기기에 남긴 원정 기록이 없습니다.';
+        if(!own&&!runs.length&&Array.isArray(clears)&&!clears.length){
+          board.replaceChildren();
+          footer.textContent='원정을 마치면 이 기기에 기록이 남아요.';
+          return;
+        }
+        footer.textContent=own?(profile.displayName||'여행자')+'의 최고 기록 · '+stats(own):'';
         if(own)local.append(el('h3',{text:'개인 최고'},versionNote(own.appVersion,own.rulesetId,own.starterDeckId,profile)),el('strong',{text:own.displayName+' · '+stats(own)}),el('p',{class:'hall-sentence',text:own.bestSentence||'아직 확정된 공격 문장이 없습니다.'}));
         if(runs.length){
           const history=el('details',{class:'device-history'},el('summary',{text:'내 원정 기록 · '+runs.length+'회'}));
@@ -180,7 +185,7 @@ export function openHallOfFame(service,{profile,rulesetId=PLAY_FEEDBACK_RULESET,
     const summary=el('div',{class:'hall-summary'},picker,position,guide);
     panel.append(list,summary);
     if(['UNCONFIGURED','INELIGIBLE_RULESET','FAILED'].includes(status.state)){
-      list.replaceChildren(picker,guide);summary.remove();guide.open=true;return;
+      list.replaceChildren(...(status.state==='UNCONFIGURED'?[]:[picker]),guide);summary.remove();guide.open=true;return;
     }
     if(navigator.onLine===false){
       summary.prepend(button('다시 불러오기',reload,'secondary'));

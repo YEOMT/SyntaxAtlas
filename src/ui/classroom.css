@@ -5,6 +5,7 @@ html body #app:has(>main.lobby) {
   & > .lobby-topbar nav .lobby-menu {border-color:var(--sky-line);border-radius:6px;padding-inline:9px}
 }
 @media(max-width:1000px){.lobby-topbar .quick-qr {display:none}}
+@media(min-width:1001px){html body #app:has(>main.lobby)>.lobby-topbar nav .lobby-menu {display:none}}
 @media(max-width:530px){html body #app:has(>main.lobby)>.lobby-topbar nav .quick-records {display:none}}
 html body dialog.classroom-dialog {
   --edge:12px;
@@ -21,7 +22,9 @@ html body dialog.classroom-dialog {
   @media (max-height:600px){& .classroom-body{padding:8px 12px;gap:8px}}
   & p,& small{margin:0;font:500 14px/1.45 var(--reading);color:#e2efff}
   & small{font-size:12px}
-  & small a{color:#b5e5ff;text-decoration:underline}
+  & .share-help {display:flex;align-items:baseline;justify-content:center;gap:18px;font-size:14px}
+  & .share-help a {color:#b5e5ff;text-decoration:underline;white-space:nowrap}
+  & .share-help summary {cursor:pointer;padding:6px}
   & [role=status]{color:#c8ebff;font-size:14px}
   & [role=status]:empty{display:none}
   & img {flex:none;align-self:center;width:min(100%,300px,42dvh);height:auto;aspect-ratio:1;background:white;border:0;border-radius:0;image-rendering:pixelated;filter:none}

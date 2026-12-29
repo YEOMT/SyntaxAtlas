@@ -36,6 +36,8 @@ try{
    const record=page.locator('dialog[open] .dictionary-entry').first();
    const summary=record.locator('summary').first();
    if(touch)await summary.tap();else await summary.click();
+   const details=record.locator('.review-details > summary');
+   if(touch)await details.tap();else await details.click();
    const line=record.locator('.lexical-use').filter({hasText:'like'});
    assert.equal(await line.innerText(),'like · '+label);
    await line.scrollIntoViewIfNeeded();

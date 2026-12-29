@@ -7,6 +7,15 @@
 .recent-progress p { margin:4px 0; font-size:14px }
 .recent-progress small { color:#d7ded8; font-size:13px }
 .recent-progress button { min-height:42px }
-body .lobby .lobby-compact #vocabulary-mode small.recent-notice {
-  display:block; color:#f4dfa9; white-space:normal; line-height:1.3; word-break:keep-all;
+.app-dialog:has(.save-slots) select[aria-label="저장한 여행자"] {max-width:100%}
+.app-dialog .save-slots :is(.save-slot,.recent-progress) {flex-wrap:wrap;gap:8px}
+.app-dialog .slot-description {min-width:0;max-width:100%}
+.app-dialog .slot-description p {font-size:14px;line-height:1.45;word-break:keep-all;color:inherit}
+.app-dialog .slot-location {display:inline-block;max-width:100%;text-wrap:balance}
+.app-dialog .slot-description .slot-details {
+  display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px;line-height:1.5;
+  font-size:13px;font-variant-numeric:tabular-nums;
 }
+.app-dialog .slot-details>span {white-space:nowrap}
+.app-dialog .slot-details>span+span {border-inline-start:1px solid #91abbd7d;padding-inline-start:9px}
+.app-dialog .save-slot-actions button {font-size:13px;min-height:40px}

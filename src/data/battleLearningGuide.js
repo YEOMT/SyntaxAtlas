@@ -2,6 +2,7 @@ import {SKY_GOAL,SKY_DETAIL} from './stage4.js';
 import {stageForRun} from './stages.js';
 import {registryForVersion} from './language/index.js';
 import {progressionEligibility} from '../engine/comboEligibility.js';
+import {usesLegacySkyRules} from '../engine/skyShield.js';
 
 // Reviewed classroom material. A chunk and its role always wrap together.
 // Never infer roles or bonus eligibility from the editable sentence.
@@ -47,7 +48,7 @@ const topics={
  34:lesson('목적격 관계대명사','목적격 관계대명사를 사용해서 앞의 명사를 꾸미세요.','I|see|the book|that you read.',OBJ,'the book that you read에서 that은 생략할 수 있습니다.'),
  35:lesson('관계부사','관계부사 where를 사용해서 장소를 설명하세요.','I|know|the school|where you work.','주어|동사|목적어|관계부사절','where you work는 the school을 꾸미는 절입니다.'),
  36:lesson('관계절과 수동태','관계절 안에 수동태를 사용하세요.','I|see|the book|that was written.',SUB),
- 37:lesson('두 관계절','주격 관계절과 목적격 관계절을 한 문장에 함께 사용하세요.','A child|who runs|likes|a book|I made.','주어|주격 관계절|동사|목적어|목적격 관계절'),
+ 37:lesson('두 관계절','관계절로 앞의 명사를 꾸미세요. 관계절 하나로도 점수 보너스를 받아요.','A child|who runs|likes|a book|I made.','주어|주격 관계절|동사|목적어|목적격 관계절'),
  38:lesson('what 명사절','what을 사용해서 ‘~하는 것’이라는 뜻의 명사절을 만드세요.','I|know|what you like.',SVO),
  39:lesson('간접의문문','의문사 뒤에 주어와 동사를 차례로 놓아 간접의문문을 만드세요.','I|know|where you live.',SVO,'where you live는 know의 목적어입니다.'),
  40:lesson('whether 명사절','whether를 사용해서 ‘~인지 아닌지’를 나타내는 명사절을 만드세요.','I|know|whether you like books.',SVO),
@@ -94,14 +95,27 @@ export const bossLessons={
  49:'지정된 시제로 주절을 만들어 봉인된 룬을 되찾으세요.',
  50:'가장 자신 있는 문장으로 공격하세요.',
 };
-export function bossInstruction(n,m){
- if(m?.roleEvidence)return '이번 전투에서 주격 관계절과 목적격 관계절을 한 번씩 사용하세요.';
- if(m?.release==='validFunctionCardOrExistingClause')return '연결어 카드 한 장을 바르게 쓰거나 두 절을 이으세요.';
+export const legacySky=run=>usesLegacySkyRules({grammarVersion:run?.version});
+export function bossInstruction(n,m,run){
+ if(n===37){
+  if(m?.unlocked)return '이중 인장이 풀렸습니다. 자유롭게 공격하세요.';
+  if(m?.roleEvidence?.SUBJECT)return '주격 관계절은 완료했어요. 목적격 관계절을 쓰세요.';
+  if(m?.roleEvidence?.OBJECT)return '목적격 관계절은 완료했어요. 주격 관계절을 쓰세요.';
+  if(m?.relativeRoles==='sameBattle'||m?.roleEvidence)return '이번 전투에서 주격·목적격 관계절을 한 번씩 쓰세요. 서로 다른 턴에 나눠도 돼요.';
+  if(m?.relativeRoles==='sameSentence')return '한 문장 안에 주격·목적격 관계절을 모두 넣으세요.';
+ }
+ if(n===17){
+  if(m?.active===false)return '연결 보호막 해제 · 자유롭게 공격하세요.';
+  if(m?.release==='validFunctionCardOrExistingClause')return '연결어 카드 한 장을 바르게 쓰거나 두 절을 이으세요.';
+  if(m?.release==='existingClause')return '인정되는 두 절을 연결하세요.';
+  if(legacySky(run))return '접속사로 두 절을 연결하세요.';
+ }
  return bossLessons[n];
 }
 function forRun(run,key){
  const item=topics[key];
  const cards=registryForVersion(run).cardById;
+ if(key===17&&legacySky(run))return {...item,instruction:'접속사로 두 절을 연결하세요.',meaning:null};
  if(key===15&&!cards['card.smile'])return lesson('because','because로 이유를 나타내는 절을 연결하세요.','I run|because I am happy.','주절|이유를 나타내는 절');
  if(key===29&&!cards['card.write'])return lesson(item.label,item.instruction,'The book|was made.','주어|수동태');
  if(key===36&&!cards['card.write'])return lesson(item.label,item.instruction,'I|see|the book|that was made.',SUB);
@@ -113,9 +127,10 @@ function forRun(run,key){
 }
 export function battleLearningGuide(run,{preview=false}={}){
  const stage=stageForRun(run),i=run.progress.roundIndex,enemy=stage.rounds[i];
- const n=enemy.battleNumber,region=Number(stage.id.slice(6)),mechanic=enemy.bossMechanic?.id;
+ const current=!preview&&run.combat?.enemyState?.id===enemy.id?run.combat.enemyState:enemy;
+ const n=enemy.battleNumber,region=Number(stage.id.slice(6)),mechanic=current.bossMechanic?.id;
  const strategy=mechanic==='FATE_CLAUSE_THREADS'?'현재분사 분사구문, 과거분사 분사구문, 가정법으로 세 실을 푸세요.':
-  mechanic==='FATE_FORESIGHT'?'직전과 다른 주절 문형이나 가정법으로 공격하세요.':bossInstruction(n,enemy.bossMechanic);
+  mechanic==='FATE_FORESIGHT'?'직전과 다른 주절 문형이나 가정법으로 공격하세요.':bossInstruction(n,current.bossMechanic,run);
  if(stage.id==='stage.final')return {title:strategy,instruction:strategy,bonus:null,bonusHelp:[],topics:[],strategy};
  const [short,...ids]=paths[region-1];
  const legacy=region===10&&run.version!=='0.14.0';
@@ -129,7 +144,8 @@ export function battleLearningGuide(run,{preview=false}={}){
   return true;
  });
  const lessons=options.map(key=>forRun(run,key));
- const chosen=enemy.bossMechanic?.roleEvidence?{...forRun(run,active),instruction:strategy}:forRun(run,active);
+ // Regional points come from a valid relative clause, independent of seal progress.
+ const chosen=forRun(run,active);
  const slot=lessons.findIndex(t=>t.label===chosen.label);
  if(slot>=0)lessons[slot]=chosen;
  else if(n===37)lessons.push(chosen);
@@ -138,7 +154,7 @@ export function battleLearningGuide(run,{preview=false}={}){
  const topic=lessons[index],ratio=stage.regionMultiplier,rate=ratio.num/ratio.den;
  const summary=legacy?'조건·가정법·과거완료':short;
  return {title:topic.label,pattern:topic.pattern,description:topic.instruction,topics:lessons,index,
-  strategy,rate,bonus:summary+' ×'+rate,bonusHelp:lessons.map(t=>t.instruction),
+  strategy,rate,bonusLabel:summary,bonus:summary+' ×'+rate,bonusHelp:lessons.map(t=>t.instruction),
   boss:strategy?[strategy]:null};
 }
 export function preparationGuide(run){

@@ -103,7 +103,7 @@ try{
   }
   await tap('#attack-submit');
   const summary=await page.locator('.victory-summary:visible').first().innerText();
-  assert.match(summary,/기본 \+2 .*남은 턴 \+5 .*타파이트 \+1 .*획득 골드 \+8/);
+  assert.match(summary,/승리 보상 \+8골드 .*기본 \+2 .*남은 턴 \+5 .*타파이트 \+1/);
   await page.screenshot({path:out+'/'+width+'-victory.jpg',quality:86});
   if(width>1000)await page.evaluate(()=>document.exitFullscreen());
   await page.emulateMedia({reducedMotion:'reduce'});

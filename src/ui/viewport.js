@@ -184,6 +184,36 @@ export function shopViewport(main,shopId){
  const shelves=document.createElement('div');shelves.className='shop-shelves';
  main.querySelector('.shop-footer').before(shelves);
  shelves.append(zone,nav,main.querySelector('.shop-services'),notices);
+ // Keep product pagination independent of service navigation. Only the inner
+ // shelves scroll on compact screens. Desktop uses the main shop scroller.
+ const shortcuts=document.createElement('nav');
+ shortcuts.className='shop-shortcuts';
+ shortcuts.setAttribute('aria-label','상점 바로가기');
+ const services=main.querySelector('.shop-services');
+ const upgrades=services.querySelector('[data-service-kind=RUNE_UPGRADE]');
+ const jump=target=>{
+  const scroller=getComputedStyle(shelves).display==='contents'?main:shelves;
+  if(target===zone){
+   scroller.scrollTop=memory.productTop??0;
+   memory.productTop=null;
+  }else{
+   memory.productTop??=scroller.scrollTop;
+   target.scrollIntoView({block:'nearest'});
+  }
+  const focusTarget=target.querySelector(target===zone?'.shop-item:not([hidden])>button:enabled':'button:enabled')??target;
+  if(focusTarget===target)target.tabIndex=-1;
+  focusTarget.focus({preventScroll:true});
+ };
+ shortcuts.append(button('상품',()=>jump(zone),'quiet'),button('연마·제거',()=>jump(services),'quiet'));
+ if(upgrades){
+  if(upgrades.querySelector('button'))shortcuts.append(button('룬 강화',()=>jump(upgrades),'quiet'));
+  else{
+   const label=document.createElement('span');
+   label.textContent=upgrades.querySelector('strong').textContent;
+   shortcuts.append(label);
+  }
+ }
+ main.querySelector('.shop-heading .shop-resources').before(shortcuts);
  const details=[...main.querySelectorAll('details')];
  const detailsId=node=>JSON.stringify([node.closest('[data-item-id]')?.dataset.itemId,
   node.closest('[data-rune-instance-id]')?.dataset.runeInstanceId,node.className]);
@@ -205,7 +235,7 @@ export function shopViewport(main,shopId){
  };
  const focus=event=>{
   const item=event.target.closest('[data-item-id]');
-  if(item&&!item.hidden)memory.item=item.dataset.itemId;
+  if(item&&!item.hidden){memory.item=item.dataset.itemId;memory.productTop=null;}
   const service=event.target.closest('[data-service-kind]');
   if(item||service)memory.focus=service?.dataset.serviceKind??'ITEM';
  };

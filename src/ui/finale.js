@@ -148,7 +148,7 @@ export function renderFinalClear(root,state,{viewer,onLobby,onSaves,onLeaderboar
     el('p',{class:'finale-player',text:state.finale?.clearRecord?.displayName?.trim()||playerName?.trim()||'여행자'}),
     el('p',{class:'finale-run-summary',text:`공격 ${state.stats?.attacks??0}회 · 최종 덱 ${endingPermanentDeck(state).length}장`+(state.stats?.totalPower!=null?' · '+(state.stats.powerStartAttack?'재개 후 위력 ':'누적 위력 ')+state.stats.totalPower.toLocaleString():'' )},runBadge(state,viewer)));
   const record=el('section',{class:'finale-best-attack'},
-    el('h2',{text:'YOUR BEST SENTENCE'}),
+    el('h2',{text:'최고의 문장'}),
     best?[sentence?.row,el('strong',{class:'finale-best-power',text:best.finalPower.toLocaleString()}),
       el('small',{text:`${stageDisplayName(STAGE_BY_ID[best.stageId]??{id:best.stageId})||best.stageId} · ${best.battleNumber}번째 전투`})]
       :state.stats?.bestAttack?el('strong',{class:'finale-best-power',text:state.stats.bestAttack.toLocaleString()}):el('p',{text:'최고 문장 기록이 없습니다.'}));
