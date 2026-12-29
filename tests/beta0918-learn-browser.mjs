@@ -87,7 +87,7 @@ try{
   assert.match(await sheet.innerText(),/an → a/);
   await set('extra','a.a');await press(b('문장 확인'));
   assert.match(await sheet.innerText(),/문장이 완성/);
-  await press(b('판정 정보 복사'));
+  await press(b('선생님께 보여 주기'));await press(b('판정 정보 복사'));
   assert.equal(JSON.parse(await sheet.locator('textarea').inputValue()).sentence,'He needs a friend.');
   await press(b('연습으로'));
   await press(b('보상으로'));

@@ -13,6 +13,7 @@ html[data-handheld=true] .boss-book,.compact-battle .boss-book{width:18px;height
 .boss-guide-key{font-weight:700;font-size:16px}
 .boss-guide-current{padding:7px 9px;border:1px solid #c9b37950;border-radius:8px;background:#080e1a66}
 .boss-guide-example+.boss-guide-example{margin-top:7px}
+.boss-guide-examples .guide-more .boss-guide-example{margin-top:8px}
 .boss-guide-pattern,.boss-guide-examples small{color:var(--muted,#bec9cc)}
 .boss-guide-example blockquote{padding:3px 0 3px 8px;border-left:2px solid #c9b37980;color:var(--text,#f4edda);font-size:16px}
 .boss-guide-examples small{display:block;margin-top:10px;font-size:12px}
@@ -88,6 +89,19 @@ html[data-handheld=true][data-portrait=false] body[data-stage-theme] #app .respo
   .enemy-info:has(.boss-guide-button) .region-bonus-condition {display:none}
 }
 .boss-guide .support-actions{display:flex;flex-wrap:wrap;gap:.45rem}
+.app-dialog :is(.boss-guide,.student-lesson) .guide-more{
+  text-align:start;overflow-anchor:none;margin-top:4px;
+}
+.app-dialog :is(.boss-guide,.student-lesson) .guide-more>summary{
+  cursor:pointer;padding:10px 4px;min-height:40px;color:var(--scene-title,#ffe2a1);font-weight:650;
+}
+.app-dialog .student-lesson .guide-more .target-example+.target-example{margin-top:8px}
+@media(max-height:540px){
+ .app-dialog.boss-guide-dialog .dialog-body{padding-block:5px}
+ .boss-guide-dialog .boss-guide{gap:5px;font-size:13px;word-break:keep-all}
+ .boss-guide-dialog .boss-guide .boss-guide-cautions{padding-top:4px}
+ .boss-guide-dialog .boss-guide .boss-guide-examples small{margin-top:4px}
+}
 .boss-guide .support-actions button{min-height:42px;padding:.45rem .8rem}
 .boss-support .boss-guide-example{display:grid;gap:.3rem;overflow-wrap:anywhere}
 .boss-support .boss-guide-example small{color:var(--text,#f4edda)}

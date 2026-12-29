@@ -139,7 +139,7 @@ html[data-handheld=true][data-portrait=false] body .lobby .setup-card.lobby-comp
   align-self:stretch; overflow:hidden; max-width:none;
 }
 html[data-handheld=true][data-portrait=false] body .lobby .lobby-compact .setup-fields {
-  grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr); gap:6px 10px; align-content:start;
+  grid-template-columns:minmax(0,1fr); gap:6px 10px; align-content:start;
   overflow:auto; overscroll-behavior:contain; touch-action:pan-y; padding:2px;
 }
 html[data-handheld=true][data-portrait=false] body .lobby :is(.setup-heading,.seed-details),

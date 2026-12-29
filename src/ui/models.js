@@ -8,6 +8,17 @@ import {bearsFrostCrystal} from '../engine/frostCrystalLock.js';
 export function hasFrostCore(instance,combat){
   return bearsFrostCrystal(instance,combat?.enemyState,combat?.temporaryCardMeta);
 }
+// Physical copies are counted once, independently of the visible pile or selected form.
+export function permanentWordCounts(state) {
+  const {cardById}=registryForVersion(state),counts=new Map();
+  for(const id of new Set(state.activeCardIds)){
+    const instance=state.cardInstances[id];
+    const key=cardById[instance?.cardDefId]?.lexemeId;
+    if(key&&!instance.temporary)counts.set(key,(counts.get(key)??0)+1);
+  }
+  return counts;
+}
+
 export function cardModel(instance, selection = null, context='0.3.0', wordPolishPolicy) {
   const version=typeof context==='object'?context.version:context;
   const registry=registryForVersion(context);

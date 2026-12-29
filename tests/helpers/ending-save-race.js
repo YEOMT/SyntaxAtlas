@@ -34,7 +34,11 @@ export async function verifyHallBackClose(page){
  await expect(page.getByRole('heading',{name:'여정의 끝',exact:true})).toBeVisible();
  await page.locator('#finale-hall-of-fame').click();
  await page.getByRole('tab',{name:'내 기기 기록',exact:true}).click();
- await expect(page.locator('dialog[open] .finale-leaderboard')).toBeVisible();
+ // The assigned QA run is deliberately excluded. UI-55 renders a single
+ // empty-state sentence in the selected device tab, without a second list.
+ await expect(page.locator('#hall-device')).toHaveAttribute('aria-selected','true');
+ await expect(page.locator('dialog[open] .hall-summary:visible')).toHaveText('원정을 마치면 이 기기에 기록이 남아요.');
+ await expect(page.locator('dialog[open] .finale-leaderboard')).toBeEmpty();
  await page.goBack();await page.locator('#start-run').waitFor();
  // close and onClose restoration are asynchronous browser events.
  await page.waitForTimeout(750);await expect(page.locator('dialog[open]')).toHaveCount(0);

@@ -65,7 +65,10 @@ export function openClassroom(trigger, {onRecords, onSettings, direct = false}) 
     body.replaceChildren(
       el('p',{text:'카메라로 QR 코드를 비추면 게임이 열려요.'}),
       image,address,el('div',{class:'share-actions'},zoom,copy,save,share),status,
-      el('small',{},'저장이 안 되면 ',el('a',{href:png,target:'_blank',rel:'noopener',text:'원본 열기'}),' 후 길게 눌러 저장하세요.'));
+      el('div',{class:'share-help'},
+        el('a',{href:png,target:'_blank',rel:'noopener',text:'원본 열기'}),
+        el('details',{},el('summary',{text:'저장 도움말'}),
+          el('small',{text:'저장이 안 되면 원본을 열고 이미지를 길게 눌러 저장하세요.'}))));
     image.onerror=()=>{
       if (large) back();
       image.hidden=zoom.hidden=save.hidden=true;

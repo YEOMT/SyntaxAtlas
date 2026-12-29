@@ -43,7 +43,7 @@ try{
  await tap('.prepare-button');await p.locator('dialog[open]').getByRole('button',{name:'턴 넘기기',exact:true}).tap();
  await p.locator('.defeat-summary').waitFor();assert.equal((await state()).status,'DEFEAT');
  await p.screenshot({path:out+'/defeat.png'});
- await p.getByRole('button',{name:'같은 시드로 재도전',exact:true}).tap();
+ await p.getByRole('button',{name:'같은 시드로 다시 시작',exact:true}).tap();
  await p.locator('#start-battle').waitFor();const retry=await state();
  assert.notEqual(retry.runId,initial.runId);assert.equal(retry.config.seed,'retry22');assert.deepEqual(deck(retry),deck(initial));
  console.log('PASS recall, selection and rotate, cancel last turn, defeat and same-seed retry');

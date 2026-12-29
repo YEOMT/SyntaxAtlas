@@ -75,7 +75,7 @@ try{
   report.checks.push({name:'three-rewards-visible-390-and-footer-reachable-320-single-settlement',status:'PASS'});
   await page.setViewportSize({width:390,height:690});await page.evaluate(()=>{flowQA.dispose();flowQA.ui.renderResult(flowQA.root,{...flowQA.c.getState(),status:'DEFEAT'},{onNew(){},onLoad(){},onRetrySeed(){}});});
   const defeatButtons=page.locator('.reward-footer > button');
-  assert.deepEqual(await defeatButtons.allTextContents(),['같은 시드로 재도전','새 원정','불러오기']);
+  assert.deepEqual(await defeatButtons.allTextContents(),['같은 시드로 다시 시작','새 원정','불러오기']);
   assert.equal(await defeatButtons.first().evaluate(n=>n.classList.contains('primary')),true);
   await visibleInViewport(page.locator('#new-run-result'));
   await page.evaluate(async()=>{const {renderFinalClear}=await import('/src/ui/finale.js');flowQA.actions=[];renderFinalClear(flowQA.root,flowQA.c.getState(),{onLobby(){flowQA.actions.push('lobby');},onSaves(){flowQA.actions.push('save');},onHallOfFame(){flowQA.actions.push('hall');},onReplayEnding(){flowQA.actions.push('replay');}});});

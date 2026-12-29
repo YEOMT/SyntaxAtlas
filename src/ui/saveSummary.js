@@ -18,10 +18,20 @@ export function progressCheckpoint(run){
 export const unsaved = (run, saved) => !!run && !['DEFEAT','CONTENT_COMPLETE'].includes(run.status)
   && checkpoint(run) !== saved;
 
-export function continueSummary(run) {
+export function travelerLabel(profile,profiles) {
+  const name=profile.displayName||'여행자';
+  const ids=profiles.filter(p=>(p.displayName||'여행자')===name).map(p=>p.playerId).sort();
+  return ids.length<2?name:name+' ('+(ids.indexOf(profile.playerId)+1)+')';
+}
+
+export function savedLocation(run) {
+  const suffix=['SHOP','STAGE_CLEAR'].includes(run.status)?' · '+run.progress.battleNumber+'전':'';
+  return saveSummary(run).replace('/50전','전')+suffix;
+}
+
+export function continueSummary(run,owner) {
   const deck=starterDeckById(run.config?.starterDeckId??'traveler');
-  const where=saveSummary(run).replace('/50전','전');
-  return [where,deck?.name,'난이도 '+(run.config?.difficulty??1)].filter(Boolean).join(' · ');
+  return [owner,savedLocation(run),deck?.name,'난이도 '+(run.config?.difficulty??1)].filter(Boolean).join(' · ');
 }
 
 export function saveSummary(run) {

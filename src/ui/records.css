@@ -69,3 +69,36 @@ html[data-short-viewport=true] .records-dialog .records .record-tabs{padding:1px
 
 html body dialog.app-dialog.wide.records-dialog[open] .records .secondary{background:var(--scene-bevel);color:var(--record-ink);border:1px solid var(--scene-border)}
 .records-dialog .records .record-grid span{text-wrap:balance}
+
+/* Keep actions in the first reading pass. Only the submitted text scrolls on long answers. */
+.records-dialog .catalog-search { display:flex; align-items:center; gap:10px; margin:0 0 12px; flex-wrap:wrap }
+.records-dialog .catalog-search input[type=search] { flex:1 1 9em; min-width:7em; max-width:24em; min-height:40px }
+.records-dialog .catalog-search label { display:flex; align-items:center; gap:5px; min-height:40px; font-size:14px; cursor:pointer }
+.records-dialog .catalog-search input[type=checkbox] { width:18px; height:18px }
+.records-dialog .dictionary-grid > [hidden],.records-dialog .attack-receipt [hidden] { display:none }
+.records-dialog .attack-receipt > summary { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 10px; align-items:center }
+.records-dialog .attack-receipt > summary::after { content:'+'; grid-area:1/2; font-size:20px; color:var(--record-gold) }
+.records-dialog .attack-receipt[open] > summary::after { content:'−' }
+.records-dialog .attack-receipt[open] .collapsed-power { display:none }
+.records-dialog .attack-receipt .player-sentence { min-width:0; margin:0; font:600 19px/1.4 Georgia,serif; color:var(--record-ink) }
+.records-dialog .attack-receipt .credit-original { display:block; max-height:2.9em; overflow:auto; touch-action:pan-y }
+.records-dialog .attack-receipt .credit-original u { text-decoration:underline 2px #ffad76; text-underline-offset:3px }
+.records-dialog .attack-receipt .credit-missing { color:#ffb183 }
+.records-dialog .attack-receipt .record-status { color:var(--record-gold); font-weight:bold; font-size:15px }
+.records-dialog .attack-receipt .collapsed-power { grid-column:1/-1 }
+.records-dialog .records .attack-receipt .review-quick p { margin:0; font-size:15px; line-height:1.45 }
+.records-dialog .review-quick .credit-cause strong { color:#ffb183 }
+.records-dialog .review-quick .practice-actions { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 }
+.records-dialog .review-quick button { margin:0; padding:6px 12px; font-size:14px }
+.records-dialog .review-quick .practice-actions button:first-child { border-color:var(--record-gold); color:var(--record-gold) }
+.records-dialog .records .review-power p { margin:0; line-height:1.6; font-size:14px; color:var(--record-sub) }
+.records-dialog .review-details { margin-top:8px; border-top:1px solid var(--record-line) }
+.records-dialog .review-details > summary { color:var(--record-gold); padding-block:10px }
+@media(max-height:480px){
+  .records-dialog .records .records-recent { padding:7px 12px 14px }
+  .records-dialog .records .records-recent h3 { font-size:14px }
+  .records-dialog .records .records-recent .save-slots { margin-top:4px }
+  .records-dialog .records .records-recent .attack-receipt { padding:5px 10px }
+  .records-dialog .attack-receipt > summary { padding:0; gap:0 6px }
+  .records-dialog .review-quick .practice-actions { margin:4px 0 }
+}

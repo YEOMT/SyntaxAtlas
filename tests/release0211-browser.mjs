@@ -145,7 +145,7 @@ try{
   await loc('dialog[open]').getByRole('button',{name:'턴 넘기기',exact:true}).click();
   await loc('#new-run-result').waitFor();
  }
- await lose();await btn('같은 시드로 재도전').click();await editing();
+ await lose();await btn('같은 시드로 다시 시작').click();await editing();
  assert.equal((await get()).config.seed,'0007');assert.deepEqual(deck(await get()),repeat);
  await lose();await page.evaluate(()=>Date.now=()=>1800000000030);await loc('#new-run-result').click();
  await loc('#start-battle').waitFor();assert.equal((await get()).config.seed,'1800000000030');

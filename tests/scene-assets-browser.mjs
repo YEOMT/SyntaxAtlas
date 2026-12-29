@@ -10,7 +10,7 @@ try{
  browser=await chromium.launch({args:['--proxy-server=direct://','--proxy-bypass-list=*']});const page=await browser.newPage({viewport:{width:1366,height:768}});page.on('pageerror',e=>report.errors.push(e.message));
  await page.goto('http://127.0.0.1:5196/');await page.locator('#start-run').waitFor();await page.locator('.scene-backdrop[data-ready=true]').waitFor();
  const lobbyRects=await page.locator('.lobby').evaluate(n=>[n.getBoundingClientRect().toJSON(),...['.hero','.setup-card','.hero-card-fan','#start-run'].map(s=>n.querySelector(s).getBoundingClientRect().toJSON())]);
- await page.screenshot({path:out+'/lobby.png'});await page.getByRole('button',{name:'설정',exact:true}).click();await expect(page.getByRole('slider',{name:'배경음악 음량'})).toHaveValue('100');await page.keyboard.press('Escape');
+ await page.screenshot({path:out+'/lobby.png'});await page.getByRole('button',{name:'설정',exact:true}).click();await expect(page.getByRole('slider',{name:'배경음 음량'})).toHaveValue('100');await page.keyboard.press('Escape');
  await page.getByRole('button',{name:'수동 저장 불러오기',exact:true}).click();await page.keyboard.press('Escape');
  assert.deepEqual(await page.locator('.lobby').evaluate(n=>[n.getBoundingClientRect().toJSON(),...['.hero','.setup-card','.hero-card-fan','#start-run'].map(s=>n.querySelector(s).getBoundingClientRect().toJSON())]),lobbyRects);
  await page.waitForFunction(async()=>{const{audio}=await import('/src/services/audio.js');return audio.bgmStatus==='PLAYING';});

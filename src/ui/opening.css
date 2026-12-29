@@ -207,7 +207,7 @@ html[data-handheld=true][data-portrait=false] body #app:has(>main.lobby) > main.
   & .setup-card.lobby-compact .setup-fields {
     padding-bottom:12px;
     scrollbar-width:thin;scrollbar-color:#98bfe8 #1d2b48;
-    mask-image:linear-gradient(black calc(100% - 10px),transparent);
+    scroll-padding-bottom:8px;
   }
   & .setup-card.lobby-compact .setup-heading {gap:2px}
   & .setup-card.lobby-compact .setup-actions {position:relative}
@@ -251,7 +251,7 @@ html[data-handheld=true] body #app:has(>main.lobby)>.topbar.lobby-topbar nav .lo
     }
     & .setup-card.lobby-compact.has-hall .setup-actions {grid-template-columns:1.52fr 1fr 1fr}
     & .setup-card.lobby-compact .setup-fields {
-      grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
+      grid-template-columns:minmax(0,1fr);
       gap:4px 8px;
     }
     & .hero-card-fan {margin:24px 0 14px}
@@ -260,18 +260,33 @@ html[data-handheld=true] body #app:has(>main.lobby)>.topbar.lobby-topbar nav .lo
   }
 }
 
-/* A confirmed checkpoint replaces the primary departure action. */
-html body #app:has(>main.lobby)>main.lobby .setup-card.lobby-compact .setup-actions {
-  & :is(#continue-run,#retry-progress)[hidden] {display:none}
-  & #retry-progress {grid-column:1/-1}
+/* Keep the owner and matching checkpoint above the optional departure form. */
+html body #app:has(>main.lobby)>main.lobby .setup-card.lobby-compact {
+  & .setup-fields {grid-template-columns:minmax(0,1fr)}
+  & :is(#continue-run,#new-run-settings,#new-run-options,#start-run)[hidden],
+  & .traveler-name-preview:empty,&.has-progress .traveler-name-preview {display:none}
+  & .traveler-name-preview {overflow-wrap:anywhere;color:var(--sky-light)}
+  & #new-run-options:not([hidden]) {display:contents}
+  & #new-run-settings {min-height:38px;padding:6px}
+  & #new-run-settings::before {content:'▸';margin-right:.5em}
+  & #new-run-settings[aria-expanded=true]::before {content:'▾'}
   & #continue-run:not([hidden]) {
     display:flex; flex-direction:column; justify-content:center; align-items:center;
-    gap:2px; grid-column:1/-1; padding:7px 4px; min-height:54px; font-size:17px;
-    & small { color:inherit; font:600 clamp(11px,1.1vw,14px)/1.4 var(--sky-heading); letter-spacing:0; word-break:keep-all }
+    gap:2px; padding:7px 6px; min-height:54px; font-size:17px;
+    width:100%; margin:0; position:static;
+    & small {color:inherit;font:600 clamp(12px,1.1vw,14px)/1.4 var(--sky-heading);
+      letter-spacing:0;word-break:keep-all;overflow-wrap:anywhere;white-space:normal}
   }
 }
-html body #app:has(>main.lobby)>main.lobby .setup-card.lobby-compact.has-progress.has-hall .setup-actions {
+html body #app:has(>main.lobby)>main.lobby .setup-card.lobby-compact .setup-actions {
+  & #retry-progress[hidden] {display:none}
+  & #retry-progress {grid-column:1/-1}
+}
+html body #app:has(>main.lobby)>main.lobby .setup-card.lobby-compact.has-progress.has-hall:has(#start-run:not([hidden])) .setup-actions {
   grid-template-columns:1fr 1fr 1.25fr; gap:6px;
   & :is(#start-run,#load-run,#open-hall-of-fame){grid-column:auto;font-size:14px;min-height:44px;letter-spacing:0;padding:4px 1px}
   & #start-run .departure-choice {display:none}
+}
+html body #app:has(>main.lobby)>main.lobby .setup-card.lobby-compact.has-progress:has(#start-run[hidden]) .setup-actions {
+  grid-template-columns:repeat(2,minmax(0,1fr));
 }

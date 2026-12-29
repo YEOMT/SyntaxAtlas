@@ -202,6 +202,9 @@ async function lobby(){
   }
   await page.setViewportSize({width:390,height:844});
   const confirm=page.locator('dialog[open]').getByRole('button',{name:'새 원정 시작',exact:true});
+  // 0.9.19 shows the matching owner's checkpoint before replacement settings.
+  await tap('#new-run-settings');
+  assert.deepEqual(await read(),original);
   await tap('#start-run');
   await page.locator('dialog[open]').getByRole('button',{name:'취소',exact:true}).tap();
   assert.deepEqual(await read(),original);
@@ -212,6 +215,7 @@ async function lobby(){
   await tap('#start-run');await confirm.tap();
   await expect(page.locator('body')).toContainText('write-failure');
   assert.deepEqual(await read(),original);
+  await tap('#new-run-settings');
   await tap('#start-run');await confirm.tap();
   await page.waitForFunction(()=>location.hash==='#game');
   const next=await read();

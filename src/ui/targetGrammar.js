@@ -8,7 +8,7 @@ export const regionBonusSummary=guide=>guide.bonus;
 /** Preparation and combat share the curriculum. Never inspect a future task. */
 export function targetGrammarModel(state,{preview=false}={}){
  const g=battleLearningGuide(state,{preview});
- if(g.rate)return {title:g.title,rate:g.rate,index:g.index,topics:g.topics,conditions:g.bonusHelp,bonus:g.bonus};
+ if(g.rate)return {title:g.title,rate:g.rate,index:g.index,topics:g.topics,conditions:g.bonusHelp,bonus:g.bonus,bonusLabel:g.bonusLabel};
  const enemy=stageForRun(state).rounds[state.progress.roundIndex];
  const current=!preview&&state.status==='BATTLE'&&state.combat?.enemyState?.id===enemy.id?
   state.combat.enemyState.bossMechanic?.activeTask:null;
@@ -23,16 +23,28 @@ export function teachingExample(t){
   t.parts?t.parts.map(({word,role})=>el('span',{class:'grammar-unit',dataset:{role}},
    el('b',{text:word}),el('small',{lang:'ko',text:role}))):t.example);
 }
+// Keep the first example and the controls above the disclosure. A growing
+// centered dialog must not scroll away from the reader's current position.
+export function exampleList([first,...rest]){
+ if(!rest.length)return first?[first]:[];
+ const more=el('details',{class:'guide-more'},el('summary',{text:'예시 더 보기'}),rest);
+ let scrollTop=0;
+ more.querySelector('summary').addEventListener('click',()=>{
+  const body=more.closest('.dialog-body');
+  if(!body)return;
+  if(!more.open)scrollTop=body.scrollTop;
+  else requestAnimationFrame(()=>{body.scrollTop=scrollTop;});
+ });
+ return [first,more];
+}
 export function lessonView(model){
  const {rate,topics,index}=model,body=el('section',{class:'target-topic','aria-live':'polite'});
  const select=i=>{
   const t=topics[i];
   buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
   body.replaceChildren(el('p',{class:'lesson-directive',text:t?.instruction??model.instruction}));
-  const example=teachingExample(t);
-  if(example)body.append(example);
-  if(t===skyExamples[0])body.append(...skyExamples.slice(1).map(teachingExample));
   if(t?.meaning)body.append(el('p',{class:'target-meaning',text:t.meaning}));
+  if(t?.example)body.append(...exampleList((t===skyExamples[0]?skyExamples:[t]).map(teachingExample)));
  };
  const buttons=topics.length>1?topics.map((t,i)=>button(t.label,()=>select(i),'quiet lesson-choice')):[];
  select(index);

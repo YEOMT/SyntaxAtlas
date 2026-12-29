@@ -102,7 +102,19 @@ try{
    const available=state.reward.choices.filter(c=>!c.disabled),libraryDecision=libraryRewardDecision(state,available);const choice=libraryDecision?libraryDecision.choice:(waterwaysCourse?waterwaysCourseReward(state,available):null)||(emberCourse?emberCourseReward(state,available):null)||available.find(c=>c.runeId==='rune.longSentence')||available.find(c=>c.cardDefId==='card.will'&&!state.activeCardIds.some(id=>state.cardInstances[id].cardDefId==='card.will'))||available.find(c=>c.runeId==='rune.svoo')||available.find(c=>c.cardDefId&&registry.lexemeById[registry.cardById[c.cardDefId]?.lexemeId]?.frameIds.includes('frame.svoo'))||available.find(c=>c.runeId==='rune.perfectSentence')||available.find(c=>c.kind!=='SERVICE'||c.serviceKind!=='REMOVE')||available[0];
    const target=libraryDecision?libraryDecision.target:choice?.targetCardIds?.find(id=>registry.lexemeById[registry.cardById[state.cardInstances[id].cardDefId]?.lexemeId]?.pos==='VERB')??choice?.targetCardIds?.[0];
    const replace=libraryDecision?libraryDecision.replace:choice?.kind==='RUNE'&&state.runes.orderedInstanceIds.length===state.runes.slotLimit&&!state.runes.orderedInstanceIds.some(id=>state.runes.instances[id].runeId===choice.runeId)?state.runes.orderedInstanceIds.at(-1):undefined;
-   if(choice){await page.locator(`[data-choice-id="${choice.choiceId}"] button`).click();if(choice.kind==='SERVICE'){await page.locator(`[data-target-id="${target}"] button`).click();if(await page.getByRole('button',{name:'확인하고 제거'}).count())await page.getByRole('button',{name:'확인하고 제거'}).click();if(await page.locator('#confirm-polish-result').count())await page.locator('#confirm-polish-result').click();}if(replace)await page.getByRole('button',{name:'이 룬과 교체',exact:true}).nth(state.runes.orderedInstanceIds.indexOf(replace)).click();await cmd({type:'CHOOSE_REWARD',offerId:state.reward.offerId,choiceId:choice.choiceId,confirmRemoval:true,targetCardInstanceId:target,replaceRuneInstanceId:replace});}
+   if(choice){
+    await page.locator(`[data-choice-id="${choice.choiceId}"]>button`).click();
+    if(choice.kind==='SERVICE'){
+     await page.locator(`[data-target-id="${target}"]`).click();
+     await page.locator('#confirm-card-service').click();
+     if(choice.serviceKind==='REMOVE')await page.locator('#confirm-card-service').click();
+    }
+    if(replace){
+     await page.locator(`[data-slot-id="${replace}"]`).click();
+     await page.locator('#confirm-rune-swap').click();
+    }
+    await cmd({type:'CHOOSE_REWARD',offerId:state.reward.offerId,choiceId:choice.choiceId,confirmRemoval:true,targetCardInstanceId:target,replaceRuneInstanceId:replace});
+   }
    else {await page.locator('#skip-reward').click();await cmd({type:'SKIP_REWARD',offerId:state.reward.offerId});}
    continue;
   }

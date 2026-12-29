@@ -166,7 +166,7 @@ try{
       await p.evaluate(defeat);
       if(!before)await expect(p.locator('.scene-backdrop-full[data-ready=true]')).toHaveCSS('background-image',/assets\/defeat\/background\.png/);
       await p.waitForTimeout(300);await photo('defeat');
-      await tap(p.getByRole('button',{name:'같은 시드로 재도전'}));assert.equal(await p.evaluate(()=>window.retry),true);
+      await tap(p.getByRole('button',{name:'같은 시드로 다시 시작'}));assert.equal(await p.evaluate(()=>window.retry),true);
     }
   }catch(e){errors.push(key+' '+e.message.slice(0,320)+' '+e.stack?.split('\n').find(s=>s.includes('file:')));}
   finally{await p.close();}

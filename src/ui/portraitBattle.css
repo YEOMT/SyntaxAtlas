@@ -65,7 +65,7 @@ html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-
  order:3; flex:none; display:flex; flex-direction:column; grid-template:none; width:100%; height:calc(26px + var(--portrait-visible-rows)*(var(--portrait-card-height) + 4px)); min-height:0;
  padding:3px; gap:2px; overflow:visible;
 }
-html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .board-heading { display:flex; position:static; height:17px; min-height:17px; margin:0; padding:0 3px; font-size:10px; }
+html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .board-heading { display:flex; position:static; height:32px; min-height:32px; margin:-5px 0 -2px; padding:0 3px; font-size:10px; }
 html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .sentence-count { font-size:10px; }
 html[data-portrait=true][data-handheld=true] body[data-stage-theme] .responsive-battle .combat-sentence {
  display:flex; flex-direction:column; flex-wrap:nowrap; justify-content:safe center; align-items:stretch;

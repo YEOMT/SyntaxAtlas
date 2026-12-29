@@ -1,3 +1,5 @@
+**Syntax Atlas 0.9.19 베타** · [변경 내역과 전후 검증](docs/beta0919/REPORT.md) · [화면별 62개 항목](docs/beta0919/QA_62.csv)
+
 **Syntax Atlas 0.9.18 베타** · [검수와 원정 결과](docs/beta0918/REPORT.md) · [문법과 판정 근거](docs/beta0918/PARSER.md) · [학습·설원](docs/beta0918/LEARN.md) · [보상과 상점 입력](docs/beta0918/INPUT.md)
 
 **Syntax Atlas 0.9.17 베타** · [패치 검증](docs/beta0917/REPORT.md) · [분사와 월장석](docs/beta0917/GRAMMAR.md) · [타격 전후 영상](docs/beta0917/IMPACT.md) · [뒤로가기와 복구](docs/beta0917/NAVIGATION.md)

@@ -56,6 +56,7 @@ try{
   await p.mouse.move(...await center(from.locator('.card-body')));
   await p.mouse.down();await p.mouse.move(...point,{steps:7});
   if(marker)await expect(p.locator(marker)).toHaveCount(1);
+  if(marker===card+'.drop-replace')await expect(from).toHaveClass(/drop-replace/);
   await p.mouse.up();return id;
  }
  const board=await p.locator('.combat-sentence').boundingBox(),row=await p.locator(card).first().boundingBox();
@@ -67,7 +68,7 @@ try{
  const a=await p.locator(card).first().boundingBox(),b=await p.locator(card).nth(1).boundingBox();
  const atGap=await drag([(a.x+a.width+b.x)/2,a.y+20],'.drop-before');
  assert.deepEqual(await ids(),[old[0],atGap,...old.slice(1),added]);
- const swap=await drag(await center(p.locator(card).first()),'.drop-replace');
+ const swap=await drag(await center(p.locator(card).first()),card+'.drop-replace');
  assert.deepEqual(await ids(),[swap,atGap,...old.slice(1),added]);
  const stable=await state();
  await drag(await center(p.locator('#attack-submit')));await p.waitForTimeout(130);

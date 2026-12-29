@@ -107,19 +107,6 @@ function clipboardControls(current,label){
  return {preview,status,confirm};
 }
 
-function copyButton(record,result){
- return button('판정 정보 복사',e=>{
-  const body=verdict(record,result);
-  if(!body)return;
-  panel(e.currentTarget,'판정 정보 미리보기',({sheet,current})=>{
-   const {preview,status,confirm}=clipboardControls(current,result?'현재 연습 판정':'당시 판정');
-   preview.value=JSON.stringify(body,null,2);
-   sheet.classList.add('practice-copy');
-   sheet.append(preview,row(status,confirm));
-  });
- },'quiet verdict-button');
-}
-
 function sourceLine(record,practice,body){
  const source=practice?'연습 결과':'원래 공격';
  const outcome=practice?studentStatus({...practice.analysis,complete:practice.analysis.status==='VALID'}):studentStatus(record);
@@ -129,10 +116,10 @@ function sourceLine(record,practice,body){
 
 function reviewButton(record,result){
  // Wait for this gesture's click before uncovering the native reason picker.
- return dialogButton('판정 확인 요청',e=>{
+ return dialogButton('선생님께 보여 주기',e=>{
   const body=verdict(record,result);
   if(!body)return;
-  panel(e.currentTarget,'판정 확인 요청',({sheet,current,close})=>{
+  panel(e.currentTarget,'선생님께 보여 주기',({sheet,current,close})=>{
    sheet.classList.add('practice-copy','review-sheet');
    const {preview,status,confirm}=clipboardControls(current,'이유를 골라 주세요.');
    confirm.disabled=true;
@@ -140,8 +127,18 @@ function reviewButton(record,result){
    const reason=el('select',{'aria-label':'확인할 이유'},
     el('option',{value:'',text:'이유를 골라 주세요',disabled:true,selected:true}),
     Object.entries(reviewReasons).map(([value,label])=>el('option',{value,text:label})));
+   // Preview either the plain verdict or a teacher request in the same sheet.
+   // A chosen reason must not be discarded by a second copying path.
+   const plain=button('판정 정보 복사',()=>{
+    if(reason.value)return;
+    preview.value=JSON.stringify(body,null,2);
+    preview.hidden=confirm.disabled=false;
+    status.textContent=result?'현재 연습 판정':'당시 판정';
+    preview.focus();
+   },'quiet verdict-button');
    reason.addEventListener('change',()=>{
     const request=reviewVerdict(record,result,reason.value);
+    plain.hidden=!!request;
     preview.value=request?JSON.stringify(request,null,2):'';
     preview.hidden=confirm.disabled=!request;
     status.textContent=request?(result?'연습 결과를 복사해요.':'원래 공격을 복사해요.'):'이유를 골라 주세요.';
@@ -160,7 +157,7 @@ function reviewButton(record,result){
      return el('li',{},el('b',{lang:'en',text:t.surface}),
       text(label&&label!==t.surface?label:(POS_LABELS[pos]||'기본형'),'small'));
     })),
-    preview);
+    plain,preview);
    sheet.append(summary,row(status,dialogButton('취소',close,'secondary'),confirm));
   });
  },'secondary review-button');
@@ -172,7 +169,7 @@ export function practiceActions(record){
   button('고쳐보기',e=>{
    const session=createPractice(record);
    if(session)panel(e.currentTarget,'내 문장 다시 고쳐보기',view=>editor(view,record,session));
-  },'secondary'),copyButton(record),reviewButton(record));
+  },'secondary'),reviewButton(record));
 }
 
 // An unposted attempt has no history slot. Its entry point lives exactly
@@ -344,7 +341,7 @@ function editor({sheet,owner,current},record,session){
   feedback.append(row(text(['현재 연습 판정',location,message,(activity||participle)&&a.credit?.praiseKo].filter(Boolean).join(' · '),'strong'),
    add,
    button(success?'다시 고치기':'계속 편집',()=>{revising=true;display();focus(slots[0].cardInstanceId);},'quiet'),
-   copyButton(record,result),reviewButton(record,result)));
+   reviewButton(record,result)));
   for(const issue of (a.issues??[]).slice(1)){
    const at=orderLocation(issue,result.sentenceSnapshot.orderedTokens);
    if(issue.messageKo)feedback.append(text([at,issue.messageKo].filter(Boolean).join(' · ')));

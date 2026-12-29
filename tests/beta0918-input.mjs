@@ -134,7 +134,7 @@ async function startup(){
  };
  await sleep(600);
  await L('#player-name').fill('하늘구름');
- await xy(158,573);
+ await L('.seed-details summary').tap();
  await p.getByPlaceholder('비워 두면 무작위').fill('first-school-18');
  await L('#start-run').tap();
  await tap('입장하기','튜토리얼 시작',[34,794],[66,790],[101,791]);

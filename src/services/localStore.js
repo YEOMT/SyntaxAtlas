@@ -576,7 +576,10 @@ function putProfile(tx,id,reduce,done){
 }
 
 export class LocalStore {
-  constructor({indexedDB=globalThis.indexedDB,registry}={}){this.factory=indexedDB;this.registry=registry;this.db=null;this.available=false;}
+  constructor({indexedDB,registry}={}){
+    try{this.factory=indexedDB===undefined?globalThis.indexedDB:indexedDB;}catch{this.factory=null;}
+    this.registry=registry;this.db=null;this.available=false;
+  }
   async init(){
     if(!this.factory)throw Error('이 브라우저에서 로컬 저장을 사용할 수 없습니다.');
     this.db=await new Promise((resolve,reject)=>{const req=this.factory.open(STORE_NAME,2);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains('profiles'))d.createObjectStore('profiles',{keyPath:'playerId'});if(!d.objectStoreNames.contains('slots'))d.createObjectStore('slots',{keyPath:'key'});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error('다른 탭의 저장 연결을 닫고 다시 시도하세요.'));});

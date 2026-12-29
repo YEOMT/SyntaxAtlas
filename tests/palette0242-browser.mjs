@@ -96,7 +96,7 @@ try{
    const r=await appearance(target,'reward');
    assert.ok(r.shadow.includes(bevel)&&r.ink===r.fill,JSON.stringify([id,r]));
    if(i===4){
-    await target.click();await p.getByText('교체할 룬을 선택하세요').waitFor();
+    await target.click();await p.getByText(/^장착 룬 \d+개 중 교체$/).waitFor();
     await p.keyboard.press('Escape');await p.locator('dialog[open] .mixed-rewards').waitFor();
     assert.equal((await appearance(p.locator('dialog[open] '+action),'return')).ink,r.ink);
    }
