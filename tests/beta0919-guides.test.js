@@ -21,6 +21,19 @@ function material(text){
  return {analysis,cards:snapshot.orderedTokens.map(t=>({instanceId:t.cardInstanceId,cardDefId:t.cardDefId}))};
 }
 for(const difficulty of [1,2]){
+ test('Library guide explains both the prevention condition and turn healing, D'+difficulty,()=>{
+  const s=run('stage.09',difficulty);
+  const rules=boss(s).sections[0].paragraphs;
+  assert.ok(rules.some(rule=>rule.includes('성공하면 그 턴의 회복을 막습니다')));
+  assert.ok(rules.some(rule=>rule.includes('다른 공격을 하거나 턴을 넘기면 최대 '+s.combat.enemyState.bossMechanic.healPerTurnEnd)));
+ });
+ test('Frost guide distinguishes the live lock count from example damage, D'+difficulty,()=>{
+  const s=run('stage.06',difficulty),enemy=s.combat.enemyState;
+  const remaining='빙결핵 '+enemy.bossMechanic.crystalsRemaining+'개 남음';
+  assert.ok(boss(s).statusLines.includes(remaining));
+  assert.ok(boss(s).sections[0].paragraphs.includes(remaining));
+  assert.ok(!describeBoss(enemy,{run:s,preview:true}).sections[0].paragraphs.includes(remaining));
+ });
  test('0.9.19 shield instructions agree with word vs clause coordination, D'+difficulty,()=>{
   const s=run('stage.04',difficulty),m=s.combat.enemyState.bossMechanic;
   const expected=difficulty===1?'연결어 카드 한 장을 바르게 쓰거나 두 절을 이으세요.':'인정되는 두 절을 연결하세요.';

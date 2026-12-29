@@ -316,7 +316,11 @@ async function profiles(p,width){
   assert.deepEqual(await read(),edited);
   await leave();await act(named('저장하기'));await act(named('슬롯 2 저장'));
   await expect(summary).toContainText(two);
+  await expect(summary).toContainText('이어하기 · 자동 저장');
+  await expect(summary).toContainText('조합대 0장');
   await act(l('#load-run'));
+  await expect(l('.recent-progress')).toContainText('조합대 0장');
+  await expect(l('.save-slot').filter({has:named('슬롯 2 불러오기')})).toContainText('조합대 1장');
   await act(named('슬롯 2 불러오기'));
   await l('.combat-sentence .word-card').waitFor();
   assert.deepEqual(await read(),edited);

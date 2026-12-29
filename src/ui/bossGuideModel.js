@@ -105,8 +105,9 @@ export function describeBoss(enemy,{run,preview=false}={}){
   }
   case 'FROST_CRYSTAL_LOCK':{
    if(!preview&&m.crystalsRemaining===0){line('빙결핵을 모두 파괴했습니다.');teach('빙결핵을 모두 파괴했습니다.');break;}
-   line('빙결핵 '+m.crystalsRemaining+'개 남음');
-   teach(bossLessons[27],'비교 문장이 아니어도 그 카드를 한 장 쓸 때마다 빙결핵이 하나씩 깨집니다.','빙결핵이 남아 있는 한 사슴은 쓰러지지 않습니다.');
+   const remaining='빙결핵 '+m.crystalsRemaining+'개 남음';
+   line(remaining);
+   teach(bossLessons[27],!preview&&remaining,'비교 문장이 아니어도 그 카드를 한 장 쓸 때마다 빙결핵이 하나씩 깨집니다.','빙결핵이 남아 있는 한 사슴은 쓰러지지 않습니다.');
    show('I am as good as you.');break;
   }
   case 'DUAL_RELATIVE_SEAL':{
@@ -119,7 +120,7 @@ export function describeBoss(enemy,{run,preview=false}={}){
   case 'LIBRARY_REGENERATION':{
    const heal=m.healPerTurnEnd??LIBRARY_CONFIRMED.healPerTurnEnd;
    line('턴 종료 시 최대 '+heal+' 회복');
-   teach(bossLessons[42],'이번 턴에는 도서관장이 회복하지 못합니다.','턴을 넘기면 최대 '+heal+' 회복합니다.');
+   teach(bossLessons[42],'성공하면 그 턴의 회복을 막습니다.','다른 공격을 하거나 턴을 넘기면 최대 '+heal+' 회복합니다.');
    if(run?.contentManifest?.vocabularyPolicy)model.cautions.push('무엇을 할지처럼 의문사와 to부정사로 나타낸 표현도 인정해요. I know what to do.');
    show('I know what you like.');break;
   }

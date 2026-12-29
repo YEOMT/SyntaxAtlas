@@ -62,7 +62,7 @@ export function renderLobby(root,{storageAvailable=true,profiles=[],activeProfil
       disclosure+(confirmPrevious?' 시작할 때 참여 여부를 다시 확인합니다.':touched&&id?' 다음 개인 최고 기록부터 참여합니다.':'');
   }
   let recent=null,reading=Boolean(hasSaves),readFailed=false,opening=false,readRequest=0;
-  const resume=button('이어하기',resumeJourney,'primary start-button',{id:'continue-run',hidden:true});
+  const resume=button('이어하기 · 자동 저장',resumeJourney,'primary start-button',{id:'continue-run',hidden:true});
   const details=el('small',{class:'recent-notice'});
   resume.append(details);
   const heading=el('h2',{text:'새로운 원정'});
