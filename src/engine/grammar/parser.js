@@ -30,6 +30,7 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
  const syntax0911=linked&&hasGrammar0911(registry.gradingPolicy);
  const syntax0915=syntax0911&&registry.syntax0915===true;
  const revisedRoles=syntax0915&&!!registry.runePolicy;
+ const syntax0917=linked&&registry.syntax0917===true;
  const syntax0910=linked&&hasGrammar0910(registry.gradingPolicy);
  const fairGrading=linked&&hasPropositions(registry.gradingPolicy);
  const finalGrading=fairGrading||linked&&registry.gradingPolicy===GRADING_092;
@@ -332,7 +333,13 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
   if(hasRole(p,'NOUN_HEAD')) {
    const noun=tok(p);const f=noun.forms.find(f=>f.allowedRoleCandidates.includes('NOUN_HEAD'));
    const nounLex=registry.lexemeById[f.lexemeId],nounSense=nounLex.id===noun.lex.id?noun.sense:registry.senseById[nounLex.senseIds[0]];
-   const nounAps=desert?aps.map(ap=>({...ap,hits:ap.hits.map(h=>h.tag==='MODIFIER.ADJECTIVE'&&(h.modifierCardIds||h.targetCardIds)?{...h,targetCardIds:[tok(p).cardInstanceId]}:h),children:ap.children.map(n=>n.nonfinite?{...n,nonfinite:{...n.nonfinite,controllerHead:p}}:n)})):aps;
+   // Coordinated modifiers sit one AP deeper than simple prenominal
+   // participles. Propagate the actual head without touching memoized APs.
+   function bindModifier(n){
+    if(n.nonfinite)return {...n,nonfinite:{...n.nonfinite,controllerHead:p}};
+    return syntax0917&&n.kind==='AP'?{...n,children:n.children.map(bindModifier)}:n;
+   }
+   const nounAps=desert?aps.map(ap=>({...ap,hits:ap.hits.map(h=>h.tag==='MODIFIER.ADJECTIVE'&&(h.modifierCardIds||h.targetCardIds)?{...h,targetCardIds:[tok(p).cardInstanceId]}:h),children:ap.children.map(bindModifier)})):aps;
    // A useful person or thing can be "a help" as a predicate. The
    // assistance requested as a direct object remains a mass noun.
    const countable=syntax0910&&npRole==='COMPLEMENT'&&nounSense.countablePredicate;
@@ -816,6 +823,21 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
    if(subjectHeads.length&&(result.independentHead||result.chunks.some(c=>c.hits.some(h=>
     h.function==='NOUN_MODIFIER'&&subjectHeads.includes(h.headCardId)))))continue;
    const r=leading?{...result,chunks:[leading,...result.chunks]}:result;
+   out.push(realize(r,start,end,vi));
+  }
+  // The VP parser has already checked valency, scope, inflection and
+  // possible shared objects on both sides. Only participial uses need
+  // separate heads. A coordinated gerund still denotes a single activity.
+  function realize(r,start,end,vi){
+   if(interpretation==='PARTICIPLE'&&r.participlePair){
+    const {left,right,rightHead,group}=r.participlePair,k=group.connectorIndex;
+    const prefix=r.chunks.slice(0,r.chunks.indexOf(group));
+    const first=prefix.length?{...left,chunks:[...prefix,...left.chunks]}:left;
+    const children=[realize(first,start,k,vi),realize(right,k+1,end,rightHead)];
+    return {...group,kind:'NONFINITE_COORDINATION',start,npRole:fn,children,
+     roles:[...prefix.flatMap(n=>n.roles),...group.roles],
+     hits:[...children.flatMap(n=>n.hits),group.hits.at(-1)]};
+   }
    const ownIssues=!['ING','PP'].includes(kind)&&!base?[issue('INFINITIVE_BASE_REQUIRED',[vi],
     registry.syntax0916&&kind==='BARE'?{role:'BARE'}:{})]:[];
    const interp=interpretation??(kind==='ING'?'GERUND':'INFINITIVE'),tag=interp==='PARTICIPLE'?(kind==='PP'?'PARTICIPLE.PAST':'PARTICIPLE.PRESENT'):interp==='GERUND'?'CLAUSE.GERUND':'CLAUSE.INFINITIVE';
@@ -827,7 +849,7 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
    const passesGap=extracted(objectGap)&&(r.internalFrame==='frame.svo.to'||linked&&r.internalFrame==='frame.svoc.to'||
     registry.syntax0916&&r.internalFrame==='frame.svo.gerund');
     const gapRole=passesGap?null:r.nonfiniteGapRole??(complementGap?'COMPLEMENT':objectGap?(adjectiveObjectGap?'DIRECT_OBJECT':'OBJECT'):null);
-   const n=phrase('NONFINITE_PHRASE',start,end,vi,{issues:issueUnique([...r.issues,...ownIssues]),hits:[...r.chunks.flatMap(c=>c.hits),...(kind==='BARE'?[]:[raw]),...(interp==='PARTICIPLE'&&(!ember||fn==='NOUN_MODIFIER')?[{...hit('MODIFIER.ADJECTIVE',start,end,vi),modifierCardIds:[tok(vi).cardInstanceId],targetCardIds:controller?[tok(controller.head).cardInstanceId]:[]}]:[])],roles:[...(kind==='TO'?[role(start,'INFINITIVE_CONNECTOR')]:[]),...r.chunks.flatMap(c=>c.roles)],children:r.chunks,npRole:fn,nonfinite:{formKind:kind==='TO'?'TO_INFINITIVE':kind,interpretation:interp,function:fn,controllerHead:controller?.head??(adjectiveObjectGap||objectGap?.interrogative?null:objectGap?.head??null),gapRole,antecedentHead:passesGap?null:complementGap?.head??objectGap?.head??null,...(adjectiveObjectGap?{governorHead}:{})},clauseData:r,clauseRole:'NONFINITE',interpretationPriority:(r.interpretationPriority??0)+(adjectiveObjectGap?-1:0)});out.push(n);
+   return phrase('NONFINITE_PHRASE',start,end,vi,{issues:issueUnique([...r.issues,...ownIssues]),hits:[...r.chunks.flatMap(c=>c.hits),...(kind==='BARE'?[]:[raw]),...(interp==='PARTICIPLE'&&(!ember||fn==='NOUN_MODIFIER')?[{...hit('MODIFIER.ADJECTIVE',start,end,vi),modifierCardIds:[tok(vi).cardInstanceId],targetCardIds:controller?[tok(controller.head).cardInstanceId]:[]}]:[])],roles:[...(kind==='TO'?[role(start,'INFINITIVE_CONNECTOR')]:[]),...r.chunks.flatMap(c=>c.roles)],children:r.chunks,npRole:fn,nonfinite:{formKind:kind==='TO'?'TO_INFINITIVE':kind,interpretation:interp,function:fn,controllerHead:controller?.head??(adjectiveObjectGap||objectGap?.interrogative?null:objectGap?.head??null),gapRole,antecedentHead:passesGap?null:complementGap?.head??objectGap?.head??null,...(adjectiveObjectGap?{governorHead}:{})},clauseData:r,clauseRole:'NONFINITE',interpretationPriority:(r.interpretationPriority??0)+(adjectiveObjectGap?-1:0)});
   }
   nonfiniteMemo.set(key,out);return out;
  }
@@ -1061,8 +1083,10 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
    if(motion&&ingAt(pos)&&!objectGap&&!passive){
     // Manner of travel is neither a progressive auxiliary nor an
     // unrestricted license for -ing objects of intransitive verbs.
+    const licensed=n=>n.kind==='NONFINITE_COORDINATION'?n.children.every(licensed):
+     n.clauseData.internalFrame==='frame.sv'&&binding.motionComplements[tok(n.head).lex.lemma]===motion;
     for(const manner of nonfiniteOptions(pos,end,depth,{kind:'ING',function:motion,interpretation:'PARTICIPLE',controller:subject})){
-     if(manner.clauseData.internalFrame==='frame.sv')complements.push(manner);
+     if(licensed(manner))complements.push(manner);
     }
    }
    if(internalFrame==='frame.svc.adj')complements=parseAP(pos,{depth,governor:verb.lex.lemma,...(polish061?{subject}:{})}).map(predicateAP);
@@ -1359,7 +1383,7 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
      return linkedComplements.filter(c=>nounHas(c.head,s=>s.describesActivity)).map(wrap);
     }
     return linkedComplements.map(wrap);
-    function wrap(c){const complement={...c,npRole:desert?'OBJECT_COMPLEMENT':'COMPLEMENT',roles:desert&&c.nonfinite?c.roles:c.roles.map(r=>r.cardInstanceId===tok(c.head)?.cardInstanceId?role(c.head,'COMPLEMENT'):r)};return phrase('OBJECT_COMPLEMENT',pos,c.end,object.head,{issues:[...object.issues,...c.issues],hits:[...object.hits,...c.hits],roles:[...object.roles,...complement.roles],children:[object,complement],object,complement,...(desert?{interpretationPriority:(object.interpretationPriority??0)+(c.interpretationPriority??0)+(ember&&['ing','pp'].includes(kind)?-1:0)}:{})});}
+    function wrap(c){const complement={...c,npRole:desert?'OBJECT_COMPLEMENT':'COMPLEMENT',roles:desert&&(c.nonfinite||syntax0917&&c.kind==='NONFINITE_COORDINATION')?c.roles:c.roles.map(r=>r.cardInstanceId===tok(c.head)?.cardInstanceId?role(c.head,'COMPLEMENT'):r)};return phrase('OBJECT_COMPLEMENT',pos,c.end,object.head,{issues:[...object.issues,...c.issues],hits:[...object.hits,...c.hits],roles:[...object.roles,...complement.roles],children:[object,complement],object,complement,...(desert?{interpretationPriority:(object.interpretationPriority??0)+(c.interpretationPriority??0)+(ember&&['ing','pp'].includes(kind)?-1:0)}:{})});}
     });
    }
    if(ember&&!(linked&&objectGap)&&internalFrame.startsWith('frame.svc.')&&['to','ing','pp'].includes(internalFrame.split('.').at(-1))){const kind=internalFrame.split('.').at(-1).toUpperCase();complements=nonfiniteOptions(pos,end,depth,{kind,function:'SUBJECT_COMPLEMENT',controller:subject,...(kind!=='TO'?{interpretation:'PARTICIPLE'}:{})}).map(c=>({...c,npRole:'COMPLEMENT'}));}
@@ -1611,9 +1635,12 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
      // Do not split an internal argument off as a second gift. A genuine
      // theme outside an already completed modifier is independent.
      const first=person.linkRole==='PHRASE_COORDINATION'?person.children[0]:person;
-     if(first.end>actor.end)return first.children.some(n=>n.start===actor.end&&
-      n.nonfinite?.function==='NOUN_MODIFIER'&&n.nonfinite.formKind==='ING'&&
-      (!theme||n.end===n.head+1||n.children.some(c=>c.linkRole==='PHRASE_COORDINATION')));
+     if(first.end>actor.end)return first.children.some(n=>{
+      const group=n.kind==='NONFINITE_COORDINATION';
+      const firstForm=group?n.children[0].nonfinite:n.nonfinite;
+      return n.start===actor.end&&firstForm?.function==='NOUN_MODIFIER'&&firstForm.formKind==='ING'&&
+       (!theme||group||n.end===n.head+1||n.children.some(c=>c.linkRole==='PHRASE_COORDINATION'));
+     });
      return theme?.start===actor.end&&thing(theme)&&
       a.complement.complement.end===theme.end;
     });
@@ -1654,7 +1681,8 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
      // even after a series of shared peers. Never promote an infinitive
      // or an imperative to a finite predicate via this path.
      const finite=options.finite!==false||!!options.sharedAuxiliary;
-     const independent=syntax0910&&auxRole&&finite&&finiteCandidate(start);
+     const independent=syntax0910&&auxRole&&(finite&&finiteCandidate(start)||
+      syntax0917&&!finite&&options.nonfiniteKind==='ING'&&ingAt(start));
      for(const shared of independent?[true,false]:[!!auxRole]){
       const mode={...options,finite:!shared&&finite};
       if(syntax0910&&auxRole){
@@ -1689,7 +1717,12 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
     const priorities=desert?{interpretationPriority:(left.interpretationPriority??0)+(right.interpretationPriority??0)-(sharedObject&&!issues.length||parallelGerunds?1:0)}:{};
     const group=phrase('VP_COORDINATION',vi,end,left.verbIndex,{issues,hits:[...left.chunks.flatMap(c=>c.hits),...right.chunks.flatMap(c=>c.hits),linkHit('LINK.PHRASE',vi,end,k,'PHRASE_COORDINATION')],roles:[...left.chunks.flatMap(c=>c.roles),linkRole(k,'PHRASE'),...right.chunks.flatMap(c=>c.roles)],children:[...left.chunks,...right.chunks],connectorIndex:k,linkRole:'PHRASE_COORDINATION',...priorities});
     const independentActivities=revisedRoles&&parallelGerunds&&!sharedObject&&word(k)==='and';
+    // Save only peers that really have this morphology. A shared
+    // auxiliary selects a dependent form, not a new participial role.
+    const independentParts=syntax0917&&!shared&&correct&&options.finite===false&&
+     ['ING','PP'].includes(options.nonfiniteKind);
     out.push({...left,...(sharedObject?{complement:right.complement}:{}),chunks:[group],issues,...priorities,
+     ...(independentParts?{participlePair:{group,left:sharedObject?{...left,complement:right.complement}:left,right,rightHead:start}}:{}),
      ...(independentActivities?{independentHead:tok(start).cardInstanceId}:{})});
    }
   }return out;
@@ -2090,32 +2123,70 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
  }
  const adjunctCandidates=[];
  const scans=(node,predicate)=>predicate(node)||(node.children??[]).some(n=>scans(n,predicate));
- if(clause014&&(ingAt(0)||ppAt(0))){
-  if(!r2&&ingAt(0)&&word(0)==='having'&&ppAt(1)&&comma!==null)return unsupported('cap.participial.perfect');
-  for(let boundary=1;boundary<tokens.length-1;boundary++)for(const main of parseRange(boundary,tokens.length,{depth:0})){
+ // Validate the auxiliary chain before attaching the non-finite
+ // constituent to its matrix clause. Keep embedded participles and
+ // replace only each outer head's own participle evidence.
+ function asAdjunct(original,boundary,controller,connectionRange=null){
+  if(original.kind==='NONFINITE_COORDINATION'){
+   const range=connectionRange??[original.start,original.end];
+   const children=original.children.map(n=>asAdjunct(n,boundary,controller,range));
+   if(children.some(n=>!n))return null;
+   return {...original,children,hits:[...children.flatMap(n=>n.hits),original.hits.at(-1)]};
+  }
+  const {head,start,end}=original,kind=original.nonfinite.formKind;
+  const direct=original.children.find(n=>n.verbPhrase);
+  // A single auxiliary can govern several coordinated participles.
+  const shared=syntax0917&&original.children.find(n=>n.kind==='VP_COORDINATION');
+  const vp=direct?.verbPhrase??shared?.children?.find(n=>n.verbPhrase)?.verbPhrase;
+  if(!vp)return null;
+  const chain=vp.auxiliaries.map(a=>a.role).join('.');
+  const perfect=r2&&kind==='ING'&&['PERFECT','PERFECT.PASSIVE'].includes(chain);
+  const passive=syntax0917&&kind==='ING'&&chain==='PASSIVE';
+  if(!perfect&&!passive&&(vp.lexicalIndex!==head||chain||shared))return null;
+  // A bare verbal complement of perfect BE cannot become an unmarked
+  // nominal predicate just to avoid the participle correction.
+  if(perfect&&chain==='PERFECT'&&tok(vp.lexicalIndex).lex.lemma==='be'&&
+     vp.lexicalIndex+2===end&&tok(end-1).lex.pos==='VERB'&&
+     acceptsBase(end-1)&&!ppAt(end-1))return null;
+  const voice=kind==='PP'||vp.voice==='PASSIVE'?'PASSIVE':'ACTIVE';
+  const raw={...hit('CLAUSE.PARTICIPIAL.'+voice,start,end,head),validity:'VALID',bonusEligible:true,comboImplemented:true};
+  const inner=original.hits.filter(h=>!['PARTICIPLE.PRESENT','PARTICIPLE.PAST'].includes(h.tag)||
+   syntax0917&&h.headCardId!==raw.headCardId);
+  return {...original,kind:'PARTICIPIAL_ADJUNCT',hits:[...inner,raw],
+   nonfinite:{...original.nonfinite,interpretation:'ADJUNCT'},
+   adjunct:{voice,perfect,lexicalIndex:vp.lexicalIndex,boundary,controllerHead:controller.head,formKind:kind,
+    ...(connectionRange?{connectionRange}:{})}};
+ }
+ function attachAdjunct(boundary,postposed){
+  const [start,end,from,to]=postposed?[boundary,tokens.length,0,boundary]:[0,boundary,boundary,tokens.length];
+  const kinds=[...(ingAt(start)?['ING']:[]),...(ppAt(start)?['PP']:[])];
+  for(const main of parseRange(from,to,{depth:0})){
    if(!main.subject||main.mood==='IMPERATIVE'||scans(main.tree,n=>n.nominal?.kind.startsWith('EXTRAPOSED_SUBJECT')))continue;
-   for(const kind of [...(ingAt(0)?['ING']:[]),...(ppAt(0)?['PP']:[])])for(const original of desertNonfinite(0,boundary,0,{kind,interpretation:'PARTICIPLE',function:'ADVERBIAL_ADJUNCT',controller:main.subject})){
-    // Only a licensed perfect (possibly passive) may extend the simple prefix.
-    const prefixVp=original.children.find(n=>n.verbPhrase)?.verbPhrase;
-    if(!prefixVp)continue;
-    const chain=prefixVp.auxiliaries.map(a=>a.role).join('.');
-    const perfect=r2&&kind==='ING'&&['PERFECT','PERFECT.PASSIVE'].includes(chain);
-    if(!perfect&&(prefixVp.lexicalIndex!==0||chain))continue;
-    // Don't turn a bare verbal complement of perfect be into an
-    // unmarked nominal predicate just to avoid the participle correction.
-    if(perfect&&chain==='PERFECT'&&tok(prefixVp.lexicalIndex).lex.lemma==='be'&&
-     prefixVp.lexicalIndex+2===boundary&&tok(boundary-1).lex.pos==='VERB'&&
-     acceptsBase(boundary-1)&&!ppAt(boundary-1))continue;
-    const voice=kind==='PP'||prefixVp.voice==='PASSIVE'?'PASSIVE':'ACTIVE';
-    const tag='CLAUSE.PARTICIPIAL.'+voice;
-    const raw={...hit(tag,0,boundary),validity:'VALID',bonusEligible:true,comboImplemented:true};
-    const prefix={...original,kind:'PARTICIPIAL_ADJUNCT',hits:[...original.hits.filter(h=>!['PARTICIPLE.PRESENT','PARTICIPLE.PAST'].includes(h.tag)),raw],nonfinite:{...original.nonfinite,interpretation:'ADJUNCT'},adjunct:{voice,perfect,lexicalIndex:prefixVp.lexicalIndex,boundary,controllerHead:main.subject.head,formKind:kind}};
-    const children=[prefix,main.tree],issues=issueUnique([...prefix.issues,...main.issues]);
-    const tree=phrase('PARTICIPIAL_CONNECTION',0,tokens.length,main.verbIndex,{children,issues,hits:children.flatMap(n=>n.hits),roles:children.flatMap(n=>n.roles)});
-    adjunctCandidates.push({...main,chunks:[prefix,...main.chunks],tree,issues,adjunctBoundary:boundary,compositionPriority:-1});
+   for(const kind of kinds)for(const original of desertNonfinite(start,end,0,{kind,interpretation:'PARTICIPLE',function:'ADVERBIAL_ADJUNCT',controller:main.subject})){
+    const adjunct=asAdjunct(original,boundary,main.subject);
+    if(!adjunct)continue;
+    const children=postposed?[main.tree,adjunct]:[adjunct,main.tree];
+    const chunks=postposed?[...main.chunks,adjunct]:[adjunct,...main.chunks];
+    const issues=issueUnique(postposed?[...main.issues,...adjunct.issues]:[...adjunct.issues,...main.issues]);
+    const tree=phrase('PARTICIPIAL_CONNECTION',0,tokens.length,main.verbIndex,{children,postposed,issues,hits:children.flatMap(n=>n.hits),roles:children.flatMap(n=>n.roles)});
+    // Within a perception adjunct, a licensed ongoing action of its
+    // object outranks the same words read as a reduced noun modifier.
+    const perception=syntax0917&&scans(adjunct,n=>n.adjunct&&
+     n.clauseData.construction==='PERCEPTION'&&n.clauseData.internalFrame==='frame.svoc.ing');
+    const perfect=syntax0917&&scans(adjunct,n=>n.adjunct?.perfect);
+    const peers=syntax0917&&adjunct.kind==='NONFINITE_COORDINATION';
+    adjunctCandidates.push({...main,chunks,tree,issues,adjunctBoundary:boundary,
+     compositionPriority:-1-Number(perception)-Number(perfect)-Number(peers)});
    }
   }
  }
+ if(clause014&&(ingAt(0)||ppAt(0))){
+  if(!r2&&ingAt(0)&&word(0)==='having'&&ppAt(1)&&comma!==null)return unsupported('cap.participial.perfect');
+  for(let boundary=1;boundary<tokens.length-1;boundary++)attachAdjunct(boundary,false);
+ }
+ // Postposed adjuncts need a real comma. A trailing modifier, perception
+ // complement or purpose phrase without one keeps its own attachment.
+ if(clause014&&syntax0917&&comma>=2&&comma<tokens.length&&(ingAt(comma)||ppAt(comma)))attachAdjunct(comma,true);
  let candidates=ordinary;
  if(classroom){
   // An inverted auxiliary with a real subject can otherwise be swallowed
@@ -2135,10 +2206,16 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
    const right=parseRange(comma,tokens.length);
    for(const subject of parseNP(0,'SUBJECT',{allowPostPP:false,allowRelative:false})){
     const start=subject.end,kind=ingAt(start)?'ING':ppAt(start)?'PP':null;
+    // Do not stop at a shorter gerund NP when the full predicate
+    // attaches that head as an object complement or a noun modifier.
+    if(syntax0917&&kind&&subject.children.some(n=>n.nonfinite?.interpretation==='GERUND')&&
+     adjunctCandidates.some(c=>!c.tree.postposed&&c.adjunctBoundary===comma&&
+      scans(c.tree.children[0],n=>n.head===start&&n.nonfinite?.interpretation==='PARTICIPLE'&&
+       ['NOUN_MODIFIER','OBJECT_COMPLEMENT'].includes(n.nonfinite.function))))continue;
     // A complete perfect adjunct can also start with a shorter gerund NP.
     // Its verb's selected gerund object is not a separate absolute subject.
     if(syntax0911&&subject.children.some(n=>n.nonfinite)&&adjunctCandidates.some(c=>
-      c.adjunctBoundary===comma&&c.tree.children[0].adjunct.perfect&&!c.issues.length&&
+      c.adjunctBoundary===comma&&c.tree.children[0].adjunct?.perfect&&!c.issues.length&&
       scans(c.tree.children[0],n=>n.nonfinite?.function==='OBJECT'&&n.nonfinite.interpretation==='GERUND')))continue;
     if(kind&&start<comma&&right.length&&desertNonfinite(start,comma,0,{kind,interpretation:'PARTICIPLE',function:'ADVERBIAL_ADJUNCT',controller:subject}).length)return unsupported('cap.participial.absolute');
    }

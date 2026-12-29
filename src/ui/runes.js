@@ -2,7 +2,7 @@ import {taskInstruction} from './bossGuideModel.js';
 import {runeArt} from './runeArt.js';
 import {bossImage} from './bossAssets.js';
 import {el,button,modal} from './dom.js';
-import {BALANCE_099,BETA_POLICY,isBeta} from '../data/betaPolicy.js';
+import {GRADING_POLICY,BALANCE_099,BETA_POLICY,isBeta} from '../data/betaPolicy.js';
 import {runeForVersion,runesForVersion} from '../data/runes.js';
 import {comboEligibility} from '../engine/comboEligibility.js';
 import {runeDescription,runeCondition,runeValue} from './models.js';
@@ -21,17 +21,18 @@ export function runeNotice(id,run){
 function levels(rune,version){
  return [1,2,3].map(level=>el('p',{text:'Lv.'+level+' · '+runeValue(rune,level,version)}));
 }
+const participleNote='분사가 한 개이고 그 자체가 분사구문이면 단독 배율만 적용합니다. 동명사와 진행·완료·수동을 만드는 어형은 제외합니다.';
 export function runeCatalogBody(run,unlocks=[]){
   const version=run?.version??'0.10.2';
   const owned=Object.values(run?.runes?.instances??{});
-  return el('div',{class:'dictionary-grid'},runesForVersion(run??{version,betaPolicy:BETA_POLICY,balancePolicy:BALANCE_099}).map(r=>{
+  return el('div',{class:'dictionary-grid'},runesForVersion(run??{version,betaPolicy:BETA_POLICY,balancePolicy:BALANCE_099,gradingPolicy:GRADING_POLICY}).map(r=>{
     const equipped=owned.find(instance=>instance.runeId===r.id);
     const status=equipped?`보유 · Lv.${equipped.level}`:run?.runes?'미보유':unlocks.includes(r.id)?'해금됨':null;
     return el('article',{class:'dictionary-entry rune-catalog-entry',dataset:{runeId:r.id,rarity:r.rarity}},
       runeArt(r,{size:'catalog'}),el('h3',{text:r.nameKo}),
       status&&el('p',{class:'rune-ownership',text:status}),
       el('p',{text:({COMMON:'일반',UNCOMMON:'고급',RARE:'희귀'})[r.rarity]+' · '+runeCondition(r)}),
-      ...levels(r,version),runeNotice(r.id,run),
+      ...levels(r,version),r.soloValues&&el('small',{text:participleNote}),runeNotice(r.id,run),
       equipped&&equipped.instanceId===run?.combat?.enemyState?.bossMechanic?.sealedRuneInstanceId&&el('small',{text:'봉인 중'}));
   }));
 }
@@ -61,6 +62,10 @@ export function openEquippedRunes(run,{id,command,readonly=false,source}={}){
  const heading=dialog.querySelector('h2');
  heading.tabIndex=-1;
  let scroll=0,outside=false;
+ dialog.addEventListener('cancel',event=>{
+  if(pending){event.preventDefault();return;}
+  if(fromList&&id){event.preventDefault();list(id);}
+ });
  const backdrop=e=>{const r=dialog.getBoundingClientRect();return e.target===dialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom);};
  dialog.addEventListener('pointerdown',e=>{outside=backdrop(e);});
  dialog.addEventListener('click',e=>{if(outside&&backdrop(e))view.close();outside=false;});
@@ -89,7 +94,7 @@ export function openEquippedRunes(run,{id,command,readonly=false,source}={}){
   front.hidden=rear.hidden=false;
   const main=el('section',{class:'equipped-detail'},runeArt(rune,{size:'detail'}),
    el('div',{},el('strong',{class:'reader-order','aria-live':'polite'}),
-    el('p',{class:'reader-effect',text:runeDescription(rune,level,version)}),runeNotice(rune.id,run)));
+    el('p',{class:'reader-effect',text:rune.soloValues?runeCondition(rune)+' '+runeValue(rune,level,version):runeDescription(rune,level,version)}),rune.soloValues&&el('small',{text:participleNote}),runeNotice(rune.id,run)));
   content.replaceChildren(main);
   if(sealed(key))content.append(el('p',{class:'reader-sealed',text:['봉인 중',taskInstruction(mechanic.activeTask)].filter(Boolean).join(' · ')}));
   content.append(el('p',{class:'reader-next',text:level>=3?'최고 레벨':'다음 레벨 · Lv.'+(level+1)+' · '+runeValue(rune,level+1,version)}));

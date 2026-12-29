@@ -23,8 +23,8 @@ export function skyEvidence(best,{tokens,registry,candidateCount,workUnits,limit
   }
   if(node.verbPhrase)vpRows.push({node:record,vp:node.verbPhrase,clauseId});
   if(node.kind==='PARTICIPIAL_CONNECTION'){
-   const matrix=node.children[1],before=clauses.length,matrixId=walk(matrix,id,clauseId,nextLevel,inheritedRole),matrixClause=clauses[before];
-   record.children=[walk(node.children[0],id,matrixClause.id,matrixClause.level+1,'ADJUNCT'),matrixId].filter(Boolean);
+   const matrix=node.children[node.postposed?0:1],before=clauses.length,matrixId=walk(matrix,id,clauseId,nextLevel,inheritedRole),matrixClause=clauses[before];
+   record.children=node.children.map(child=>child===matrix?matrixId:walk(child,id,matrixClause.id,matrixClause.level+1,'ADJUNCT')).filter(Boolean);
   }else if(node.kind==='ADVERBIAL_CONNECTION'){
    const dependent=node.children.find(c=>c.clauseRole==='ADVERBIAL'),matrix=node.children.find(c=>c!==dependent&&c.kind!=='CONNECTOR'),before=clauses.length,matrixId=walk(matrix,id,clauseId,nextLevel,node.childClauseRole??inheritedRole),matrixClause=clauses[before];
    record.children=node.children.map(child=>child===matrix?matrixId:walk(child,id,child===dependent?matrixClause.id:clauseId,child===dependent?matrixClause.level+1:nextLevel,node.childClauseRole??inheritedRole)).filter(Boolean);
@@ -112,6 +112,21 @@ export function skyEvidence(best,{tokens,registry,candidateCount,workUnits,limit
   nominalStructures.push({id:'nominal.'+nominalStructures.length,nodeId,kind:nominal.kind,externalRole:nominal.externalRole,cardIds,range:[source.start,source.end],markerCardId:nominal.markerIndex==null?null:at(nominal.markerIndex),dummySubjectCardId:nominal.dummyIndex===undefined?null:at(nominal.dummyIndex),contentCardIds:nominal.contentStart===undefined?node.cardIds:ids(nominal.contentStart,source.end),gapRole:nominal.gapRole??null,...(nominal.actorRange?{actorCardIds:ids(...nominal.actorRange),actorHeadCardId:at(nominal.actorHead),actorMarkerCardId:at(nominal.actorMarkerIndex),actorRelation:nominal.actorRelation,adjectiveCardId:at(nominal.adjectiveIndex)}:{}),clauseIds:childClauses.map(c=>c.id),ownIssueIds,validity:ownIssueIds.length?'RECOVERED':'VALID'});
  }
  const formUses=ember?emberEvidence({tokens,nodes,clauses,clauseSources,vpRows,nonfiniteSources,grammarHits,issues,sourceNodes}):null;
+ // A participle can lie outside its controller's span. A wrong pronoun
+ // invalidates only the dependent reading, never an unrelated modifier.
+ if(registry.syntax0917&&formUses)for(const use of formUses){
+  if(use.function==='SUBJECT_COMPLEMENT'&&!use.targetHeadCardId){
+   const owner=clauses.find(c=>c.id===use.parentClauseId);
+   const subject=nodes.find(n=>n.id===owner?.subjectNodeId);
+   if(subject){use.targetNPId=subject.id;use.targetHeadCardId=subject.headCardId;}
+  }
+  if(!use.targetHeadCardId||!issues.some(i=>i.code==='PRONOUN_CASE'&&i.cardIds.includes(use.targetHeadCardId)))continue;
+  const h=grammarHits.find(h=>h.headCardId===use.formCardId&&h.function===use.function&&h.tag.startsWith('PARTICIPLE.'));
+  if(!h)continue;
+  h.validity=use.validity='RECOVERED';
+  h.bonusEligible=false;
+  use.excludedCardIds.push(use.targetHeadCardId);
+ }
  const result={...(library?{nominalStructures}:{}),...(waterways?{relativeClauses,questionClauses,embeddedQuestions}:{}),...(ember?{formUses}:{}),status:recovered?'VALID_WITH_ISSUES':'VALID',rootNodeId,mainClauseId:'clause.main',mainScoreClauseId:'clause.main',primaryScoringClauseId:'clause.main',mainFrameId:best.frameId,nodes,clauses,structures,...(desert?{nonfinitePhrases}:{}),resolvedTokenRoles:roles,grammarHits,issues,verbPhrases,evidenceMarks:grammarHits.map(h=>({evidenceKey:h.evidenceKey,cardIds:h.cardIds})),ambiguities:candidateCount>1?[{type:'EQUIVALENT_FULL_COVERAGE_ANALYSES',candidateCount,normalizedTo:best.frameId,selectionPolicy:'fewest-issues/outer-coordination/registered-content/fixed-school-frame',noteKo:'같은 카드를 모두 설명하는 문법 분석 중 고정된 구조 우선순위를 사용합니다.'}]:[],coverage:{consumedCardIds:tokens.map(t=>t.cardInstanceId),issueAffectedCardIds:[...new Set(issues.flatMap(i=>i.cardIds))],unlicensedCardIds:unlicensed},diagnostics:{workUnits,candidateCount,limits},messageKo:recovered?'문장 구조 확인':'완전한 문장!'};
  // An attempted double object is useful for feedback but cannot be
  // evidence for the frame, its unlock, a rune or the harbor shield.
@@ -125,5 +140,5 @@ export function skyEvidence(best,{tokens,registry,candidateCount,workUnits,limit
   result.evidenceMarks=result.grammarHits.map(h=>({evidenceKey:h.evidenceKey,cardIds:h.cardIds}));
  }
  const analyzed=corridor?addCorridorEvidence(result,tokens,hasGrammar095(registry.gradingPolicy),hasGrammar0910(registry.gradingPolicy)):result;
- return registry.participialAdjunctPolicy?addClausePunctuationEvidence(analyzed,{tokens,sourceNodes,best,punctuation,r2:hasFairness(registry.gradingPolicy)}):analyzed;
+ return registry.participialAdjunctPolicy?addClausePunctuationEvidence(analyzed,{tokens,sourceNodes,best,punctuation,syntax0917:registry.syntax0917,r2:hasFairness(registry.gradingPolicy)}):analyzed;
 }

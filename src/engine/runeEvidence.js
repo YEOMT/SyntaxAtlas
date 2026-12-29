@@ -2,7 +2,7 @@ import {skyShieldReleaseHits} from './skyShield.js';
 import {hasStructure} from './clauseCredit.js';
 import {eligibleGrammarAnalysis,scoreableAnalysis,SCORE_PACKS} from './comboEligibility.js';
 import {attackableAnalysis} from './scoring.js';
-import {hasBalance099,hasGrammar0915,isBeta,RUNE_POLICY_0915} from '../data/betaPolicy.js';
+import {hasBalance099,hasGrammar0915,isBeta,storesRuneLoadout} from '../data/betaPolicy.js';
 import {structuralEvidence} from './runeStructures099.js';
 export {passiveInfinitiveEvidence} from './runeStructures099.js';
 
@@ -10,16 +10,16 @@ export {passiveInfinitiveEvidence} from './runeStructures099.js';
 // and rune values. Only the evidence passed to its worn runes is unfiltered.
 export function runeInputs(analysis,scored,eligibility,snapshot){
  const open=isBeta(analysis)&&hasGrammar0915(snapshot?.gradingPolicy)&&
-   snapshot.runePolicy===RUNE_POLICY_0915&&eligibility&&!hasBalance099(eligibility);
+   storesRuneLoadout(snapshot.runePolicy)&&eligibility&&!hasBalance099(eligibility);
  const permissions=open?{...eligibility,unlocks:SCORE_PACKS}:eligibility;
  return {
    runeAnalysis:open?scoreableAnalysis(analysis,permissions):scored,
-   runeEvidence:buildRuneEvidence(analysis,permissions)
+   runeEvidence:buildRuneEvidence(analysis,permissions,snapshot)
  };
 }
 
 /** Read-only eligibility before numeric replacement. No grammar tags are invented here. */
-export function buildRuneEvidence(analysis,eligibility){
+export function buildRuneEvidence(analysis,eligibility,snapshot){
  const eligible=eligibleGrammarAnalysis(analysis,eligibility),vps=analysis.verbPhrases??[];
  // An unrelated agreement issue can mark the whole link RECOVERED.
  // The independent sky predicate check still requires two actual finite verbs.
@@ -48,5 +48,5 @@ export function buildRuneEvidence(analysis,eligibility){
    evidenceRefs:[...new Set(matched.map(h=>h.id))],cardIds:[...new Set(matched.flatMap(h=>h.cardIds??[]))]}];
  }));
  return hasBalance099(eligibility??analysis)&&attackableAnalysis(analysis)&&hasStructure(analysis.credit)
-  ?structuralEvidence(analysis,hits,prior):prior;
+  ?structuralEvidence(analysis,hits,prior,snapshot?.orderedTokens):prior;
 }

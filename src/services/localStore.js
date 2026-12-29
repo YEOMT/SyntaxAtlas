@@ -7,7 +7,8 @@ import {combatBalanceForVersion as baseCombat} from '../data/balance.js';
 import {victoryGold} from '../game/turnResources.js';
 import {BOSS_RUNE_POLICY,validRegionalOffer} from '../game/rewards.js';
 import {comboEligibility} from '../engine/comboEligibility.js';
-import {RUNE_POLICY_0915,isBeta,validateBetaPolicy,hasRegionalRewards,isSubmissionPolicy,canFollowGrading} from '../data/betaPolicy.js';
+import {appendPower,validatePower} from '../game/powerTotals.js';
+import {storesRuneLoadout,hasGrammar0917,isBeta,validateBetaPolicy,hasRegionalRewards,isSubmissionPolicy,canFollowGrading} from '../data/betaPolicy.js';
 import {APP_VERSION} from '../appVersion.js';
 import {validateVocabularyPolicy,hasVocabulary019} from '../data/vocabularyPolicy.js';
 import {WORD_RARITY_POLICY,validateWordPolishPolicy} from '../data/wordPolishPolicy.js';
@@ -67,7 +68,7 @@ export function newProfile(displayName) {
   return {unlockedStarterDeckIds:['traveler'],selectedStarterDeckId:'traveler',starterDeckUnlocks:{},version:SAVE_VERSION,playerId:uniqueId('player'),displayName:String(displayName).trim().slice(0,30)||'여행자',settings:{speed:1,sfxVolume:60,bgmVolume:80,muted:false,effectsOff:false},firstRuneIntroSeen:false,guideSeen:false,qualifiedRunIds:[],appliedAttackIds:[],grammarRecords:{},bestAttack:0,totalActualDamage:0,unlocks:[],storyClearCount:0};
 }
 /** Display only the selected ruleset; historical aggregates are not upgraded. */
-export function profileRecordsForVersion(profile,version,playFeedbackPolicy){return version==='0.14.0'?{...profile,grammarRecords:{},nominalRecords:{},recentSubmissions:[],bestAttack:0,totalActualDamage:0,...profile.rulesetRecords?.[hasPlayFeedback({version,playFeedbackPolicy})?PLAY_FEEDBACK_RULESET:CLAUSE_RULESET_ID]}:profile;}
+export function profileRecordsForVersion(profile,version,playFeedbackPolicy){return version==='0.14.0'?{...profile,grammarRecords:{},nominalRecords:{},recentSubmissions:[],bestAttack:0,totalActualDamage:0,totalPower:0,...profile.rulesetRecords?.[hasPlayFeedback({version,playFeedbackPolicy})?PLAY_FEEDBACK_RULESET:CLAUSE_RULESET_ID]}:{totalPower:0,...profile};}
 /** Profile events are idempotent; replay/sandbox never calls this reducer. */
 export function applyProfileEvent(profile,event) {
   if(event.type==='STARTER_DECKS')return grantStarterDecks(profile,event.awards);
@@ -80,6 +81,7 @@ export function applyProfileEvent(profile,event) {
   if(event.type==='ATTACK'&&!p.appliedAttackIds.includes(event.resolution.attackId)){
     const r=event.resolution;p.appliedAttackIds.push(r.attackId);
     const target=['0.14.0','0.19.0'].includes(r.sentenceSnapshot.languageVersion)?((p.rulesetRecords??={})[publicRuleset(r.rulesetId)?PLAY_FEEDBACK_RULESET:CLAUSE_RULESET_ID]??={rulesetId:publicRuleset(r.rulesetId)?PLAY_FEEDBACK_RULESET:CLAUSE_RULESET_ID,grammarRecords:{},bestAttack:0,totalActualDamage:0}):p;target.bestAttack=Math.max(target.bestAttack,r.finalPower);target.totalActualDamage+=r.actualHpLoss;
+    target.totalPower=appendPower(target.totalPower,r);
     const sentence=formatSentence(r.sentenceSnapshot)+'.';
     target.recentSubmissions=[learningRecord(r),...(target.recentSubmissions??[])].slice(0,12);
     // Educational uses are independent of combo unlocks and never add scoring tags.
@@ -156,7 +158,7 @@ function verifyCredit(run,r,analysis,registry){
    cards.some((c,i)=>c.cardDefId!==ts[i].cardDefId||c.instanceId!==ts[i].cardInstanceId||
     c.baseScore!==registry.cardById[c.cardDefId].baseScore||
     c.rarity!==(run.wordPolishPolicy===WORD_RARITY_POLICY?registry.cardById[c.cardDefId].rarity:undefined)))mismatch();
- if(registry.runePolicy===RUNE_POLICY_0915){
+ if(storesRuneLoadout(registry.runePolicy)){
   const slots=r.equippedRuneSnapshot;
   if(!Array.isArray(slots)||new Set(slots.map(s=>s.instanceId)).size!==slots.length||
     !equal(validateEquippedRunes(slots,{version:run.version,policy:run}),slots))mismatch();
@@ -170,7 +172,7 @@ function verifyCredit(run,r,analysis,registry){
  if(!equal(score.credit,r.credit)||score.preRuneScore!==r.preRuneScore||
     !equal(score.events,r.scoreTimeline.slice(0,score.events.length))||
     !equal(eligibleAnalysis.grammarHits.map(h=>h.id),r.scoreableHitIds))mismatch();
- if(registry.runePolicy===RUNE_POLICY_0915){
+ if(storesRuneLoadout(registry.runePolicy)){
   const {runeAnalysis,runeEvidence}=runeInputs(analysis,eligibleAnalysis,r.comboEligibility,r.sentenceSnapshot);
   const disabled=r.deepRelease?.effectiveDisabledRuneIds??[];
   const active=r.equippedRuneSnapshot.filter(s=>!disabled.includes(s.instanceId));
@@ -197,7 +199,8 @@ function verifyBetaReceipts(run,original){
   previous=snapshot.gradingPolicy;
   const registry=isSubmissionPolicy(snapshot.gradingPolicy)
    ?registryForReceipt(run,r):original;
-  if(snapshot.runePolicy!==registry.runePolicy||(previousRunePolicy&&!snapshot.runePolicy)||
+  if(hasGrammar0917(snapshot.gradingPolicy)!==hasGrammar0917(run.gradingPolicy)||
+    snapshot.runePolicy!==registry.runePolicy||(previousRunePolicy&&!snapshot.runePolicy)||
     (!snapshot.runePolicy&&r.equippedRuneSnapshot!==undefined))
    throw Error('공격의 룬 적용 정책이 다릅니다.');
   previousRunePolicy=snapshot.runePolicy;
@@ -225,7 +228,7 @@ export function validateRunState(run,registry) {
   record(run,'저장');
   if(!registry?.cardById||!registry?.formById)fail('단어 데이터가 준비되지 않았습니다.');
   if(!supportedVersion(run.version))fail('지원하지 않는 저장 버전입니다.');
-  validateBetaPolicy(run);validateVocabularyPolicy(run);validateWordPolishPolicy(run);validatePlayFeedbackPolicy(run);registry=registryForVersion(run);verifyBetaReceipts(run,registry);validateTutorial(run);validateCommaTool(run);
+  validateBetaPolicy(run);validateVocabularyPolicy(run);validateWordPolishPolicy(run);validatePlayFeedbackPolicy(run);registry=registryForVersion(run);verifyBetaReceipts(run,registry);validatePower(run);validateTutorial(run);validateCommaTool(run);
   const finale=hasFinaleCampaign(run),corridor=hasCorridorCampaign(run),library=hasLibraryCampaign(run),waterways=hasWaterwaysCampaign(run),ember=hasEmberCampaign(run),snow=hasSnowCampaign(run),desert=hasDesertCampaign(run),sky=hasSkyCampaign(run),currentCampaign=isCurrentCampaign(run),time=hasTimeCampaign(run);
   const runeInScope=id=>Boolean(runeForVersion(id,run)?.runtimeReady)&&(!currentCampaign||run.contentManifest?.runeIds?.includes(id))&&(['0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(run.version)||id!=='rune.svoo'||currentCampaign&&[...(run.eligibility?.runStartUnlockBaseline??[]),...(run.eligibility?.runOwnUnlocks??[])].includes(id));
   if(typeof run.runId!=='string'||!run.runId||run.runId.length>200)fail('원정 ID가 없습니다.');

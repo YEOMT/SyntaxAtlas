@@ -165,7 +165,15 @@ try {
     await expect(dialog).toHaveCount(0);
     if(service==='연마'){
       const saved=await state();
-      await loc('.polish-feedback.polish-success').click();
+      // The polish receipt is a click-through status, not a dismiss button.
+      // The very first real action must open the requested panel without a write.
+      const note=loc('.polish-feedback.polish-success'),count=await writes();
+      await expect(note).toBeVisible();
+      await expect(note).toHaveCSS('pointer-events','none');
+      await openSave('.shop-footer');
+      await close();
+      await expect(dialog).toHaveCount(0);
+      assert.equal(await writes(),count);
       await expect(loc('.polish-feedback.polish-success')).toHaveCount(0);
       assert.deepEqual(await state(),saved);
     }
@@ -194,7 +202,11 @@ try {
   console.log('PASS delayed save response after lobby navigation cannot revive or announce old reward');
 
   const count = await writes();
+  // The completed shop transactions created a real recent checkpoint.
+  await expect(loc('#continue-run')).toBeVisible();
   await loc('#start-run').click();
+  await expect(dialog).toContainText('최근 진행이 바뀌어요');
+  await button('새 원정 시작').click();
   await loc('#start-battle').waitFor();
   const entry = await state();
   assert.equal(entry.status, 'STAGE_INTRO');

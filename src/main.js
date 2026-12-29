@@ -72,6 +72,8 @@ import {playResourceRune} from './ui/runeFX.js';
 import {captureReward, showRewardResult, stopRewardMotion, prepareReward} from './ui/rewardMotion.js';
 import {createFirstPreparationGate,firstPreparationContext} from './ui/firstPreparation.js';
 import {installInputGuard} from './ui/inputGuard.js';
+import {installRunHistory,dismissPanel} from './ui/runHistory.js';
+import {dismissFullscreenHelp} from './ui/immersive.js';
 import { renderLobby } from './ui/lobby.js';
 import { renderSandbox } from './ui/sandbox.js';
 import { renderCombat } from './ui/combat.js';
@@ -346,7 +348,26 @@ async function retryEndingSave(state){
 }
 hall.subscribe(refreshHallStatus);
 window.addEventListener('online',flushHall);
-function changeRoute(route){hallNetworkEpoch++;if(route==='lobby'){savedCheckpoint=checkpoint(controller?.getState());void clearCompletionReturn();}if(location.hash===`#${route}`)render();else location.hash=route;}
+// Back never dispatches a gameplay command or changes the saved revision.
+// Record/practice entries unwind on their own, above this route boundary.
+const runHistory=installRunHistory(()=>{
+  document.dispatchEvent(new Event('atlas:cancel-drag'));
+  if(dismissFullscreenHelp())return;
+  const panel=document.querySelector('dialog[open]');
+  if(panel){dismissPanel(panel);return;}
+  if(!presenting&&!starting&&controller?.getState()?.status==='BATTLE')combatView?.pause();
+},window,()=>presenting||starting||endingOwner||document.querySelector('dialog[open]')||
+    !['DEFEAT','CONTENT_COMPLETE'].includes(controller?.getState()?.status));
+function changeRoute(route){
+ hallNetworkEpoch++;
+ if(route==='lobby'){
+  savedCheckpoint=checkpoint(controller?.getState());
+  void clearCompletionReturn();
+  if(runHistory.leave())return;
+ }
+ if(route==='game'&&runHistory.enter()){render();return;}
+ if(location.hash===`#${route}`)render();else location.hash=route;
+}
 async function startRun(config,{sameSeed=false}={}){
   if(starting||presenting)return;
   const starterDeckId=config.starterDeckId??'traveler';
@@ -706,7 +727,10 @@ function render(fresh=false){
   void revealPendingDecks(true);
 }
 window.addEventListener('hashchange',event=>{
-  // Browser back must pass the same guard as the lobby button, without remounting the battle.
+  // A consumed Back already restored #game during popstate. Its queued
+  // hashchange must not remount the view or dismiss the newly opened menu.
+  if(event.newURL!==location.href)return;
+  // Retain the independent guard for direct URL changes.
   if(new URL(event.oldURL).hash==='#game'&&location.hash!=='#game'&&controller&&
      (presenting||unsaved(controller.getState(),savedCheckpoint))){
     history.replaceState(history.state,'','#game');

@@ -47,7 +47,8 @@ html[data-handheld=true] .score-overlay:after{filter:none!important}
 .score-overlay:is([data-heat=blaze],[data-heat=white]):after{height:calc(var(--heat-number-height)*1.03);opacity:.94!important}
 .score-overlay[data-heat=white]:before{background:radial-gradient(ellipse,#ffe5a0,#ff9b2d66 42%,transparent 72%)}
 .score-overlay[data-charging=true]:after{width:var(--heat-number-width)}
-.score-overlay[data-launched=true]:not([data-static=true]):not([data-damage]) .score-overlay-number{opacity:.34}
+.score-overlay[data-confirmed=true]{z-index:10015}
+.score-overlay[data-confirmed=true] :is(.score-overlay-label,.score-overlay-delta){display:none!important}
 .score-overlay[data-launched=true]:after,.score-overlay[data-damage]:after{display:none!important}
 html[data-handheld=true] .score-overlay-delta{font-size:12px}
 html[data-portrait=true] .score-overlay[data-damage] .score-overlay-label[data-hit]{font-size:12px;font-weight:700}

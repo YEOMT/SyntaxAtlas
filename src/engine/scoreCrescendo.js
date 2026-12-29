@@ -1,5 +1,5 @@
 import { meaningfulComboEvent } from './comboFeel.js';
-import { hasGrammar0910 } from '../data/betaPolicy.js';
+import { hasGrammar0910,hasGrammar0917 } from '../data/betaPolicy.js';
 
 export const SCORE_BEAT_MS = 295;
 export const RUNE_TRAVEL_MS = 150;
@@ -44,14 +44,16 @@ export function buildScoreCrescendoPlan({scoreTimeline,sentenceSnapshot}) {
       baseDurationMs: duplicate ? 0 : scoreBeat(event,runeIndex)};
   });
 
-  // Count displayed consecutive additions, not evidence cards. A skipped
+  // Count consecutive additions and explicitly repeated multipliers. A skipped
   // duplicate neither contributes a beat nor interrupts the visible chain.
   if(rhythm){
     let chain,instance;
     for(const cue of events){
       if(cue.duplicate)continue;
       const e=scoreTimeline[cue.eventIndex];
-      const id=e.sourceType==='RUNE'&&cue.cueKind==='ADD'&&e.runeInstanceId;
+      const repeated=hasGrammar0917(sentenceSnapshot?.gradingPolicy)&&e.runeCount>1&&
+        e.sourceId==='rune.moonstone'&&cue.cueKind==='MULTIPLY';
+      const id=e.sourceType==='RUNE'&&(cue.cueKind==='ADD'||repeated)&&e.runeInstanceId;
       if(!id||id!==instance)chain={length:0};
       instance=id;
       if(!id)continue;

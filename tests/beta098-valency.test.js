@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {grading097,gradingRegistry as current,makeToken,formsForCard,registryForVersion,submissionRegistry} from '../src/data/language/index.js';
+import {grading097,grading0916,gradingRegistry as current,makeToken,formsForCard,registryForVersion,submissionRegistry} from '../src/data/language/index.js';
 import {analyzeSentence,snapshotFromText} from '../src/engine/grammar/index.js';
 import {buildRuneEvidence} from '../src/engine/runeEvidence.js';
 import {libraryTargetEvidence} from '../src/engine/libraryEvidence.js';
@@ -15,7 +15,8 @@ test('098 · the first partial-credit policy can replay its own receipt but cann
  const recent=structuredClone(legacy);
  legacy.gradingPolicy=legacy.contentManifest.gradingPolicy='grading.091.v1';
  assert.equal(submissionRegistry(legacy,legacy.gradingPolicy),registryForVersion(legacy));
- assert.equal(submissionRegistry(legacy),current);
+ assert.equal(submissionRegistry(legacy),grading0916);
+ assert.equal(submissionRegistry(recent),current);
  assert.throws(()=>submissionRegistry(recent,legacy.gradingPolicy));
  assert.throws(()=>submissionRegistry(legacy,'grading.unknown'));
 });
@@ -181,7 +182,7 @@ test('098 · an edited 097 alias is contextual until its case is selected on res
  assert.equal(visibleForms(model.pos,model.forms).filter(f=>f.surface==='her').length,2);
  checked(c,{type:'SET_FORM',cardId:ids[3],formId:'form.she.object'});
  const r=checked(c,{type:'SUBMIT'}).resolution;
- assert.equal(r.sentenceSnapshot.gradingPolicy,current.gradingPolicy);
+ assert.equal(r.sentenceSnapshot.gradingPolicy,grading0916.gradingPolicy);
  assert.equal(r.analysis.credit.grade,'FULL');
  const first=r.sentenceSnapshot.orderedTokens[0],second=r.sentenceSnapshot.orderedTokens[3];
  assert.equal(first.selectionId,second.selectionId);

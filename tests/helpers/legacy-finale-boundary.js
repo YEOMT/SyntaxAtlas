@@ -4,6 +4,12 @@
 export function removeFinaleFromHistoricalFixture(state){
  if(state.version==='0.11.0')throw Error('Historical fixture must select its original version first');
  delete state.wordPolishPolicy;delete state.contentManifest.wordPolishPolicy;delete state.playFeedbackPolicy;delete state.contentManifest.playFeedbackPolicy;if(state.tutorialSession)delete state.tutorialSession.policy;
+ // These shells are created by today's NEW_RUN. A pre-finale save
+ // predates the power counter. Never strip a populated counter.
+ if(state.stats.totalPower!==undefined){
+  if(state.stats.attacks!==0||state.stats.totalPower!==0)throw Error('Expected a fresh expedition');
+  delete state.stats.totalPower;
+ }
  delete state.finale;
  delete state.config.shopFlowPolicy;
  state.contentManifest.stageIds=state.contentManifest.stageIds.filter(id=>id!=='stage.final');

@@ -1,4 +1,4 @@
-import {hasBalance099,hasFairness,RUNE_POLICY_0915} from '../data/betaPolicy.js';
+import {hasBalance099,hasFairness,storesRuneLoadout} from '../data/betaPolicy.js';
 import {validateWordPolishId} from '../data/wordPolishPolicy.js';
 import {resolveFateThreads} from './fateThreads.js';
 import {hasValidatedSubject,isVerifiedImperative} from './clauseSubject.js';
@@ -128,7 +128,7 @@ export function resolveAttack({ trackContributions=false, analysis, cards, equip
 }) {
   validateWordPolishId(wordPolishPolicy);
   // Store the slots as submitted, including a disabled Deep rune or a zero attack.
-  const loadout=sentenceSnapshot?.runePolicy===RUNE_POLICY_0915
+  const loadout=storesRuneLoadout(sentenceSnapshot?.runePolicy)
     ? {equippedRuneSnapshot:equippedRunes.map(({instanceId,runeId,level})=>({instanceId,runeId,level}))} : {};
   const mirror=enemy.bossMechanic?.id==='FROST_CRYSTAL_LOCK'&&hasFairness(sentenceSnapshot?.gradingPolicy);
   const temporary=['0.6.0','0.6.1','0.7.0','0.8.0','0.8.1','0.9.0','0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(policyVersion)?{consumedTemporaryCardIds:cards.filter(c=>temporaryCardMeta[c.instanceId]?.battleId===battleId&&!(mirror&&temporaryCardMeta[c.instanceId]?.crystalBearing)).map(c=>c.instanceId)}:{};

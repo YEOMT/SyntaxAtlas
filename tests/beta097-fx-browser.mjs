@@ -75,11 +75,17 @@ async function setup(){
   if(!historic){
    const light=wave.querySelector('path'),path=light.getAttribute('d'),paint=getComputedStyle(light);
    check(wave.dataset.eventId===eventId&&wave.dataset.displayEventKey===cue.displayEventKey,'event identity');
-   check(style.borderStyle==='none'&&style.boxShadow==='none'&&paint.fill==='none'&&!/[zZ]/.test(path),'open path');
+   // Since 0.9.12 the two sides use three open strokes for Topaz,
+   // or a closed facet plus a cut for Diamond. Low budget keeps two arcs.
+   const special=operation==='MULTIPLY'&&!options.lowBudget;
+   const fork=special&&p.motif==='fork',diamond=special&&p.motif==='crystal';
+   check(style.borderStyle==='none'&&style.boxShadow==='none'&&paint.fill==='none','unfilled path');
+   check((path.match(/[zZ]/g)??[]).length===(diamond?2:0),'closures only on the two facets');
    check(style.opacity>.5&&paint.stroke===getComputedStyle(overlay.label).color&&parseFloat(paint.strokeWidth)>0,'rune ink');
    check(getComputedStyle(number).webkitTextStrokeColor===paint.stroke,'lit digits '+getComputedStyle(number).webkitTextStrokeColor+' '+paint.stroke);
    const pieces=path.split('M').length-1;
-   check(operation==='ADD'?pieces>=3&&pieces<=6:pieces===2,'distinct operators');
+   check(operation==='ADD'?pieces>=3&&pieces<=6:pieces===(fork?6:diamond?4:2),'distinct operators');
+   if(fork||diamond)check((path.match(/h/g)??[]).length===2,'two-sided cross strokes');
    const matrix=light.getScreenCTM();
    for(let j=0;j<=20;j++){
     const pt=light.getPointAtLength(light.getTotalLength()*j/20).matrixTransform(matrix);
@@ -205,7 +211,7 @@ try{
     assert.ok(r.particles<=(width<1000?24:48));assert.equal(r.streaks>0,d>=2000);
     assert.deepEqual(r.delays,d>=5000?[0,72]:d>=300?[0]:[]);
    }
-   assert.deepEqual(checks.extra[0].delays,[]);assert.equal(checks.extra[1].particles,12);
+   assert.deepEqual(checks.extra[0].delays,[0,72]);assert.equal(checks.extra[1].particles,12);
    assert.ok(checks.extra.slice(2,4).every(x=>x.particles===0&&!x.delays.length));
    assert.deepEqual(checks.extra[4].delays,[0,36]);
    row.checks=checks;

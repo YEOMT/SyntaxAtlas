@@ -1,4 +1,5 @@
 import {gradingRegistry} from '../data/language/index.js';
+import {hasIndividualParticiples} from '../data/betaPolicy.js';
 import {runeForVersion} from '../data/runes.js';
 import {hasStructure} from './clauseCredit.js';
 const frames=['SV','SVC','SVO','SVOO','SVOC'];
@@ -51,6 +52,16 @@ function explain(r,id){
    return note(verb.surface+'를 과거형으로 골랐어요. 현재완료에는 과거분사가 필요해요.',vp.verbCardIds);
  }
  const gerund=grammarHits.find(h=>h.tag==='CLAUSE.GERUND');
+ if(id==='rune.moonstone'&&hasIndividualParticiples(a)){
+  const form=a.formUses?.find(f=>f.validity==='VALID'&&['ING','PP'].includes(f.resolvedMorphology)&&
+   ['PROGRESSIVE','GERUND','PERFECT','PASSIVE'].includes(f.function));
+  const word=form&&token(form.formCardId);
+  if(word){
+   const kind={PROGRESSIVE:'진행형',GERUND:'동명사',PERFECT:'완료형',PASSIVE:'수동태'}[form.function];
+   return note(word.surface+' · '+kind+'에 쓰여 월장석의 분사로 세지 않아요.',[form.formCardId]);
+  }
+  return note('수식어나 보어, 분사구문 등으로 바르게 쓰인 분사가 필요해요.');
+ }
  if(id==='rune.gerund'){
   const agreement=gerund&&issues.find(i=>i.code==='SUBJECT_VERB_AGREEMENT'&&gerund.cardIds.includes(i.subjectId));
   if(agreement)return note('동명사 주어와 동사의 수를 맞춰 주세요.',[...gerund.cardIds,...agreement.cardIds]);

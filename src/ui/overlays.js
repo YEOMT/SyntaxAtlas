@@ -1,4 +1,4 @@
-import {BALANCE_099,BETA_POLICY,hasGrammar098} from '../data/betaPolicy.js';
+import {BALANCE_099,BETA_POLICY,hasGrammar098,hasIndividualParticiples} from '../data/betaPolicy.js';
 import {impactHaptics} from '../services/haptics.js';
 import {effectLabel} from './displayText.js';
 import {dativeExamples} from '../data/battleLearningGuide.js';
@@ -21,7 +21,7 @@ import {visibleForms,formLabel,dictionaryForms} from './formView.js';
 import {isIngForm} from '../data/language/desertLanguage.js';
 import {CLAUSE_ROLES,LINK_ROLES,CLAUSE_GUIDE,RELATIVE_ROLE_LABELS,QUESTION_ROLE_LABELS} from '../data/grammarGuideData.js';
 import {learningRecord,reviewProfileLearning,studentStatus,displayLearningRecord} from '../engine/learningRecords.js';
-import {GRAMMAR_GUIDE,ROLE_GUIDE,DATIVE_GUIDE,LOCATION_GUIDE,TIME_ROLE_LABELS,formMeaning,verbUsage,ING_FORM_GUIDE,nonfiniteUsageNotes,nonfiniteLabel} from '../data/grammarGuideData.js';
+import {GRAMMAR_GUIDE,recordGrammarLabel,ROLE_GUIDE,DATIVE_GUIDE,LOCATION_GUIDE,TIME_ROLE_LABELS,formMeaning,verbUsage,ING_FORM_GUIDE,nonfiniteUsageNotes,nonfiniteLabel} from '../data/grammarGuideData.js';
 import { el, button, modal, toast } from './dom.js';
 import { wordCard, POS_LABELS } from './cards.js';
 import { cardModel, operationText, operationPolishSummary } from './models.js';
@@ -125,13 +125,13 @@ function learningBlock(record,feedback,{review=true}={}){
   review&&practiceActions(record),
   review&&runeReview(record),
   ...(record.lexicalUses??[]).map(r=>el('p',{class:'lexical-use',text:(record.sentenceSnapshot.orderedTokens.find(t=>t.cardInstanceId===r.cardInstanceId)?.surface??'')+' · '+POS_LABELS[r.selectedPos]})),
-  el('div',{class:'grammar-badges'},...(record.scoreableTags??[]).filter(tag=>GRAMMAR_GUIDE[tag]).map(tag=>el('span',{class:'badge',text:GRAMMAR_GUIDE[tag].label}))),
+  el('div',{class:'grammar-badges'},...(record.scoreableTags??[]).filter(tag=>GRAMMAR_GUIDE[tag]).map(tag=>el('span',{class:'badge',text:recordGrammarLabel(tag,record)}))),
   ...(record.clauses?.length?record.clauses.map(c=>el('section',{class:'clause-learning'+(c.parentClauseId?' nested-clause':''),style:'--clause-depth:'+Math.min(c.level,3)},el('strong',{text:(c.id===record.primaryScoringClauseId&&record.clauses.some(x=>x.role==='COORDINATE'&&!x.parentClauseId)?'첫 번째 절 · 계산 기준':CLAUSE_ROLES[c.role]??'절')}),el('p',{class:'player-sentence',text:c.cardIds.map(id=>record.sentenceSnapshot.orderedTokens.find(t=>t.cardInstanceId===id)?.surface??'').join(' ')}),...(record.roles??[]).filter(r=>r.clauseId===c.id&&ROLE_GUIDE[r.role]).map(r=>el('p',{text:r.text+' · '+ROLE_GUIDE[r.role].label})))):(record.roles??[]).filter(r=>ROLE_GUIDE[r.role]).map(r=>el('p',{text:r.text+' · '+ROLE_GUIDE[r.role].label,title:ROLE_GUIDE[r.role].description}))),
   ...(record.links??[]).map(l=>el('p',{class:'record-metadata',text:(l.connectorCardIds.length?l.connectorCardIds.map(id=>record.sentenceSnapshot.orderedTokens.find(t=>t.cardInstanceId===id)?.surface??'').join(' / '):'that 생략')+' · '+(LINK_ROLES[l.role]??'구 연결')})),
   ...verbNotes(record).map(text=>el('p',{class:'record-metadata',text})),
   ...(record.verbPhrases??[]).map(v=>el('p',{class:'record-metadata',text:v.cardIds.map(id=>record.sentenceSnapshot.orderedTokens.find(t=>t.cardInstanceId===id)?.surface??'').join(' ')+' · '+(!v.chainWellFormed?'형태 연결 확인':v.mood==='IMPERATIVE'?'명령문 · 암시 주어 you (실제 카드 없음) · 시제 과제 아님':v.finiteCardId?[TIME_ROLE_LABELS[v.tenseFamily],v.mood==='COUNTERFACTUAL'?'가정 상황':null,...v.cardIds.map(id=>record.sentenceSnapshot.orderedTokens.find(t=>t.cardInstanceId===id)?.surface).filter(x=>['would','could','can'].includes(x)).map(x=>x==='would'?'would · 가정·가능성':x+' · 능력·가능성'),...v.aspects.map(a=>TIME_ROLE_LABELS[a])].filter(Boolean).join(' · '):'비정형 동사구 · 독립된 시간 열쇠 없음')})),
   ...(record.nonfinitePhrases??[]).filter(p=>nonfiniteLabel(p)).map(p=>el('p',{class:'nonfinite-evidence',text:p.cardIds.map(id=>record.sentenceSnapshot.orderedTokens.find(t=>t.cardInstanceId===id)?.surface??'').join(' ')+' · '+nonfiniteLabel(p)})),
-  ...(record.participialAdjuncts??[]).map(p=>el('p',{class:'participial-adjunct-evidence',text:(p.voice==='PASSIVE'?'과거분사 분사구문':'현재분사 분사구문')+' · 주절 주어와 연결'+(p.validity!=='VALID'?' · 경계/구조 확인':'')})),
+  ...(record.participialAdjuncts??[]).map(p=>el('p',{class:'participial-adjunct-evidence',text:recordGrammarLabel('CLAUSE.PARTICIPIAL.'+p.voice,record,p)+' · 주절 주어와 연결'+(p.validity!=='VALID'?' · 경계/구조 확인':'')})),
   ...(record.nominalStructures??[]).map(n=>el('p',{class:'nominal-evidence',text:n.cardIds.map(id=>record.sentenceSnapshot.orderedTokens.find(t=>t.cardInstanceId===id)?.surface??'').join(' ')+' · '+NOMINAL_GUIDE[n.kind]+(n.validity!=='VALID'?' · 구문 형태 확인':'')})),
   ...(record.relativeClauses??[]).map(r=>el('p',{class:'relative-evidence',text:(record.sentenceSnapshot.orderedTokens.find(t=>t.cardInstanceId===r.antecedentHeadCardId)?.surface??'')+' → '+r.cardIds.map(id=>record.sentenceSnapshot.orderedTokens.find(t=>t.cardInstanceId===id)?.surface??'').join(' ')+' · '+(RELATIVE_ROLE_LABELS[r.relativeRole]??'관계절')+(r.markerOmitted?' · 목적격 관계사 생략':'')+(r.ownIssueIds.length?' · 관계절 형태 확인':'')})),
   ...[...(record.questionClauses??[]),...(record.embeddedQuestions??[])].map(q=>el('p',{class:'question-evidence',text:q.cardIds.map(id=>record.sentenceSnapshot.orderedTokens.find(t=>t.cardInstanceId===id)?.surface??'').join(' ')+' · '+(q.kind.startsWith('EMBEDDED')?'간접의문절':'의문문')+' · '+(QUESTION_ROLE_LABELS[q.whRole]??'질문 구조')})),
@@ -155,7 +155,7 @@ function runeSources(event,resolution){
  const cards=new Set(event.highlightCardIds);
  const words=resolution.sentenceSnapshot.orderedTokens.filter(t=>cards.has(t.cardInstanceId)).map(t=>t.surface);
  const groups=(event.runeFamilies??[]).map(key=>familyLabels[key]).filter(Boolean);
- const count=event.sourceId==='rune.clauseLink'?event.runeCount+'절':'';
+ const count=event.sourceId==='rune.clauseLink'?event.runeCount+'절':event.runeReason==='PARTICIPLE_HEAD'?event.runeOrdinal+'/'+event.runeCount:'';
  return small([count,groups.join(' · '),words.join(' ')].filter(Boolean).join(' — '));
 }
 function attackRecord(resolution) {
@@ -198,7 +198,9 @@ function grammarCatalog(profile,state){
     state.milestoneIds?.includes('STAGE6_CLEAR')||profile.highestCompletedStage>=6?EMBER_GRAMMAR_DISPLAY:GRAMMAR_DISPLAY;
   const catalog=el('div',{class:'dictionary-grid'},[...available].sort((a,b)=>a.order-b.order).map(guide=>{
     const tags=[guide.tag,...(guide.relatedTags??[])];
-    return catalogEntry({dataset:{grammarTag:guide.tag},name:guide.titleKo,pattern:guide.pattern,description:guide.shortDescriptionKo,
+    const expanded=state===currentRules||hasIndividualParticiples(state);
+    return catalogEntry({dataset:{grammarTag:guide.tag},name:guide.titleKo,pattern:guide.pattern,
+      description:expanded&&guide.adjunctDescriptionKo||guide.shortDescriptionKo,
       entries:tags.map(tag=>profile.grammarRecords?.[tag]).filter(Boolean),eligible:value=>value.scoreableTags?.some(tag=>tags.includes(tag))});
   }));
   if(['0.9.0','0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(state.version)||profile.nominalRecords){
@@ -245,13 +247,13 @@ function personalSummary(data,{getOwnBest,onDevice,showAll}){
   const sentence=el('p',{class:'record-best',text:evidence||(profile.bestAttack?'최고 문장 원문이 남아 있지 않습니다.':'아직 최고 공격 기록이 없습니다.')});
   const summary=el('section',{class:'record-summary'},
     state.stats&&runBadge(state,profile),
-    el('div',{class:'record-grid'},metric('최고 공격 위력',number(profile.bestAttack)),progress,metric('누적 실제 피해',number(profile.totalActualDamage))),
+    el('div',{class:'record-grid'},metric('최고 공격 위력',number(profile.bestAttack)),progress,metric('누적 위력',number(profile.totalPower??0))),
     sentence,
     el('div',{class:'record-section'},el('h3',{text:state.stats?'이번 원정 · 최근 공격':'최근 공격'}),button('전체 보기',showAll,'quiet')),
     attacks.length?attacks.slice(0,2).map(r=>el('div',{class:'record-preview'},el('span',{text:sentenceText(r)}),el('small',{text:'위력 '+number(r.finalPower)+' · 실제 피해 '+number(r.actualHpLoss)}))):small(empty),
     el('div',{class:'record-section'},small(`프로필 전체 · 초원 완료 원정 ${number(profile.qualifiedRunIds?.length)}회 · 완주 ${number(profile.storyClearCount)}회`),
       onDevice&&button('내 기기 기록',onDevice,'secondary')),
-    small('튜토리얼과 연습 화면은 기록하지 않습니다.'));
+    small('누적 위력은 0.9.17 적용 이후부터 기록합니다. 튜토리얼과 연습은 제외합니다.'));
   const rulesetId=rulesetForRun(state);
   if(profile.playerId&&getOwnBest)void getOwnBest({playerId:profile.playerId,rulesetId}).then(own=>{
     if(!summary.isConnected||!own)return;
@@ -354,7 +356,7 @@ export function openSaves({ store, profile, state, onLoad, onSaved, localOnly=tr
       const info=el('div',{},el('strong',{text:'슬롯 '+slot+(saved?'':loaded?' · 비어 있음':' · 확인 중')}),
         saved && el('p',{text:saveSummary(run)}),
         run&&runBadge(run,profile??null),
-        run&&submissionRegistry(run)!==registryForVersion(run)&&small('이전 전투 기록은 그대로 유지되며, 다음 공격부터 최신 문법 판정이 적용됩니다.'),
+        run&&submissionRegistry(run)!==registryForVersion(run)&&small('이전 전투 기록과 원정의 룬 배율을 유지합니다.'),
         saved && el('small',{text:date+' · 덱 '+(run?.activeCardIds?.length??'—')+'장 · '+(run?.economy?.gold??'—')+'골드'}));
       const save=state && button('저장하기',()=>{
         const write=()=>perform(async()=>{
@@ -387,7 +389,7 @@ export function openSaves({ store, profile, state, onLoad, onSaved, localOnly=tr
       const info=el('div',{},el('strong',{text:'최근 진행'}),
         el('p',{text:saveSummary(run)+suffix}),
         runBadge(run,profile??null),
-        submissionRegistry(run)!==registryForVersion(run)&&small('이전 전투 기록은 그대로 유지되며, 다음 공격부터 최신 문법 판정이 적용됩니다.'),small(new Date(recent.savedAt).toLocaleString('ko-KR')));
+        submissionRegistry(run)!==registryForVersion(run)&&small('이전 전투 기록과 원정의 룬 배율을 유지합니다.'),small(new Date(recent.savedAt).toLocaleString('ko-KR')));
       const resume=button('이어하기',()=>perform(async()=>{
         await onLoad(run,owner,current,recent);
         view.close();

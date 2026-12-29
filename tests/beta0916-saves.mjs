@@ -33,6 +33,10 @@ function resume(source,Controller=RunController){
  assert.ok(validateRunState(s,registryForVersion(s)));
  const next=new Controller({profile:copy(profile)});
  send(next,'RESUME_RUN',{state:copy(s)});
+ if(Controller===RunController&&s.stats.attacks&&s.stats.totalPower===undefined){
+  assert.equal(s.stats.history.length,s.stats.attacks);
+  s.stats.totalPower=s.stats.history.reduce((n,r)=>n+r.finalPower,0);
+ }
  assert.deepEqual(next.getState(),s);
  assert.deepEqual(next.getProfile(),profile);
  return next;
@@ -53,10 +57,10 @@ function read(run,r,policy,runePolicy){
  assert.equal(record.actualHpLoss,r.actualHpLoss);
  const original=verdict(record);
  assert.equal(original.gradingPolicy,policy);
- assert.equal(original.appVersion,policy===fresh?'0.90.16':'0.90.15');
+ assert.equal(original.appVersion,policy===fresh?'0.90.17':'0.90.15');
  const trial=createPractice(record).check();
- assert.equal(trial.analysis.credit.policy,fresh);
- assert.equal(verdict(record,trial).appVersion,'0.90.16');
+ assert.equal(trial.analysis.credit.policy,'grading.0917.v1');
+ assert.equal(verdict(record,trial).appVersion,'0.90.17');
  assert.deepEqual(verdict(record,trial).tokens,original.tokens);
  return trial.analysis.credit.grade;
 }
@@ -113,7 +117,7 @@ for(const [i,{classroom}] of versions.entries()){
   const restored=resume(c);
   assert.equal(r.analysis.credit.grade,grade);
   assert.equal(read(saved,r,old,i?marker:undefined),'FULL');
-  assert.deepEqual(restored.getState(),saved);
+  assert.deepEqual(restored.getState(),{...saved,stats:{...saved.stats,totalPower:r.finalPower}});
   const again=new RunController({profile:copy(c.getProfile())});
   send(again,'RESUME_RUN',{state:copy(before)});
   const current=send(again,'SUBMIT').resolution;
@@ -123,7 +127,7 @@ for(const [i,{classroom}] of versions.entries()){
   assert.ok(current.finalPower>0);
   send(again,'FINISH_PRESENTATION',{attackId:current.attackId});
   resume(again);
-  assert.deepEqual(restored.getState(),saved);
+  assert.deepEqual(restored.getState(),{...saved,stats:{...saved.stats,totalPower:r.finalPower}});
   console.log('assigned',97+i,text,grade,r.finalPower,'FULL',current.finalPower);
  }
 }

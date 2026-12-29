@@ -283,7 +283,21 @@ export function renderCombat(root,state,{command,openOverlay,selected=new Set(),
     renderHand();
   };
   document.addEventListener('atlas:viewport',placeActions);
-  const openBattleMenu=()=>modal('전투 메뉴',el('div',{class:'battle-menu'},...['dictionary','deck','records','recent','exhausted','saves','settings','lobby'].map((id,i)=>button(['사전','내 덱','도감','기록','사용 완료','저장','설정','로비'][i],()=>openOverlay(id),'secondary'))));
+  function openBattleMenu(paused=false,focusIndex){
+    function show(id,index){
+      const child=openOverlay(id);
+      // modal() replaces its parent. Reopen a paused menu on return, with
+      // focus on the original choice, unless a command changed the scene.
+      if(paused===true)child?.dialog?.addEventListener('close',()=>{
+        if(!cleaned&&shell.isConnected&&!document.querySelector('dialog[open]'))openBattleMenu(true,index);
+      },{once:true});
+    }
+    const list=el('div',{class:'battle-menu'},...['dictionary','deck','records','recent','exhausted','saves','settings','lobby']
+      .map((id,i)=>button(['사전','내 덱','도감','기록','사용 완료','저장','설정','로비'][i],()=>show(id,i),'secondary')));
+    const view=modal('전투 메뉴',list,paused===true?
+      {footerClose:true,actions:button('계속하기',()=>view.close(),'primary',{autofocus:true})}:{});
+    list.children[focusIndex]?.focus({preventScroll:true});
+  }
   shell.querySelector('.header-actions').append(button('메뉴',openBattleMenu,'quiet mobile-battle-menu',{disabled:locked}));
   shell.classList.toggle('harbor-combat',harbor);shell.classList.toggle('canyon-combat',canyon);shell.classList.toggle('sky-combat',sky);shell.classList.toggle('desert-combat',desert);shell.classList.toggle('snow-combat',snow);shell.classList.toggle('ember-combat',ember);shell.classList.toggle('waterways-combat',waterways);
   const cleanupRunes=bindRuneDrag(runePanel,(from,to)=>{const ids=[...state.runes.orderedInstanceIds];ids.splice(to,0,...ids.splice(from,1));doCommand({type:'REORDER_RUNES',instanceIds:ids});},{enabled:()=>!locked&&!guided});
@@ -363,5 +377,10 @@ export function renderCombat(root,state,{command,openOverlay,selected=new Set(),
   };window.addEventListener('keydown',escape);
   const removePhasesListener=()=>document.removeEventListener('atlas:viewport',placePhases);
   let cleaned=false;
-  return{battleKey,imagesReady:prepared?.gate,cleanupMonster,get discardMode(){return discardMode;},get explicitDiscard(){return explicitDiscard;},get boardScroll(){return sentence.scrollTop;},handPageMemory:handPager.memory,matches:next=>`${next.runId}:${next.combat?.enemyState.id}:${next.tutorialSession?.sessionId??''}`===battleKey,cleanup({preserveStage=false}={}){if(cleaned)return;cleaned=true;clearFormFeedback(root);removePhasesListener();document.removeEventListener('atlas:viewport',placeActions);if(!preserveStage){cleanupMonster();shell.querySelector('.scene-backdrop')?.cleanup?.();}stageGeometry.disconnect();commaTool.cleanup();handPager.cleanup();cleanupBoard();cleanupRunes();cleanupDrag();window.removeEventListener('keydown',escape);},beginPresentation(){score.hidden=false;if(shell.querySelector('.score-idle'))shell.querySelector('.score-idle').hidden=true;},showAnalysis(analysis){if(!locked&&!guided&&analysis.status==='UNSUPPORTED')reviewUnsubmitted(state,analysis,shell);issue.textContent=analysis.messageKo||'문장을 확인하세요.';if(shell.querySelector('.score-idle'))shell.querySelector('.score-idle').hidden=true;for(const id of analysis.issues?.flatMap(i=>i.cardIds||[])||[]){[...shell.querySelectorAll('[data-card-id]')].find(n=>n.dataset.cardId===id)?.classList.add('grammar-error');}},element:shell};
+  function pause(){
+    if(locked||exchangePending)return;
+    if(discardMode&&!guided){discardMode=false;selected.clear();renderHand();return;}
+    openBattleMenu(true);
+  }
+  return{battleKey,pause,imagesReady:prepared?.gate,cleanupMonster,get discardMode(){return discardMode;},get explicitDiscard(){return explicitDiscard;},get boardScroll(){return sentence.scrollTop;},handPageMemory:handPager.memory,matches:next=>`${next.runId}:${next.combat?.enemyState.id}:${next.tutorialSession?.sessionId??''}`===battleKey,cleanup({preserveStage=false}={}){if(cleaned)return;cleaned=true;clearFormFeedback(root);removePhasesListener();document.removeEventListener('atlas:viewport',placeActions);if(!preserveStage){cleanupMonster();shell.querySelector('.scene-backdrop')?.cleanup?.();}stageGeometry.disconnect();commaTool.cleanup();handPager.cleanup();cleanupBoard();cleanupRunes();cleanupDrag();window.removeEventListener('keydown',escape);},beginPresentation(){score.hidden=false;if(shell.querySelector('.score-idle'))shell.querySelector('.score-idle').hidden=true;},showAnalysis(analysis){if(!locked&&!guided&&analysis.status==='UNSUPPORTED')reviewUnsubmitted(state,analysis,shell);issue.textContent=analysis.messageKo||'문장을 확인하세요.';if(shell.querySelector('.score-idle'))shell.querySelector('.score-idle').hidden=true;for(const id of analysis.issues?.flatMap(i=>i.cardIds||[])||[]){[...shell.querySelectorAll('[data-card-id]')].find(n=>n.dataset.cardId===id)?.classList.add('grammar-error');}},element:shell};
 }

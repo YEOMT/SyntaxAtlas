@@ -5,6 +5,11 @@ import {INSTALL_GUIDES,detectInstallBrowser,appInstallState} from './installGuid
 const pending = new WeakMap();
 const restricted = new WeakSet();
 let closeHelp;
+export function dismissFullscreenHelp(){
+  if(!closeHelp)return false;
+  closeHelp(true);
+  return true;
+}
 let installPrompt = null;
 const consumedInstallPrompts = new WeakSet();
 let installationPending = false;

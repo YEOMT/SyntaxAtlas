@@ -10,18 +10,19 @@ const attack=(damage,extra={})=>Object.freeze({
 });
 const live={liveAttack:true,replaySessionId:'test'};
 
-test('097 FX · body, particles and vibration use actual HP lost, flight retains power',()=>{
- const damage=[1,99,100,299,300,599,600,999,1000,1999,2000,4999,5000,12000];
+test('097 FX · 0.9.17 body uses power on positive HP loss, flight retains its original tiers',()=>{
+ const damage=[1,99,100,299,300,599,600,999,1000,1999,2000,2999,3000,4999,5000,9999,10000,12000];
  for(const [index,n] of damage.entries()){
-  const p=impactProfile(attack(n,{finalPower:12000}));
-  assert.equal(p.tier,6);
+  const over=impactProfile(attack(n,{finalPower:12000}));
+  assert.deepEqual([over.tier,over.bodyTier,over.vibrationMs,over.particles],[6,8,40,48]);
+  const p=impactProfile(attack(n));
   assert.equal(p.bodyTier,index>>1);
-  assert.equal(p.vibrationMs,[0,0,8,12,16,20,26][p.bodyTier]);
-  assert.equal(p.particles,[4,8,12,18,24,36,48][p.bodyTier]);
+  assert.equal(p.vibrationMs,[0,0,8,12,16,20,24,30,40][p.bodyTier]);
+  assert.equal(p.particles,[4,8,12,18,24,36,40,48,48][p.bodyTier]);
   assert.ok(p.compression<=.095&&p.hitStop<=110);
  }
  const full=impactProfile(attack(5400)),last=impactProfile(attack(1,{finalPower:5400,killed:true,enemyHpBefore:1,enemyHpAfter:0,overkill:5399}));
- assert.equal(last.kind,'kill');assert.equal(last.vibrationMs,0);assert.equal(last.shake,0);
+ assert.equal(last.kind,'kill');assert.equal(last.vibrationMs,30);assert.equal(last.shake,8);
  assert.equal(last.color,full.color);assert.ok(last.compression<full.compression);
  for(const extra of [{preventedDamage:5400},{zeroReason:'BOSS_DEFENSE'},{zeroReason:'INCOMPLETE_SENTENCE'}]){
   const zero=impactProfile(attack(0,{finalPower:5400,...extra}));
@@ -66,9 +67,9 @@ test('097 haptics · device opt-in, once per live receipt, hidden/disabled/abort
  submit();host.document.hidden=false;submit(receipt);
  assert.deepEqual(requests,[12,0]);
  submit();api.setEnabled(false);submit();
- assert.deepEqual(requests,[12,0,26,0]);
+ assert.deepEqual(requests,[12,0,30,0]);
  api.setEnabled(true);submit(attack(300));host.dispatchEvent(new Event('pagehide'));
- assert.deepEqual(requests,[12,0,26,0,8,0]);
+ assert.deepEqual(requests,[12,0,30,0,8,0]);
 });
 
 test('097 haptics · blocked, quiet, replay and unsupported requests never reach the device',()=>{
@@ -81,7 +82,7 @@ test('097 haptics · blocked, quiet, replay and unsupported requests never reach
  assert.deepEqual(requests,[]);
  host.navigator.vibrate=n=>{requests.push(n);return false;};submit();api.cancel();
  host.navigator.vibrate=n=>{requests.push(n);throw Error('denied');};submit();api.cancel();
- assert.deepEqual(requests,[26,26]);
+ assert.deepEqual(requests,[30,30]);
  Object.defineProperty(host,'localStorage',{get(){throw Error('private');}});
  assert.equal(api.enabled(),false);api.setEnabled(true);assert.equal(api.enabled(),true);
 });

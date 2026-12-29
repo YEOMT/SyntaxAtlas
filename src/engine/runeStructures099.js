@@ -1,3 +1,4 @@
+import {hasIndividualParticiples} from '../data/betaPolicy.js';
 import {libraryTargetEvidence} from './libraryEvidence.js';
 
 // Reuse the selected passive VP for the rune and region target. Do not
@@ -114,7 +115,36 @@ function modifiers(a,hits,kind,used){
  return {...decision(kind,ordered,ordered.length),matches:ordered};
 }
 
-export function structuralEvidence(a,hits,prior){
+// One selected verb form, not one occurrence of a tag. A clause and
+// its dependent auxiliaries are one head; an embedded modifier is its own.
+function participleHeads(a,valid,adjuncts,used,tokens){
+ const heads=new Map();
+ const add=(h,role,form,adjunct=false)=>{
+  const id=h.headCardId;
+  if(!used.has(id)||!h.cardIds.includes(id)||heads.has(id))return;
+  const proof=a.formUses?.some(u=>u.formCardId===id&&u.resolvedMorphology===form&&
+    u.function===role&&u.validity==='VALID'&&!u.excludedCardIds?.length&&u.phraseCardIds.includes(id));
+  if(proof)heads.set(id,{id:h.id,cardIds:[id],adjunct});
+ };
+ for(const {id} of adjuncts){
+  const hit=valid.find(h=>h.id===id);
+  const row=a.participialAdjuncts.find(r=>r.id===hit.participialAdjunctId);
+  if(hit.headCardId===row.participleCardId)add(hit,'ADVERBIAL_ADJUNCT',row.participleForm,true);
+ }
+ const roles=['NOUN_MODIFIER','OBJECT_COMPLEMENT','SUBJECT_COMPLEMENT','MANNER','ACTIVITY'];
+ for(const h of valid)if(roles.includes(h.function)&&['PARTICIPLE.PRESENT','PARTICIPLE.PAST'].includes(h.tag))
+  add(h,h.function,h.tag==='PARTICIPLE.PRESENT'?'ING':'PP');
+ // A state complement is not a normal combo. Keep its exception local.
+ for(const h of a.grammarHits)if(h.interpretation==='STATE'&&h.validity==='VALID'&&
+    h.tag==='PARTICIPLE.PAST'&&h.function==='SUBJECT_COMPLEMENT')add(h,h.function,'PP');
+ // The submitted tray is authoritative even for nested or postposed phrases.
+ // formUses has already resolved the selected, licensed morphology.
+ const order=tokens?new Set(tokens.map(t=>t.cardInstanceId)):used;
+ const matches=[...order].filter(id=>heads.has(id)).map(id=>heads.get(id));
+ return {...decision('PARTICIPLE_HEAD',matches,matches.length),matches};
+}
+
+export function structuralEvidence(a,hits,prior,tokens){
  const used=contributingWords(a);
  const nodes=new Map((a.nodes??[]).map(n=>[n.id,n]));
  const valid=hits.filter(h=>h.validity==='VALID'&&h.cardIds.every(id=>used.has(id)));
@@ -131,7 +161,9 @@ export function structuralEvidence(a,hits,prior){
  for(const h of valid.filter(x=>x.tag.startsWith('CLAUSE.PARTICIPIAL.'))){
   const row=a.participialAdjuncts.find(r=>r.id===h.participialAdjunctId&&r.nodeId===h.scopeNodeId);
   if(main?.subjectNodeId&&row?.validity==='VALID'&&row.bonusEligible&&row.mainClauseId===main.id&&
-    row.controllerSubjectNodeId===main.subjectNodeId&&row.commaBoundary?.gapIndex===row.adjunctWordRange[1]&&
+    row.controllerSubjectNodeId===main.subjectNodeId&&(hasIndividualParticiples(a)
+     ?(row.connectionRange??row.adjunctWordRange).includes(row.commaBoundary?.gapIndex)
+     :row.commaBoundary?.gapIndex===row.adjunctWordRange[1])&&
     ['ING','PP'].includes(row.participleForm)&&row.wordCardIds.includes(row.participleCardId))
    adjuncts.push({id:h.id,cardIds:row.wordCardIds});
  }
@@ -158,7 +190,7 @@ export function structuralEvidence(a,hits,prior){
   'rune.passive':decision('PASSIVE_VP',passive),
   'rune.relative':decision('RELATIVE_CLAUSE',relative),
   'rune.unrealPresent':decision('UNREAL_OR_PAST_PERFECT_OR_ADJUNCT',[...unreal,...pastPerfect,...adjuncts]),
-  'rune.moonstone':{...decision('PARTICIPIAL_ADJUNCT',adjuncts),mainCardIds:nodes.get(main?.nodeId)?.cardIds??[]},
+  'rune.moonstone':{...(hasIndividualParticiples(a)?participleHeads(a,valid,adjuncts,used,tokens):decision('PARTICIPIAL_ADJUNCT',adjuncts)),mainCardIds:nodes.get(main?.nodeId)?.cardIds??[]},
   'rune.pinkDiamond':{...pink,eligible:keys.length>=2,reason:keys.length>=2?pink.reason:'INSUFFICIENT_FAMILIES',
    families:keys,familyCards,familyRefs:Object.fromEntries(keys.map(k=>[k,families[k].map(row=>row.id)]))}
  };

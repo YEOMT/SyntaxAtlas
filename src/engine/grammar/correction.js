@@ -94,6 +94,34 @@ export function activityFeedback(analysis,tokens){
  }
 }
 
+// Only a credited, selected participle can describe its controller.
+// Group peers by physical target. A passive auxiliary's dependent p.p.
+// and perfect, progressive or gerund forms cannot supply their own line.
+export function participleFeedback(analysis,tokens){
+ const labels={
+  ADVERBIAL_ADJUNCT:'분사구문의 생략된 주어',
+  OBJECT_COMPLEMENT:'분사가 설명하는 목적어',
+  NOUN_MODIFIER:'분사가 꾸미는 명사',
+  SUBJECT_COMPLEMENT:'분사가 설명하는 주어',
+  ACTIVITY:'활동의 주어',
+  MANNER:'동작의 주어'
+ };
+ const surface=id=>tokens.find(t=>t.cardInstanceId===id)?.surface;
+ const groups=new Map();
+ for(const use of analysis.formUses??[]){
+  const {formCardId:head,function:fn,targetHeadCardId:target}=use;
+  if(!labels[fn]||use.validity!=='VALID'||!surface(target))continue;
+  if(!analysis.grammarHits.some(h=>h.validity==='VALID'&&h.headCardId===head&&
+   (h.tag.startsWith('CLAUSE.PARTICIPIAL.')||h.tag.startsWith('PARTICIPLE.'))))continue;
+  const key=fn+':'+target;
+  if(!groups.has(key))groups.set(key,{fn,target,heads:[]});
+  groups.get(key).heads.push(surface(head));
+ }
+ const phrases=[...groups.values()].map(({fn,target,heads})=>
+  heads.join(' · ')+' — '+labels[fn]+'는 '+surface(target)+'입니다.');
+ return phrases.join(' ')||null;
+}
+
 export function incompleteFeedback(analysis,tokens,punctuation){
  const issue=analysis.issues[0];
  if(!issue)return;

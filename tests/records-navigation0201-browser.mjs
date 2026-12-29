@@ -41,15 +41,20 @@ try{
       db.db.close();
     });
     await page.goto(base+'?debug=1#lobby',{timeout:90000});
+    // The narrow lobby links to the same records through its classroom menu.
+    const openMyRecords=async()=>{
+      if(!await page.locator('.quick-records').isVisible())await page.locator('.lobby-menu').click();
+      await page.getByRole('button',{name:'내 기록',exact:true}).click();
+    };
     const device=page.getByRole('button',{name:'내 기기 기록',exact:true});
     for(const score of [123,456]){
       await page.getByLabel('로컬 프로필 선택').selectOption({label:'여행자 '+score});
-      await page.getByRole('button',{name:'내 기록',exact:true}).click();
+      await openMyRecords();
       await expect(page.locator('.record-grid strong').first()).toHaveText(String(score));
       await page.keyboard.press('Escape');
       await expect(page.locator('dialog')).toHaveCount(0);
     }
-    await page.getByRole('button',{name:'내 기록',exact:true}).click();
+    await openMyRecords();
     await device.click();
     await expect(page.getByRole('tab',{name:'내 기기 기록'})).toHaveAttribute('aria-selected','true');
     assert.deepEqual(await page.evaluate(()=>hallCounts),{read:0,write:0});

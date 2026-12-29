@@ -92,6 +92,15 @@ export function renderShop(root,state,{command,onDictionary,onRecords,onSaves,on
       button('취소',()=>{view.close();if(fromList)showUpgrades();},'secondary',{id:'cancel-rune-upgrade'}),
       button(`강화 · ${price}골드`,commit,'primary',{id:'confirm-rune-upgrade'})
     ]});
+    view.dialog.addEventListener('cancel',event=>{
+      if(pending){event.preventDefault();return;}
+      if(fromList){
+        event.preventDefault();
+        view.close();
+        showUpgrades();
+        document.querySelector(`dialog[open] [data-rune-id="${rune.runeId}"] button`)?.focus();
+      }
+    });
   }
   function showUpgrades(){
     if(pending)return;

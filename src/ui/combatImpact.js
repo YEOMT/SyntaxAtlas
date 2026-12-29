@@ -2,6 +2,26 @@ import {monsterViewFor} from './monsterArt.js';
 
 const SVG='http://www.w3.org/2000/svg';
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
+const shard='polygon(0% 30%,50% 0,100% 60%,60% 100%,20% 70%)';
+const drop='polygon(50% 0,86% 60%,74% 93%,50% 100%,24% 93%,14% 60%)';
+const star='polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)';
+const crystal='polygon(50% 0,81% 40%,50% 100%,19% 40%)';
+// Shape, tint and secondary fragments follow the scene on the receipt.
+const debris={
+ 'stage.01':['#a5d95b','#caa16d','ellipse(28% 50%)'],
+ 'stage.02':['#8fdafa','#f3d4ae',drop],
+ 'stage.03':['#dfad82','#f5e7c3',shard],
+ 'stage.04':['#fff5b6','#a8b4dd',star],
+ 'stage.05':['#ffd989','#e5b564','circle(33%)'],
+ 'stage.06':['#acf6ff','#e4fbff',crystal],
+ 'stage.07':['#ff7845','#ffdc73',crystal],
+ 'stage.08':['#50d8f5','#b5cce1',drop],
+ 'stage.09':['#f6e6c0','#ffe6a0','inset(0 19%)'],
+ 'stage.10':['#ffd9f3','#cbb4ff',star],
+ FINALE_SURFACE:['#b7f2ff','#eefffc',shard],
+ FINALE_DEEP:['#bea6ff','#fad4ff',crystal],
+ FINALE_UNIVERSAL:['#fff9c1','#fff',star],
+};
 let nextClip=0;
 const HUD='.enemy-info,.enemy-tactics,.mobile-resources,.battle-target-guide,.rune-panel,.boss-veil,.portrait-info-band';
 
@@ -16,7 +36,7 @@ function subtract(rect,hole){
   .filter(r=>r.right-r.left>.5&&r.bottom-r.top>.5);
 }
 
-// The burst is already sized from HP loss. Borrow a spark only for a true
+// The burst is already sized from final power. Borrow a spark only for a true
 // overkill. Ordinary heavy blows and phase changes keep their own trails.
 export function streakCount(profile,available){
  const third=Math.floor(available/3);
@@ -58,7 +78,7 @@ export function createCombatImpact(root,profile,settings={}){
   if(host)return true;
   host=doc.createElement('div');host.className='combat-impact-stage';host.setAttribute('aria-hidden','true');
   if(profile.transition)host.dataset.transition='phase';
-   host.dataset.kind=profile.kind;host.dataset.tier=String(profile.tier);host.dataset.static=String(staticMode());host.dataset.phase=phase;
+  host.dataset.kind=profile.kind;host.dataset.tier=String(profile.tier);host.dataset.static=String(staticMode());host.dataset.phase=phase;
   host.style.setProperty('--impact-color',defended()?'#a9cddd':profile.color??'#ffe9ad');
   const defs=doc.createElementNS(SVG,'svg');defs.setAttribute('class','combat-impact-clip');defs.setAttribute('width','0');defs.setAttribute('height','0');
   const definitions=doc.createElementNS(SVG,'defs');clip=doc.createElementNS(SVG,'clipPath');clip.id=`combat-impact-clip-${++nextClip}`;clip.setAttribute('clipPathUnits','userSpaceOnUse');definitions.append(clip);defs.append(definitions);
@@ -70,7 +90,7 @@ export function createCombatImpact(root,profile,settings={}){
   if(!host||!valid())return false;
   const r=host.getBoundingClientRect();if(!r.width||!r.height){geometry=null;return false;}
   let safe=[{left:0,top:0,right:r.width,bottom:r.height}];
-  const excluded=[...root.querySelectorAll(HUD),...doc.querySelectorAll('.score-overlay-number,.score-overlay-label,.score-overlay-delta')];
+  const excluded=[...root.querySelectorAll(HUD),...doc.querySelectorAll('.score-overlay:not([data-launched]) > :is(.score-overlay-number,.score-overlay-label,.score-overlay-delta)')];
   for(const item of excluded){
    const style=win.getComputedStyle(item);if(style.visibility==='hidden'||style.display==='none'||Number(style.opacity)===0)continue;
    const h=item.getBoundingClientRect();if(h.width<=0||h.height<=0)continue;
@@ -107,6 +127,7 @@ export function createCombatImpact(root,profile,settings={}){
  function core(){
   if(!geometry||dedicated)return;
   const n=node(defended()?'shield':'core',geometry.x,geometry.y,geometry.radius*(staticMode()?1.3:2));
+  if(profile.quake===3)n.classList.add('combat-impact-incandescent');
   if(staticMode())n.classList.add('combat-impact-static');
   return n;
  }
@@ -114,16 +135,46 @@ export function createCombatImpact(root,profile,settings={}){
   const original=root.querySelector('.combat-backdrop');if(!original||!host||staticMode()||!canHit())return;
   const r=host.getBoundingClientRect(),b=original.getBoundingClientRect(),style=win.getComputedStyle(original);
   // Draw the SAME background canvas at the SAME scale and position. Only its
-  // pre-existing horizontal overscan may be borrowed; never enlarge/crop it.
-  const amount=Math.max(0,Math.min(profile.shake??0,shortLandscape()?2:mobile()?4:8,r.left-b.left,b.right-r.right));
-  if(amount<.25||style.backgroundImage==='none')return;
+  // pre-existing overscan may be borrowed; never enlarge/crop it.
+  const amount=Math.max(0,Math.min(profile.shake??0,mobile()?2:8,r.left-b.left,b.right-r.right));
+  const down=Math.max(0,Math.min(profile.drop??0,mobile()?4:12,r.top-b.top));
+  const up=Math.max(0,Math.min(down*.32,b.bottom-r.bottom));
+  if(Math.max(down,amount)<.25||style.backgroundImage==='none')return;
   const layer=doc.createElement('div'),copy=doc.createElement('div');layer.className='combat-impact-scenery-layer';layer.setAttribute('aria-hidden','true');
   layer.style.clipPath=host.style.clipPath;copy.className='combat-impact-scenery';
   Object.assign(copy.style,{left:`${b.left-r.left}px`,top:`${b.top-r.top}px`,width:`${b.width}px`,height:`${b.height}px`});
   for(const key of ['backgroundImage','backgroundSize','backgroundPosition','backgroundRepeat','backgroundColor','backgroundBlendMode','backgroundOrigin','backgroundClip','opacity'])copy.style[key]=style[key];
   layer.append(copy);stage.append(layer);scenery=layer;
-  const a=animate(copy,[{transform:'translateX(0)'},{offset:.14,transform:`translateX(${-amount}px)`},{offset:.36,transform:`translateX(${amount*.55}px)`},{offset:.64,transform:`translateX(${-amount*.25}px)`},{transform:'translateX(0)'}],duration*Math.min(1,(shortLandscape()?160:mobile()?200:260)/profile.settle),{easing:'ease-out'});
+  const move=(x,y)=>'translate('+x+'px,'+y+'px)';
+  const a=animate(copy,[{transform:move(0,0)},{offset:.16,transform:move(-amount,down)},
+   {offset:.36,transform:move(amount*.55,-up)},{offset:.58,transform:move(-amount*.27,down*.3)},
+   {offset:.8,transform:move(amount*.12,-up*.36)},{transform:move(0,0)}],
+   duration*Math.min(1,(profile.quake?340:mobile()?200:260)/profile.settle),{easing:'linear'});
   a?.finished.then(()=>{if(scenery===layer)clearScenery();},()=>{});
+ }
+ function fall(duration,count){
+  const {x,height,radius}=geometry;
+  if(profile.quake>=2&&!settings.lowBudget){
+   const fissure=node('fissure',x,height*.94,Math.min(radius*7,geometry.width*.74));
+   const svg=doc.createElementNS(SVG,'svg'),crack=doc.createElementNS(SVG,'path');
+   svg.setAttribute('viewBox','0 0 200 200');
+   crack.setAttribute('d','M2 102L33 99L31 101L67 97L72 100L100 95L120 99L129 97L148 102L171 99L178 101L199 100M67 97L55 94L47 95L36 91M100 95L86 103L87 106L76 112M120 99L135 106L145 104L152 110M148 102L157 96L178 93');
+   svg.append(crack);fissure.append(svg);
+   animate(fissure,[{opacity:0,transform:'translate(-50%,-50%) scaleX(.18)'},
+     {offset:.16,opacity:.96,transform:'translate(-50%,-50%) scaleX(1)'},{opacity:0}],duration*.67,{remove:true,easing:'linear'});
+  }
+  const [color,accent,shape]=debris[profile.bossId]??debris[profile.stageId]??debris['stage.04'];
+  for(let i=0;i<count;i++){
+   const size=2+((i*7)%5)*(profile.quake>1?1.3:.65);
+   const p=node('particle',x+Math.cos(i*2.4)*Math.min(radius*3,geometry.width*.33),0,size);
+   p.classList.add('combat-impact-debris');
+   p.style.background=i%3?color:accent;p.style.clipPath=i%3?shape:shard;
+   const delay=duration*(.09+(i%6)*.039);
+   const end=height*(.5+i%4*.14),drift=radius*.6*Math.sin(i);
+   animate(p,[{opacity:0,transform:'translateY(-100%)'},{opacity:.88,offset:.2},{opacity:.74,offset:.72},
+    {opacity:0,transform:'translate('+drift+'px,'+end+'px) rotate('+(151+i*35)+'deg)'}],
+    duration*(.52+(i%5)*.034),{remove:true,delay,easing:'ease-in'});
+  }
  }
  function start(next){
   if(!ensure())return false;
@@ -210,10 +261,10 @@ export function createCombatImpact(root,profile,settings={}){
    if(!start('recoil'))return;
    if(staticMode()){if(canHit()||defended())core();return;}
    if(!canHit()&&!defended())return;
-   if(!settings.lowBudget)shakeScenery(duration);
+   if(!settings.lowBudget||profile.quake)shakeScenery(duration);
    const scale=duration/profile.settle;
    const n=core(),tail=Math.min(duration,(shortLandscape()?230:mobile()?320:430)*scale);
-   const flare=profile.bodyTier===6?280:Math.max(100,profile.flash*2);
+   const flare=profile.bodyTier>=6?280:Math.max(100,profile.flash*2);
    animate(n,[{opacity:defended() ? .65 : .9,transform:'translate(-50%,-50%) scale(1)'},{opacity:0,transform:`translate(-50%,-50%) scale(${defended()?1.45:2.1})`}],Math.min(tail,flare*scale),{remove:true});
    if(defended())return;
    const count=Math.min(budget(),Math.max(0,profile.particles??0));host.dataset.particles=String(count);
@@ -233,8 +284,10 @@ export function createCombatImpact(root,profile,settings={}){
     ],duration,{remove:true,easing:'linear'});
    }
    const spread=Math.min(geometry.radius*(2.1+profile.bodyTier*.1),geometry.height*.56,mobile()?86:150);
-   const streaks=streakCount(profile,count-motes);
-   for(let i=0;i<count-motes;i++){
+   const falling=profile.quake?Math.floor(count/4):0;
+   if(falling)fall(duration,falling);
+   const burst=count-motes-falling,streaks=streakCount(profile,burst);
+   for(let i=0;i<burst;i++){
     // Golden-angle sampling is deterministic and never consumes game RNG.
     const angle=i*2.3999632297,speed=.5+(i%7)/12,dx=Math.cos(angle)*spread*speed,dy=Math.sin(angle)*spread*speed;
     const size=i%6===0?4.5:2+(i%3)*.65,p=node('particle',geometry.x,geometry.y,size);
@@ -261,8 +314,8 @@ export function createCombatImpact(root,profile,settings={}){
     }
     animate(p,[{opacity:1,transform:'translate(-50%,-50%) scale(1)'},{opacity:.8,offset:.25},{opacity:0,transform:`translate(-50%,-50%) translate(${dx}px,${dy}px) rotate(${i*31}deg) scale(.25)`}],tail*(.7+(i%4)*.1),{remove:true});
    }
-   if(profile.actualHpLoss>=300){
-    const rings=profile.actualHpLoss>=5000?2:1;host.dataset.shockwaves=String(rings);
+   if(profile.power>=300){
+    const rings=profile.power>=5000?2:1;host.dataset.shockwaves=String(rings);
     for(let i=0;i<rings;i++){
      const ring=node('wave',geometry.x,geometry.y,geometry.radius*1.3);
      const delay=i*Math.round(72*scale);

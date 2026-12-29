@@ -58,7 +58,7 @@ try{
   const name=`core-${i}-finished.png`;await page.screenshot({path:out+'/'+name});report.captures.push(name);
  }
  await page.evaluate(()=>document.documentElement.style.zoom='');
- for(const row of cases){const value=await page.evaluate(row=>coreProbe.run(row,{speed:2,effectsOff:true,reducedMotion:false}),row);assert.equal(value.result.status,'FINISHED');assert.equal(value.hp,`${row.enemyHpAfter} / ${row.enemyMaxHp}`);assert.equal(value.clones,0);if(row.actualHpLoss===0)assert.ok(!value.audio.includes('impact'));if(row.killed&&row.overkill>0)assert.ok(value.label.includes(`초과 피해 +${row.overkill}`));report.checks.push({id:row.id,status:'PASS'});}
+ for(const row of cases){const value=await page.evaluate(row=>coreProbe.run(row,{speed:2,effectsOff:true,reducedMotion:false}),row);assert.equal(value.result.status,'FINISHED');assert.equal(value.hp,`${row.enemyHpAfter} / ${row.enemyMaxHp}`);assert.equal(value.clones,0);if(row.actualHpLoss===0)assert.ok(!value.audio.includes('impact'));if(row.killed&&row.overkill>0)assert.equal(value.label,'');report.checks.push({id:row.id,status:'PASS'});}
  const teaching=await page.evaluate(async()=>{
   const [{snapshotFromText,analyzeSentence},{resolveAttack},{createDOMPresentation}]=await Promise.all([import('/src/engine/grammar/index.js'),import('/src/engine/stage.js'),import('/src/engine/presentation.js')]);
   // Real engine events applied to an explicitly assigned renderer: no run/profile commit.

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {gradingRegistry as registry} from '../src/data/language/index.js';
+import {grading0916,gradingRegistry as registry} from '../src/data/language/index.js';
 import {BALANCE_099,BETA_POLICY} from '../src/data/betaPolicy.js';
 import {STAGE_BY_ID} from '../src/data/stages.js';
 import {runesForVersion} from '../src/data/runes.js';
@@ -15,7 +15,8 @@ const run={version:'0.14.0',config:{difficulty:1},betaPolicy:BETA_POLICY,balance
 const eligible=comboEligibility(run);
 const events=r=>r.scoreTimeline.filter(e=>e.phase==='RUNES');
 const ids=r=>events(r).map(e=>e.sourceId.slice(5));
-function attack(text,slots,{level=1,grade='FULL',stage='01',polishLevel=0}={}){
+function attack(text,slots,{level=1,grade='FULL',stage='01',polishLevel=0,registry:language=registry}={}){
+ const registry=language;
  const sentenceSnapshot=snapshotFromText(text,{registry}),analysis=analyzeSentence(sentenceSnapshot,registry);
  assert.equal(analysis.credit?.grade,grade,text);
  const cards=sentenceSnapshot.orderedTokens.map(t=>({instanceId:t.cardInstanceId,cardDefId:t.cardDefId,baseScore:10,polishLevel}));
@@ -75,8 +76,12 @@ test('099 · G11/G13/G14 perfect and nonfinite roles come from actual VPs',()=>{
   ['I have read the book that you have written.',['presentPerfect','pinkDiamond']],
   ['I am running.',['progressive']],['I like running.',['gerund']],['I see a running dog.',[]]
  ]){
-  const r=attack(text,slots);
+  const r=attack(text,slots,{registry:grading0916});
   assert.deepEqual(ids(r),names,text);
+  const now=attack(text,slots);
+  assert.deepEqual(ids(now),names,text);
+  assert.equal(now.runeEvidence['rune.moonstone'].eligible,text==='I see a running dog.');
+  assert.equal(now.runeEvidence['rune.roseQuartz'].eligible,false);
   if(names.includes('pinkDiamond'))assert.deepEqual(events(r).at(-1).runeFamilies,['perfect','relative']);
   assert.equal(r.runeEvidence['rune.unrealPresent'].eligible,mithril,text);
   for(const id of ['roseQuartz','moonstone'])assert.equal(r.runeEvidence['rune.'+id].eligible,false,text);

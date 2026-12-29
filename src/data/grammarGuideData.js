@@ -1,5 +1,15 @@
+import {hasIndividualParticiples} from './betaPolicy.js';
 import {isIngForm} from './language/desertLanguage.js';
 import {CORRIDOR_GRAMMAR_DISPLAY} from './grammarDisplay.js';
+// The passive family also accepts -ing auxiliary chains. Distinguish
+// their selected head from the dependent p.p. in the committed reading.
+export function recordGrammarLabel(tag,source,part){
+ if(tag==='CLAUSE.PARTICIPIAL.PASSIVE'&&hasIndividualParticiples(source)){
+  const row=part??source.participialAdjuncts?.find(p=>p.voice==='PASSIVE'&&p.validity==='VALID');
+  if(row?.participleForm==='ING')return row.perfect?'완료형 수동 분사구문':'수동 분사구문';
+ }
+ return GRAMMAR_GUIDE[tag]?.label;
+}
 // Fixed review draft, not a claim of teacher approval. Examples are never player achievements.
 export const GRAMMAR_GUIDE = {
  'CLAUSE.PARTICIPIAL.ACTIVE':{label:'현재분사 분사구문',description:'동사-ing … 뒤에 쉼표와 완전한 주절을 둡니다. 분사부의 생략된 주어는 주절 주어와 연결됩니다. 진행형·동명사·명사 수식과 구분합니다.',examples:[]},

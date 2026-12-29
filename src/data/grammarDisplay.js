@@ -151,6 +151,6 @@ export const CORRIDOR_GRAMMAR_DISPLAY=Object.freeze([...WATERWAYS_GRAMMAR_DISPLA
 ]);
 
 export const CLAUSE_GRAMMAR_DISPLAY=Object.freeze([...CORRIDOR_GRAMMAR_DISPLAY,
- {order:340,tag:'CLAUSE.PARTICIPIAL.ACTIVE',titleKo:'현재분사 분사구문',pattern:'동사-ing …, 주어 + 동사 …',shortDescriptionKo:'주절 주어가 하는 동작을 문장 앞에 덧붙입니다. 분사부의 목적어·보어와 완전한 주절을 확인합니다. -ing 자체는 현재시제가 아닙니다.'},
- {order:350,tag:'CLAUSE.PARTICIPIAL.PASSIVE',titleKo:'과거분사 분사구문',pattern:'과거분사 …, 주어 + 동사 …',shortDescriptionKo:'주절 주어가 받는 동작을 문장 앞에 덧붙입니다. by 행위자는 선택 사항이며 수동이 가능한 동사 용법이어야 합니다. 과거분사 자체는 과거시제가 아닙니다.'}
+ {order:340,tag:'CLAUSE.PARTICIPIAL.ACTIVE',titleKo:'현재분사 분사구문',pattern:'동사-ing …, 주어 + 동사 …',adjunctDescriptionKo:'주절 주어의 동작을 나타내는 분사구를 주절 앞이나 뒤에 쓰고 쉼표로 나눕니다. 동사에 필요한 목적어·보어를 갖추세요. -ing 자체는 현재시제가 아닙니다.',shortDescriptionKo:'주절 주어가 하는 동작을 문장 앞에 덧붙입니다. 분사부의 목적어·보어와 완전한 주절을 확인합니다. -ing 자체는 현재시제가 아닙니다.'},
+ {order:350,tag:'CLAUSE.PARTICIPIAL.PASSIVE',titleKo:'과거분사 분사구문',pattern:'과거분사 …, 주어 + 동사 …',adjunctDescriptionKo:'주절 주어가 받는 동작을 나타냅니다. 과거분사나 being + 과거분사로 시작하는 분사구를 주절 앞이나 뒤에 쓰고 쉼표로 나눕니다. by + 행위자는 생략할 수 있습니다.',shortDescriptionKo:'주절 주어가 받는 동작을 문장 앞에 덧붙입니다. by 행위자는 선택 사항이며 수동이 가능한 동사 용법이어야 합니다. 과거분사 자체는 과거시제가 아닙니다.'}
 ]);

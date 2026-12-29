@@ -101,7 +101,7 @@ export function attachMonster(element,enemy,name,prepared,settings){
     }
   }
   bindPoses(prepared);
-  const reset=(killed,state,options,phaseId)=>{epoch++;clearTimeout(timer);animation?.cancel();animation=null;pending=null;delete element.dataset.impactHold;motion.style.animationPlayState='';reaction.style.opacity='';reaction.style.filter='';dead=!!killed;setState(state,options,phaseId);pose=dead?'hit':'idle';motion.style.opacity=dead?'0':'1';show();};
+  const reset=(killed,state,options,phaseId)=>{epoch++;clearTimeout(timer);animation?.cancel();animation=null;pending=null;delete element.dataset.impactHold;motion.style.animationPlayState='';reaction.style.opacity='';reaction.style.filter='';reaction.style.transform='';dead=!!killed;setState(state,options,phaseId);pose=dead?'hit':'idle';motion.style.opacity=dead?'0':'1';show();};
   const canvasRect=()=>art.sizes?motion.getBoundingClientRect():imageFor('idle').getBoundingClientRect();
   const view={restingRect:()=>boss?.restingRect(),impactPoint(){
       const point=clock?.point();if(point)return point;
@@ -119,6 +119,9 @@ export function attachMonster(element,enemy,name,prepared,settings){
       if(coordinated){
         pending={token,killed,bossStateAfter,phaseBreak,staticMotion};
         element.dataset.impactHold='true';motion.style.animationPlayState='paused';
+        // Catch the weight on the collision frame, preserving the fixed foot
+        // and outer scale. Hold the same pose until the shared recoil clock.
+        if(!staticMotion&&profile?.quake)reaction.style.transform='scaleY('+(1-profile.compression*.65)+')';
         if(!staticMotion&&!clock)reaction.style.filter=`brightness(${1.08+(profile?.bodyTier??0)*.045})`;
         return;
       }
@@ -149,8 +152,12 @@ export function attachMonster(element,enemy,name,prepared,settings){
       const span=Math.max(Math.abs(body.left-center),Math.abs(body.left+body.width-center),1);
       const c=Math.min(profile.compression,Math.min(roomLeft,roomRight)/span*.5),expansion=span*c;
       const amount=Math.max(0,Math.min(1,(roomRight-expansion)/Math.max(1,profile.recoil+profile.shake),(roomLeft-expansion)/Math.max(1,profile.shake)));
-      const x=profile.recoil*amount/scale,s=profile.shake*amount/scale;
-      const flash=reaction.style.filter||'brightness(1)';reaction.style.filter='';
+      const mobile=doc.documentElement.dataset.handheld==='true';
+      const drift=mobile?Math.min(amount,2/Math.max(1,profile.recoil+profile.shake)):amount;
+      const x=profile.recoil*drift/scale,s=profile.shake*drift/scale;
+      const lift=Math.min(mobile?2:4,(profile.drop??0)*.32)/scale;
+      const start=reaction.style.transform||'translate(0,0)';
+      const flash=reaction.style.filter||'brightness(1)';reaction.style.filter='';reaction.style.transform='';
       // One owner, one clock. Keep feet planted during compression, then let
       // light follow the alpha silhouette as it dissolves into the last motes.
       // A tight horizontal fit limits lateral expansion, not compression.
@@ -162,17 +169,17 @@ export function attachMonster(element,enemy,name,prepared,settings){
         {offset:.28,opacity:1,transform:'scale(1.025)',filter:'brightness(1.4) drop-shadow(0 0 6px #a5f6ff)'},
         {opacity:0,transform:'scale(.96) translateY(-3%)',filter:'brightness(1.2)'}
       ]:p.killed?[
-        {opacity:1,transform:'translate(0,0)',filter:flash},
+        {opacity:1,transform:start,filter:flash},
         {offset:.12,opacity:1,transform:compress,filter:'brightness(1.05)'},
         {offset:.26,opacity:1,transform:compress,filter:'brightness(1.05)'},
         {offset:.47,clipPath:'ellipse(80% 80% at 50% 50%)',opacity:.86,transform:'translate(0,0)',filter:rim},
-        {offset:.81,clipPath:'ellipse(8% 12% at 50% 50%)',opacity:0,transform:'translate(0,0)',filter:rim+' blur(4px)'},
+        {offset:boss ? .92 : .81,clipPath:'ellipse(8% 12% at 50% 50%)',opacity:0,transform:'translate(0,0)',filter:rim+' blur(4px)'},
         {opacity:0,transform:'translate(0,0)',filter:rim}
       ]:
-       [{transform:'translate(0,0)',filter:flash},
+       [{transform:start,filter:flash},
         {offset:.18,transform:`translate(${x+s}px,0) scale(${1+c},${1-press})`,filter:'brightness(1)'},
-        {offset:.4,transform:`translate(${-s}px,0)`},
-        {offset:.65,transform:`translate(${s/2}px,0) scaleY(${1-(profile.bodyTier===6?press*.28:0)})`},
+        {offset:.4,transform:`translate(${-s}px,${-lift}px)`},
+        {offset:.65,transform:`translate(${s/2}px,0) scaleY(${1-(profile.bodyTier>=6?press*.28:0)})`},
         {transform:'translate(0,0)',filter:'brightness(1)'}];
       try{
         animation=reaction.animate(frames,{duration,easing:p.killed?'linear':'ease-out',fill:'forwards'});

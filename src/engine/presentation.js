@@ -692,6 +692,7 @@ export function createDOMPresentation(root, { audio, hpMax } = {}) {
       profile=impactProfile(resolution,{...options,mobile,shortLandscape:mobile&&root.ownerDocument.defaultView.matchMedia('(orientation:landscape) and (max-height:340px)').matches});
       combatImpact=createCombatImpact(root,profile,options);
       clearHighlights(); adapter.clearConnections();
+      find(root,'label')?.removeAttribute('aria-label');
       delete root.dataset.coreFallbackReason;
       if(!options.effectsOff&&!options.reducedMotion){
         try{visualSnapshot=snapshotCards();if(!visualSnapshot)abandonCopies('Missing card bounds');}
@@ -746,7 +747,7 @@ export function createDOMPresentation(root, { audio, hpMax } = {}) {
       const evidence=cue?.repeatTotal&&event.highlightCardIds?.length===1&&
         current.sentenceSnapshot.orderedTokens?.find(t=>t.cardInstanceId===event.highlightCardIds[0]);
       const short=cue?.cueKind==='PIERCE'?`남은 저항 ${event.percent}%`
-        :cue?.repeatTotal?`${(runeFxProfile(event.sourceId)?.name??label).replace(/ 룬$/,'')} ${cue.repeatIndex}/${cue.repeatTotal}`+(evidence?.surface?' · '+evidence.surface:'')
+        :cue?.repeatTotal?`${(runeFxProfile(event.sourceId)?.name??label).replace(/ 룬$/,'')} ${cue.repeatIndex}/${cue.repeatTotal}`+(evidence?.surface?' · '+evidence.surface:'')+(event.operation==='MULTIPLY'?' '+feedback.amount:'')
         :token?.surface?token.surface+(event.polishBonus>0?' · 연마':'')
         :event.sourceId==='COMPLETE_SENTENCE'?'문장 완성!'
         :feedback.delta>0&&event.operation==='ADD'?label.replace(/(?:\s*·)?\s*\+\d+$/,'')
@@ -830,8 +831,15 @@ export function createDOMPresentation(root, { audio, hpMax } = {}) {
          animate(ray,[{opacity:1,transform:'none'},{opacity:0,transform:`translate(${b.left+b.width/2-a.left-a.width/2}px,${b.top+b.height/2-a.top}px)`}],160/(settings.speed??1));
        }
      }
-     const hp=find(root,'hp');if(hp&&receipt.actualHeal>0)hp.style.color='#a4e8a1';const label=receipt.suppressed?'명사절 · 가주어 적중 — 이번 턴 회복 저지':receipt.actualHeal?`${receipt.bossId==='FINALE_SURFACE'?'서피스 스트럭처':'꿈의 도서관장'} 회복 +${receipt.actualHeal}`:`${receipt.bossId==='FINALE_SURFACE'?'서피스 스트럭처':'꿈의 도서관장'} 회복 0 · 최대 체력`;text('label',label);text('library-turn-end',label);root.dataset.corePhase='TURN_END';},
-    setPower(power) { overlay.restoreHeat();text('power', `${power} 위력`); text('score', power); },
+     const hp=find(root,'hp');if(hp&&receipt.actualHeal>0)hp.style.color='#a4e8a1';const label=receipt.suppressed?'명사절 · 가주어 적중 — 이번 턴 회복 저지':receipt.actualHeal?`${receipt.bossId==='FINALE_SURFACE'?'서피스 스트럭처':'꿈의 도서관장'} 회복 +${receipt.actualHeal}`:`${receipt.bossId==='FINALE_SURFACE'?'서피스 스트럭처':'꿈의 도서관장'} 회복 0 · 최대 체력`;text('library-turn-end',label);root.dataset.corePhase='TURN_END';},
+    setPower(power) {
+      overlay.restoreHeat();
+      if(!overlay.confirm(power))return;
+      text('label','',false);text('power','',false);text('score',power,false);
+      // A single number remains through contact. The invisible live region
+      // can still announce the committed result without a second visual cue.
+      find(root,'label')?.setAttribute('aria-label',`최종 위력 ${power}`);
+    },
     powerCue(cue) {
       if(!currentCue(cue)||!current?.finalPower)return;
       powerPlayed=true;
@@ -841,29 +849,31 @@ export function createDOMPresentation(root, { audio, hpMax } = {}) {
     charge({ duration, intensity, lowBudget=false }) {
       settings.lowBudget=lowBudget;
       root.dataset.corePhase='CHARGE';
-      // A full break is a neutral number event (zero dwell). Read the
-      // committed receipt during the existing charge, including static mode.
+      // Preserve the breach effect and audio without covering the confirmed number.
       const breach=current.scoreTimeline.find(e=>e.phase==='RESISTANCE'&&e.breakthrough);
-      text('label', breach?.labelKo??'응축'); overlay.charge(duration);
+      overlay.charge(duration);
       if(current.finalPower>0)sound('play','charge',{intensity,replaySessionId:settings.replaySessionId});
       if(breach)sound('playBreakthrough',breach.breakthrough,settings.replaySessionId,duration);
       const sigil=chargeSigil(current);
       combatImpact?.charge(duration,breach?.breakthrough,sigil);
       if(sigil)sound('playChargeEcho',settings.replaySessionId,duration);
-      if(settings.effectsOff||settings.reducedMotion){animateCore(overlay.number??find(root,'score'),[{opacity:1},{opacity:.7},{opacity:1}],duration);return;}
+      if(settings.effectsOff||settings.reducedMotion)return;
       drawCharge(duration);
-      if(!attackLayer)animateCore(overlay.number,[{opacity:1},{opacity:.65},{opacity:1}],duration);
     },
     lunge({ duration }) {
       root.dataset.corePhase='LUNGE';
-      text('label', '발사');
+      overlay.launched(duration);
       combatImpact?.lunge(duration);sound('playRelease',profile,settings.replaySessionId,duration);
       if(settings.effectsOff||settings.reducedMotion)return;
-      if(sourceStyles.size)overlay.launched();
       drawLunge(duration);
     },
-    impact({ silent=false, hpAfter, finalPower, actualHpLoss, killed, overkill, intensity,feel,zeroReason,feedbackKo }) {
-      root.dataset.corePhase='IMPACT';showBossState(current?.bossStateAfter);if(current?.bossStateAfter?.id==='DUAL_RELATIVE_SEAL'){const enemy=find(root,'enemy');if(enemy)enemy.dataset.gateOpen=String(current.bossStateAfter.unlocked);}
+    impact({ silent=false, hpAfter, finalPower, actualHpLoss, killed, feel,zeroReason,feedbackKo }) {
+      root.dataset.corePhase='IMPACT';
+      if(!silent&&zeroReason!=='INCOMPLETE_SENTENCE'){
+        sound('playImpact',profile,settings.replaySessionId,impactCues(current,profile,settings.speed));
+        if(active)impactHaptics.hit(current,profile,settings);
+      }
+      showBossState(current?.bossStateAfter);if(current?.bossStateAfter?.id==='DUAL_RELATIVE_SEAL'){const enemy=find(root,'enemy');if(enemy)enemy.dataset.gateOpen=String(current.bossStateAfter.unlocked);}
       // Freeze the existing copies at contact. Burst/recoil starts only in RECOIL.
       lungeAnimation?.finish();for(const a of coreAnimations)a?.finish();
       attackBody?.querySelector('.attack-core')?.classList.remove('in-flight');
@@ -871,21 +881,16 @@ export function createDOMPresentation(root, { audio, hpMax } = {}) {
       if(actualHpLoss>0&&!feedback?.dedicated&&!monsterViewFor(find(root,'enemy')))animate(find(root,'enemy'),[{filter:'brightness(1.25)'},{filter:'brightness(1)'}],200);
 
       for(const id of current?.consumedTemporaryCardIds??[]){const card=cardFor(id);if(card){card.dataset.shattered='true';animateCore(card,[{filter:'brightness(1)'},{filter:'brightness(2)',opacity:.5},{filter:'brightness(1)',opacity:.25}],280);}}
-      showHp(hpAfter); text('label', actualHpLoss === 0 ? (zeroReason==='INCOMPLETE_SENTENCE'?feedbackKo:zeroReason==='ACCURACY_ZERO'?'형태를 확인해 보세요 · 피해 0':'방어에 막힘 · 피해 0') : killed ? `격파! · ${actualHpLoss} 피해` : `${actualHpLoss} 피해!`, !actualHpLoss);
-      if(feedback?.label)text('label',feedback.label);
-      if(current?.bossStateAfter?.id==='TIME_GOLEM'){
-        showBossState(current.bossStateAfter);const effect=current.bossEffects.find(e=>e.phaseId);
-        if(effect)text('label',effect.labelKo+(actualHpLoss?` · 위력 ${finalPower} / 적용 피해 ${actualHpLoss}`:''));
-        if(current.phaseBreak){const layer=root.querySelector(`[data-phase-id="${current.phaseId}"]`);animate(layer,[{filter:'brightness(2)',transform:'scale(1.03)'},{filter:'brightness(.6)',transform:'scale(1)'}],800);}
+      showHp(hpAfter);
+      if(current?.bossStateAfter?.id==='TIME_GOLEM'&&current.phaseBreak){
+        const layer=root.querySelector(`[data-phase-id="${current.phaseId}"]`);
+        animate(layer,[{filter:'brightness(2)',transform:'scale(1.03)'},{filter:'brightness(.6)',transform:'scale(1)'}],800);
       }
-      if(current?.foresightResult?.blocked)text('label',effectLabel(current.foresightResult.labelKo));
-      if(killed&&profile.transition)text('label',`페이즈 돌파 · ${actualHpLoss} 피해`,false);
-      else if(killed&&overkill>0&&actualHpLoss>0){text('label',`격파! · ${actualHpLoss} 피해 · 초과 피해 +${overkill}`,false);find(root,'label')?.setAttribute('data-overkill-tier',feel.tier);}
       root.dataset.impactTier=feel.tier;
-      const remaining=current.bossStateAfter?.crystalsRemaining;
-      const guard=current.preventedDamage>0&&remaining>0?`빙결핵 ${remaining}개 남음`:null;
-      if(guard)text('label',guard+' · HP 1 보호');
-      overlay.damage(actualHpLoss,{killed,overkill,prevented:current.preventedDamage,transition:profile.transition,mechanic:guard||feedback?.progress});
+      const protection=current?.preventedDamage>0&&hpAfter===1?'HP 1 보호':null;
+      const reason=feedback?.label??current?.foresightResult?.labelKo??protection??(!actualHpLoss?feedbackKo:null);
+      find(root,'label')?.setAttribute('aria-label',[`최종 위력 ${finalPower}`,`HP 감소 ${actualHpLoss}`,reason].filter(Boolean).join(' · '));
+      overlay.damage(actualHpLoss);
       combatImpact?.impact({dedicated:feedback?.dedicated});
       if(zeroReason==='INCOMPLETE_SENTENCE'){animate(attackBody,[{opacity:1},{opacity:.4},{opacity:1}],500);return;}
       const enemy=find(root,'enemy');monsterViewFor(enemy)?.impact({attackId:current.attackId,actualHpLoss,killed,bossStateAfter:current.bossStateAfter,phaseBreak:current.phaseBreak,staticMotion:settings.effectsOff||settings.reducedMotion,coordinated:true,profile});if(enemy)enemy.dataset.defeated=String(killed);
@@ -893,10 +898,6 @@ export function createDOMPresentation(root, { audio, hpMax } = {}) {
         lungeAnimation.cancel();drawLunge(1);lungeAnimation?.finish();
       }
       bossViewFor(root)?.impact(current,feedback,bossMotion());
-      if(!silent){
-        sound('playImpact',profile,settings.replaySessionId,impactCues(current,profile,settings.speed));
-        if(active)impactHaptics.hit(current,profile,settings);
-      }
     },
     recoil({killed,feel,duration}){
       root.dataset.corePhase='RECOIL';

@@ -141,17 +141,17 @@ export function renderFinalClear(root,state,{viewer,onLobby,onSaves,onLeaderboar
   const localStatus=localSaved
     ? (sessionOnly?'이 기기에 기록이 자동 저장됐습니다. 기기 랭킹은 이번 세션에만 보관합니다.':'이 기기에 기록이 자동 저장됐습니다.')
     : (sessionOnly?'이번 세션에만 보관 중':'기기 저장이 확인되지 않았습니다.');
-  const sentence=best&&bestSentence(best.sentenceText);
+  const sentence=best?.sentenceText&&bestSentence(best.sentenceText);
   const header=el('header',{class:'finale-result-header'},
     el('span',{class:qa?'eyebrow finale-qa-notice':'eyebrow',text:qa?'지정 덱 QA · 랭킹 제외':clear&&localSaved?'✦ 50 / 50 CLEAR ✦':'원정 결과'}),
     el('h1',{text:'여정의 끝'}),
     el('p',{class:'finale-player',text:state.finale?.clearRecord?.displayName?.trim()||playerName?.trim()||'여행자'}),
-    el('p',{class:'finale-run-summary',text:`공격 ${state.stats?.attacks??0}회 · 최종 덱 ${endingPermanentDeck(state).length}장`},runBadge(state,viewer)));
+    el('p',{class:'finale-run-summary',text:`공격 ${state.stats?.attacks??0}회 · 최종 덱 ${endingPermanentDeck(state).length}장`+(state.stats?.totalPower!=null?' · '+(state.stats.powerStartAttack?'재개 후 위력 ':'누적 위력 ')+state.stats.totalPower.toLocaleString():'' )},runBadge(state,viewer)));
   const record=el('section',{class:'finale-best-attack'},
     el('h2',{text:'YOUR BEST SENTENCE'}),
-    best?[sentence.row,el('strong',{class:'finale-best-power',text:best.finalPower.toLocaleString()}),
+    best?[sentence?.row,el('strong',{class:'finale-best-power',text:best.finalPower.toLocaleString()}),
       el('small',{text:`${stageDisplayName(STAGE_BY_ID[best.stageId]??{id:best.stageId})||best.stageId} · ${best.battleNumber}번째 전투`})]
-      :el('p',{text:'최고 문장 기록이 없습니다.'}));
+      :state.stats?.bestAttack?el('strong',{class:'finale-best-power',text:state.stats.bestAttack.toLocaleString()}):el('p',{text:'최고 문장 기록이 없습니다.'}));
   const status=el('div',{class:'finale-save-state',role:'status'},
     el('span',{class:'finale-local-status',text:localStatus}),
     el('span',{class:qa?'finale-registration':'finale-registration finale-registration-status',id:'finale-registration',text:qa?'QA 기록은 공용 랭킹에 등록하지 않습니다.':registrationStatus||'공용 명예의 전당 미연결'}),
