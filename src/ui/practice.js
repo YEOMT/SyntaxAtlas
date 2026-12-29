@@ -62,7 +62,9 @@ function panel(trigger,title,build){
  const close=()=>exit();
  // Dismiss on native click. Closing on touch pointerup lets the synthesized
  // mousedown steal focus from the trigger in the newly uncovered record.
- const done=dialogButton(from?'연습으로':parent?'기록으로':'닫기',close,'secondary');
+ const back=from?'연습으로':parent?.querySelector('.reward-choices')?'보상으로':
+  parent?'기록으로':'돌아가기';
+ const done=dialogButton(back,close,'secondary');
  sheet.append(el('header',{},text(title,'h2'),done));
  document.dispatchEvent(new Event('atlas:cancel-drag'));
  original.forEach(n=>n.classList.add('practice-paused'));
@@ -203,6 +205,32 @@ function model(slot){
   surface:registry.formById[formId].surface,forms:formsForCard(definition.id,{registry})};
 }
 
+// Match the original physical copy even after a reorder. The selected form
+// and the interpreted role are separate, and nothing here grades an edit.
+function compareForms(record,slots,result){
+ const rows=[];
+ const label=(id,role)=>{
+  const form=registry.formById[id];
+  if(form.grammaticalFeatures.tense==='PAST')return '과거형';
+  if(id==='form.like.auto')return role?.selectedPos?'자동 ('+POS_LABELS[role.selectedPos]+')':'자동';
+  return formLabel(form);
+ };
+ for(const {cardInstanceId:id,selection,originIndex} of slots){
+  const original=record.sentenceSnapshot.orderedTokens[originIndex];
+  if(!original)continue;
+  const prior=original.selectionId,next=selection.formId;
+  const homograph=original.fixedTense&&(
+   prior!==next&&registry.formById[prior].surface===registry.formById[next].surface||
+   record.issues?.some(i=>i.cardIds?.includes(original.cardInstanceId)&&i.requiredTense==='PAST_PARTICIPLE')
+  );
+  if(!homograph&&prior!=='form.like.auto'&&next!=='form.like.auto')continue;
+  const previous=record.lexicalUses?.find(r=>r.cardInstanceId===original.cardInstanceId);
+  const active=result?.analysis.resolvedTokenRoles?.find(r=>r.cardInstanceId===id);
+  rows.push(text(original.surface+' · 원래 '+label(prior,previous)+' / 연습 '+label(next,active),'small'));
+ }
+ return rows.length?row(...rows):null;
+}
+
 function editor({sheet,owner,current},record,session){
  const note=el('div',{class:'practice-note'},text('연습이에요. 턴과 점수는 그대로예요.','span'),text('당시 판정 · '+studentStatus(record),'span'));
  const board=el('div',{class:'practice-board',dataset:{cardZone:'sentence'}});
@@ -298,6 +326,12 @@ function editor({sheet,owner,current},record,session){
   showTools();
   check.disabled=!slots.length;undo.disabled=!session.canUndo;reset.disabled=!session.edited;
   feedback.replaceChildren();
+  const proposal=session.offer;
+  const add=proposal&&button('연습용 '+proposal.word+' 추가',()=>current()&&edit(session.addSupport(proposal),null),'secondary');
+  const comparison=compareForms(record,slots,result);
+  if(!result&&add)feedback.append(row(add));
+  if(comparison)feedback.append(comparison);
+  feedback.scrollTop=0;
   if(!result)return;
   const message=success?(!session.edited&&!record.complete?'지금 기준에서는 맞는 문장이에요.':'좋아요! 문장이 완성됐어요.'):
    ['UNSUPPORTED','ENGINE_ERROR'].includes(a.status)?'아직 이 문장 구조는 판정하기 어려워요.':
@@ -308,7 +342,7 @@ function editor({sheet,owner,current},record,session){
   const participle=success&&a.grammarHits?.some(h=>h.validity==='VALID'&&
    (h.tag.startsWith('PARTICIPLE.')||h.tag.startsWith('CLAUSE.PARTICIPIAL.')));
   feedback.append(row(text(['현재 연습 판정',location,message,(activity||participle)&&a.credit?.praiseKo].filter(Boolean).join(' · '),'strong'),
-   result.offer&&button('연습용 '+result.offer.word+' 추가',()=>edit(session.addSupport(),null),'secondary'),
+   add,
    button(success?'다시 고치기':'계속 편집',()=>{revising=true;display();focus(slots[0].cardInstanceId);},'quiet'),
    copyButton(record,result),reviewButton(record,result)));
   for(const issue of (a.issues??[]).slice(1)){

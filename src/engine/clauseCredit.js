@@ -42,7 +42,7 @@ const label={
   ARTICLE_COUNTABILITY_MISMATCH:'관사',PRONOUN_CASE:'대명사 격',
   MISPLACED_ADVERB:'부사 위치',MISPLACED_ADJECTIVE:'형용사 위치',MISSING_INFINITIVE_TO:'to 누락',
   MISSING_COPULA:'be동사 누락',MISSING_DIRECTION_TO:'전치사 누락',VERB_ORDER:'동사 순서',
-  EXTRA_WORD:'불필요한 낱말',UNFINISHED_CLAUSE:'미완성 절',
+  CLAUSE_CONNECTOR_REQUIRED:'접속사 누락',EXTRA_WORD:'불필요한 낱말',UNFINISHED_CLAUSE:'미완성 절',
 };
 
 export function accuracyEvent(credit,issues){

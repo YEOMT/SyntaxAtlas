@@ -3,11 +3,10 @@ import {scoreBalanceForVersion} from '../data/balance.js';
 import {operationSpec,operationCardsForVersion} from '../data/operationSpec.js';
 import {cardDefinition,cardKind} from '../data/cardCatalog.js';
 import { registryForVersion, submissionRegistry, formsForCard, lexemeForCard } from '../data/language/index.js';
+import {bearsFrostCrystal} from '../engine/frostCrystalLock.js';
 // Same copy-level provenance as the crystal lock. No inference from the word.
 export function hasFrostCore(instance,combat){
-  const enemy=combat?.enemyState,meta=combat?.temporaryCardMeta?.[instance.instanceId];
-  return enemy?.bossMechanic?.id==='FROST_CRYSTAL_LOCK'&&meta?.source==='MIRROR_SNOWFIELD'
-    &&meta.battleId===enemy.id&&meta.cardDefId===instance.cardDefId&&meta.crystalBearing===true;
+  return bearsFrostCrystal(instance,combat?.enemyState,combat?.temporaryCardMeta);
 }
 export function cardModel(instance, selection = null, context='0.3.0', wordPolishPolicy) {
   const version=typeof context==='object'?context.version:context;

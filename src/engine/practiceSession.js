@@ -26,7 +26,7 @@ export function practiceOrigin(record){
   const slots=tokens.map((t,i)=>{
    checkForm(t.cardDefId,t.selectionId);
    if(['fixedCase','fixedTense'].some(k=>t[k]!==undefined&&typeof t[k]!=='boolean'))throw new Error('Invalid form lock');
-   return {cardInstanceId:'practice.'+i,cardDefId:t.cardDefId,selection:selection(t)};
+   return {cardInstanceId:'practice.'+i,originIndex:i,cardDefId:t.cardDefId,selection:selection(t)};
   });
   const [comma]=validatePunctuation(punctuation,slots.length);
   const origin={slots,bank:[],...(record.sentenceSnapshot.harborTarget===true||
@@ -40,8 +40,9 @@ export function practiceOrigin(record){
 function supplement(state,analysis,available){
  if(!available||state.slots.length>=limit||[...state.slots,...state.bank].some(s=>s.extra))return;
  const issue=analysis.issues?.[0];
- if(!issue?.expected||!Number.isInteger(issue.gap)||!analysis.credit?.examples?.length)return;
- const examples=analysis.credit.examples.map(normalize);
+ if(!issue?.expected||!Number.isInteger(issue.gap)||!Array.isArray(analysis.credit?.examples))return;
+ const examples=analysis.credit.examples.filter(s=>typeof s==='string').map(normalize);
+ if(!examples.length)return;
  const at=issue.gap;
  if(at<0||at>state.slots.length)return;
  for(const cardDefId of supportWords){
@@ -65,18 +66,25 @@ export function createPractice(record){
  const history=[];
  const canComma=origin.anchor!==undefined||record.practiceContext?.commaUnlocked===true;
  const available=Array.isArray(record.practiceContext?.support)?record.practiceContext.support.slice():[];
- let state=origin,result=null;
+ // A recorded gap may suggest a helper before the first explicit check. Only
+ // the corrected, practice-only copy is analyzed; the receipt stays untouched.
+ let state=origin,result=null,proposal=supplement(origin,record,available);
+ function replaceState(next){
+  state=next;
+  result=null;
+  proposal=same(state,origin)?supplement(origin,record,available):undefined;
+  return true;
+ }
  const at=(i,n)=>Number.isInteger(i)&&i>=0&&i<=n;
  const ids=(s,id)=>s.cardInstanceId===id;
  const apply=next=>{
   if(same(state,next))return false;
   history.push(state);
   if(history.length>100)history.shift();
-  state=next;result=null;
-  return true;
+  return replaceState(next);
  };
  return {
-  get state(){return state;},get result(){return result;},get canUndo(){return history.length>0;},canComma,
+  get state(){return state;},get result(){return result;},get offer(){return proposal;},get canUndo(){return history.length>0;},canComma,
   get changed(){
    const changed=state.slots.filter((s,i)=>!same(s,origin.slots[i])).map(s=>s.cardInstanceId);
    if(origin.anchor!==state.anchor&&state.slots.length)changed.push(state.anchor??state.slots[0].cardInstanceId);
@@ -112,20 +120,21 @@ export function createPractice(record){
    const slots=state.slots.slice();slots.splice(index,0,s);
    return apply({...state,slots,bank:state.bank.filter(x=>x!==s)});
   },
-  addSupport(){
-   if(!result?.offer)return false;
-   const {extra,at}=result.offer,slots=state.slots.slice();
+  addSupport(current=proposal){
+   if(!proposal||current!==proposal)return false;
+   const {extra,at}=proposal,slots=state.slots.slice();
    slots.splice(at,0,extra);
    return apply({...state,slots});
   },
-  undo(){if(!history.length)return false;state=history.pop();result=null;return true;},
+  undo(){return history.length>0&&replaceState(history.pop());},
   reset(){return apply(origin);},
   check(){
    if(!state.slots.length)return null;
    if(result)return result;
    const sentenceSnapshot=snapshot(state);
    const analysis=analyzeSentence(sentenceSnapshot,registry);
-   result={sentenceSnapshot,analysis,offer:supplement(state,analysis,available)};
+   proposal=supplement(state,analysis,available);
+   result={sentenceSnapshot,analysis,offer:proposal};
    return result;
   }
  };

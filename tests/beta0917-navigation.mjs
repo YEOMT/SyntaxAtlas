@@ -7,7 +7,7 @@ import {createServer} from 'vite';
 import {send,start} from './helpers/starter096.js';
 
 process.env.VITE_HALL_FIRESTORE_ENABLED='false';
-const out='.local-validation/beta0917/nav-extra';
+const out=process.argv[3]??'.local-validation/beta0917/nav-extra';
 await mkdir(out,{recursive:true});
 const server=await createServer({base:'/',logLevel:'error',server:{host:'127.0.0.1',port:0,hmr:false,watch:null}});
 await server.listen();

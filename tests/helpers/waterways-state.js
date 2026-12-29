@@ -20,8 +20,8 @@ import {grantStage6Entry,SNOW_PACKS,SNOW_REWARD_PACK} from '../../src/game/mirro
 import {EMBER_PACKS} from '../../src/data/stage7.js';
 export function checked(c,command){const r=c.dispatch(command);if(!r.ok)throw Error(command.type+': '+r.message);return r;}
 /** Explicit assigned-state fixture; never claimed as campaign play. Entry/shop routines are real. */
-export function assignedWaterways({round=0,seed='waterways.assigned',opening=0,entry=false,choice='WHO',earlierRemovals=false,ownedWords=[],version='0.8.1',legacy=false}={}){
- const Controller=version==='0.14.0'?LatestController:version==='0.12.1'?Polish0121Controller:version==='0.12.0'?LearningController:version==='0.11.0'?CurrentController:version==='0.10.2'?RecoveryController:version==='0.10.1'?PolishController:version==='0.10.0'?CorridorController:version==='0.9.0'?LibraryController:RunController;const c=new Controller({profile:{...newProfile('Waterways assigned QA'),guidedTutorialCompletedVersion:'0.2.1'}});checked(c,{type:'NEW_RUN',config:{seed}});const s=c.getState();if(legacy||!s.betaPolicy){
+export function assignedWaterways({difficulty=1,round=0,seed='waterways.assigned',opening=0,entry=false,choice='WHO',earlierRemovals=false,ownedWords=[],version='0.8.1',legacy=false}={}){
+ const Controller=version==='0.14.0'?LatestController:version==='0.12.1'?Polish0121Controller:version==='0.12.0'?LearningController:version==='0.11.0'?CurrentController:version==='0.10.2'?RecoveryController:version==='0.10.1'?PolishController:version==='0.10.0'?CorridorController:version==='0.9.0'?LibraryController:RunController;const c=new Controller({profile:{...newProfile('Waterways assigned QA'),guidedTutorialCompletedVersion:'0.2.1',...(difficulty===2?{difficulty2Unlocked:true,storyClearCount:1,finalClearIds:['qa:FINAL50_CLEAR']}:{})}});checked(c,{type:'NEW_RUN',config:{seed,...(difficulty===2?{difficulty}:{})}});const s=c.getState();if(legacy||!s.betaPolicy){
   if(s.betaPolicy)freezePreBeta(s);
   delete s.wordPolishPolicy;delete s.contentManifest.wordPolishPolicy;
   delete s.playFeedbackPolicy;delete s.contentManifest.playFeedbackPolicy;

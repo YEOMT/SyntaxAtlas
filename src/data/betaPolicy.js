@@ -13,9 +13,10 @@ export const GRADING_0910 = 'grading.0910.v1';
 export const GRADING_0911 = 'grading.0911.v1';
 export const GRADING_0915 = 'grading.0915.v1';
 export const GRADING_0916 = 'grading.0916.v1';
-export const GRADING_POLICY = 'grading.0917.v1';
+export const GRADING_0917 = 'grading.0917.v1';
+export const GRADING_POLICY = 'grading.0918.v1';
 export const RUNE_POLICY_0917 = 'rune.0917.v1';
-export const hasGrammar0917 = policy => policy===GRADING_POLICY;
+export const hasGrammar0917 = policy => policy===GRADING_0917 || policy===GRADING_POLICY;
 export const hasIndividualParticiples = value => hasGrammar0917(value?.gradingPolicy??value?.credit?.policy);
 // PR #97 predates this marker. PR #98 and later submissions carry it.
 export const RUNE_POLICY_0915 = 'rune.0915.v1';
@@ -30,7 +31,7 @@ export const hasGrammar095 = policy => policy===GRADING_095 || hasGrammar097(pol
 export const hasFairness = policy => policy===GRADING_094 || hasGrammar095(policy);
 export const hasPropositions = policy => policy===GRADING_093 || hasFairness(policy);
 // Economic rules follow the expedition. A later submission never changes them.
-const submissions = [GRADING_092,GRADING_093,GRADING_094,GRADING_095,GRADING_097,GRADING_098,GRADING_0910,GRADING_0911,GRADING_0915,GRADING_0916,GRADING_POLICY];
+const submissions = [GRADING_092,GRADING_093,GRADING_094,GRADING_095,GRADING_097,GRADING_098,GRADING_0910,GRADING_0911,GRADING_0915,GRADING_0916,GRADING_0917,GRADING_POLICY];
 export const isSubmissionPolicy = policy => submissions.includes(policy);
 export const hasRegionalRewards = run => isSubmissionPolicy(run.gradingPolicy);
 export const hasPartialCredit = run => run.gradingPolicy===PREVIOUS_GRADING || hasRegionalRewards(run);
