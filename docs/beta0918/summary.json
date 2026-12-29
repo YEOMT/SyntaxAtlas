@@ -1,0 +1,156 @@
+[
+  {
+    "version": "0.90.17",
+    "policy": "grading.0917.v1",
+    "rows": 1792,
+    "failures": {
+      "original_41": 82,
+      "time_role_24": 48,
+      "normal_625": 82,
+      "school": 52,
+      "contrast": 32,
+      "seal": 88,
+      "extra": 48,
+      "runon_partial": 30,
+      "causative": 6
+    },
+    "byDifficulty": {
+      "1": {
+        "normal": {
+          "FULL": 584,
+          "INVALID_CORE": 37,
+          "MINOR": 4
+        },
+        "zero": 37,
+        "minor": {
+          "MINOR": 18,
+          "LOCAL": 2
+        },
+        "wrong": {
+          "INVALID_CORE": 24,
+          "LOCAL": 2,
+          "MINOR": 8,
+          "FRAGMENT": 1
+        }
+      },
+      "2": {
+        "normal": {
+          "FULL": 584,
+          "INVALID_CORE": 37,
+          "MINOR": 4
+        },
+        "zero": 37,
+        "minor": {
+          "MINOR": 18,
+          "LOCAL": 2
+        },
+        "wrong": {
+          "INVALID_CORE": 24,
+          "LOCAL": 2,
+          "MINOR": 8,
+          "FRAGMENT": 1
+        }
+      }
+    },
+    "seal": {
+      "temporal": {
+        "inputs": 9,
+        "total": 72,
+        "flags": 40
+      },
+      "object": {
+        "inputs": 3,
+        "total": 24,
+        "flags": 0
+      },
+      "subject": {
+        "inputs": 2,
+        "total": 16,
+        "flags": 0
+      },
+      "runon": {
+        "inputs": 6,
+        "total": 48,
+        "flags": 48
+      },
+      "joined": {
+        "inputs": 6,
+        "total": 48,
+        "flags": 0
+      }
+    },
+    "runonPowerAboveJoined": 36,
+    "libraryFailures": 8,
+    "iceFailures": 1
+  },
+  {
+    "version": "0.90.18",
+    "policy": "grading.0918.v1",
+    "rows": 1792,
+    "failures": {},
+    "byDifficulty": {
+      "1": {
+        "normal": {
+          "FULL": 625
+        },
+        "zero": 0,
+        "minor": {
+          "MINOR": 18,
+          "LOCAL": 2
+        },
+        "wrong": {
+          "INVALID_CORE": 18,
+          "LOCAL": 2,
+          "MINOR": 14,
+          "FRAGMENT": 1
+        }
+      },
+      "2": {
+        "normal": {
+          "FULL": 625
+        },
+        "zero": 0,
+        "minor": {
+          "MINOR": 18,
+          "LOCAL": 2
+        },
+        "wrong": {
+          "INVALID_CORE": 18,
+          "LOCAL": 2,
+          "MINOR": 14,
+          "FRAGMENT": 1
+        }
+      }
+    },
+    "seal": {
+      "temporal": {
+        "inputs": 9,
+        "total": 72,
+        "flags": 0
+      },
+      "object": {
+        "inputs": 3,
+        "total": 24,
+        "flags": 0
+      },
+      "subject": {
+        "inputs": 2,
+        "total": 16,
+        "flags": 0
+      },
+      "runon": {
+        "inputs": 6,
+        "total": 48,
+        "flags": 0
+      },
+      "joined": {
+        "inputs": 6,
+        "total": 48,
+        "flags": 0
+      }
+    },
+    "runonPowerAboveJoined": 0,
+    "libraryFailures": 0,
+    "iceFailures": 0
+  }
+]

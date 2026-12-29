@@ -1,0 +1,88 @@
+sequence,battle,submitted,grade,frame,runes,power,actualHpLoss,kill,frost,roles,next
+1,1,you are a hard dog,FULL,frame.svc.np,,196,75,True,,,REWARD
+2,2,you like a student,FULL,frame.svo,,180,130,True,,,REWARD
+3,3,they make me well,FULL,frame.svo,rune.perfectSentence,246,246,False,,,BATTLE
+4,3,she really has homes,FULL,frame.svo,rune.perfectSentence,223,134,True,,,REWARD
+5,4,the student runs again,FULL,frame.sv,rune.perfectSentence,156,156,False,,,BATTLE
+6,4,you have really liked a home,MINOR,frame.svo,,162,34,True,,,REWARD
+7,5,dogs really like gifts,FULL,frame.svo,rune.perfectSentence,200,200,False,,,BATTLE
+8,5,she sees you,FULL,frame.svo,rune.perfectSentence,186,60,True,,,REWARD
+9,6,a dog has been running,FULL,frame.sv,rune.perfectSentence,281,281,False,,,BATTLE
+10,6,students like the new teacher,FULL,frame.svo,rune.perfectSentence,218,64,True,,,REWARD
+11,7,teachers make her homes,FULL,frame.svoo,rune.perfectSentence,295,295,False,,,BATTLE
+12,7,I have liked your small gift,FULL,frame.svo,rune.perfectSentence,354,325,True,,,REWARD
+13,8,I was running well again,FULL,frame.sv,rune.perfectSentence,326,290,True,,,REWARD
+14,9,she is seeing a gift,FULL,frame.svo,rune.perfectSentence,337,310,True,,,REWARD
+15,10,the student likes running well,FULL,frame.svo,rune.perfectSentence,291,291,False,,,BATTLE
+16,10,I really see a dog,FULL,frame.svo,rune.perfectSentence,227,59,True,,,REWARD
+17,11,you will be running well again,FULL,frame.sv,rune.perfectSentence,365,365,False,,,BATTLE
+18,11,she has made homes,MINOR,frame.svo,,129,25,True,,,REWARD
+19,12,you saw students making homes,FULL,frame.svoc,rune.perfectSentence,450,200,False,,,BATTLE
+20,12,dogs enjoy small gifts,FULL,frame.svo,rune.perfectSentence,191,191,False,,,BATTLE
+21,12,they need a home,FULL,frame.svo,rune.perfectSentence,186,9,False,,,BATTLE
+22,12,she will be new,FULL,frame.svc.adj,rune.perfectSentence,266,200,True,,,REWARD
+23,13,they have really run well with me,FULL,frame.sv,rune.perfectSentence,366,366,False,,,BATTLE
+24,13,you are a small teacher,FULL,frame.svc.np,rune.perfectSentence,259,134,True,,,REWARD
+25,14,you are running,FULL,frame.sv,rune.perfectSentence,228,228,False,,,BATTLE
+26,14,teachers will have really made a small gift again,FULL,frame.svo,rune.perfectSentence,593,302,True,,,REWARD
+27,15,I like being new,FULL,frame.svo,rune.perfectSentence,324,324,False,,,BATTLE
+28,15,a dog is really small,FULL,frame.svc.adj,rune.perfectSentence,251,246,True,,,REWARD
+29,16,she enjoys making a home again,FULL,frame.svo,rune.perfectSentence,367,367,False,,,BATTLE
+30,16,you are really small,FULL,frame.svc.adj,rune.perfectSentence,243,233,True,,,REWARD
+31,17,they have seen the teacher and small dogs need homes,FULL,frame.svo,rune.perfectSentence,923,923,False,,,BATTLE
+32,17,gifts will be liked again,FULL,frame.sv,rune.perfectSentence,379,77,True,,,REWARD
+33,18,you really like running,FULL,frame.svo,rune.perfectSentence,395,395,False,,,BATTLE
+34,18,make a small home again,FULL,frame.svo,rune.perfectSentence rune.longSentence,507,245,True,,,REWARD
+35,19,she needs a dog for their teacher,FULL,frame.svo,rune.perfectSentence rune.longSentence,540,540,False,,,BATTLE
+36,19,you run well,FULL,frame.sv,rune.perfectSentence,206,140,True,,,REWARD
+37,20,you will see the home that they make,FULL,frame.svo,rune.perfectSentence rune.longSentence,1324,740,True,,,REWARD
+38,21,I will make them teachers,FULL,frame.svoc,rune.perfectSentence rune.longSentence,922,800,True,,,REWARD
+39,22,I really see dogs that are for you,FULL,frame.svo,rune.perfectSentence rune.longSentence,1132,1132,False,,,BATTLE
+40,22,she needs a small gift,FULL,frame.svo,rune.perfectSentence rune.longSentence,466,168,True,,,REWARD
+41,23,they see her running and teachers are smaller than homes,FULL,frame.svoc,rune.perfectSentence rune.svoc rune.longSentence,6650,760,True,,,REWARD
+42,24,you need new homes for students,FULL,frame.svo,rune.perfectSentence rune.longSentence,651,651,False,,,BATTLE
+43,24,a teacher enjoys running,FULL,frame.svo,rune.perfectSentence,286,179,True,,,REWARD
+44,25,she likes to be small,FULL,frame.svo,rune.perfectSentence rune.longSentence,796,796,False,,,BATTLE
+45,25,need a new teacher,FULL,frame.svo,rune.perfectSentence,241,104,True,,,REWARD
+46,26,I have liked to run hard,FULL,frame.svo,rune.perfectSentence rune.longSentence,1416,970,True,,,REWARD
+47,27,you are small enough,FULL,frame.svc.adj,rune.perfectSentence,392,392,False,3,,BATTLE
+48,27,dogs will enjoy new homes twice,FULL,frame.svo,rune.perfectSentence rune.longSentence,739,739,False,2,,BATTLE
+49,27,they are harder than teachers,FULL,frame.svc.adj,rune.perfectSentence rune.longSentence,1013,468,False,1,,BATTLE
+50,27,she needs more students,FULL,frame.svo,rune.perfectSentence,245,1,True,0,,REWARD
+51,28,a small teacher really likes running hard,FULL,frame.svo,rune.perfectSentence rune.longSentence,707,707,False,,,BATTLE
+52,28,students will have made the gift,FULL,frame.svo,rune.perfectSentence rune.longSentence,936,253,True,,,REWARD
+53,29,the small student will run well again,FULL,frame.sv,rune.perfectSentence rune.longSentence,520,520,False,,,BATTLE
+54,29,I like to be new,FULL,frame.svo,rune.perfectSentence rune.longSentence,657,520,True,,,REWARD
+55,30,I will enjoy running for you again,FULL,frame.svo,rune.perfectSentence rune.longSentence,830,830,False,,,BATTLE
+56,30,they are teachers with small dogs,FULL,frame.svc.np,rune.perfectSentence rune.longSentence,487,290,True,,,REWARD
+57,31,she will make you really well,FULL,frame.svo,rune.perfectSentence rune.longSentence,647,647,False,,,BATTLE
+58,31,a dog that needs gifts is hard,FULL,frame.svc.adj,rune.perfectSentence rune.longSentence,868,553,True,,,REWARD
+59,32,she enjoys making a small home,FULL,frame.svo,rune.perfectSentence rune.longSentence,807,807,False,,,BATTLE
+60,32,they are teachers and you run hard,FULL,frame.svc.np,rune.perfectSentence rune.longSentence,899,899,False,,,BATTLE
+61,32,the dog really likes a gift,FULL,frame.svo,rune.perfectSentence rune.longSentence,629,194,True,,,REWARD
+62,33,I like a gift that teachers need,FULL,frame.svo,rune.perfectSentence rune.longSentence,1761,1280,True,,,REWARD
+63,34,they need a teacher who enjoys running,FULL,frame.svo,rune.perfectSentence rune.longSentence,2072,1360,True,,,REWARD
+64,35,I see the student making gifts,FULL,frame.svoc,rune.perfectSentence rune.svoc rune.longSentence,3069,1440,True,,,REWARD
+65,36,you will see teachers running with dogs,FULL,frame.svoc,rune.perfectSentence rune.svoc rune.longSentence,3697,1520,True,,,REWARD
+66,37,the new student who needs teachers has seen,FULL,frame.sv,rune.perfectSentence rune.longSentence,2316,2199,False,,SUBJECT,BATTLE
+67,37,a gift that she makes is small,FULL,frame.svc.adj,rune.perfectSentence rune.longSentence,1657,1,True,,SUBJECT OBJECT,REWARD
+68,38,I really see a dog running,FULL,frame.svoc,rune.perfectSentence rune.svoc rune.longSentence,2920,1700,True,,,REWARD
+69,39,she has really liked new teachers that will make students,FULL,frame.svo,rune.perfectSentence rune.longSentence,3322,1800,True,,,REWARD
+70,40,they make the student small,FULL,frame.svoc,rune.perfectSentence rune.svoc rune.longSentence,2508,1900,True,,,REWARD
+71,41,she makes you like the new gift,FULL,frame.svoc,rune.perfectSentence rune.svoc rune.longSentence,3107,2000,True,,,REWARD
+72,42,she will have made you run well,FULL,frame.svoc,rune.perfectSentence rune.svoc rune.longSentence,6364,3000,True,,,REWARD
+73,43,I will make you run really well with dogs,FULL,frame.svoc,rune.perfectSentence rune.svoc rune.longSentence,4567,2500,True,,,REWARD
+74,44,I made the teacher run really hard,FULL,frame.svoc,rune.perfectSentence rune.svoc rune.longSentence,3818,2900,True,,,REWARD
+75,45,I had made a teacher small again,FULL,frame.svoc,rune.perfectSentence rune.svoc rune.longSentence,7897,3300,True,,,REWARD
+76,46,they had made the dog well,FULL,frame.svo,rune.perfectSentence rune.longSentence,1397,1397,False,,,BATTLE
+77,46,I will have seen her running,FULL,frame.svoc,rune.perfectSentence rune.svoc rune.longSentence,5540,2403,True,,,REWARD
+78,47,running well they have seen me,FULL,frame.svo,rune.perfectSentence rune.longSentence,2011,2011,False,,,BATTLE
+79,47,she makes you need teachers,FULL,frame.svoc,rune.perfectSentence rune.svoc rune.longSentence,3481,2488,False,,,BATTLE
+80,47,were the dog well you would need to run again,FULL,frame.svo,rune.perfectSentence rune.longSentence,3360,1,True,,,REWARD
+81,48,they have seen the dog that likes gifts,FULL,frame.svo,rune.perfectSentence rune.longSentence,2579,2579,False,,,BATTLE
+82,48,teachers need students,FULL,frame.svo,rune.perfectSentence,218,218,False,,,BATTLE
+83,48,I will make you run again,FULL,frame.svoc,rune.perfectSentence rune.svoc rune.longSentence,5007,2503,True,,,BETWEEN_BATTLES
+84,49,you will see the teacher run,FULL,frame.svoc,rune.perfectSentence rune.svoc rune.longSentence,5310,5310,False,,,BATTLE
+85,49,I have made gifts,FULL,frame.svo,rune.perfectSentence,593,90,True,,,BETWEEN_BATTLES
+86,50,you will have made the small student run,FULL,frame.svoc,rune.perfectSentence rune.svoc rune.longSentence,7542,7542,False,,,BATTLE
+87,50,a teacher who has seen is really hard,FULL,frame.svc.adj,rune.perfectSentence rune.longSentence,2337,1458,True,,,CONTENT_COMPLETE

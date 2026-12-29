@@ -5,6 +5,9 @@ const guards=new WeakMap();
 const tapControls=new WeakSet(),completed=new WeakMap();
 const editable=n=>n?.closest?.('input,textarea,select,[contenteditable=true]');
 const scope=n=>n?.closest?.('#app,.practice-overlay,.toast,dialog.app-dialog,dialog.starter-dialog,dialog.classroom-dialog,dialog.orientation-gate,.fullscreen-help');
+// Only forward controls can mutate an offer on the next screen. Hand taps,
+// drag handles, form choices and the rune order controls keep their cadence.
+const flowControl=n=>n?.closest?.('button')&&n.closest('.shop-inventory,.shop-services,.shop-footer,.reward-choices,.reward-page,.flow-actions,.reward-target');
 const action=n=>n?.closest?.('button,[role=button],a,summary')??n;
 export const inputRevision=n=>n.closest('[data-input-revision]')?.dataset.inputRevision;
 
@@ -47,7 +50,8 @@ function trackTap(doc,row,e){
 }
 export function installInputGuard(doc=document,win=window){
  if(guards.has(doc))return guards.get(doc);
- const active=new Map(),ended=new Map(),heldKeys=new Set();let multiple=false,lastEnd=null;
+ const active=new Map(),ended=new Map(),heldKeys=new Map();let multiple=false,lastEnd=null;
+ let activation=null,boundary=null;
  const remember=(id,row)=>{
   row.disconnect?.();
   // A late compatibility click needs identity, never the old battle or dialog.
@@ -59,21 +63,46 @@ export function installInputGuard(doc=document,win=window){
  const suppress=id=>{const row=active.get(id)??ended.get(id);if(row)row.blocked=true;};
  const block=()=>{for(const row of active.values())row.blocked=true;};
  const cancel=()=>{block();doc.dispatchEvent(new Event('atlas:cancel-drag'));};
- const releaseAll=()=>{cancel();for(const [id,row]of active)remember(id,row);active.clear();heldKeys.clear();multiple=false;};
+ const releaseAll=()=>{boundary=null;activation=null;cancel();for(const [id,row]of active)remember(id,row);active.clear();heldKeys.clear();multiple=false;};
  const stop=e=>{if(e.cancelable)e.preventDefault();e.stopPropagation();};
+ // Commands run synchronously inside their activating click. Only a successful
+ // change of screen consumes that activation. Never retain its DOM or run.
+ const changeScreen=()=>{
+  block();
+  const incoming=boundary=activation;
+  activation=null;
+  // Count the re-tap window from the first destination frame. Rendering a shop
+  // on a busy device can itself take longer than a rapid second tap.
+  if(incoming&&win.requestAnimationFrame){
+   incoming.at=null;
+   // A frame timestamp can predate the synchronous render by hundreds of ms.
+   // Use the live clock after the first paint opportunity instead.
+   win.requestAnimationFrame(()=>win.requestAnimationFrame(()=>{
+    if(boundary===incoming)incoming.at=win.performance.now();
+   }));
+  }
+ };
+ const nearBoundary=e=>{
+  if(!boundary||!flowControl(e.target)||Math.hypot(e.clientX-boundary.x,e.clientY-boundary.y)>22)return false;
+  // A tap just outside a newly drawn product can be snapped onto its Buy
+  // button by touch hit-testing. Keep the same-position shop guard through
+  // the double-tap interval; scrolling, other products and keyboard are live.
+  const limit=e.pointerType==='touch'&&e.target.closest('.shop-inventory,.shop-services')?470:360;
+  return boundary.at===null||e.timeStamp-boundary.at<limit;
+ };
  // A key held past the confirmation must not activate the next focused reward.
  const keyDown=e=>{
   if(!['Enter',' '].includes(e.key))return;
   if(e.repeat&&heldKeys.has(e.key)){stop(e);return;}
-  if(e.target?.closest?.('dialog.starter-dialog'))heldKeys.add(e.key);
+  if(e.target?.closest?.('dialog.starter-dialog')||flowControl(e.target))heldKeys.set(e.key,action(e.target));
  };
- const keyUp=e=>{if(heldKeys.delete(e.key)&&!e.target?.closest?.('dialog.starter-dialog'))stop(e);};
+ const keyUp=e=>{const origin=heldKeys.get(e.key);if(heldKeys.delete(e.key)&&origin!==action(e.target))stop(e);};
  const down=e=>{
   if(e.button!==0)return;
-  ended.delete(e.pointerId);lastEnd=null;
+  ended.delete(e.pointerId);lastEnd=null;activation=null;
   if(!scope(e.target)&&!active.size)return;
   active.get(e.pointerId)?.disconnect?.();
-  const row={target:action(e.target),touch:e.pointerType==='touch',blocked:multiple};active.set(e.pointerId,row);
+  const row={target:action(e.target),touch:e.pointerType==='touch',blocked:multiple||!!nearBoundary(e)};active.set(e.pointerId,row);
   if(row.touch&&[...active.values()].filter(r=>r.touch).length>1){multiple=true;cancel();}
   if(row.touch&&!row.blocked&&tapControls.has(row.target))trackTap(doc,row,e);
   if(row.blocked&&!editable(e.target))stop(e);
@@ -113,6 +142,7 @@ export function installInputGuard(doc=document,win=window){
   }
  };
  const click=e=>{
+  activation=null;
   // Keyboard activation and text/slider editing retain their native path.
   if(editable(e.target)||e.detail===0&&!e.pointerType)return;
   // WebKit reports a tap as touch pointer 0 followed by a mouse click
@@ -122,7 +152,11 @@ export function installInputGuard(doc=document,win=window){
     Math.abs(e.clientX-lastEnd.x)<=1&&Math.abs(e.clientY-lastEnd.y)<=1;
   const row=e.pointerId==null||compatibility?lastEnd:ended.get(e.pointerId);
   const target=action(e.target);
-  if(row&&(row.blocked||!target.isConnected||!row.origin.has(target)))stop(e);
+  if((row&&(row.blocked||!target.isConnected||!row.origin.has(target)))||(!row&&nearBoundary(e)))stop(e);
+  else if(scope(e.target)){
+   const press=activation={x:e.clientX,y:e.clientY,at:e.timeStamp};
+   setTimeout(()=>{if(activation===press)activation=null;},0);
+  }
   if(row)row.blocked=true; // A repeated compatibility click is still this gesture.
  };
  const nativeSelection=e=>{
@@ -139,7 +173,7 @@ export function installInputGuard(doc=document,win=window){
  doc.addEventListener('keydown',keyDown,true);doc.addEventListener('keyup',keyUp,true);
  const resetEvents=['blur','pagehide','pageshow','hashchange','orientationchange'];
  for(const t of resetEvents)win.addEventListener(t,releaseAll);
- const guard={suppress,get blocked(){return multiple;},dispose(){
+ const guard={changeScreen,suppress,get blocked(){return multiple;},dispose(){
   releaseAll();
   for(const type of nativeEvents)doc.removeEventListener(type,nativeSelection,true);
   doc.removeEventListener('pointermove',move,true);doc.removeEventListener('scroll',scroll,true);doc.removeEventListener('lostpointercapture',lost,true);

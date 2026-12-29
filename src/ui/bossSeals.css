@@ -34,6 +34,16 @@ html[data-handheld=true] .turn-sealed .card-body[data-tight] .seal-badge { font-
 html[data-handheld=true] .turn-sealed .card-body[data-tight] .dual-usage-badge { border:none; }
 
 .frost-core-marker { position:absolute; top:1px; left:var(--core-x,56%); translate:-50%; width:16px; height:16px; max-width:var(--core-space,16px); object-fit:contain; }
+@keyframes frost-cue {
+  0%,100% { filter:none }
+  42% { filter:brightness(1.75) drop-shadow(0 0 4px #a4f7ff) drop-shadow(0 0 2px #319fda) }
+}
+.frost-cue :is(.frost-core-marker,.monster-slot [data-boss-asset="frost_core"],.boss-compact-icons:not(.core-strip),.core-strip>span:not(.broken)) {
+  animation:frost-cue 420ms ease-out;
+}
+.frost-cue-static :is(.frost-core-marker,.monster-slot [data-boss-asset="frost_core"],.boss-compact-icons:not(.core-strip),.core-strip>span:not(.broken)) {
+  outline:2px solid #a4f7ff; outline-offset:1px;
+}
 html[data-handheld=true] .frost-core-marker { width:12px; height:12px; }
 html[data-handheld=true] .word-card[data-zone=sentence] .frost-core-marker { top:-2px; left:0; translate:none; max-width:12px; }
 html[data-handheld=false] .word-card[data-zone=sentence] .frost-core-marker {

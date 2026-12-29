@@ -7,7 +7,7 @@ import {createServer} from 'vite';
 import {mountCombatQA} from './helpers/combat-ui-browser.js';
 import {start,send} from './helpers/starter096.js';
 
-const dir='.local-validation/beta0917';
+const dir=process.argv[2]??'.local-validation/beta0917';
 const clear=JSON.parse(await readFile(dir+'/clear1.json','utf8'));
 const losing=start('traveler',{seed:'record-917-10'});
 send(losing,'START_BATTLE');

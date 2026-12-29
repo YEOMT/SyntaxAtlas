@@ -1,3 +1,5 @@
+**Syntax Atlas 0.9.18 베타** · [검수와 원정 결과](docs/beta0918/REPORT.md) · [문법과 판정 근거](docs/beta0918/PARSER.md) · [학습·설원](docs/beta0918/LEARN.md) · [보상과 상점 입력](docs/beta0918/INPUT.md)
+
 **Syntax Atlas 0.9.17 베타** · [패치 검증](docs/beta0917/REPORT.md) · [분사와 월장석](docs/beta0917/GRAMMAR.md) · [타격 전후 영상](docs/beta0917/IMPACT.md) · [뒤로가기와 복구](docs/beta0917/NAVIGATION.md)
 
 **Syntax Atlas 0.9.16 베타** · [문법·룬·회귀검사](docs/beta0916/REPORT.md) · [종전 원정과 기록](docs/beta0916/SAVES.md) · [학생 판정 확인](docs/beta0916/REVIEW.md) · [장문 점수와 강화 표시](docs/beta0916/FEEL.md)

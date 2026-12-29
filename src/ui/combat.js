@@ -41,6 +41,22 @@ import {isGuided,tutorialCommand,guidedAllowed} from '../game/guidedTutorial.js'
 const displayedSealKeys=new WeakMap();
 let operationCommandSerial=0;
 
+// Run once at the input boundary, after bossArena has cleared the hit effects.
+// The key deliberately ignores hand edits, pagination and rotation.
+const lastFrostCue=new WeakMap();
+function showFrostCue(root,shell,combat,battleKey){
+ const enemy=combat.enemyState,lock=enemy.bossMechanic;
+ if(combat.phase!=='EDIT'||enemy.hp!==1||lock?.id!=='FROST_CRYSTAL_LOCK'||!lock.crystalsRemaining)return;
+ const key=battleKey+':'+lock.appliedAttackIds.length;
+ if(lastFrostCue.get(root)===key)return;
+ lastFrostCue.set(root,key);
+ const reduced=document.body.classList.contains('effects-off')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+ shell.classList.add(reduced?'frost-cue-static':'frost-cue');
+ setTimeout(()=>{
+  if(lastFrostCue.get(root)===key)shell.classList.remove('frost-cue','frost-cue-static');
+ },420);
+}
+
 function stageStar(){
  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
  svg.setAttribute('viewBox','0 0 10 14');
@@ -338,6 +354,7 @@ export function renderCombat(root,state,{command,openOverlay,selected=new Set(),
   handPager=cardPager(hand,{title:()=>`나의 손패 ${combat.handIds.length}/${rules.handLimit}`,label:'손패',pageSize:14,selected:()=>selected.size,memory:retained?.handPageMemory??{page:0}});
   const commaTool=attachCommaTool(shell,combat,{command:doCommand,locked});
   placeActions();
+  if(!locked&&state.status==='BATTLE')showFrostCue(root,shell,combat,battleKey);
   // Only a live turn change stamps the new copies. First render (including a
   // restored battle) records the keys without replaying the original event.
   const seal=enemy.bossMechanic;

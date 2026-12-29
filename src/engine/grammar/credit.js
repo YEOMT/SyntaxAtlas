@@ -752,6 +752,38 @@ function recover(ts,raw,trial){
  }
 }
 
+// A successful edit proves the correction, not the student's original
+// relative. Compare its physical span (including the antecedent) with the
+// submitted order. Leave independent clauses and tense evidence untouched.
+function protectRelativeEvidence(a,tokens,proposal){
+ const indices=new Map(tokens.map((t,i)=>[id(t),i]));
+ for(const row of a.relativeClauses??[]){
+  if(row.validity!=='VALID')continue;
+  const positions=[row.antecedentHeadCardId,...row.cardIds].map(cid=>indices.get(cid));
+  const begin=positions[0],end=positions.at(-1);
+  const brokenOrder=positions.some((p,i)=>p===undefined||i>0&&p<=positions[i-1]);
+  const depends=issue=>{
+   const touches=issue.cardIds.some(cid=>row.cardIds.includes(cid));
+   const gap=Number.isInteger(issue.gap)&&issue.gap>begin&&issue.gap<=end;
+   const removed=issue.cardIds.some(cid=>proposal.removed?.includes(cid)&&
+    (indices.get(cid)>begin&&indices.get(cid)<=end||
+     row.relativeRole==='OBJECT'&&indices.get(cid)===end+1&&
+      ['DUPLICATE_OBJECT','EXTRA_WORD'].includes(issue.code)));
+   return touches||gap||removed;
+  };
+  const causes=a.issues.filter(issue=>proposal.issues.some(e=>e.code===issue.code&&
+   e.position===issue.position)&&(brokenOrder||depends(issue)));
+  if(!causes.length)continue;
+  row.validity='RECOVERED';
+  row.bonusEligible=false;
+  row.ownIssueIds.push(...causes.map(issue=>issue.id));
+  for(const hit of a.grammarHits)if(hit.relativeClauseId===row.id){
+   hit.validity='RECOVERED';
+   hit.bonusEligible=false;
+  }
+ }
+}
+
 // A deletion proof can establish clause boundaries, but a structure
 // crossing the removed marker is not an unassisted goal or rune witness.
 function markInterrupted(a,issue,tokens,includePhrase=false){
@@ -912,7 +944,8 @@ export function gradeSubmission(base,tokens,registry,punctuation,harborTarget=fa
  const trial=trials(tokens,registry,punctuation,harborTarget&&hasGrammar0915(registry.gradingPolicy));
  const current=hasGrammar098(registry.gradingPolicy);
  const a={...base};
- const proposal=(hasGrammar0915(registry.gradingPolicy)&&base.status==='INVALID_CORE'&&finitePastRepair(tokens,trial))||
+ const missingLink=registry.syntax0918&&base.issues.find(e=>e.code==='CLAUSE_CONNECTOR_REQUIRED'&&Number.isInteger(e.gap));
+ const proposal=missingLink?null:(hasGrammar0915(registry.gradingPolicy)&&base.status==='INVALID_CORE'&&finitePastRepair(tokens,trial))||
     (hasGrammar0910(registry.gradingPolicy)&&(placeRepair(tokens,base,trial)||complementRepair(tokens,base,trial)))||
     (complete(base)&&repeatedAdjuncts(tokens,base,trial))||
     (current&&['INVALID_CORE','VALID_WITH_ISSUES'].includes(base.status)&&commandForm(tokens,trial,punctuation))||
@@ -964,7 +997,11 @@ export function gradeSubmission(base,tokens,registry,punctuation,harborTarget=fa
  }
  if(hasPropositions(registry.gradingPolicy)&&proposal?.interruption!=null)
   markInterrupted(a,a.issues.find(i=>i.position===proposal.interruption),tokens,hasGrammar0911(registry.gradingPolicy));
- if(!zero&&a.issues.length&&!examples.length)examples=corrections(a,tokens,trial);
+ if(registry.syntax0918&&proposal?.base)protectRelativeEvidence(a,tokens,proposal);
+ if(missingLink){
+  const fixed=trial.insert(missingLink.gap,missingLink.expected);
+  if(fixed&&trial.parse(fixed)?.status==='VALID')examples=[trial.example(fixed)];
+ }else if(!zero&&a.issues.length&&!examples.length)examples=corrections(a,tokens,trial);
  // A noun/verb homograph after HAVE can support either a missing article
  // or a missing participle. Keep the original choices and show both readings.
  if(a.issues.length===1&&a.issues[0].code==='AUXILIARY_FORM_REQUIRED'){
@@ -995,7 +1032,7 @@ export function gradeSubmission(base,tokens,registry,punctuation,harborTarget=fa
   clauses.length>1&&clauses[0].grade==='FULL'?'첫 번째 절은 잘 만들었어요.':
   grade==='FRAGMENT'?'주어와 동사를 찾았어요.':
   a.issues[0]?.code==='MISPLACED_ADVERB'?'주어와 동사가 잘 맞아요.':'문장의 뜻을 파악할 수 있어요.');
- if(clauses.length===2&&clauses[0].grade==='FULL'&&clauses[1].role==='COORDINATE'&&clauses[1].grade!=='FRAGMENT'){
+ if(!missingLink&&clauses.length===2&&clauses[0].grade==='FULL'&&clauses[1].role==='COORDINATE'&&clauses[1].grade!=='FRAGMENT'){
   for(const issue of a.issues)if(issue.clauseId===clauses[1].id)issue.messageKo='두 번째 절에서 '+issue.messageKo;
  }
  // A generic rejection covers the entire input. Unless incompleteFeedback

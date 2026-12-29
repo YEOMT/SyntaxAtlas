@@ -60,6 +60,12 @@ export function correction(tokens,registry,issue,indices,context={}){
      const expected=formFor(f=>f.tense===tense);
      const result=point(expected,`${aux.surface} 뒤에는 ${label}를 써요.`);
      if(registry.gradingPolicy&&expected===t.surface){
+      if(registry.syntax0918&&t.fixedTense&&tense==='PAST_PARTICIPLE'&&indices.length>1){
+       const selected=registry.formById[t.selectionId]?.grammaticalFeatures.tense;
+       const choice={PAST:'과거형',PRESENT:'현재형',BASE:'원형'}[selected];
+       if(choice)return {...result,expected,requiredTense:tense,
+        messageKo:`${i+1}번째 ${t.surface} · 선택한 ${choice}과 과거분사의 철자는 같아요. ${aux.surface} 뒤에서는 ‘과거분사’를 골라 보세요.`};
+      }
       return {...result,expected,requiredTense:tense,
        messageKo:`${i+1}번째 ${t.surface} · 철자는 같아요. 형태에서 ${label}${tense==='PAST_PARTICIPLE'?'(p.p.)':''}를 선택하세요.`};
      }

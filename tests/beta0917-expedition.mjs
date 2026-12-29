@@ -6,7 +6,7 @@ import {attack} from './helpers/attack098.js';
 import {start,send,resume} from './helpers/starter096.js';
 
 const flow=process.argv[2]??'../beta0916-spec/LEGACY/QA/flow';
-const out='.local-validation/beta0917';
+const out=process.argv[3]??'.local-validation/beta0917';
 mkdirSync(out,{recursive:true});
 for(const difficulty of [1,2]){
  const c=start('traveler',{difficulty,seed:'school-7'});
@@ -19,7 +19,7 @@ for(const difficulty of [1,2]){
   const result=send(c,cmd.type,cmd);
   if(cmd.type==='SUBMIT'){
    const r=result.resolution;
-   assert.equal(r.sentenceSnapshot.gradingPolicy,'grading.0917.v1');
+   assert.equal(r.sentenceSnapshot.gradingPolicy,'grading.0918.v1');
    const [battle,prior,hp,killed]=references[count++];
    assert.equal(r.killed,killed);
    assert.equal(r.actualHpLoss,hp);
