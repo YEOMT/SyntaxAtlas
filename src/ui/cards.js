@@ -83,7 +83,20 @@ export function wordCard(model, { zone, displayMode=zone??'catalog', onActivate,
 }
 export function formMenu(model, forms, onSelect, { onMoveLeft, onMoveRight, onRemove, onCopy, onSwap, editor=false } = {}) {
   let view;forms=visibleForms(model.pos,forms);
-  const choices = el('div', { class: 'form-choices' }, forms.map(form => { const duplicate = forms.filter(f => f.surface === form.surface).length > 1; const choice = tapButton('', () => { view.close(); onSelect(form.id || form.formId); }, `form-choice ${form.aliasFormIds.includes(model.formId) ? 'current' : ''}`, { 'aria-label': `형태 ${form.surface}${duplicate ? ` · ${form.labelKo}` : ''}`, dataset: { formId: form.id || form.formId,formAliases:form.aliasFormIds.join(' ') } }); choice.append(el('strong', { text: form.surface }), el('small', { text: form.id==='form.be.base'?'원형':isIngForm(form)?'-ing형':formLabel(form) || '기본형' })); return choice; }));
+  const choices = el('div', {class:'form-choices'}, forms.map(form => {
+    const duplicate=forms.some(other=>other!==form&&other.surface===form.surface);
+    const id=form.id||form.formId;
+    const label=id==='form.be.base'?'원형':isIngForm(form)?'-ing형':formLabel(form)||'기본형';
+    // A word such as read has three distinct choices with identical spelling.
+    const role=duplicate&&label==='원형'&&form.grammaticalFeatures?.tense==='PRESENT'?'원형 · 현재':label;
+    const choice=tapButton('',()=>{view.close();onSelect(id);},
+      'form-choice'+(form.aliasFormIds.includes(model.formId)?' current':''),{
+        'aria-label':'형태 '+form.surface+(duplicate?' · '+role:''),
+        dataset:{formId:id,formAliases:form.aliasFormIds.join(' ')}
+      });
+    choice.append(el('strong',{text:form.surface}),el('small',{text:role}));
+    return choice;
+  }));
   const extras = el('div', { class: 'dialog-actions wrap' }, onMoveLeft && tapButton(editor?'← 앞으로':'← 왼쪽으로', () => { view.close(); onMoveLeft(); }, 'secondary'), onMoveRight && tapButton(editor?'뒤로 →':'오른쪽으로 →', () => { view.close(); onMoveRight(); }, 'secondary'), onSwap && tapButton('손패와 맞교환', () => { view.close(); onSwap(); }, 'secondary'), onCopy && tapButton('한 장 복사', () => { view.close(); onCopy(); }, 'secondary'), onRemove && tapButton(editor?'손패로 회수':'카드 회수', () => { view.close(); onRemove(); }, 'secondary'));
   view = modal(`${model.surface} · ${editor?'카드 편집':'형태 선택'}`, [editor&&el('p',{class:'card-editor-current',text:`현재 형태 · ${model.surface}`}),choices, extras,editor&&el('div',{class:'dialog-actions'},tapButton('취소',()=>view.close(),'quiet'),tapButton('완료',()=>view.close(),'primary'))]);
   view.dialog.classList.add('form-dialog');

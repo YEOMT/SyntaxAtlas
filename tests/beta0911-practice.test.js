@@ -22,7 +22,7 @@ test('P01–02 separate current practice from an old FULL and ZERO',()=>{
  assert.equal(grade(p),'MINOR');
  assert.equal(p.check().analysis.issues[0].position,7);
  assert.equal(verdict(original).gradingPolicy,'grading.0910.v1');
- assert.equal(verdict(original,p.result).gradingPolicy,'grading.0918.v1');
+ assert.equal(verdict(original,p.result).gradingPolicy,'grading.0920.v1');
  assert.ok(p.setForm(id(p,7),'form.write.present'));
  assert.equal(p.result,null);
  assert.equal(grade(p),'FULL');

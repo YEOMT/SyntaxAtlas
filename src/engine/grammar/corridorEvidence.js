@@ -12,13 +12,18 @@ export function unrealResult(vp,syntax095,allowMixed){
 }
 
 /** Derive constructions from selected constituent/VP identities, never word order strings. */
-export function addCorridorEvidence(analysis,tokens,syntax095=false,allowMixed=false){
+export function addCorridorEvidence(analysis,tokens,syntax095=false,allowMixed=false,syntax0920=false){
  const {nodes,clauses,verbPhrases:vps,grammarHits:hits,issues}=analysis;
  const token=id=>tokens.find(t=>t.cardInstanceId===id),node=id=>nodes.find(n=>n.id===id);
  const clean=vp=>vp?.finiteCardId&&vp.chainWellFormed&&!vp.issueIds.length;
  const finite=vp=>token(vp?.finiteCardId)?.surface.toLowerCase();
  const principal=id=>vps.find(v=>v.clauseId===id&&v.lexicalVerbCardId===clauses.find(c=>c.id===id)?.verbCardId);
  const pastPerfect=vp=>clean(vp)&&finite(vp)==='had'&&vp.aspects.includes('PERFECT');
+ const withholdFactualTense=vp=>{
+  vp.formTenseFamily=vp.tenseFamily;
+  vp.tenseFamily=null;
+  for(const h of hits)if(h.scopeNodeId===vp.nodeId&&['TIME.PAST','TIME.FUTURE_WILL'].includes(h.tag))h.bonusEligible=false;
+ };
  const rows=[];
  const emit=(kind,props)=>{const row={id:'corridor.'+rows.length,kind,validity:'VALID',...props};rows.push(row);hits.push({id:'hit.'+row.id,tag:'CORRIDOR.'+kind,scope:'CLAUSE',scopeNodeId:row.nodeId,cardIds:row.cardIds,validity:'VALID',comboImplemented:true,evidenceKey:kind+':'+row.nodeId,corridorEvidenceId:row.id,verbPhraseIds:row.verbPhraseIds,conditionClauseId:row.conditionClauseId??null,resultClauseId:row.resultClauseId??null,connectorCardId:row.connectorCardId??null});return row;};
  for(const n of nodes.filter(n=>n.type==='ADVERBIAL_CONNECTION'&&
@@ -27,7 +32,14 @@ export function addCorridorEvidence(analysis,tokens,syntax095=false,allowMixed=f
   const result=clauses.find(c=>c.verbCardId===n.headCardId&&direct.some(x=>x.cardIds.includes(c.verbCardId)));
   const condition=clauses.find(c=>c.parentClauseId===result?.id&&c.role==='ADVERBIAL'&&direct.some(x=>x.cardIds.includes(c.verbCardId)));
   const r=principal(result?.id),c=principal(condition?.id);
-  if(!clean(r)||!clean(c)||issues.some(i=>i.cardIds.some(id=>n.cardIds.includes(id))))continue;
+  if(!clean(r)||!clean(c)||issues.some(i=>i.cardIds.some(id=>n.cardIds.includes(id)))){
+   // A broken result cannot turn hypothetical past morphology into
+   // factual time evidence. Keep any independently well-formed perfect
+   // in the condition, without crediting the conditional or its boss hit.
+   if(syntax0920&&clean(c)&&c.tenseFamily==='PAST'&&unrealResult(r,syntax095,allowMixed))
+    withholdFactualTense(c);
+   continue;
+  }
   let kind=null;
   // Keep one construction, named for its condition, even across time frames.
   const resultPast=r.aspects.includes('PERFECT');
@@ -41,7 +53,7 @@ export function addCorridorEvidence(analysis,tokens,syntax095=false,allowMixed=f
   emit(kind,{...(allowMixed&&kind.startsWith('UNREAL')&&resultPast!==pastPerfect(c)?{mixed:true}:{}),nodeId:n.id,conditionClauseId:condition.id,resultClauseId:result.id,verbPhraseIds:[c.id,r.id],connectorCardId:n.connector,cardIds:[...n.cardIds]});
   // Mood is not factual past/future evidence for the time golem. Raw morphology
   // remains available as formTenseFamily and the selected physical forms.
-  if(kind.startsWith('UNREAL'))for(const vp of [c,r]){vp.formTenseFamily=vp.tenseFamily;vp.tenseFamily=null;vp.mood='COUNTERFACTUAL';for(const h of hits)if(h.scopeNodeId===vp.nodeId&&['TIME.PAST','TIME.FUTURE_WILL'].includes(h.tag))h.bonusEligible=false;}
+  if(kind.startsWith('UNREAL'))for(const vp of [c,r]){withholdFactualTense(vp);vp.mood='COUNTERFACTUAL';}
  }
  for(const vp of vps.filter(clean)){
   if(pastPerfect(vp))emit('PAST_PERFECT',{nodeId:vp.nodeId,verbPhraseIds:[vp.id],cardIds:[...vp.cardIds]});

@@ -37,6 +37,14 @@ export function runeCatalogBody(run,unlocks=[]){
   }));
 }
 export function runeCatalog(run){return modal('룬 도감',runeCatalogBody(run),{wide:true});}
+// Read the equipped definitions for this expedition, including older rune sets.
+export function runeOrderHelp(definitions,canMove){
+ if(!canMove)return '발동 조건을 만족하는 룬은 번호순으로 발동해요.';
+ const operations=new Set(definitions.map(r=>r.operation));
+ if(operations.has('ADD_SCORE')&&operations.has('MULTIPLY_SCORE'))
+  return '룬은 번호순으로 발동해요. 더하기 룬을 앞에 두면 뒤의 배율이 더한 점수에도 적용돼요.';
+ return '룬을 선택하고 앞으로 이동 또는 뒤로 이동을 눌러 순서를 바꿔 보세요.';
+}
 /** A single native modal survives the controller's combat re-render. Only
  * successful, revision-checked moves advance the local projection. */
 export function openEquippedRunes(run,{id,command,readonly=false,source}={}){
@@ -47,6 +55,8 @@ export function openEquippedRunes(run,{id,command,readonly=false,source}={}){
  const fromList=!id;
  const item=key=>run.runes.instances[key];
  const definition=key=>runeForVersion(item(key).runeId,run);
+ const canMove=!readonly&&!!command&&order.length>1;
+ const help=runeOrderHelp(order.map(definition),canMove);
  const back=tapButton('목록',()=>list(id),'quiet rune-back');
  const front=tapButton('앞으로 이동',()=>move(-1),'secondary rune-forward');
  const rear=tapButton('뒤로 이동',()=>move(1),'secondary rune-backward');
@@ -81,7 +91,7 @@ export function openEquippedRunes(run,{id,command,readonly=false,source}={}){
   });
   content.replaceChildren(...rows);
   if(rows.length){
-   content.append(el('p',{class:'reader-help',text:'발동 조건을 만족하는 공격 룬은 번호 순서대로 발동합니다. 목록은 위에서 아래로 읽으세요. 룬을 눌러 순서를 바꿀 수 있습니다.'}),
+   content.append(el('p',{class:'reader-help',text:help}),
     tapButton('룬 도감',()=>runeCatalog(run),'quiet'));
   }else content.append(el('p',{text:'아직 장착한 룬이 없습니다.'}));
   content.scrollTop=scroll;
@@ -91,13 +101,14 @@ export function openEquippedRunes(run,{id,command,readonly=false,source}={}){
   id=key;const rune=definition(key),{level}=item(key);
   heading.textContent=rune.nameKo+' · Lv.'+level;
   if(fromList)heading.before(back);
-  front.hidden=rear.hidden=false;
+  front.hidden=rear.hidden=readonly||!command;
   const main=el('section',{class:'equipped-detail'},runeArt(rune,{size:'detail'}),
    el('div',{},el('strong',{class:'reader-order','aria-live':'polite'}),
     el('p',{class:'reader-effect',text:rune.soloValues?runeCondition(rune)+' '+runeValue(rune,level,version):runeDescription(rune,level,version)}),rune.soloValues&&el('small',{text:participleNote}),runeNotice(rune.id,run)));
   content.replaceChildren(main);
   if(sealed(key))content.append(el('p',{class:'reader-sealed',text:['봉인 중',taskInstruction(mechanic.activeTask)].filter(Boolean).join(' · ')}));
   content.append(el('p',{class:'reader-next',text:level>=3?'최고 레벨':'다음 레벨 · Lv.'+(level+1)+' · '+runeValue(rune,level+1,version)}));
+  if(canMove)content.append(el('p',{class:'reader-help',text:help}));
   content.scrollTop=0;updateOrder();heading.focus({preventScroll:true});
  }
  function updateOrder(){

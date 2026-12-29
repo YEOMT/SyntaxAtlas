@@ -1,0 +1,13 @@
+difficulty,branch,battle,attacks,power,damage,goldAtSubmit,end,firstRejectedCommandZeroBased
+1,buy,48,2,10318,4840,238,WIN,
+1,buy,49,3,7965,5400,248,WIN,
+1,buy,50,3,11108,9000,256,WIN,
+1,pass,48,2,10318,4840,246,WIN,
+1,pass,49,3,7965,5400,256,WIN,
+1,pass,50,3,11108,9000,264,WIN,
+2,buy,48,3,7331,6200,232,WIN,
+2,buy,49,2,6962,6000,240,WIN,
+2,buy,50,2,11156,10000,249,WIN,
+2,pass,48,3,7331,6200,240,WIN,
+2,pass,49,2,6962,6000,248,WIN,
+2,pass,50,2,11156,10000,257,WIN,

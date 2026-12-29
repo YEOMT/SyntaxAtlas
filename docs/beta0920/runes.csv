@@ -1,0 +1,28 @@
+ID,이름,등급,대표 조건,대조군,기본값,Lv.1 증가량,Lv.2 증가량,Lv.3 증가량
+"rune.short","호박 룬","COMMON","I read a book.","I read a good book.",135,54,108,189
+"rune.sv","루비 룬","COMMON","I smile when she reads books.","I read books when she smiles.",208,124,249,374
+"rune.svc","사파이어 룬","COMMON","I am happy when you smile.","I smile when you are happy.",281,168,337,505
+"rune.svo","에메랄드 룬","COMMON","She likes books when I smile.","She smiles when I like books.",302,181,362,543
+"rune.perfectSentence","수정 룬","COMMON","They enjoy reading.","She enjoy reading.",151,30,60,110
+"rune.adverbs","비취 룬","COMMON","She really works very hard.","A dream makes really books.",132,45,105,240
+"rune.polished","철 룬","COMMON","I help you.","I help you.",198,10,16,24
+"rune.openingHand","금빛 룬","COMMON","initialHand","전투 시작 이전 기본값",6,2,3,4
+"rune.handSize","옥 룬","COMMON","handLimit","전투 시작 이전 기본값",10,2,3,4
+"rune.discards","구리 룬","UNCOMMON","discardActions","전투 시작 이전 기본값",4,1,2,3
+"rune.svoo","토파즈 룬","UNCOMMON","I give you the book that helps me.","I read the book that she gave me.",638,446,893,1658
+"rune.longSentence","다이아몬드 룬","RARE","I read a good book.","I read a book.",158,126,189,252
+"rune.past","화석 룬","COMMON","She wrote the story.","I have written the story.",151,30,50,70
+"rune.progressive","석영 룬","COMMON","I have been reading books.","Reading books is good.",324,30,50,70
+"rune.svoc","가넷 룬","UNCOMMON","He finds the book that I gave him useful.","He gave me the book that I find useful.",868,607,1215,2256
+"rune.presentPerfect","백금 룬","UNCOMMON","They have seen him.","They had seen him.",214,128,235,363
+"rune.clauseLink","라피스 룬","UNCOMMON","He works and I smile.","He likes books and games.",187,93,187,280
+"rune.infinitive","아쿠아마린 룬","UNCOMMON","She wants to work.","She goes to school.",226,101,248,429
+"rune.gerund","자수정 룬","UNCOMMON","She enjoys reading.","She is reading.",151,98,135,188
+"rune.passive","흑요석 룬","RARE","The story was written by him.","I see the story written by him.",274,246,424,602
+"rune.relative","아다만티움 룬","RARE","I know the school where you work.","I know where you work.",450,495,810,1170
+"rune.unrealPresent","미스릴 룬","RARE","I had seen him.","I see the smiling child.",226,226,384,565
+"rune.taaffeite","타파이트 룬","RARE","turnLimit","전투 시작 이전 기본값",6,1,1,2
+"rune.malachite","공작석 룬","UNCOMMON","turnDraw","전투 시작 이전 기본값",3,1,2,3
+"rune.roseQuartz","장미석 룬","COMMON","The kind teacher reads a good book.","He works hard.",190,24,56,120
+"rune.moonstone","월장석 룬","UNCOMMON","The smiling child reading a story written by him runs.","I have been reading.",194,165,307,476
+"rune.pinkDiamond","핑크다이아몬드 룬","RARE","I want to be helped by you.","She has seen the book.",350,175,315,490

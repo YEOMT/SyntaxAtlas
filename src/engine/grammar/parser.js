@@ -2312,7 +2312,13 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
  const imperativeTie=c=>c.mood==='IMPERATIVE'&&c.internalFrame==='frame.svoc.bare'? -1:0;
  const directQuestion=c=>polished&&word(0)==='what'&&c.tree.question?.kind==='DIRECT_WH'&&(classroom||!c.issues.length)
   ?(c.issues.length?1/(1+c.issues.length):c.tree.question.whRole==='OBJECT'?2:1):0;
- const rankCandidates=rows=>rows.sort((a,b)=>(classroom?Number(!b.issues.length)-Number(!a.issues.length):0)||directQuestion(b)-directQuestion(a)||(a.mood==='IMPERATIVE'&&b.mood==='IMPERATIVE'?(a.issues.length-b.issues.length||imperativeTie(a)-imperativeTie(b)):0)||(corridor?nominalIfs(b)-nominalIfs(a):0)||(waterways?whObjects(b)-whObjects(a):0)||(desert?(a.interpretationPriority??0)-(b.interpretationPriority??0):0)||a.issues.length-b.issues.length||(corridor?implicitRelatives(a)-implicitRelatives(b):0)||(sky?((a.compositionPriority??2)-(b.compositionPriority??2)):0)||desertAttachmentPriority(a)-desertAttachmentPriority(b)||(learning?((priority.indexOf(a.internalFrame)<0?priority.length:priority.indexOf(a.internalFrame))-(priority.indexOf(b.internalFrame)<0?priority.length:priority.indexOf(b.internalFrame))||a.senseId.localeCompare(b.senseId)):0));
+ // When two licensed chains are equally close, prefer a form-only
+ // correction over changing the printed verb (e.g. BE + past vs p.p.).
+ // No passive candidate is generated unless the verb and arguments fit.
+ const formRepairs=c=>c.issues.filter(i=>i.code==='AUXILIARY_FORM_REQUIRED'&&i.expectedFormId).length;
+ const rankCandidates=rows=>rows.sort((a,b)=>(classroom?Number(!b.issues.length)-Number(!a.issues.length):0)||directQuestion(b)-directQuestion(a)||(a.mood==='IMPERATIVE'&&b.mood==='IMPERATIVE'?(a.issues.length-b.issues.length||imperativeTie(a)-imperativeTie(b)):0)||(corridor?nominalIfs(b)-nominalIfs(a):0)||(waterways?whObjects(b)-whObjects(a):0)||(desert?(a.interpretationPriority??0)-(b.interpretationPriority??0):0)||a.issues.length-b.issues.length||
+  (registry.syntax0920&&a.issues.length?formRepairs(b)-formRepairs(a):0)||
+  (corridor?implicitRelatives(a)-implicitRelatives(b):0)||(sky?((a.compositionPriority??2)-(b.compositionPriority??2)):0)||desertAttachmentPriority(a)-desertAttachmentPriority(b)||(learning?((priority.indexOf(a.internalFrame)<0?priority.length:priority.indexOf(a.internalFrame))-(priority.indexOf(b.internalFrame)<0?priority.length:priority.indexOf(b.internalFrame))||a.senseId.localeCompare(b.senseId)):0));
 
  // Test a missing link on the original cards, before trying to delete an
  // apparent duplicate object. Both sides must stand as finite sentences.

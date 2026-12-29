@@ -4,7 +4,7 @@ import {syntax095} from './syntax095.js';
 import {syntax098} from './syntax098.js';
 import {syntax0915} from './syntax0915.js';
 import {syntax0916} from './syntax0916.js';
-import {GRADING_POLICY,GRADING_0917,hasGrammar0917,GRADING_0916,RUNE_POLICY_0917,RUNE_POLICY_0915,GRADING_0915,GRADING_0911,hasGrammar0915,GRADING_0910,GRADING_098,GRADING_097,GRADING_095,hasFairness,GRADING_094,PREVIOUS_GRADING,isBeta,isSubmissionPolicy} from '../betaPolicy.js';
+import {GRADING_POLICY,GRADING_0918,GRADING_0917,hasGrammar0917,GRADING_0916,RUNE_POLICY_0917,RUNE_POLICY_0915,GRADING_0915,GRADING_0911,hasGrammar0915,GRADING_0910,GRADING_098,GRADING_097,GRADING_095,hasFairness,GRADING_094,PREVIOUS_GRADING,isBeta,isSubmissionPolicy} from '../betaPolicy.js';
 import {addClause014} from './clause014.js';
 import {addVocabulary019} from './vocabulary019.js';
 import {punctuationFromEditor,validatePunctuation} from '../../punctuation.js';
@@ -263,9 +263,10 @@ const initial0915=freeze({...syntax0915(grading0911,index),gradingPolicy:GRADING
 export const grading0915=freeze({...initial0915,runePolicy:RUNE_POLICY_0915});
 export const grading0916=freeze({...syntax0916(grading0915,index),gradingPolicy:GRADING_0916});
 export const grading0917=freeze({...grading0916,syntax0917:true,gradingPolicy:GRADING_0917,runePolicy:RUNE_POLICY_0917});
-export const gradingRegistry=freeze({...grading0917,syntax0918:true,gradingPolicy:GRADING_POLICY});
+export const grading0918=freeze({...grading0917,syntax0918:true,gradingPolicy:GRADING_0918});
+export const gradingRegistry=freeze({...grading0918,syntax0920:true,gradingPolicy:GRADING_POLICY});
 // A classroom expedition keeps its own inventory, form IDs and prices.
-const byPolicy=new Map([grading092,grading093,grading094,grading095,grading097,grading098,grading0910,grading0911,grading0915,grading0916,grading0917,gradingRegistry]
+const byPolicy=new Map([grading092,grading093,grading094,grading095,grading097,grading098,grading0910,grading0911,grading0915,grading0916,grading0917,grading0918,gradingRegistry]
  .map(rules=>[rules.gradingPolicy,rules]));
 const viewsByPolicy=new Map([...byPolicy.values(),initial0915].map(rules=>[rules,new WeakMap()]));
 // The participle expansion and the new multiplier belong to expeditions
