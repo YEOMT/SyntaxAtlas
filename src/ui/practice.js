@@ -9,7 +9,7 @@ import {studentStatus} from '../engine/learningRecords.js';
 import {practiceContext} from '../engine/practice.js';
 import {practiceOrigin,createPractice} from '../engine/practiceSession.js';
 import {verdict,reviewReasons,reviewVerdict} from '../engine/verdict.js';
-import {GRAMMAR_GUIDE} from '../data/grammarGuideData.js';
+import {recordGrammarLabel} from '../data/grammarGuideData.js';
 import {versionLabel} from '../appVersion.js';
 import './practice.css';
 
@@ -144,7 +144,7 @@ function reviewButton(record,result){
     preview.hidden=confirm.disabled=!request;
     status.textContent=request?(result?'연습 결과를 복사해요.':'원래 공격을 복사해요.'):'이유를 골라 주세요.';
    });
-   const labels=[...new Set(body.grammarHits.map(tag=>GRAMMAR_GUIDE[tag]?.label).filter(Boolean))];
+   const labels=[...new Set(body.grammarHits.map(tag=>recordGrammarLabel(tag,result?.analysis??record)).filter(Boolean))];
    const summary=el('div',{class:'review-content'},
     sourceLine(record,result,body),
     el('p',{class:'review-grammar',text:[body.appVersion&&versionLabel(body.appVersion),...labels].filter(Boolean).join(' · ')}),
@@ -305,7 +305,9 @@ function editor({sheet,owner,current},record,session){
   const location=orderLocation(first,result.sentenceSnapshot.orderedTokens);
   const activity=success&&a.clauses?.some(c=>c.frameId==='frame.svoc'&&
    a.nonfinitePhrases?.some(n=>n.nodeId===c.objectNodeId&&n.interpretation==='GERUND'));
-  feedback.append(row(text(['현재 연습 판정',location,message,activity&&a.credit?.praiseKo].filter(Boolean).join(' · '),'strong'),
+  const participle=success&&a.grammarHits?.some(h=>h.validity==='VALID'&&
+   (h.tag.startsWith('PARTICIPLE.')||h.tag.startsWith('CLAUSE.PARTICIPIAL.')));
+  feedback.append(row(text(['현재 연습 판정',location,message,(activity||participle)&&a.credit?.praiseKo].filter(Boolean).join(' · '),'strong'),
    result.offer&&button('연습용 '+result.offer.word+' 추가',()=>edit(session.addSupport(),null),'secondary'),
    button(success?'다시 고치기':'계속 편집',()=>{revising=true;display();focus(slots[0].cardInstanceId);},'quiet'),
    copyButton(record,result),reviewButton(record,result)));

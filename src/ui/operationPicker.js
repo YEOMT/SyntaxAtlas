@@ -14,7 +14,8 @@ export function pickOperation({state,model,opened,request,command}){
  };
  const list=el('div',{class:'beta-options'}),summary=el('div',{role:'status',class:'beta-summary'});
  const cancel=button('취소',()=>view.close(),'quiet');
- const back=button('이전',()=>{cost=null;chosen.length=0;draw();},'secondary');
+ const previous=()=>{cost=null;chosen.length=0;draw();};
+ const back=button('이전',previous,'secondary');
  const confirm=button('확정',async()=>{
   if(pending||chosen.length!==count||exchange&&!cost)return;
   pending=true;confirm.disabled=true;
@@ -35,6 +36,10 @@ export function pickOperation({state,model,opened,request,command}){
  }});
  const dialog=view.dialog,title=dialog.querySelector('h2');
  dialog.classList.add('operation-picker');
+ dialog.addEventListener('cancel',event=>{
+  if(pending){event.preventDefault();return;}
+  if(cost){event.preventDefault();previous();}
+ });
  dialog.addEventListener('click',event=>{
   if(pending||event.target!==dialog)return;
   const r=dialog.getBoundingClientRect();

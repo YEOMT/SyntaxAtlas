@@ -263,7 +263,7 @@ export const POLISH_RUNES=deepFreeze(RUNES.map(r=>r.id==='rune.longSentence'?{..
 export const LIBRARY_RUNES=deepFreeze(POLISH_RUNES.map(r=>r.id==='rune.longSentence'?{...r,nameKo:'다이아몬드 룬',rarity:'RARE',color:'#ccecf6'}:r));
 export const PATCH0101_RUNES=deepFreeze([...LIBRARY_RUNES,...NEW_POLISH_RUNES]);
 const RECOVERY_RUNES=deepFreeze(PATCH0101_RUNES.map(r=>r.id==='rune.longSentence'?{...r,conditionDescriptionKo:r.conditionDescriptionKo.replace('10~16','10~24'),displayEffectSummaryKo:r.displayEffectSummaryKo.replace('10~16','10~24')}:r));
-import {hasBalance099,isBeta} from './betaPolicy.js';
+import {hasBalance099,isBeta,hasIndividualParticiples} from './betaPolicy.js';
 const betaRunes=deepFreeze([...RECOVERY_RUNES,
  ...[['taaffeite','타파이트 룬','RARE','ADD_TURN_LIMIT',[1,1,2],'최대 턴 증가 · Lv.2부터 승리 +1골드','#d694fa'],
      ['malachite','공작석 룬','UNCOMMON','ADD_TURN_DRAW',[1,2,3],'매 턴 뽑기 증가','#66e8b6']]
@@ -312,7 +312,26 @@ const balanceRunes=deepFreeze([...betaRunes,...scoreRunes].map(r=>{
    ...(condition?{conditionDescriptionKo:condition,displayEffectSummaryKo:condition,conditionKo:condition}:{}),
    ...(key==='clauseLink'?{countUnit:'절'}:key==='pinkDiamond'?{countUnit:'종'}:{})};
 }));
-export const runesForVersion=value=>hasBalance099(value)?balanceRunes:isBeta(value)?betaRunes:legacyRunes(value?.version??value);
+// Preserve the old definition, including its solo rate, on earlier expeditions.
+const individualRunes=deepFreeze(balanceRunes.map(r=>{
+ if(r.id!=='rune.moonstone')return r;
+ const condition='현재분사·과거분사마다';
+ return {...r,scope:'PER_VALID_PARTICIPLE',maxMatchesPerAttack:null,
+  conditionKo:condition,conditionDescriptionKo:condition,displayEffectSummaryKo:condition,
+  levelValues:[130,150,170].map(ratio),tailValues:[110,115,120].map(ratio),soloValues:r.levelValues};
+}));
+export function participleFactor(definition,level,ordinal,soloAdjunct){
+ const curve=soloAdjunct?definition.soloValues:ordinal>=3?definition.tailValues:definition.levelValues;
+ return curve[level-1];
+}
+export function participleRates(definition,level,{solo=true}={}){
+ const rate=(index,only=false)=>{
+  const {num,den}=participleFactor(definition,level,index,only);
+  return '×'+(num/den).toFixed(2);
+ };
+ return rate(1)+' · 셋째부터 '+rate(3)+(solo?' · 단독 분사구문 '+rate(1,true):'');
+}
+export const runesForVersion=value=>hasBalance099(value)?(hasIndividualParticiples(value)?individualRunes:balanceRunes):isBeta(value)?betaRunes:legacyRunes(value?.version??value);
 
 export function describeCountTiers(definition,values){
  return values.map(({num,den},i)=>(i+2)+definition.countUnit+(i===2?' 이상':'')+' ×'+num/den).join(' · ');

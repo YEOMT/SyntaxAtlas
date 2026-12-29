@@ -98,6 +98,6 @@ export function lastFeedback(state,mode){
   el('summary',{text:title+' · 지난 문장 보기'}),creditPanel(record),practiceActions(record));
  const view=()=>modal(title,[creditPanel(record),practiceActions(record)],{size:'grammar'});
  return el('div',{class:'board-placeholder credit-board'},
-  el('span',{text:title+' · 피해 '+number(record.actualHpLoss)}),
+  el('span',{text:title+' · 위력 '+number(record.finalPower)}),
   tapButton('지난 문장 살펴보기',view,'secondary credit-review',{'aria-haspopup':'dialog'}));
 }

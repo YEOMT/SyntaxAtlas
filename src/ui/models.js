@@ -26,7 +26,7 @@ export function cardModel(instance, selection = null, context='0.3.0', wordPolis
   const form = registry.formById[selectedId] || forms.find(f => f.id === lexeme.defaultFormId) || forms[0];
   return { id: instance.instanceId, version, wordPolishPolicy, cardKind:'WORD', temporary:instance.temporary, deer:context?.combat?.enemyState?.bossMechanic?.id==='FROST_CRYSTAL_LOCK', frostCore:hasFrostCore(instance,context?.combat), lexemeId: lexeme.id, surface: form?.surface || lexeme.lemma, pos: lexeme.pos, baseScore: wordBaseScore(card,wordPolishPolicy), polish: instance.polishLevel || 0, rarity: card.rarity, glossKo: lexeme.glossKo, formId: form?.id, forms, lexeme, definition: card, secondaryLexemes:(card.secondaryLexemeIds??[]).map(id=>registry.lexemeById[id]) };
 }
-import {describeCountTiers} from '../data/runes.js';
+import {describeCountTiers,participleRates} from '../data/runes.js';
 const runeConditions={
  taaffeite:'전투의 최대 턴',malachite:'다음 턴부터 매 턴 뽑기',
  short:'단어 카드 4장 이하로 문장을 만들면',sv:'주절이 1형식이면',svc:'주절이 2형식이면',
@@ -43,6 +43,7 @@ export function runeCondition(rune){
 }
 export function runeValue(rune,level,version){
  const value=rune.levelValues[level-1],times=r=>'×'+r.num/r.den;
+ if(rune.soloValues)return participleRates(rune,level);
  if(rune.countUnit)return describeCountTiers(rune,value);
  if(rune.id==='rune.taaffeite')return '+'+value+'턴'+(level>=2?' · 승리 시 +1골드':'');
  if(rune.id==='rune.malachite')return '+'+value+'장';
@@ -55,6 +56,7 @@ export function runeValue(rune,level,version){
 }
 export function runeDescription(rune,level=1,version='0.3.0'){
  if(!Number.isInteger(level)||level<1||level>3)return '지원하지 않는 레벨';
+ if(rune.soloValues)return runeCondition(rune)+' '+participleRates(rune,level,{solo:false});
  return runeCondition(rune)+' '+runeValue(rune,level,version);
 }
 export function runeUpgrade(rune,from,to,version){

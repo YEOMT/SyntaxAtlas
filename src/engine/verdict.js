@@ -43,6 +43,20 @@ function reading(value,n){
       (alternative==='SVOC'&&context==='HARBOR'?'HARBOR_RECIPIENT_THEME':'RECIPIENT_THEME')}};
 }
 
+// Only card positions and closed role enums leave the local receipt.
+// Never include internal IDs or copy arbitrary text from an imported save.
+function participles(analysis,tokens){
+ const position=id=>id?tokens.findIndex(t=>t.cardInstanceId===id)+1:0;
+ const roles=['ADVERBIAL_ADJUNCT','NOUN_MODIFIER','SUBJECT_COMPLEMENT','OBJECT_COMPLEMENT','MANNER','ACTIVITY'];
+ const heads=list(analysis.formUses).flatMap(use=>{
+  if(!roles.includes(use?.function)||!['ING','PP'].includes(use.resolvedMorphology)||
+     !position(use.formCardId)||!['VALID','RECOVERED'].includes(use.validity))return [];
+  return [{position:position(use.formCardId),form:use.resolvedMorphology,role:use.function,
+   target:position(use.targetHeadCardId)||null,valid:use.validity==='VALID'}];
+ });
+ return heads.length?{participles:heads}:{};
+}
+
 export function verdict(record,practice=null){
  const source=practice??record;
  const origin=practiceOrigin(source);
@@ -66,7 +80,7 @@ export function verdict(record,practice=null){
  });
  const hits=list(a.grammarHits??a.scoreableTags).map(h=>h?.tag??h).filter(tag=>tags.has(tag));
  return {schema:'syntax-atlas-verdict-v1',source:practice?'practice':'record',
-  appVersion:practice?APP_VERSION:allowed(context.appVersion,[APP_VERSION,'0.90.15','0.90.14','0.90.13','0.90.12','0.90.11','0.90.10']),
+  appVersion:practice?APP_VERSION:allowed(context.appVersion,[APP_VERSION,'0.90.16','0.90.15','0.90.14','0.90.13','0.90.12','0.90.11','0.90.10']),
   gradingPolicy:isSubmissionPolicy(policy)||policy===PREVIOUS_GRADING?policy:null,
   languagePolicy:version(s.languageVersion??a.languagePolicyVersion,/^0\.(?:[1-9]|1[01249])\.[012]$/),
   stageId:version(context.stageId,/^stage\.(?:0[1-9]|10|final)$/),
@@ -74,7 +88,7 @@ export function verdict(record,practice=null){
   sentence:text.charAt(0).toUpperCase()+text.slice(1)+'.',tokens,punctuation,
   status:allowed(a.status,['VALID','INVALID_CORE','VALID_WITH_ISSUES','UNSUPPORTED','ENGINE_ERROR']),
   grade:allowed(a.credit?.grade,['FULL','MINOR','LOCAL','FRAGMENT','ZERO']),
-  issues,...reading(a.interpretation,tokens.length),grammarHits:[...new Set(hits)],
+  issues,...reading(a.interpretation,tokens.length),...participles(a,s.orderedTokens),grammarHits:[...new Set(hits)],
   ...(!practice?{regionCount:int(record.regionCount,0,1),suppressed:bool(record.turnEndReceipt?.suppressed)}:{})};
 }
 

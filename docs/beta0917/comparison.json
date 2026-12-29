@@ -1,0 +1,32 @@
+{
+  "before": {
+    "version": "0.90.16",
+    "failed": {
+      "route": 194,
+      "transfer": 108,
+      "matrix": 856,
+      "levels": 654,
+      "difficulty": 0,
+      "records": 10,
+      "impact": 77,
+      "navigation": 10
+    }
+  },
+  "after": {
+    "version": "0.90.17",
+    "failed": {
+      "route": 0,
+      "transfer": 0,
+      "matrix": 0,
+      "levels": 0,
+      "difficulty": 0,
+      "records": 0,
+      "impact": 0,
+      "navigation": 0
+    }
+  },
+  "changes": 1854,
+  "simulationMisses": 0,
+  "unrelatedChanges": 0,
+  "unrelatedSample": []
+}

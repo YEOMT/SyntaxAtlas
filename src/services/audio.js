@@ -99,6 +99,16 @@ export function powerVoicePlan(finalPower,cue={}) {
   ],cue);
 }
 
+// Additional body and sub-bass on the same contact beat as the strike.
+// Leave room for a single sample or the upper fallback voice.
+export function contactVoicePlan({quake,actualHpLoss}={}) {
+  if(!(actualHpLoss>0)||![1,2,3].includes(quake))return [];
+  return [
+    {frequency:225-quake*20,endRatio:.74,wave:'triangle',gain:.083,delay:0,duration:.22,attack:.005,sustain:.26},
+    {frequency:95-quake*9,endRatio:.78,wave:'sine',gain:.075,delay:0,duration:.28+quake*.08,attack:.012,sustain:.34},
+  ];
+}
+
 /** Committed presentation data only: no score/RNG/state is changed by voicing. */
 export function impactVoicePlan({power=0,tier=0,layers=1,kind='hit',actualHpLoss=0}={}) {
   if (kind==='grammar') return [];
@@ -371,17 +381,26 @@ export class AudioManager {
     // Vacate the last 50ms before contact at each actual playback speed.
     const tail=Math.max(.001,...plan.map(t=>t.duration+t.delay));
     const scale=Math.max(.1,(duration-50)/1000/tail);
-    return this.playAttackTones(plan.map(t=>({...t,delay:t.delay*scale,duration:t.duration*scale})),replaySessionId)??(()=>{});
+    const release=this.playAttackTones(plan.map(t=>({...t,delay:t.delay*scale,duration:t.duration*scale})),replaySessionId);
+    const duck=release&&profile.quake&&this.duckImpact({...profile,duckGain:.78},replaySessionId);
+    return ()=>{release?.();this.resetImpactDuck(duck);};
   }
 
   /** Called once at IMPACT; all layers share the existing voice budget/SFX bus. */
   playImpact(profile={},replaySessionId,detail={}) {
     if(replaySessionId!=null&&this.attackSession?.id!==replaySessionId)return ()=>{};
     const owner=replaySessionId;
-    const id=profile.actualHpLoss>0?(profile.actualHpLoss>=600?'strike':profile.actualHpLoss>=100?'heavy':'light')
+    const power=profile.power??profile.actualHpLoss;
+    const id=profile.actualHpLoss>0?(power>=600?'strike':power>=100?'heavy':'light')
       :profile.kind==='grammar'?null:'shield';
-    const sampled=id&&this.cue(id,{owner,priority:5});
-    const cancelSound=sampled?()=>this.cancelCues(owner):this.playAttackTones(impactVoicePlan(profile),owner);
+    const lows=contactVoicePlan(profile);
+    const sampled=id&&this.cue(id,{owner,priority:5,gain:lows.length ? .8 : 1});
+    const plan=sampled?lows:lows.length?[...lows,...impactVoicePlan(profile).slice(1,2)]:impactVoicePlan(profile);
+    const cancelTones=plan.length?this.playAttackTones(plan,owner):null;
+    const cancelSound=(sampled||cancelTones)&&(()=>{
+      if(sampled)this.cancelCues(owner);
+      if(cancelTones)cancelTones();
+    });
     if(detail.crystals)this.cue('crystal',{owner,delayMs:detail.crystalDelay});
     if(detail.protection)this.cue('core_remain',{owner,gain:.36,delayMs:95});
     if(detail.phase||detail.unlock)this.cue('veil_crack',{owner,lengthMs:detail.phase?210:undefined,gain:.35});

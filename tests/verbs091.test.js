@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {writeFileSync} from 'node:fs';
 import {analyzeSentence,snapshotFromText} from '../src/engine/grammar/index.js';
-import {grading0915,grading095,grading097,grading098,grading0911,registryForVersion,makeToken} from '../src/data/language/index.js';
+import {grading0916,grading0915,grading095,grading097,grading098,grading0911,registryForVersion,makeToken} from '../src/data/language/index.js';
 import {start,choose} from './helpers/grammar0244.js';
 
 // Each entry names a registered binding and an independent, constructible example.
@@ -208,8 +208,9 @@ test('0.9.15 • verify every historical reading and the new frame inventory on 
 
 test('0.9.16 • 199 preserved readings plus an imagined activity as a direct object',()=>{
  const current=registryForVersion(start().getState());
- assert.equal(current.gradingPolicy,'grading.0916.v1');
- assert.equal(verifyVerbReadings(current,{...readings0915,
+ assert.equal(current.gradingPolicy,'grading.0917.v1');
+ assert.equal(grading0916.gradingPolicy,'grading.0916.v1');
+ for(const rules of [grading0916,current])assert.equal(verifyVerbReadings(rules,{...readings0915,
   picture:{...readings0915.picture,'svo.gerund':'She pictures working with the teacher'}
  }),200);
 });

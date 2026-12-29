@@ -1,0 +1,84 @@
+﻿suite,case,sentence,before,reason,oldRoles,expected,gradeD1,rolesD1,oldD1,powerD1,gradeD2,rolesD2,oldD2,powerD2
+matrix,compound-10,"Reading the story written by my teacher, I see a smiling child.",REJECTED,cap.participial.absolute,-,0:IA 3:PN 10:IN,FULL,0:IA 3:PN 10:IN,0,2999,FULL,0:IA 3:PN 10:IN,0,3002
+matrix,nested-1,"Reading a story written by him, I smile.",REJECTED,cap.participial.absolute,-,0:IA 3:PN,FULL,0:IA 3:PN,0,1279,FULL,0:IA 3:PN,0,1278
+matrix,nested-2,"Reading the book given to me, I smile.",REJECTED,cap.participial.absolute,-,0:IA 3:PN,FULL,0:IA 3:PN,0,2978,FULL,0:IA 3:PN,0,1490
+matrix,nested-3,"Seeing the student working at school, I smile.",REJECTED,cap.participial.absolute,-,0:IA 3:IO,FULL,0:IA 3:IO,0,1358,FULL,0:IA 3:IO,0,1359
+matrix,nested-4,"Seeing him running, I smile.",REJECTED,cap.participial.absolute,-,0:IA 2:IO,FULL,0:IA 2:IO,0,941,FULL,0:IA 2:IO,0,944
+matrix,nested-5,"Seeing a smiling child, I smile.",FULL,role coverage,0:IA,0:IA 2:IN,FULL,0:IA 2:IN,875,1076,FULL,0:IA 2:IN,875,1076
+matrix,nested-7,"Helped by a smiling teacher, I finish my homework.",FULL,role coverage,0:PA,0:PA 3:IN,FULL,0:PA 3:IN,1657,2037,FULL,0:PA 3:IN,1656,2037
+matrix,nested-8,"Having seen him running, I smile.",REJECTED,cap.participial.absolute,-,0:IA 3:IO,FULL,0:IA 3:IO,0,1149,FULL,0:IA 3:IO,0,1152
+matrix,nested-9,"Having read a story written by a friend, I smile.",REJECTED,cap.participial.absolute,-,0:IA 4:PN,FULL,0:IA 4:PN,0,1590,FULL,0:IA 4:PN,0,1592
+matrix,nested-10,"Having been invited by a smiling teacher, I smile.",FULL,role coverage,0:IA,0:IA 5:IN,FULL,0:IA 5:IN,1295,1590,FULL,0:IA 5:IN,1294,1592
+matrix,coord-1,I saw him running and smiling.,FULL,role coverage,3:IO,3:IO 5:IO,FULL,3:IO 5:IO,310,895,FULL,3:IO 5:IO,310,895
+matrix,coord-2,I saw her reading a book and writing a story.,FULL,role coverage,3:IO,3:IO 7:IO,FULL,3:IO 7:IO,430,1242,FULL,3:IO 7:IO,430,1242
+matrix,coord-3,I saw the student running and smiling.,FULL,role coverage,4:IO,4:IO 6:IO,FULL,4:IO 6:IO,340,982,FULL,4:IO 6:IO,340,982
+matrix,coord-4,I watch them playing and running.,FULL,role coverage,3:IO,3:IO 5:IO,FULL,3:IO 5:IO,260,751,FULL,3:IO 5:IO,260,751
+matrix,coord-6,The student reading a book and writing a story is my friend.,FULL,role coverage,2:IN,2:IN 6:IN,FULL,2:IN 6:IN,338,996,FULL,2:IN 6:IN,338,996
+matrix,coord-7,The book written and read by him is interesting.,FULL,role coverage,2:PN,2:PN 4:PN,FULL,2:PN 4:PN,281,830,FULL,2:PN 4:PN,281,830
+matrix,coord-8,The story written by him and read by me is good.,FULL,role coverage,2:PN,2:PN 6:PN,FULL,2:PN 6:PN,343,1011,FULL,2:PN 6:PN,343,1011
+matrix,coord-9,I want the book written and read.,FULL,role coverage,4:PO,4:PO 6:PO,FULL,4:PO 6:PO,285,822,FULL,4:PO 6:PO,285,822
+matrix,coord-10,"Running and smiling, I see the teacher.",INVALID_CORE,PARTICIPIAL_STRUCTURE,-,0:IA 2:IA,FULL,0:IA 2:IA,0,3293,FULL,0:IA 2:IA,0,1648
+matrix,adjunct-1,"Being helped by him, I smile.",INVALID_CORE,PARTICIPIAL_STRUCTURE,-,0:IA,FULL,0:IA,0,932,FULL,0:IA,0,932
+matrix,adjunct-2,"Being invited by a teacher, I visit the school.",INVALID_CORE,PARTICIPIAL_STRUCTURE,-,0:IA,FULL,0:IA,0,1636,FULL,0:IA,0,1636
+matrix,adjunct-4,"I smile, reading a book.",REJECTED,cap.participial.postposed,-,2:IA,FULL,2:IA,0,722,FULL,2:IA,0,723
+matrix,adjunct-5,"He smiles, seeing his friend.",REJECTED,cap.participial.postposed,-,2:IA,FULL,2:IA,0,722,FULL,2:IA,0,723
+matrix,adjunct-6,"She smiles, looking at me.",REJECTED,cap.participial.postposed,-,2:IA,FULL,2:IA,0,764,FULL,2:IA,0,764
+matrix,adjunct-7,"He smiles, feeling happy.",REJECTED,cap.participial.postposed,-,2:IA,FULL,2:IA,0,595,FULL,2:IA,0,595
+matrix,adjunct-8,"I smile, helped by my friend.",REJECTED,cap.participial.postposed,-,2:PA,FULL,2:PA,0,932,FULL,2:PA,0,932
+matrix,adjunct-9,"She works at home, writing a story.",REJECTED,cap.participial.postposed,-,4:IA,FULL,4:IA,0,932,FULL,4:IA,0,932
+matrix,adjunct-10,"The teacher smiles, watching the students.",REJECTED,cap.participial.postposed,-,3:IA,FULL,3:IA,0,805,FULL,3:IA,0,806
+matrix,adjunct-11,"I smile, seeing a running dog.",REJECTED,cap.participial.postposed,-,2:IA 4:IN,FULL,2:IA 4:IN,0,1076,FULL,2:IA 4:IN,0,1076
+transfer,variant-embedded-1,"Seeing a story written by her, I see a teacher.",REJECTED,cap.participial.absolute,-,0:IA 3:PN,FULL,0:IA 3:PN,0,623,FULL,0:IA 3:PN,0,623
+transfer,variant-embedded-2,"Watching him smiling, I see a teacher.",REJECTED,cap.participial.absolute,-,0:IA 2:IO,FULL,0:IA 2:IO,0,477,FULL,0:IA 2:IO,0,477
+transfer,variant-post-3,"I see a teacher, smiling.",REJECTED,cap.participial.postposed,-,4:IA,FULL,4:IA,0,304,FULL,4:IA,0,304
+transfer,variant-post-4,"I see a teacher, invited by her.",REJECTED,cap.participial.postposed,-,4:PA,FULL,4:PA,0,400,FULL,4:PA,0,400
+transfer,variant-coord-5,They saw him smiling and looking at the teacher.,FULL,role coverage,3:IO,3:IO 5:IO,FULL,3:IO 5:IO,394,1137,FULL,3:IO 5:IO,197,568
+transfer,variant-coord-6,The student smiling and looking at him is my friend.,FULL,role coverage,2:IN,2:IN 4:IN,FULL,2:IN 4:IN,249,732,FULL,2:IN 4:IN,124,366
+transfer,variant-parallel-7,"Smiling and looking at the teacher, I see a teacher.",INVALID_CORE,PARTICIPIAL_STRUCTURE,-,0:IA 2:IA,FULL,0:IA 2:IA,0,1222,FULL,0:IA 2:IA,0,611
+transfer,variant-being-8,"Being helped by her, I see a teacher.",INVALID_CORE,PARTICIPIAL_STRUCTURE,-,0:IA,FULL,0:IA,0,451,FULL,0:IA,0,451
+transfer,variant-attribute-9,"Seeing a smiling student, I see a teacher.",FULL,role coverage,0:IA,0:IA 2:IN,FULL,0:IA 2:IN,428,527,FULL,0:IA 2:IN,428,527
+transfer,variant-embedded-10,"Seeing a problem solved by a student, they smile.",REJECTED,cap.participial.absolute,-,0:IA 3:PN,FULL,0:IA 3:PN,0,395,FULL,0:IA 3:PN,0,395
+transfer,variant-embedded-11,"Watching me working, they smile.",REJECTED,cap.participial.absolute,-,0:IA 2:IO,FULL,0:IA 2:IO,0,283,FULL,0:IA 2:IO,0,283
+transfer,variant-post-12,"They smile, working.",REJECTED,cap.participial.postposed,-,2:IA,FULL,2:IA,0,157,FULL,2:IA,0,157
+transfer,variant-post-13,"They smile, invited by a student.",REJECTED,cap.participial.postposed,-,2:PA,FULL,2:PA,0,242,FULL,2:PA,0,242
+transfer,variant-coord-14,They saw me working and looking at the teacher.,FULL,role coverage,3:IO,3:IO 5:IO,FULL,3:IO 5:IO,424,1224,FULL,3:IO 5:IO,212,612
+transfer,variant-coord-15,The student working and looking at him is my friend.,FULL,role coverage,2:IN,2:IN 4:IN,FULL,2:IN 4:IN,257,756,FULL,2:IN 4:IN,128,378
+transfer,variant-parallel-16,"Working and looking at the teacher, they smile.",INVALID_CORE,PARTICIPIAL_STRUCTURE,-,0:IA 2:IA,FULL,0:IA 2:IA,0,744,FULL,0:IA 2:IA,0,372
+transfer,variant-being-17,"Being helped by a student, they smile.",INVALID_CORE,PARTICIPIAL_STRUCTURE,-,0:IA,FULL,0:IA,0,279,FULL,0:IA,0,279
+transfer,variant-attribute-18,"Seeing a working student, they smile.",FULL,role coverage,0:IA,0:IA 2:IN,FULL,0:IA 2:IN,250,307,FULL,0:IA 2:IN,250,307
+transfer,variant-embedded-19,"Seeing a plan made by a teacher, we smile.",REJECTED,cap.participial.absolute,-,0:IA 3:PN,FULL,0:IA 3:PN,0,442,FULL,0:IA 3:PN,0,442
+transfer,variant-embedded-20,"Watching her running, we smile.",REJECTED,cap.participial.absolute,-,0:IA 2:IO,FULL,0:IA 2:IO,0,254,FULL,0:IA 2:IO,0,254
+transfer,variant-post-21,"We smile, running.",REJECTED,cap.participial.postposed,-,2:IA,FULL,2:IA,0,145,FULL,2:IA,0,145
+transfer,variant-post-22,"We smile, invited by a teacher.",REJECTED,cap.participial.postposed,-,2:PA,FULL,2:PA,0,242,FULL,2:PA,0,242
+transfer,variant-coord-23,They saw her running and looking at the teacher.,FULL,role coverage,3:IO,3:IO 5:IO,FULL,3:IO 5:IO,394,1137,FULL,3:IO 5:IO,197,568
+transfer,variant-coord-24,The student running and looking at him is my friend.,FULL,role coverage,2:IN,2:IN 4:IN,FULL,2:IN 4:IN,249,732,FULL,2:IN 4:IN,124,366
+transfer,variant-parallel-25,"Running and looking at the teacher, we smile.",INVALID_CORE,PARTICIPIAL_STRUCTURE,-,0:IA 2:IA,FULL,0:IA 2:IA,0,715,FULL,0:IA 2:IA,0,357
+transfer,variant-being-26,"Being helped by a teacher, we smile.",INVALID_CORE,PARTICIPIAL_STRUCTURE,-,0:IA,FULL,0:IA,0,279,FULL,0:IA,0,279
+transfer,variant-attribute-27,"Seeing a running student, we smile.",FULL,role coverage,0:IA,0:IA 2:IN,FULL,0:IA 2:IN,236,289,FULL,0:IA 2:IN,236,289
+transfer,variant-embedded-28,"Seeing a picture taken by a friend, he sees the teacher.",REJECTED,cap.participial.absolute,-,0:IA 3:PN,FULL,0:IA 3:PN,0,665,FULL,0:IA 3:PN,0,665
+transfer,variant-embedded-29,"Watching them playing, he sees the teacher.",REJECTED,cap.participial.absolute,-,0:IA 2:IO,FULL,0:IA 2:IO,0,456,FULL,0:IA 2:IO,0,456
+transfer,variant-post-30,"He sees the teacher, playing.",REJECTED,cap.participial.postposed,-,4:IA,FULL,4:IA,0,286,FULL,4:IA,0,286
+transfer,variant-post-31,"He sees the teacher, invited by a friend.",REJECTED,cap.participial.postposed,-,4:PA,FULL,4:PA,0,417,FULL,4:PA,0,417
+transfer,variant-coord-32,They saw them playing and looking at the teacher.,FULL,role coverage,3:IO,3:IO 5:IO,FULL,3:IO 5:IO,394,1137,FULL,3:IO 5:IO,197,568
+transfer,variant-coord-33,The student playing and looking at him is my friend.,FULL,role coverage,2:IN,2:IN 4:IN,FULL,2:IN 4:IN,249,732,FULL,2:IN 4:IN,124,366
+transfer,variant-parallel-34,"Playing and looking at the teacher, he sees the teacher.",INVALID_CORE,PARTICIPIAL_STRUCTURE,-,0:IA 2:IA,FULL,0:IA 2:IA,0,1178,FULL,0:IA 2:IA,0,589
+transfer,variant-being-35,"Being helped by a friend, he sees the teacher.",INVALID_CORE,PARTICIPIAL_STRUCTURE,-,0:IA,FULL,0:IA,0,467,FULL,0:IA,0,467
+transfer,variant-attribute-36,"Seeing a playing student, he sees the teacher.",FULL,role coverage,0:IA,0:IA 2:IN,FULL,0:IA 2:IN,411,505,FULL,0:IA 2:IN,411,505
+transfer,variant-embedded-37,"Seeing a book given by him, you see a dog.",REJECTED,cap.participial.absolute,-,0:IA 3:PN,FULL,0:IA 3:PN,0,645,FULL,0:IA 3:PN,0,645
+transfer,variant-embedded-38,"Watching us reading, you see a dog.",REJECTED,cap.participial.absolute,-,0:IA 2:IO,FULL,0:IA 2:IO,0,477,FULL,0:IA 2:IO,0,477
+transfer,variant-post-39,"You see a dog, reading.",REJECTED,cap.participial.postposed,-,4:IA,FULL,4:IA,0,304,FULL,4:IA,0,304
+transfer,variant-post-40,"You see a dog, invited by him.",REJECTED,cap.participial.postposed,-,4:PA,FULL,4:PA,0,400,FULL,4:PA,0,400
+transfer,variant-coord-41,They saw us reading and looking at the teacher.,FULL,role coverage,3:IO,3:IO 5:IO,FULL,3:IO 5:IO,394,1137,FULL,3:IO 5:IO,197,568
+transfer,variant-coord-42,The student reading and looking at him is my friend.,FULL,role coverage,2:IN,2:IN 4:IN,FULL,2:IN 4:IN,249,732,FULL,2:IN 4:IN,124,366
+transfer,variant-parallel-43,"Reading and looking at the teacher, you see a dog.",INVALID_CORE,PARTICIPIAL_STRUCTURE,-,0:IA 2:IA,FULL,0:IA 2:IA,0,1222,FULL,0:IA 2:IA,0,611
+transfer,variant-being-44,"Being helped by him, you see a dog.",INVALID_CORE,PARTICIPIAL_STRUCTURE,-,0:IA,FULL,0:IA,0,451,FULL,0:IA,0,451
+transfer,variant-attribute-45,"Seeing a reading student, you see a dog.",FULL,role coverage,0:IA,0:IA 2:IN,FULL,0:IA 2:IN,428,527,FULL,0:IA 2:IN,428,527
+transfer,variant-embedded-46,"Seeing a game created by a student, the teacher smiles.",REJECTED,cap.participial.absolute,-,0:IA 3:PN,FULL,0:IA 3:PN,0,442,FULL,0:IA 3:PN,0,442
+transfer,variant-embedded-47,"Watching you dreaming, the teacher smiles.",REJECTED,cap.participial.absolute,-,0:IA 2:IO,FULL,0:IA 2:IO,0,312,FULL,0:IA 2:IO,0,312
+transfer,variant-post-48,"The teacher smiles, dreaming.",REJECTED,cap.participial.postposed,-,3:IA,FULL,3:IA,0,182,FULL,3:IA,0,182
+transfer,variant-post-49,"The teacher smiles, invited by a student.",REJECTED,cap.participial.postposed,-,3:PA,FULL,3:PA,0,266,FULL,3:PA,0,266
+transfer,variant-coord-50,They saw you dreaming and looking at the teacher.,FULL,role coverage,3:IO,3:IO 5:IO,FULL,3:IO 5:IO,424,1224,FULL,3:IO 5:IO,212,612
+transfer,variant-coord-51,The student dreaming and looking at him is my friend.,FULL,role coverage,2:IN,2:IN 4:IN,FULL,2:IN 4:IN,257,756,FULL,2:IN 4:IN,128,378
+transfer,variant-parallel-52,"Dreaming and looking at the teacher, the teacher smiles.",INVALID_CORE,PARTICIPIAL_STRUCTURE,-,0:IA 2:IA,FULL,0:IA 2:IA,0,805,FULL,0:IA 2:IA,0,402
+transfer,variant-being-53,"Being helped by a student, the teacher smiles.",INVALID_CORE,PARTICIPIAL_STRUCTURE,-,0:IA,FULL,0:IA,0,304,FULL,0:IA,0,304
+transfer,variant-attribute-54,"Seeing a dreaming student, the teacher smiles.",FULL,role coverage,0:IA,0:IA 2:IN,FULL,0:IA 2:IN,273,336,FULL,0:IA 2:IN,273,336

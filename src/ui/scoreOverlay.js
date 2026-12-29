@@ -13,6 +13,27 @@ function availableBounds(root,launched=false){
  const left=Math.max(v?.offsetLeft??0,app?.left??0)+6,right=Math.min((v?.offsetLeft??0)+(v?.width??win.innerWidth),app?.right??win.innerWidth)-6,top=Math.max(v?.offsetTop??0,app?.top??0)+4;
  const header=root.querySelector('.game-header')?.getBoundingClientRect(),safeTop=Math.max(top,header?.bottom??top)+4;
  const bottom=(v?.offsetTop??0)+(v?.height??win.innerHeight)-4;
+ // Keep the attack's single numeric node. Its flight shares the visible
+ // monster anchor (including the current golem phase), not the PNG bounds.
+ if(launched){
+  const enemy=root.querySelector('[data-presentation="enemy"]');
+  const stage=root.querySelector('.enemy-area')?.getBoundingClientRect();
+  if(stage?.height&&enemy){
+   const point=monsterViewFor(enemy)?.impactPoint();
+   const middle=point?.x??stage.left+stage.width/2;
+   const x=clamp(middle,left+8,right-8);
+   const top=Math.max(stage.top,safeTop)+2,edge=Math.min(bottom,stage.bottom)-2;
+   let room=Math.min(x-left,right-x);
+   for(const hud of root.querySelectorAll('.enemy-info,.enemy-tactics,.mobile-resources,.boss-veil')){
+    const r=hud.getBoundingClientRect();
+    if(!r.width||!r.height||r.bottom<=top||r.top>=edge)continue;
+    if(r.right<x)room=Math.min(room,x-r.right-3);
+    if(r.left>x)room=Math.min(room,r.left-x-3);
+   }
+   if(room>22&&edge-top>24)return {x,rowTop:b.top,top,bottom:edge,maxWidth:room*1.7,
+    contactY:point?.y??(top+edge)/2,labelMax:0};
+  }
+ }
  // Portrait borrows only the bonus half of the combined bonus/rune strip.
  // Actual rune art and the first card row remain unobscured; no row is added.
  const guide=doc.documentElement?.dataset.portrait==='true'&&root.querySelector('.battle-target-guide')?.getBoundingClientRect();
@@ -27,13 +48,6 @@ function availableBounds(root,launched=false){
   const maxWidth=Math.min(b.width-12,2*Math.min(x-left,right-x));
   return {x,y:b.top-34,rowTop:b.top,left,right,top:safeTop,bottom:Math.min(bottom,b.top-4),
     maxWidth,labelMax:Math.min(520,maxWidth)};
- }
- // Once the cards have converged, the landscape board has a clear left
- // wing. Show final damage there rather than over the incoming projectile.
- if(launched&&b.width>320&&b.height>=64){
-  const width=Math.min(260,b.width*.38),x=b.left+b.width*.24;
-  return {x,y:b.top+b.height*.61,rowTop:b.top,left:x-width/2,right:x+width/2,
-   top:b.top+4,bottom:b.bottom-4,maxWidth:width,labelMax:width,landscape:true};
  }
  // Keep the handheld landscape corridor between the two HUDs.
  const runes=root.querySelector('.enemy-tactics')?.getBoundingClientRect(),hp=root.querySelector('.enemy-info')?.getBoundingClientRect();
@@ -53,6 +67,7 @@ function availableBounds(root,launched=false){
 }
 
 function reserveLabel(bounds,label){
+ if(bounds.contactY!=null)return {...bounds,y:bounds.bottom,maxHeight:(bounds.bottom-bounds.top)*.82};
  const gap=label?parseFloat(label.ownerDocument.defaultView.getComputedStyle(label).top):3;
  const y=Math.min(bounds.y??Infinity,bounds.bottom-(label?.getBoundingClientRect().height??0)-gap);
  return {...bounds,y,maxHeight:Math.min(bounds.landscape?60:Infinity,y-bounds.top)};
@@ -206,7 +221,11 @@ export function createScoreOverlay(root){
    label.style.fontSize=(size*.95*Math.sqrt(Math.max(.25,1-(16-geometry.maxHeight)/label.offsetHeight)))+'px';
    geometry=reserveLabel(bounds,label);
   }
-  Object.assign(host.style,{left:geometry.x+'px',top:geometry.y+'px'});host.dataset.anchor=geometry.portrait?'portrait-guide':'row-top';fit();
+  fit();
+  const contact=geometry.contactY!=null;
+  const y=contact?clamp(geometry.contactY+number.offsetHeight/2,geometry.top+number.offsetHeight*peakLimit,geometry.bottom):geometry.y;
+  Object.assign(host.style,{left:geometry.x+'px',top:y+'px'});
+  host.dataset.anchor=contact?'contact':geometry.portrait?'portrait-guide':'row-top';
  }
  function invalidate(){lastFit=null;bounds=null;base=0;widths.clear();position();}
  function viewport(){stopEffects();invalidate();}
@@ -253,7 +272,7 @@ export function createScoreOverlay(root){
   text(name,next){
    if(!host)return;
    if(name==='score'&&Number(next)!==value){tier(Number(next));fit();}
-   if(name==='label'){label.textContent=String(next);label.toggleAttribute('data-hit',/피해|격파/.test(next)&&label.textContent.length<=16);position();}
+   if(name==='label'&&!confirmed){label.textContent=String(next);label.toggleAttribute('data-hit',/피해|격파/.test(next)&&label.textContent.length<=16);position();}
   },
   score(event,cue=buildScoreCrescendoPlan({scoreTimeline:[event]})[0],detail,onPulse){
    if(!host||confirmed||stale(cue))return;
@@ -271,7 +290,7 @@ export function createScoreOverlay(root){
    if(detail!=null){
     const amount=event.operation==='MULTIPLY'?feedback.amount:'';
     const index=state.delta>0&&event.operation==='MULTIPLY'&&amount?detail.lastIndexOf(amount):-1;
-    if(resonance&&amount&&detail.includes(resonance.name)){
+    if(resonance&&amount&&!cue.repeatTotal&&detail.includes(resonance.name)){
      label.replaceChildren(runeGlyph(doc,resonance),resonance.name+' ');
      const factor=doc.createElement('b');factor.textContent=amount;label.append(factor);
     }else if(index<0)label.textContent=detail;
@@ -309,16 +328,35 @@ export function createScoreOverlay(root){
    else pulse(cue,state.burst,resonance,event.sourceId==='COMPLETE_SENTENCE');
    if(!cue.lowBudget&&!resonance)embers(state);
   },
-  launched(){if(host){host.dataset.launched='true';invalidate();}},
+  confirm(power){
+   if(!host||confirmed)return false;
+   confirmed=true;
+   if(beatFrame!=null){win.cancelAnimationFrame(beatFrame);beatFrame=null;}
+   stopEffects();tier(power);
+   label.replaceChildren();delta.replaceChildren();
+   host.dataset.confirmed='true';
+   position();return true;
+  },
+  launched(duration){
+   if(!host||staticMode()||!value)return;
+   const start=number.getBoundingClientRect();
+   host.dataset.launched='true';invalidate();
+   const end=number.getBoundingClientRect();
+   const dx=start.left+start.width/2-end.left-end.width/2;
+   const dy=start.top+start.height/2-end.top-end.height/2;
+   animate(host,[{transform:'translate('+dx+'px,'+dy+'px)',easing:'cubic-bezier(.28,.04,.52,.96)'},{transform:'none'}],duration);
+   digitAnimation?.cancel();
+   digitAnimation=animate(number,[{transform:'scale(1)'},{offset:.59,transform:'scale(1)'},{transform:'scale(.95)'}],duration);
+  },
   power(cue){
-   if(!host||confirmed||stale(cue)||value<=0)return;
-   confirmed=true;settleCount();label.textContent='최종 위력';delta.textContent='';position();pulse(cue);
+   if(!host||stale(cue)||value<=0)return;
+   pulse(cue);
   },
   charge(duration){
    if(!host||staticMode()||!value)return;
    host.dataset.charging='true';
    digitAnimation?.cancel();
-   digitAnimation=animate(number,[{transform:'scale(1)'},{transform:'scale(.8)',offset:.68},{transform:'scale(.92)'}],duration);
+   digitAnimation=animate(number,[{transform:'scale(1)'},{transform:'scale(.95)',offset:.68},{transform:'scale(1)'}],duration);
    const n=Math.min(settings.lowBudget?4:12,runeFxRoom(doc)),r=number.getBoundingClientRect();
    for(let i=0;i<n;i++){
     const spark=doc.createElement('i');spark.className='combo-particle score-heat-ember';
@@ -329,20 +367,18 @@ export function createScoreOverlay(root){
     animate(spark,[{opacity:0,transform:`translate(${Math.cos(a)*(r.width*.6+12)}px,${Math.sin(a)*r.height*.5}px)`},{opacity:1,offset:.25},{opacity:0,transform:'translate(0,0)'}],duration,true);
    }
   },
-  damage(loss,{killed,overkill,prevented,mechanic,transition}){
+  damage(loss){
    if(!host)return;
+   // The number never switches to HP applied. Keep that fact in the
+   // receipt and HUD, and retain one static number for protected hits.
    host.dataset.damage=String(loss);delete host.dataset.charging;
-   const power=value;
-   tier(loss);delta.textContent='';
-   const protection=prevented>0?'방어 '+prevented:'';
-   if(loss||power){
-    // The shield break has already had its own full beat. Keep the hit caption
-    // short on phones and distinguish the receipt's real loss from overkill.
-    label.textContent=[`실제 피해 ${loss}`,(!loss||prevented>0)&&mechanic,protection,transition?'페이즈 돌파':killed&&loss&&overkill>0?'초과 '+overkill:killed?'격파':''].filter(Boolean).join(' · ');
-    label.setAttribute('data-hit','');
+   for(const a of animations)if(a.effect?.target===host)a.finish();
+   if(loss>0&&!staticMode()){
+    digitAnimation?.cancel();
+    digitAnimation=animate(number,[{transform:'scale(.95)',easing:'ease-out'},
+     {offset:.13,transform:'scale('+Math.min(1.16,peakLimit)+')',filter:'brightness(1.33)'},
+     {offset:.42,transform:'scale(1.03)'},{transform:'scale(1)'}],340/(settings.speed??1));
    }
-   position();
-   if(loss>0)pulse({cueKind:'IMPACT',pulsePeak:1.18,actualDurationMs:360/(settings.speed??1)});
   },
   restoreHeat(){
    if(!host)return;

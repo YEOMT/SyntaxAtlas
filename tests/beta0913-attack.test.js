@@ -6,16 +6,19 @@ import {APP_VERSION,versionLabel} from '../src/appVersion.js';
 import {AudioManager} from '../src/services/audio.js';
 
 test('0913 labels retain the original verdict version',()=>{
- assert.equal(APP_VERSION,'0.90.16');
- for(const n of [10,11,12,13,14,15,16])assert.equal(versionLabel('0.90.'+n),'0.9.'+n+' 베타');
+ assert.equal(APP_VERSION,'0.90.17');
+ for(const n of [10,11,12,13,14,15,16,17])assert.equal(versionLabel('0.90.'+n),'0.9.'+n+' 베타');
 });
 
-test('0913 spend existing particle slots on a killing ray without changing body response',()=>{
+test('0913 spend existing particle slots on a killing ray without changing same-power body response',()=>{
  for(const options of [{},{mobile:true},{mobile:true,shortLandscape:true},{lowBudget:true}]){
   for(const loss of [1,75,99,100,620]){
    const hit=power=>impactProfile({actualHpLoss:loss,enemyHpBefore:loss,killed:true,finalPower:power,overkill:power-loss},options);
    const exact=hit(loss),large=hit(loss===620?798:177735);
-   for(const key of ['bodyTier','shake','compression','vibrationMs','particles','recoil'])assert.equal(large[key],exact[key]);
+   for(const p of [exact,large]){
+    const full=impactProfile({finalPower:p.power,actualHpLoss:p.power,enemyHpBefore:p.power,killed:true},options);
+    for(const key of ['bodyTier','shake','compression','vibrationMs','particles','recoil'])assert.equal(p[key],full[key]);
+   }
    assert.equal(fx.streakCount(exact,2),0);
    assert.equal(fx.streakCount(large,0),0);
    assert.equal(fx.streakCount(large,2),1);

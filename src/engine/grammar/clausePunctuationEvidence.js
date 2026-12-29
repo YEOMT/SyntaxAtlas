@@ -1,5 +1,5 @@
 /** Serialize grammar-owned boundaries. Punctuation is never a token or a finite clause. */
-export function addClausePunctuationEvidence(analysis,{tokens,sourceNodes,best,punctuation,r2}) {
+export function addClausePunctuationEvidence(analysis,{tokens,sourceNodes,best,punctuation,syntax0917,r2}) {
  const {nodes,clauses,grammarHits,issues}=analysis;
  const main=clauses.find(c=>c.id===analysis.mainClauseId);
  const punctuationIssues=best.issues.filter(i=>i.punctuation).map((i,n)=>({...i,id:`issue.punctuation.${n}`}));
@@ -13,11 +13,18 @@ export function addClausePunctuationEvidence(analysis,{tokens,sourceNodes,best,p
   const valid=ownIssues.length===0&&boundaryValid&&Boolean(controller)&&main.finite;
   const row={id,kind:'PARTICIPIAL_ADJUNCT',nodeId,voice:a.voice,participleCardId:node.headCardId,participleForm:a.formKind,
    ...(r2?{perfect:a.perfect,lexicalCardId:tokens[a.lexicalIndex].cardInstanceId}:{}),
+   ...(a.connectionRange?{connectionRange:a.connectionRange}:{}),
    adjunctWordRange:[source.start,source.end],commaBoundary:boundaryValid?{gapIndex:boundary}:null,
    mainClauseId:main.id,controllerSubjectNodeId:controller?.id??null,validity:valid?'VALID':'RECOVERED',bonusEligible:valid,
    issueIds:[...ownIssues.map(i=>i.id),...(!boundaryValid?punctuationIssues.map(i=>i.id):[])],wordCardIds:[...node.cardIds],
    evidenceRefs:[nodeId,main.id,controller?.id].filter(Boolean)};
   rows.push(row);
+  if(syntax0917&&!valid){
+   // Keep retries and copied verdicts in sync with this boundary, without
+   // disqualifying another head inside the adjunct.
+   const use=analysis.formUses.find(u=>u.formCardId===node.headCardId&&u.function==='ADVERBIAL_ADJUNCT');
+   if(use)use.validity=row.validity;
+  }
   const hit=grammarHits.find(h=>h.tag===`CLAUSE.PARTICIPIAL.${a.voice}`&&h.headCardId===node.headCardId);
   if(hit)Object.assign(hit,{participialAdjunctId:id,scope:'ADJUNCT',scopeNodeId:nodeId,validity:row.validity,bonusEligible:valid,
    cardIds:[...new Set([...node.cardIds,...(controller?.cardIds??[])])],evidenceKey:`PARTICIPIAL:${nodeId}:${main.id}:${boundary}`});

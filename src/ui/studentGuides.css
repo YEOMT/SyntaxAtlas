@@ -75,5 +75,6 @@ dialog.service-picker .dialog-header h2{font-size:17px}
 .defeat-summary .reward-footer{justify-content:center}
 .defeat-summary :is(p,.quiet){text-shadow:0 1px 4px #080918}
 .defeat-summary .record-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.defeat-summary .record-grid>:nth-child(3):last-child{grid-column:1/-1}
 .defeat-summary h2{font-size:15px;color:#f7d893}
 .defeat-summary p{margin:6px auto;max-width:52em;overflow-wrap:anywhere}

@@ -1,0 +1,62 @@
+build,size,ms,phase,visible,number,caption,left,top
+before,1920x1080,4684,powerCue,true,5588,최종 위력,817,359
+before,1920x1080,4783,powerCue,true,5588,최종 위력,817,359
+before,1920x1080,4980,charge,true,5588,응축,817,359
+before,1920x1080,5082,charge,true,5588,응축,817,359
+before,1920x1080,5180,lunge,true,5588,발사,832,371
+before,1920x1080,5276,lunge,true,5588,발사,831,370
+before,1920x1080,5484,impact,true,620,실제 피해 620 · 초과 4968,872,387
+before,1920x1080,5598,recoil,true,620,실제 피해 620 · 초과 4968,872,387
+before,1920x1080,5811,recoil,true,620,실제 피해 620 · 초과 4968,872,387
+after,1920x1080,4703,powerCue,true,5588,,817,359
+after,1920x1080,4793,powerCue,true,5588,,817,359
+after,1920x1080,4973,charge,true,5588,,817,359
+after,1920x1080,5061,charge,true,5588,,817,359
+after,1920x1080,5156,lunge,true,5588,,817,359
+after,1920x1080,5247,lunge,true,5588,,817,359
+after,1920x1080,5366,impact,true,5588,,870,188
+after,1920x1080,5450,recoil,true,5588,,870,188
+after,1920x1080,5629,recoil,true,5588,,862,182
+after,1920x1080,5684,recoil,true,5588,,864,184
+after,1920x1080,5844,recoil,true,5588,,864,184
+before,390x844,4439,powerCue,true,5588,최종 위력,33,344
+before,390x844,4467,powerCue,true,5588,최종 위력,33,344
+before,390x844,4491,powerCue,true,5588,최종 위력,33,344
+before,390x844,4502,powerCue,true,5588,최종 위력,31,343
+before,390x844,4523,powerCue,true,5588,최종 위력,32,343
+before,390x844,4765,charge,true,5588,응축,33,344
+before,390x844,4917,lunge,true,5588,발사,44,352
+before,390x844,5261,impact,true,620,실제 피해 620 · 초과 4968,60,343
+before,390x844,5526,recoil,true,620,실제 피해 620 · 초과 4968,60,343
+before,390x844,5656,recoil,true,620,실제 피해 620 · 초과 4968,60,343
+after,390x844,4391,powerCue,true,5588,,19,351
+after,390x844,4416,powerCue,true,5588,,19,351
+after,390x844,4439,powerCue,true,5588,,17,349
+after,390x844,4493,powerCue,true,5588,,15,348
+after,390x844,4499,powerCue,true,5588,,19,351
+after,390x844,4520,powerCue,true,5588,,19,351
+after,390x844,4772,charge,true,5588,,19,351
+after,390x844,4901,lunge,true,5588,,29,354
+after,390x844,5098,impact,true,5588,,153,151
+after,390x844,5245,recoil,true,5588,,150,148
+after,390x844,5308,recoil,true,5588,,150,148
+after,390x844,5376,recoil,true,5588,,150,148
+after,390x844,5382,recoil,true,5588,,150,148
+after,390x844,5460,recoil,true,5588,,150,148
+before,844x390,6309,powerCue,true,5588,최종 위력,298,70
+before,844x390,6342,powerCue,true,5588,최종 위력,297,69
+before,844x390,6834,charge,true,5588,응축,298,70
+before,844x390,7294,lunge,true,5588,발사,163,158
+before,844x390,7742,impact,true,620,실제 피해 620 · 초과 4968,193,170
+before,844x390,8119,recoil,true,620,실제 피해 620 · 초과 4968,193,170
+after,844x390,4740,powerCue,true,5588,,298,90
+after,844x390,4773,powerCue,true,5588,,296,89
+after,844x390,4818,powerCue,true,5588,,298,90
+after,844x390,4843,powerCue,true,5588,,298,90
+after,844x390,5097,charge,true,5588,,298,90
+after,844x390,5205,lunge,true,5588,,267,78
+after,844x390,5235,lunge,true,5588,,273,75
+after,844x390,5447,impact,true,5588,,352,45
+after,844x390,5674,recoil,true,5588,,348,42
+after,844x390,5735,recoil,true,5588,,348,42
+after,844x390,5800,recoil,true,5588,,348,42

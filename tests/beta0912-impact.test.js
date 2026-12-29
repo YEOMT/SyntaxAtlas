@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {AudioManager} from '../src/services/audio.js';
 import {leadMs} from '../src/services/cueBank.js';
-import {impactProfile,IMPACT_THRESHOLDS} from '../src/engine/impactProfile.js';
+import {impactProfile,IMPACT_THRESHOLDS,CONTACT_THRESHOLDS} from '../src/engine/impactProfile.js';
 import {sentenceCue,impactCues,victoryLine} from '../src/ui/sentenceCelebration.js';
 import {RunController} from '../src/game/runController.js';
 import {newProfile} from '../src/services/localStore.js';
@@ -44,17 +44,17 @@ test('0912 body response follows loss across all boundaries and caps, only letha
   for(const opts of [{},{mobile:true},{mobile:true,shortLandscape:true},{reducedMotion:true},{effectsOff:true}]){
    const power=n+d,base={actualHpLoss:power,finalPower:power,enemyHpBefore:6000};
    const p=impactProfile(base,opts);
-   assert.equal(p.tier,i+Number(d>=0));assert.equal(p.bodyTier,p.tier);
+   assert.equal(p.tier,i+Number(d>=0));assert.equal(p.bodyTier,CONTACT_THRESHOLDS.filter(v=>power>=v).length);
    assert.ok(p.shake<=(opts.shortLandscape?2:opts.mobile?4:8));
    assert.ok(p.particles<=(opts.shortLandscape?12:opts.mobile?24:48));
-   assert.ok(p.vibrationMs<=26);
+   assert.equal(p.vibrationMs,opts.effectsOff||opts.reducedMotion?0:[0,0,8,12,16,20,24,30,40][p.bodyTier]);
    if(opts.reducedMotion||opts.effectsOff)assert.equal(p.shake+p.hitStop+p.particles+p.vibrationMs,0);
    assert.equal(impactProfile({...base,overkill:300}).surplus,0);
   }
  }
  const r={actualHpLoss:75,finalPower:177735,killed:true,overkill:177660,enemyHpBefore:75};
  const p=impactProfile(r);
- assert.deepEqual([p.bodyTier,p.tier,p.surplus,p.vibrationMs],[0,6,1,0]);
+ assert.deepEqual([p.bodyTier,p.tier,p.surplus,p.vibrationMs],[8,6,1,40]);
  for(const id of ['FINALE_SURFACE','FINALE_DEEP','FINALE_UNIVERSAL']){
   const f=impactProfile({...r,bossStateBefore:{id}});
   assert.equal(f.transition,id!=='FINALE_UNIVERSAL');

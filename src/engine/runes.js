@@ -5,7 +5,7 @@ import {STARTER_DECK_POLICY,starterDeckById} from '../data/starterDecks.js';
 import {hasStructure} from './clauseCredit.js';
 import {completeWordStructure} from './punctuation.js';
 import { COMBAT_BALANCE, scoreBalanceForVersion } from '../data/balance.js';
-import { describeCountTiers, runeForVersion, RUNE_MAX_LEVEL, RUNE_SLOT_LIMIT, RUNE_VERSION } from '../data/runes.js';
+import { participleFactor, participleRates, describeCountTiers, runeForVersion, RUNE_MAX_LEVEL, RUNE_SLOT_LIMIT, RUNE_VERSION } from '../data/runes.js';
 import { safeInteger, addSafe, scoreEvent } from './numeric.js';
 import { attackableAnalysis, normalizedHits, mainFrameHit, validateCardScoringSnapshot } from './scoring.js';
 
@@ -81,7 +81,7 @@ export function applyRunes(analysis, scoreResult, equippedRunes, cards, { attack
     const event = scoreEvent({ attackId, index: scoreResult.events.length + runeEvents.length, phase: 'RUNES', sourceType: 'RUNE',
       sourceId: rune.runeId, runeInstanceId: rune.instanceId, runeLevel: rune.level, ...(['0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(version)?{runeRarity:definition.rarity}:{}), labelKo: `${definition.nameKo} ${amount}`,
       operation, operand, before: score, evidenceRefs, highlightCardIds: cardIds,
-      ...(current?{runeCount:evidence?.count??count,runeOrdinal:ordinal,runeReason:evidence?.reason??definition.scope,
+      ...(current?{runeCount:definition.soloValues?count:evidence?.count??count,runeOrdinal:ordinal,runeReason:evidence?.reason??definition.scope,
         ...(evidence?.families?{runeFamilies:evidence.families,runeFamilyCards:evidence.familyCards}:{}),
         ...(evidence?.mainCardIds?{runeMainCardIds:evidence.mainCardIds}:{})}:{}) });
     runeEvents.push(event); score = event.after;
@@ -95,7 +95,11 @@ export function applyRunes(analysis, scoreResult, equippedRunes, cards, { attack
       if(!evidence.eligible)continue;
       if(evidence.matches){
         const active=evidence.matches.filter(row=>row.cardIds.every(id=>contributionIds.has(id)));
-        active.forEach((row,i)=>emit(rune,definition,value,row.cardIds,[row.id],i+1));
+        active.forEach((row,i)=>{
+          const factor=definition.soloValues
+            ?participleFactor(definition,rune.level,i+1,active.length===1&&row.adjunct):value;
+          emit(rune,definition,factor,row.cardIds,[row.id],i+1,active.length);
+        });
       }else if(evidence.cardIds.every(id=>contributionIds.has(id))){
         const factor=Array.isArray(value)?value[Math.min(4,evidence.count)-2]:value;
         emit(rune,definition,factor,evidence.cardIds,evidence.evidenceRefs);
@@ -131,6 +135,7 @@ export function describeRune(runeId, level = 1, version='0.3.0') {
   const definition = runeForVersion(runeId,version);
   if (!definition || !Number.isInteger(level) || level < 1 || level > 3) return '후속 버전';
   const value = definition.levelValues[level - 1];
+  if(definition.soloValues)return definition.displayEffectSummaryKo+' '+participleRates(definition,level);
   if(definition.countUnit)return definition.displayEffectSummaryKo+' '+describeCountTiers(definition,value);
   if(runeId==='rune.longSentence')return `유효 카드 5~9장 ×${value.short.num/value.short.den} / 10~${['0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(version?.version??version)?24:16}장 ×${value.long.num/value.long.den}`;
   return `${definition.displayEffectSummaryKo} ${typeof value === 'object' ? `×${value.num / value.den}` : `+${value}`}`;
