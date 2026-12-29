@@ -174,7 +174,7 @@ function corrections(a,ts,trial,verify){
   if(issue.punctuation)continue;
   const t=ts[issue.position];if(!t)return [];
   const expected=issue.expected??issue.messageKo.match(/→ ([a-zA-Z]+)/)?.[1]?.toLowerCase();
-  if(issue.code==='FINITE_PAST_REQUIRED')continue;
+  if(issue.code==='FINITE_PAST_REQUIRED'||issue.code==='FINITE_PRESENT_REQUIRED')continue;
   if(hasGrammar097(trial.registry.gradingPolicy)&&issue.code==='EMBEDDED_QUESTION_ORDER'&&issue.cardIds.length===2){
    const at=ts.findIndex(x=>id(x)===issue.cardIds[0]);
    if(at<0||at>=t.position||t.position>=issue.subjectEnd)continue;
@@ -510,21 +510,26 @@ function independentPeer(ts,trial,partition,issues){
    grammarHits,evidenceMarks:actual.evidenceMarks.filter(m=>grammarHits.some(h=>h.evidenceKey===m.evidenceKey))};
  }
 }
-function finitePastRepair(ts,trial){
+function finiteFormRepair(ts,trial){
  for(const t of ts){
   if(!t.fixedTense||!verb(t)||finite(t))continue;
   const selected=trial.registry.formById[t.selectionId];
   if(selected.grammaticalFeatures.tense!=='PAST_PARTICIPLE')continue;
-  const past=trial.form(word(t),t.position,t,'PAST');
-  if(!past||past.lexemeId!==selected.lexemeId)continue;
+  // A p.p. may share a spelling with the present form instead of
+  // the past. Only a full reparse can license that form as a finite head.
+  const target=trial.form(word(t),t.position,t,'PAST')||
+   (trial.registry.syntax0920&&trial.form(word(t),t.position,t,'PRESENT'));
+  if(!target||target.lexemeId!==selected.lexemeId)continue;
   const fixed=ts.slice();
-  fixed[t.position]={...t,selectionId:past.selectionId,forms:past.forms};
+  fixed[t.position]={...t,selectionId:target.selectionId,forms:target.forms};
   const proof=trial.parse(fixed);
   if(!complete(proof)||proof.coverage.unlicensedCardIds.length||proof.issues.length>1||
      !proof.clauses.some(c=>c.finiteVerbCardIds?.includes(id(t))))continue;
-  const prompt=(t.position+1)+'번째 '+t.surface+' · 철자는 같아요. 형태에서 과거분사 → 과거형으로 바꿔요.';
-  const issues=[mark('FINITE_PAST_REQUIRED',t,prompt,
-   {expected:t.surface,expectedFormId:past.selectionId,requiredTense:'PAST',level:'MINOR'})];
+  const tense=target.forms[0].grammaticalFeatures.tense;
+  const label=tense==='PAST'?'과거형':'원형(현재형)';
+  const prompt=(t.position+1)+'번째 '+t.surface+' · 철자는 같아요. 형태에서 과거분사 → '+label+'으로 바꿔요.';
+  const issues=[mark(tense==='PAST'?'FINITE_PAST_REQUIRED':'FINITE_PRESENT_REQUIRED',t,prompt,
+   {expected:t.surface,expectedFormId:target.selectionId,requiredTense:tense,level:'MINOR'})];
   let examples=[];
   if(proof.issues.length){
    const problem=proof.issues[0];
@@ -945,7 +950,7 @@ export function gradeSubmission(base,tokens,registry,punctuation,harborTarget=fa
  const current=hasGrammar098(registry.gradingPolicy);
  const a={...base};
  const missingLink=registry.syntax0918&&base.issues.find(e=>e.code==='CLAUSE_CONNECTOR_REQUIRED'&&Number.isInteger(e.gap));
- const proposal=missingLink?null:(hasGrammar0915(registry.gradingPolicy)&&base.status==='INVALID_CORE'&&finitePastRepair(tokens,trial))||
+ const proposal=missingLink?null:(hasGrammar0915(registry.gradingPolicy)&&base.status==='INVALID_CORE'&&finiteFormRepair(tokens,trial))||
     (hasGrammar0910(registry.gradingPolicy)&&(placeRepair(tokens,base,trial)||complementRepair(tokens,base,trial)))||
     (complete(base)&&repeatedAdjuncts(tokens,base,trial))||
     (current&&['INVALID_CORE','VALID_WITH_ISSUES'].includes(base.status)&&commandForm(tokens,trial,punctuation))||

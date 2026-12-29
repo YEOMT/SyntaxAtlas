@@ -1,0 +1,36 @@
+ID,우선순위,검수 범위,판정 기준,상태,변경 경로,검사명,증거,잔여 위험
+A01,P0,"신규 원정과 이전 원정, 공개 기록의 버전 경계",동일 입력의 정책별 결과와 재개 일치. 전투 규칙 변경 시 새 원정만 적용,수정,betaPolicy.js · language/index.js,"beta0920-policy, beta0920-restore",grading.0920.v1 신규 전용. 0.9.19의 154곳 및 이전 버전 복원. 기존 등급과 기록 유지,운영 랭킹 연결 미실시
+A02,P0,대조군 재현,"기준 커밋, 모드, 입력, 선수 정책, 명령 수를 고정하고 동일 결과 재확인",유지,동봉 qa 및 tools/beta0920,"probe, forms, compare",87ddf03에서 첫 손패 480 · 텍스트 72 · 지정 전투 62 · 어형 14. 동봉 수치와 차이 0,모듈 검증과 실제 학생의 선택은 구분
+A03,P0,동일 명령과 동일 전략의 구분,첫 차이와 선택 이유를 기록하고 분기 이후에는 적법한 행동만 재선택,유지,tools/beta0920/compare.mjs,journeys-paired.csv · beta0917-expedition,명령과 공격의 첫 차이를 원정별 비교. 고정 경로 재생 2건 별도,자동 행동 모델은 개인의 표현 다양성을 재현하지 못함
+R04,P0,신규 원정 룬 27종 × 3단계,정의·도감·상점·장착·정산 일치. 사전 및 정책을 현재 원정으로 조회,유지,data/runes.js · ui/models.js,beta0920-runes,도감·가격창과 공격·자원 27종 81단계. runes.csv,지정 장비와 실제 획득 빈도 분리
+R05,P0,발동 근거와 중복,슬롯·기여 카드·절·형태·발동 누락·중복을 사건별 확인,수정,grammar/corridorEvidence.js · skyEvidence.js,beta0920-runes · grammar-contrast.csv,G45와 변형에서 과거 오발동 차단. 미스릴은 유효한 과거완료로 한 번,완성된 다른 절의 과거는 유효
+R06,P0,초반 선획득,지역 보너스·공급 조건과 장착 룬 발동을 분리. 쉼표 공급 시점 보존,유지,comboEligibility.js · deck.js,beta099-progression · beta0920-runes,1전 연결어·공격 룬 인정과 실제 카드·쉼표 지급 시점 분리,지정 초기 장비는 공급을 증명하지 않음
+R07,P0,카드 수·품사 경계,호박 및 다이아몬드 4/5/9/10/24장. 유효 형용사·부사·연마 카드 경계,유지,runeEvidence.js · wordEvidence.js,beta0920-runes · beta0917-long-chain,"4/5/9/10/24장, 제외·연마·품사·운영 카드와 쉼표를 구분",장문은 지정 사본
+R08,P0,복합 문법 계열,"라피스의 절 수와 핑크다이아몬드의 종류 수, 월장석 꼬리 배율, 미스릴 1회 구분",수정,grammar/corridorEvidence.js,beta0920-runes · grammar.md,절 연결·고급 계열·분사별 꼬리 및 단독 배율·형태 오선택의 보너스 근거 대조,중첩 구문의 학생 의도까지 판별 불가
+R09,P0,운영 룬 5종,"수치 스냅샷, 첫 손패 한도, 전투 중 교체 및 복원, 보너스 골드 1회",유지,turnResources.js · runes.js,beta0920-runes · beta096-decks,운영 5종 3단계. 손패·턴·버리기·추가 드로우·승리금 경계,모든 원정의 미사용 자원에 인과적 가치 부여 안 함
+R10,P1,장착 순서와 강화 한계효용·룬 상세 안내,동일 공격의 제거 전후·단계별·순서별 비교. 동일 근거 재평가,수정,ui/runes.js,beta0920-browser · beta0920-policy · beta0920-runes,가산과 배율 동시 장착 조건. G19 3034와 역순 2611. 재개 후 영수증 유지,최적 순서를 자동으로 적용하지 않음
+D11,P1,여행자,초보 첫 체험 및 반복 원정 분리. 단문과 장문 경로 비교,유지,game/deck.js,beta096-decks · journeys-decks.csv,여행자 초회와 반복 조건 분리. 별도 portrait-102 초회 재생 50승,튜토리얼과 승률 혼합 금지
+D12,P1,전령,"짧은 문장, 5장 전환 손실, 버리기 감소, 보스 전환",유지,starterDecks.js,beta096-decks · journeys-decks.csv,전령 28/6/3. 호박의 4→5장 비용과 전환 관측,후반 소표본
+D13,P1,편집자,"교환 첫 손패, 빈 더미, 되찾기, 교환·재사용·취소·중복 선택",유지,operations.js,beta096-decks · probe,편집자 30/6/3. 교환 첫 손패 96/96. 소모와 되찾기 확인,실전 재활용 전략 제한
+D14,P1,수집가,"40장 및 시작 8장, 보급 2장, 핵심 카드 도달 턴",유지,turnResources.js,beta096-decks · probe,수집가 40/8/4. 보급 두 장 별도 소진과 상한 확인,두꺼운 덱의 비용은 행동에 의존
+D15,P1,이야기꾼,"24장 및 and·because, 주어·서술어 확보, 수식어 과다",유지,starterDecks.js,beta099-progression · beta096-decks · journeys-decks.csv,이야기꾼 24/6/4. 두 연결어와 첫 손패 구성 및 실제 문장 비교,장문을 기다리는 행동의 조기 탈락 있음
+D16,P0,시작 덱 해금,"신규·기존 계정, 11/12장·39/40장·1999/2000 경계 및 중복 해금 차단",유지,starterUnlocks.js,beta096-policy · beta096-decks,항구 클리어·기여 12장·영구 40장·위력 2000. 중복·임시·구저장 및 복원 경계,테스트 프로필 해금과 별도
+B17,P1,10개 빌드,"구성 기회, 성립 시점, 구성 실패 원인, 연계 기여와 비용",유지,tools/beta0920,journeys-builds.csv,10개 선호 조합의 덱별 쌍. 제안·구매 가능·선택·성립·기여의 분모 구분,각 2건으로 우열 판단 불가
+B18,P1,학생 행동 5유형,입력 예산과 보상 선호를 고정. 패배와 검사기 중단 분리,유지,student.mjs · trip.mjs,journeys-paired.csv,실제 명령·제공 시드의 S1~5. 실패도 포함. 대안 행동 별도,학생 승률로 사용 금지
+B19,P1,난이도 1과 2,"난이도별 50전 도달·소요 턴·돌파·실패 사유, 생존 표본 수",유지,bossPolicy.js,journeys-curve.csv · journeys-route.csv,두 난이도 전투별 도달·패배와 별도 50전 경로 구분,도달 0인 전투의 표본평균 없음
+B20,P0,장막·골렘·하늘섬,"유효 주절, 코어 별 피해, 구와 절 및 대체 공략 검증",유지,bossPolicy.js · bossSupport.js,probe · beta0919-guides · beta0917-expedition,"4·5형식 장막 구별, 골렘 코어 및 구/절 연결 난이도 차이 대조",지정 전투와 명령 재생 분리
+B21,P1,사막·설원·잿불룡,"22·32전 동일 정책 비교와 27전 빙결핵, 소프트락 대조",보류,bossPolicy.js · frostCards.js,journeys-curve.csv · beta0917-expedition,"22전 봉인 1장, 27전 빙결핵 4/5개 유지(전략 대조 12/23 격파), 32전 HP 1900과 먼지 5장 유지",양 난이도 반복 우세가 확인되지 않아 강화 실험 보류
+B22,P0,수로·도서관·직조자,"역할 누적, 회복 타이밍, 실과 지원 카드 사용 경로",유지,bossSupport.js · corridorEvidence.js,beta0918-resume · beta0920-runes · beta0917-expedition,"37전 인장 복원, 42전 회복, 47전 실·형태 오선택 및 두 난이도 통과",후반은 실제 명령 고정 재생
+B23,P0,후반 일반전 저항 및 최종전,"목표 저항 관통은 해당 공격에만, 48~50전 보상·오버킬 경계 보존",유지,normalResistance.js,beta099-resistance · beta099-finale · beta0917-expedition,"지역별 일반전 저항·당해 공격 관통, 48~50전 영수증·피해와 위력 구분",최종전 자동 모형의 공격 최적화 한계
+E24,P0,원정의 보상·상점 순서,"1·2전 특수 규칙, 12전 칸 확장, 6개 상점, 최종전 분리",유지,shopFlow.js,beta099-progression · beta0920-restore,47회 보상·상점 6회. 12전 슬롯 확장과 최종전 보상 없음,실전 명령 재생
+E25,P0,룬 등장 가중치,후보 소진·강화·희귀 제한 분리. 조건부 실측 분모 명시,유지,rewards.js · shop.js,beta099-supply · beta0915-boss-offers,후보 유지 조건별 10만 회. 신규 2/3칸과 기존 강화 구분. 첫 상점 희귀 0,상점별 같은 시드 재사용
+E26,P1,경제 선택지,구매 가능·실제 구매·거절·골드 부족·안 사는 이유를 각각 집계,보류,tools/beta0920/shop-pairs.mjs,journeys-pairs.csv,6곳 × 두 난이도 구매와 패스 24분기. 48~50전은 별도 4경로 완주. 가격·가중치 유지,"한 시드, 후속 2전 이내. 장기 효과 추정 보류"
+E27,P0,거래 원자성,"가격 차감 및 보상 지급 정확히 1회. 저장 복원, 직후 연타, 취소",유지,shopRuneUpgrades.js,beta0920-policy · beta099-economy · beta0919-shop · beta0918-input,6가격 × 3잔액. 중복 재시도·교체·취소·저장·연타 확인,로컬 브라우저 자동화
+G28,P0,문법 예문 대조,"카드 풀과 형태 검증, 기대·실제·수정 후, 미지원·문맥 보류 분리",유지,동봉 qa · tests/beta0920-grammar.mjs,grammar-audit.csv,"72개 카드 선택. G15 문맥 검토, G32 미지원. 지정 전투와 자동 해석 분리",의미상 주체 불명확한 문장은 임의 인정 안 함
+G29,P0,구문 일반화 및 동일 철자 형태,문형별 새 어휘·시제·어순 대조. 문자열 예외와 점수 강제 차단,수정,grammar/parser.js · correction.js · ui/cards.js,beta0920-grammar-forms · beta0920-grammar.test · beta0920-edit,"53카드 107개 역할, 19문형 95개 변형, 편집·복원 14건. 같은 철자 교정",어휘 레지스트리 범위
+G30,P0,경미한 오류와 무구조,실제 오류 위치·교정·유효 부분·룬과 기믹 증거를 분리 검증,수정,grammar/credit.js · engine/verdict.js,grammar-contrast.csv · beta0920-practice,같은 철자의 정형 동사로 복원할 수 있는 세 사례 ZERO→MINOR. 무구조는 ZERO,다의적 문장 별도 검토
+G31,P0,복합 문장과 장문,"15·22·24장, 쉼표, 다품사, 편집 순서 및 중첩 절",유지,tests/beta0920-grammar.mjs,G46~48 · beta0917-long-chain,"15·22·24장 실제 사본과 초과 거부, 쉼표·겸용 역할·연습 대조",24장 자연 공급률과 구분
+V32,P0,행동과 연출 보존,드래그·빠른 탭·재진입·점수·룬·타격·음향 순서 및 0.9.19 화면,유지,ui/cards.js · ui/runes.js,브라우저 결과표,5개 화면. 룬·어형 선택·교정·탭과 기존 효과음·점수 이벤트 검사,실물 기기와 청취 미실시
+V33,P0,무결성과 완주,"카드 보존, 중복 명령, 골드, 저장, 재개, 실패 원정, 최종 클리어",유지,tests/beta0920-restore.mjs,beta0917-expedition · beta0920-restore,"50승 재생, 패배, 보상 재개 및 중복 정산 거절",실서비스 계정 사용 안 함
+V34,P1,수정 근거·비교,"수정·유지·보류 내역과 동일 대조군, 보류 원인 및 자료",유지,docs/beta0920,REPORT.md · 원정 비교표,동일 조건 전후·별도 시드·조정 보류 근거 명시,전략 편향과 상위 표본 제한
+V35,P0,빌드 및 PR 제출,"기존·추가 테스트 및 빌드, 증거 경로, 미실행과 잔여 위험, 자동 병합 금지",유지,package.json · appVersion.js,REPORT.md,검사·빌드·PR 확인,사용자 병합 및 배포 별도

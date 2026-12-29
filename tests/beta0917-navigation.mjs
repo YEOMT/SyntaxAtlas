@@ -135,9 +135,13 @@ async function battle(width,height,touch){
  assert.equal(attack.run.stats.history[0].finalPower,65);
  await back();await menu.waitFor();await act(menu.getByRole('button',{name:'로비'}));
  if(await dialog.count())await act(named('로비로'));
- await loc('#start-run').waitFor();
+ // With a resumable run the compact lobby opens on Continue, with new-run settings folded.
+ await loc('#continue-run').waitFor();
+ await expect(loc('#continue-run')).toBeEnabled();
  await page.goForward({waitUntil:'commit'});
- await expect(loc('#start-run')).toBeVisible();
+ await expect(loc('#continue-run')).toBeVisible();
+ await expect(loc('#start-run')).toBeHidden();
+ await expect(loc('#attack-submit')).toHaveCount(0);
  assert.notEqual(await page.evaluate(()=>location.hash),'#game');
  await page.close();
  console.log('PASS',width,'entry, discard, edit, repeated Back, dictionary, records, cancel lobby, attack once, exit and Forward');

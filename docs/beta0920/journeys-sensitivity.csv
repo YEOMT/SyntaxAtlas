@@ -1,0 +1,19 @@
+case,deck,style,difficulty,seed,battle,matchedPriorAttacks,beforeDamage,alternateDamage,win,alternateAttacks,beforeSubmits,beforePrepare,beforeExchanges,beforeOperations,beforeRemaining,afterSubmits,afterPrepare,afterExchanges,afterOperations,afterRemaining,feedback
+001,traveler,S1,1,sa20-001,7,8,65,620,1,I am made / she likes games / foods have days / you needed stories / they were running,1,5,4,1,0,5,0,2,1,1,보호 장막 · 피해 ×0.5 / 보호 장막 · 피해 ×0.5 / 보호 장막 · 피해 ×0.5 / 보호 장막 · 피해 ×0.5 / 보호 장막 · 피해 ×0.5
+012,traveler,S3,1,sa20-004,27,37,629,1599,0,he was as young as a game / having them more days liked going / your park was schools,2,4,4,1,0,3,3,4,1,0,빙결핵 2개 파괴 · 2개 남음 / 빙결핵 1개 파괴 · 1개 남음 / 빙결핵 · 체력 1 보호
+021,traveler,S1,2,sa20-001,7,8,73,395,0,I was good / she made games / foods have days / you needed stories / they were running / parks saw games,2,4,4,1,0,6,0,2,1,0,보호 장막 · 피해 ×0.25 / 보호 장막 · 피해 ×0.25 / 보호 장막 · 피해 ×0.25 / 보호 장막 · 피해 ×0.25 / 보호 장막 · 피해 ×0.25 / 보호 장막 · 피해 ×0.25
+032,traveler,S3,2,sa20-004,27,42,52,52,0,go,1,5,4,1,0,1,5,4,1,0,빙결핵 · 체력 1 보호
+041,herald,S1,1,sa20-001,7,8,65,620,1,I am made / she had games / foods liked days / you needed stories / they are running,1,5,3,0,0,5,0,2,1,1,보호 장막 · 피해 ×0.5 / 보호 장막 · 피해 ×0.5 / 보호 장막 · 피해 ×0.5 / 보호 장막 · 피해 ×0.5 / 보호 장막 · 피해 ×0.5
+042,herald,S1,1,sa20-002,27,46,200,884,0,dogs were too bad / run,1,5,3,1,0,2,4,3,1,0,빙결핵 1개 파괴 · 3개 남음 / 빙결핵 · 체력 1 보호
+061,herald,S1,2,sa20-001,7,8,67,377,0,I am good / games made her / foods had days / you needed stories / they are running / she sees parks,2,4,3,1,0,6,0,2,1,0,보호 장막 · 피해 ×0.25 / 보호 장막 · 피해 ×0.25 / 보호 장막 · 피해 ×0.25 / 보호 장막 · 피해 ×0.25 / 보호 장막 · 피해 ×0.25 / 보호 장막 · 피해 ×0.25
+062,herald,S1,2,sa20-002,27,46,200,884,0,dogs were too bad / run,1,5,3,1,0,2,4,3,1,0,빙결핵 1개 파괴 · 4개 남음 / 빙결핵 · 체력 1 보호
+081,editor,S1,1,sa20-001,7,9,0,620,1,days were making them / I make stories / she is having games / you saw parks,0,6,3,3,0,4,2,3,3,0,보호 장막 · 피해 ×0.5 / 보호 장막 · 피해 ×0.5 / 보호 장막 · 피해 ×0.5 / 보호 장막 · 피해 ×0.5
+100,editor,S5,1,sa20-004,27,40,1599,1600,1,too small days were easy enough / a very young game went twice / I will like to need gifts on their home / he was as small as them,4,2,1,3,0,4,2,3,3,0,빙결핵 2개 파괴 · 2개 남음 / 빙결핵 1개 파괴 · 1개 남음 / 빙결핵 · 체력 1 보호 / 빙결핵 1개 파괴 · 0개 남음
+101,editor,S1,2,sa20-001,7,9,0,379,0,they were making days / I make stories / she was having games / you liked parks,0,6,3,3,0,4,2,3,3,0,보호 장막 · 피해 ×0.25 / 보호 장막 · 피해 ×0.25 / 보호 장막 · 피해 ×0.25 / 보호 장막 · 피해 ×0.25
+121,collector,S1,1,sa20-001,27,57,550,1533,0,he was better than games,1,5,4,2,0,1,5,4,1,0,빙결핵 1개 파괴 · 3개 남음
+132,collector,S3,1,sa20-004,7,7,461,620,1,she is made in the new game / a very small family is liking reading / the young student has your home / he sees me eating for a school / your family has gifts,4,2,4,2,0,5,1,4,2,0,보호 장막 · 피해 ×0.5 / 보호 장막 · 피해 ×0.5 / 보호 장막 · 피해 ×0.5 / 보호 장막 · 피해 ×0.5 / 보호 장막 · 피해 ×0.5
+142,collector,S1,2,sa20-002,27,51,1599,986,0,he was easier than me / foods lived twice,3,3,4,1,0,2,4,4,2,0,빙결핵 1개 파괴 · 4개 남음 / 빙결핵 1개 파괴 · 3개 남음
+144,collector,S1,2,sa20-004,7,8,323,526,0,games were liking you / parks wanted families / I was having them / they read students / he makes you games,5,1,4,2,0,5,1,4,2,0,보호 장막 · 피해 ×0.25 / 보호 장막 · 피해 ×0.25 / 보호 장막 · 피해 ×0.25 / 보호 장막 · 피해 ×0.25 / 4형식 적중 · 보호 장막 해제
+161,storyteller,S1,1,sa20-001,7,11,65,620,1,she was made / you are new / I have children / go / you were liked,1,5,4,0,0,5,0,4,1,1,보호 장막 · 피해 ×0.5 / 보호 장막 · 피해 ×0.5 / 보호 장막 · 피해 ×0.5 / 보호 장막 · 피해 ×0.5 / 보호 장막 · 피해 ×0.5
+180,storyteller,S5,1,sa20-004,27,40,1599,1600,1,I was twice as kind as more books / she thinks for too hard families / your old family was young enough and I will go,4,2,3,1,0,3,2,2,1,1,빙결핵 4개 파괴 · 0개 남음 / 빙결핵 모두 파괴 / 빙결핵 모두 파괴
+181,storyteller,S1,2,sa20-001,7,11,117,238,0,she was going / you are new / you are made / she went,2,4,4,1,0,4,2,4,1,0,보호 장막 · 피해 ×0.25 / 보호 장막 · 피해 ×0.25 / 보호 장막 · 피해 ×0.25 / 보호 장막 · 피해 ×0.25

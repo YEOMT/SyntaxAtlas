@@ -12,6 +12,14 @@ export function correction(tokens,registry,issue,indices,context={}){
  const point=(form,reason)=>form?{...issue,cardIds:[t.cardInstanceId],position:i,
   ...(registry.gradingPolicy&&issue.code==='SUBJECT_VERB_AGREEMENT'?{expected:form,subjectId:head.cardInstanceId}:{}),
   messageKo:`${i+1}번째 ${t.surface} → ${form} · ${reason}`}:issue;
+ const base=reason=>{
+  const result=point(t.lex.lemma,reason);
+  if(!registry.syntax0920||!t.fixedTense||t.lex.lemma!==t.surface)return result;
+  const plain=forms.find(f=>f.surface===t.surface&&['BASE','PRESENT'].includes(f.grammaticalFeatures.tense));
+  if(!plain||plain.id===t.selectionId)return result;
+  return {...result,expected:plain.surface,expectedFormId:plain.id,requiredTense:plain.grammaticalFeatures.tense,
+   messageKo:`${i+1}번째 ${t.surface} · 철자는 같아요. ${reason} 형태에서 ‘원형’을 골라 보세요.`};
+ };
  switch(issue.code){
  case 'EMBEDDED_QUESTION_ORDER':
   return {...issue,position:i,subjectEnd:context.end,
@@ -51,7 +59,7 @@ export function correction(tokens,registry,issue,indices,context={}){
   return point(target,subject?'주어 자리에는 주격을 써요.':`${previous?.surface??'동사'} 뒤에는 목적격을 써요.`);
  }
  case 'INFINITIVE_BASE_REQUIRED':
-  return point(t.lex.lemma,context.role==='BARE'?'이 자리에는 동사원형을 써요.':'to부정사에는 동사원형을 써요.');
+  return base(context.role==='BARE'?'이 자리에는 동사원형을 써요.':'to부정사에는 동사원형을 써요.');
  case 'AUXILIARY_FORM_REQUIRED':{
   const tense=context.required;
   const aux=indices.length>1?head:previous;
@@ -60,6 +68,7 @@ export function correction(tokens,registry,issue,indices,context={}){
      const expected=formFor(f=>f.tense===tense);
      const result=point(expected,`${aux.surface} 뒤에는 ${label}를 써요.`);
      if(registry.gradingPolicy&&expected===t.surface){
+      if(registry.syntax0920)result.expectedFormId=forms.find(f=>f.grammaticalFeatures.tense===tense).id;
       if(registry.syntax0918&&t.fixedTense&&tense==='PAST_PARTICIPLE'&&indices.length>1){
        const selected=registry.formById[t.selectionId]?.grammaticalFeatures.tense;
        const choice={PAST:'과거형',PRESENT:'현재형',BASE:'원형'}[selected];
@@ -73,7 +82,7 @@ export function correction(tokens,registry,issue,indices,context={}){
     }
   if(context.ellipsis)return point('삭제',`비교하는 동작이 같으면 ${aux.surface}까지만 써도 돼요. 반복하려면 동사원형 ${t.lex.lemma} 형태를 써요.`);
   const governor=context.role==='HAVE_TO'?aux.surface+' to':aux.surface;
-  return point(t.lex.lemma,`${governor} 뒤에는 동사원형을 써요.`);
+  return base(`${governor} 뒤에는 동사원형을 써요.`);
  }
  case 'DUPLICATE_OBJECT':{
   const antecedent=context.objectGap?span(context.objectGap.start,context.objectGap.end):head?.surface;
