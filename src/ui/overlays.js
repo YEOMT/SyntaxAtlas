@@ -446,7 +446,13 @@ export function openSaves({ store, profile, state, onLoad, onSaved, localOnly=tr
       list.replaceChildren();
       return;
     }
-    list.replaceChildren(...[1,2,3].map(slot=>{
+    // Show usable saves first when loading. Keep fixed slot order when saving.
+    const order=[1,2,3];
+    if(!state&&loaded){
+      const occupied=new Set(slots.filter(row=>!row.empty).map(row=>row.slot));
+      order.sort((a,b)=>Number(occupied.has(b))-Number(occupied.has(a)));
+    }
+    list.replaceChildren(...order.map(slot=>{
       const saved=slots.find(row=>row.slot===slot&&!row.empty);
       const info=description('슬롯 '+slot+(saved?'':loaded?' · 비어 있음':busy?' · 확인 중':' · 확인 실패'),saved);
       const save=state && button(saved?'덮어쓰기':'저장하기',()=>{
@@ -477,7 +483,7 @@ export function openSaves({ store, profile, state, onLoad, onSaved, localOnly=tr
     }));
     if(recent?.run){
       const run=recent.run;
-      const info=description('최근 진행',recent);
+      const info=description('최근 진행 · 자동 저장',recent);
       const resume=button('이어하기',()=>perform(async()=>{
         await onLoad(run,owner,current,recent);
         view.close();

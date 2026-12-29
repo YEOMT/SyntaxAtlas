@@ -118,14 +118,14 @@ async function direct(){
  await p.waitForFunction(()=>trace.some(e=>e.type==='RESUME_RUN'&&e.ok));
  assert.deepEqual(await state(),bought);
 }
+const session=await p.context().newCDPSession(p);
+async function drag(x,y,toX,toY){
+ const touch=(type,u,v)=>session.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x:u,y:v,id:1}]});
+ await touch('touchStart',x,y);
+ for(let n=1;n<=13;n++){await sleep(18);await touch('touchMove',x+(toX-x)*n/13,y+(toY-y)*n/13);}
+ await touch('touchEnd');await sleep(450);
+}
 async function startup(){
- const session=await p.context().newCDPSession(p);
- async function drag(x,y,toX,toY){
-  const touch=(type,u,v)=>session.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x:u,y:v,id:1}]});
-  await touch('touchStart',x,y);
-  for(let n=1;n<=13;n++){await sleep(18);await touch('touchMove',x+(toX-x)*n/13,y+(toY-y)*n/13);}
-  await touch('touchEnd');await sleep(450);
- }
  const tap=async(...actions)=>{
   for(const a of actions){
    if(typeof a==='number')await sleep(a);
@@ -174,9 +174,30 @@ async function startup(){
  await L('dialog.reward-pack[open] [data-rune-id="rune.passive"]').waitFor();
  assert.equal((await state()).status,'REWARD');
 }
+async function portraitShop(){
+ await rot(320,568);
+ const before=await state(),shelves=L('.shop-shelves');
+ const {x,y,width,height}=await shelves.boundingBox();
+ const items=L('.shop-item:not([hidden])');
+ await drag(x+width-13,y+height-30,x+width-13,y+30);
+ assert.ok(await shelves.evaluate(e=>e.scrollTop>0));
+ await button('룬 강화');
+ await button('상품');
+ await expect(items.first()).toBeInViewport({ratio:0.99});
+ await button('연마·제거');
+ await button('다음 상품');
+ await expect(items.first()).toBeInViewport({ratio:0.99});
+ await button('룬 강화');
+ await button('상품');
+ await expect(L('.shop-pager')).toContainText('상품 3 / 3');
+ await expect(items.first()).toBeInViewport({ratio:0.99});
+ await button('이전 상품');
+ assert.deepEqual(await state(),before);
+}
 async function buyService(){
  await L('dialog.reward-pack[open] [data-rune-id="rune.passive"] button').tap();
  await L('#leave-shop').waitFor();
+ await portraitShop();
  await rot(390,844);
  await button('연마 대상 선택');
  const item=L('.service-picker [data-target-id]').first();

@@ -191,15 +191,15 @@ export function shopViewport(main,shopId){
  shortcuts.setAttribute('aria-label','상점 바로가기');
  const services=main.querySelector('.shop-services');
  const upgrades=services.querySelector('[data-service-kind=RUNE_UPGRADE]');
- const jump=target=>{
+ const showProducts=()=>{
+  // A swipe may have left only the buy buttons visible. Keep the selected
+  // product page, but show its names and effects on explicit navigation.
   const scroller=getComputedStyle(shelves).display==='contents'?main:shelves;
-  if(target===zone){
-   scroller.scrollTop=memory.productTop??0;
-   memory.productTop=null;
-  }else{
-   memory.productTop??=scroller.scrollTop;
-   target.scrollIntoView({block:'nearest'});
-  }
+  scroller.scrollTop=0;
+ };
+ const jump=target=>{
+  if(target===zone)showProducts();
+  else target.scrollIntoView({block:'nearest'});
   const focusTarget=target.querySelector(target===zone?'.shop-item:not([hidden])>button:enabled':'button:enabled')??target;
   if(focusTarget===target)target.tabIndex=-1;
   focusTarget.focus({preventScroll:true});
@@ -232,10 +232,11 @@ export function shopViewport(main,shopId){
    status.textContent=pages===1?'':'상품 '+first+(last===first?'':'~'+last)+' / '+items.length;
    prev.disabled=page===0;
    next.disabled=page===pages-1;
+   if(direction)showProducts();
  };
  const focus=event=>{
   const item=event.target.closest('[data-item-id]');
-  if(item&&!item.hidden){memory.item=item.dataset.itemId;memory.productTop=null;}
+  if(item&&!item.hidden)memory.item=item.dataset.itemId;
   const service=event.target.closest('[data-service-kind]');
   if(item||service)memory.focus=service?.dataset.serviceKind??'ITEM';
  };

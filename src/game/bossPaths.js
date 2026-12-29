@@ -29,7 +29,7 @@ export function aidRecord(run,entry){
  const card={instanceId:id,cardDefId,temporary:{battleId,source},polishLevel:0,specialEffectId:null};
  return {id,meta,card};
 }
-export function buildBossPaths(run){
+export function buildBossPaths(run,{preferExplicitClause=false}={}){
  const c=run.combat,enemy=c.enemyState,m=enemy.bossMechanic,registry=submissionRegistry(run);
  const inventory=[...run.activeCardIds,...(c.temporaryCardIds??[])].filter(id=>
   !c.shatteredTemporaryIds?.includes(id)&&!c.exhaustedIds?.includes(id)&&!m.sealedWordIds?.includes(id)&&!m.sealedCardIds?.includes(id)&&id!==m.sealedCardId);
@@ -116,7 +116,9 @@ export function buildBossPaths(run){
    // Prefer an explicit object for introductory participles and a clear
    // consequence. This orders equally affordable guide examples only.
    const gap=parts.indexOf(comma);
-   candidate.clarity=0;
+   // A visible clause boundary helps learners distinguish a content clause
+   // from a direct object. Only rank examples made from existing cards.
+   candidate.clarity=preferExplicitClause&&goal==='NOMINAL'&&!candidate.cost&&parts.some(p=>p.key==='that')?-1:0;
    if(goal==='BOTH'||goal==='PARTICIPIAL'){
     if(gap<2)candidate.clarity+=4;
     if(parts[0].form!=='ing')candidate.clarity+=2;

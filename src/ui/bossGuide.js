@@ -113,7 +113,9 @@ function pathsFor({run,preview}){
    turnsRemaining:6,rulesSnapshot:{sentenceLimit:24}}};
   if(battleNumber===27)Object.assign(run.combat,createFrostSupply(run));
  }
- if(canSupport(run))return buildBossPaths(run);
+ if(canSupport(run))return buildBossPaths(run,{
+  preferExplicitClause:!run.combat.aidReceipts?.some(entry=>entry.recovery)
+ });
 }
 function supportView(plan,{run,preview,command},close){
  if(!plan)return;
@@ -132,7 +134,7 @@ function supportView(plan,{run,preview,command},close){
   plan.issues.length>0&&el('p',{text:'현재 사용할 수 있는 조합을 확인하지 못했습니다. 저장을 유지하고 다음 턴의 봉인과 남은 카드를 확인하세요.'}),
   exampleList(plan.paths.flatMap(p=>[
    el('div',{class:'boss-guide-example'},
-    el('strong',{text:goals[p.goal]??(p.goal.startsWith('CRYSTAL')?'빙결핵 '+p.result.length+'개':p.result[0])}),
+    el('strong',{text:goals[p.goal]??(p.goal.startsWith('CRYSTAL')?'예시 · 빙결핵 '+p.result.length+'개 파괴':p.result[0])}),
     el('blockquote',{lang:'en',text:p.text})),
    ...(p.changes.length?[el('small',{text:p.changes.join(' · ')})]:[])
   ])));

@@ -25,7 +25,9 @@ export function travelerLabel(profile,profiles) {
 }
 
 export function savedLocation(run) {
-  const suffix=['SHOP','STAGE_CLEAR'].includes(run.status)?' · '+run.progress.battleNumber+'전':'';
+  const draft=run.status==='BATTLE'&&run.combat?.phase==='EDIT'&&Array.isArray(run.combat.sentenceSlots);
+  const suffix=draft?' · 조합대 '+run.combat.sentenceSlots.length+'장':
+    ['SHOP','STAGE_CLEAR'].includes(run.status)?' · '+run.progress.battleNumber+'전':'';
   return saveSummary(run).replace('/50전','전')+suffix;
 }
 
