@@ -254,14 +254,17 @@ function showClearLeaderboard(options={}){
  const owner=controller,playerId=profile?.playerId,route=location.hash,epoch=hallNetworkEpoch;
  return saveQueue.catch(()=>{}).then(()=>{if(owner!==controller||playerId!==profile?.playerId||route!==location.hash||epoch!==hallNetworkEpoch){options.onClose?.();return;}return openClearLeaderboard(leaderboard(),{profile,version:location.hash!=='#game'||controller?.getState()?.playFeedbackPolicy?'0.15.0':controller?.getState()?.version??'0.15.0',memory:!store.available||rankingSessionFallback,...options});});
 }
+// A reload keeps #game for Continue's history pair. Until an expedition is
+// actually restored, render() shows the lobby and its Hall must work there.
+function hallInRun(){return location.hash==='#game'&&controller!==null;}
 function hallRequestGuard({lobbyOnly=false}={}){
  const epoch=hallNetworkEpoch,owner=controller,playerId=profile?.playerId;
- return()=>epoch===hallNetworkEpoch&&owner===controller&&playerId===profile?.playerId&&!starting&&location.hash!=='#sandbox'&&(location.hash!=='#game'||!lobbyOnly&&isEndedHallRun(controller?.getState()));
+ return()=>epoch===hallNetworkEpoch&&owner===controller&&playerId===profile?.playerId&&!starting&&location.hash!=='#sandbox'&&(!hallInRun()||!lobbyOnly&&isEndedHallRun(controller?.getState()));
 }
 async function showHallOfFame(){
  if(starting||presenting)return;
- const fromEnding=location.hash==='#game'&&finalClear(controller?.getState());
- if(location.hash==='#game'&&!fromEnding){if(!isEndedHallRun(controller?.getState()))return;await new Promise(resolve=>{window.addEventListener('hashchange',resolve,{once:true});changeRoute('lobby');});}
+ const fromEnding=hallInRun()&&finalClear(controller?.getState());
+ if(hallInRun()&&!fromEnding){if(!isEndedHallRun(controller?.getState()))return;await new Promise(resolve=>{window.addEventListener('hashchange',resolve,{once:true});changeRoute('lobby');});}
  const route=location.hash,contextCurrent=hallRequestGuard({lobbyOnly:!fromEnding});
  const shouldContinue=()=>location.hash===route&&contextCurrent();
  await saveQueue.catch(()=>{});if(!shouldContinue()||document.querySelector('dialog[open]'))return;
@@ -674,7 +677,7 @@ function openOverlay(kind){
       onDevice:async(parent,rulesetId)=>{
         await saveQueue.catch(()=>{});
         if(!current()||!parent.dialog.open||parent.dialog.classList.contains('hall-dialog'))return;
-        const deviceOnly=route==='#game'||!publicRuleset(rulesetId);
+        const deviceOnly=hallInRun()||!publicRuleset(rulesetId);
         const guard=hallRequestGuard({lobbyOnly:true});
         const shouldContinue=()=>current()&&(deviceOnly||guard());
         openHallOfFame(hall,{parent,profile,rulesetId,repository:leaderboard(),deviceOnly,shouldContinue,trackBack:true,

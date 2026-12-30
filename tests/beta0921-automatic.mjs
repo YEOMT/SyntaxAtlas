@@ -3,6 +3,14 @@
 import {chromium,expect} from '@playwright/test';
 import {createServer} from 'vite';
 import assert from 'node:assert/strict';
+// Optional end-to-end mode after beta0921-cutover (empty, active demo board).
+const integration=process.argv.includes('--emulator');
+const hosts={auth:process.env.FIREBASE_AUTH_EMULATOR_HOST,firestore:process.env.FIRESTORE_EMULATOR_HOST};
+if(integration){
+ for(const host of Object.values(hosts))assert.match(host,/^(127\.0\.0\.1|localhost):\d+$/);
+ Object.assign(process.env,{VITE_HALL_FIRESTORE_ENABLED:'true',VITE_FIREBASE_PROJECT_ID:'demo-syntax-atlas',
+  VITE_FIREBASE_APP_ID:'demo',VITE_FIREBASE_API_KEY:'demo',VITE_FIREBASE_AUTH_DOMAIN:'localhost'});
+}
 const server=await createServer({base:'/',logLevel:'error',server:{host:'127.0.0.1',port:0,hmr:false,watch:null}});
 await server.listen();
 const base=server.resolvedUrls.local[0];
@@ -10,12 +18,24 @@ const browser=await chromium.launch({timeout:180000});
 try{
  const p=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true,serviceWorkers:'block',reducedMotion:'reduce'});
  p.setDefaultTimeout(60000);
- const errors=[],sent=[];
+ const errors=[],sent=[],requests=[];
  p.on('pageerror',e=>errors.push(e.message));
- await p.exposeFunction('mockWrite',score=>{sent.push(score);});
+ if(integration){
+  await p.addInitScript(emulatorHosts=>{globalThis.__FIREBASE_DEFAULTS__={emulatorHosts};},hosts);
+ }else await p.exposeFunction('mockWrite',score=>{sent.push(score);});
  await p.route('**/*',r=>{
   const url=new URL(r.request().url());
+  if(integration && Object.values(hosts).includes(url.host) && url.protocol==='http:'){
+   requests.push(url.host);
+   if(url.pathname.endsWith('/documents:commit') && r.request().method()==='POST'){
+    for(const {update} of r.request().postDataJSON().writes){
+     if(update?.name.includes('/syntaxAtlasHallV2/board/entries/'))sent.push(update.fields);
+    }
+   }
+   return r.continue();
+  }
   if(url.origin!==new URL(base).origin)return r.abort();
+  if(integration)return r.continue();
   if(url.pathname.endsWith('/src/services/unifiedTransport.js'))return r.fulfill({contentType:'text/javascript',body:`
    export const createUnifiedTransport=()=>({configured:true,
     identity:async ({alias,rowKey})=>({alias,rowKey,uid:'PRIVATE_UID'}),
@@ -52,7 +72,9 @@ try{
   };
  },id);
  await attachProgress();
- await p.waitForFunction(async()=>!!(await window.inspectProgress()).saved?.run?.combat);
+ // Await the resolved IndexedDB predicate, not a truthy Promise object.
+ const inspectUntil=(fn,arg)=>expect.poll(()=>p.evaluate(fn,arg),{timeout:60000}).toBe(true);
+ await inspectUntil(async()=>!!(await window.inspectProgress()).saved?.run?.combat);
  const state=await p.evaluate(()=>window.inspectProgress());
  assert.equal(state.saved.localOnly,false);
  assert.equal(Object.keys(state.local.starts).length,1);
@@ -64,24 +86,37 @@ try{
  assert.equal(restored.saved.runId,state.saved.runId);
  assert.equal(restored.saved.localOnly,false);
  assert.equal(sent.length,0);
+ assert.equal(requests.length,0);
  await p.context().setOffline(true);
  for(let left=state.saved.run.combat.turnsRemaining;left>1;left--){
   await l('.prepare-button').tap();
-  await p.waitForFunction(async n=>(await window.inspectProgress()).saved?.run?.combat?.turnsRemaining===n-1,left);
+  await inspectUntil(async n=>(await window.inspectProgress()).saved?.run?.combat?.turnsRemaining===n-1,left);
  }
  await l('.prepare-button').tap();await l('dialog[open] .dialog-footer .primary').tap();
  await l('.defeat-summary').waitFor();
- await p.waitForFunction(async()=>{
+ await inspectUntil(async()=>{
   const {saved,local}=await window.inspectProgress();
   return saved?.closed&&!saved.run&&local?.status==='PENDING';
  });
  assert.equal(sent.length,0);
+ assert.equal(requests.length,0);
  await p.context().setOffline(false);
- await p.waitForFunction(async()=> (await window.inspectProgress()).local.status==='REGISTERED');
+ await inspectUntil(async()=> (await window.inspectProgress()).local.status==='REGISTERED');
  await p.reload({timeout:180000});await l('#start-run').waitFor();
  assert.equal(sent.length,1);
- assert.deepEqual(Object.keys(sent[0]).sort(),['alias','bestDamage','clearedBattles','difficulty','starterDeckId']);
- assert.equal(sent[0].clearedBattles,0);
+ if(integration){
+  assert.deepEqual(Object.keys(sent[0]).sort(),['alias','bestDamage','clearedBattles','difficulty','starterDeckId','tier']);
+  assert.equal(sent[0].clearedBattles.integerValue,'0');
+  assert.equal(new URL(p.url()).hash,'#game');
+  await l('#open-hall-of-fame').tap();
+  await l('.hall-entry.hall-own').waitFor();
+  await expect(l('.hall-entry')).toHaveCount(1);
+  await expect(l('.hall-entry')).toContainText(sent[0].alias.stringValue);
+  assert.equal(sent.length,1);
+ }else{
+  assert.deepEqual(Object.keys(sent[0]).sort(),['alias','bestDamage','clearedBattles','difficulty','starterDeckId']);
+  assert.equal(sent[0].clearedBattles,0);
+ }
  assert.doesNotMatch(JSON.stringify(sent),/PRIVATE/);
  assert.deepEqual(errors,[]);
  console.log('PASS new run, reload + resume, offline loss, auto progress retired, durable queue, one anonymous submission on return and no resubmit at boot');

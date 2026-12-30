@@ -12,13 +12,69 @@
 - 조회 한 번에 공개 문서 최대 50개, 순위 밖 본인 확인 시 1개와 비공개 식별자 조회가 필요하다. 빈 쿼리, 인덱스, 규칙 의존 읽기와 경합 재시도 비용도 고려한다. 실시간 구독은 없다. 로비·결과에서 명시적으로 목록을 열거나 새로고침할 때 조회한다. 화면에 남은 오프라인 목록은 조회 시각과 함께 표시한다.
 - 전송 실패 시 영속 대기열에 남긴다. 재접속·앱 복귀·기동 시 재확인하고 활성 전투에서는 시작하지 않는다. 재시도에는 지수 지연, 흔들림, 횟수 제한이 있다. 소유권 변경·권한·스키마 거부는 자동 반복을 멈춘다. 동일 인증으로 돌아온 뒤 명예의 전당에서 재시도한다. 설정을 끄더라도 이미 서버에 접수된 기록은 삭제되지 않는다.
 
-## 실행 전 운영자 점검
+## 운영 진단과 백업
 
-1. 로컬 demo 프로젝트에서 Auth와 Firestore 에뮬레이터를 사용한다. Node 24, JRE 21, Firebase CLI와 별도 폴더의 `firebase@12`, `@firebase/rules-unit-testing@5`를 준비한다. 이 마지막 폴더가 `FIREBASE_TEST_TOOLS_ROOT`이다.
-2. `firebase emulators:exec --only auth,firestore --project demo-syntax-atlas "npm run test:unified"`와 같은 방식으로 `node tests/firestore-hall-rules.mjs && node tests/firestore-soccer-coexistence.mjs`를 실행한다. 각 명령은 빈 전용 에뮬레이터에서 시작한다. `npm run test:hall-ui`는 운영 인증과 무관한 합성 전송 계층으로 UI를 검사한다.
-3. 운영자의 별도 승인 후에만 기존 프로젝트 규칙과 인덱스를 내보내고 충돌을 확인한다. 이 저장소 외부의 인덱스를 삭제하지 않는다. 필요한 복합 인덱스와 추가 규칙만 반영하고 색인 완료를 확인한다. V2 관리 문서는 운영자만 쓴다. 처음에는 `{schemaVersion:2, active:false, legacyReadOnly:false}`로 둔다. 설정이 없거나 active가 false이면 V2 클라이언트 접근을 허용하지 않는다.
-4. 시점 일치 백업을 보관한다. `syntaxAtlasHall`, `syntaxAtlasHallD1`, `syntaxAtlasHallD2`를 키로, 각 공개판의 `{board,cut,decks}` 문서 값을 내보낸다. 확인된 빈 판은 board와 cut 모두 null이다. 선택 항목 expired에는 별도 확인된 만료 주체 배열만 둔다. 기록의 소유권·순서가 불명확하면 추측하지 않는다. 파일은 운영자 통제 경로에 두고 저장소에 넣지 않는다.
-5. `node tools/beta0921/migrate.mjs <비공개-스냅샷.json>`은 사전 집계만 출력한다. 판의 형식·정렬·컷 이상은 해당 판을 차단한다. 확인 후 다시 내보내고 집계를 맞춘다. 공개된 세 판 이외의 로컬 자료는 수집하지 않는다. 과거 컷 밖에 있거나 이전 비교 기준에서 보내지 않은 공격 기록은 복구할 수 없다.
-6. 운영 이관은 별도 권한을 가진 환경에서만 한다. 도구의 `planMigration` 결과와 `migrate(plan,{transaction,stamp})` 주입 인터페이스를 쓴다. transaction은 최신 서버 자료에 대한 재시도 가능한 트랜잭션으로 get(path)의 문서 값과 set(path,object)를 제공한다. stamp는 동일한 기준 시각에 ordinal 순서로 증가하는 서버 타임스탬프를 부여한다. 전역 접수 시각이 없어 기존판 → D1 → D2 순이며 각 판에서는 원래 접수 순서를 보존한다. 중복 소유자의 최고 행만 고르고 이관 전 표시명은 재사용하지 않는다. 신규 기록이 더 높거나 동점이면 덮어쓰지 않는다.
-7. 구앱과 공존이 끝나는 시점에 legacyReadOnly를 true로 설정해 V1 쓰기를 먼저 막고 최종 스냅샷을 다시 대조한다. 최종 차분을 반영하고 재실행 변경 0건, 수동 표본·미상 값·컷과 소유권을 확인한다. 그 후 active를 true로 설정하고 빌드 변수 `VITE_HALL_FIRESTORE_ENABLED` 및 공개 웹 설정의 프로젝트 일치를 확인한다. 구판은 읽기 전용으로 둔다.
-8. 소유권 불일치, 실명 노출, 순위 역전, 거부율 급증, 인덱스 누락 시 active를 즉시 false로 되돌린다. 익명 매핑과 대기열을 지우지 말고 백업·차분을 격리 대조한다. 구판 실명 전송으로 자동 전환하지 않는다. 운영자가 수정·검증한 후 순차 재개한다.
+Pages와 Firebase는 별도로 전환한다. `deploy-pages.yml`은 main의 정적 사이트만 배포한다. 웹 설정의 `VITE_HALL_FIRESTORE_ENABLED=true`와 프로젝트 일치를 확인한 다음 Firebase를 확인한다. 첫 목록 조회도 익명 인증과 소유자 연결을 먼저 수행한다. 새 브라우저의 조회는 익명 사용자와 별칭 매핑을 만들 수 있다.
+
+- 운영 대상은 `dsgames-fecef`의 `(default)`다. 콘솔에서 Authentication → 로그인 제공업체 → 익명, Firestore → 규칙, 색인 → 수동, 데이터 → `syntaxAtlasHallV2/board`를 확인한다.
+- Node 24와 Firebase CLI 15.37.0의 로그인 세션을 사용한다. CLI 내부 세션 API를 사용하므로 버전을 바꿀 때 재검증한다. 관리자 키, 토큰, 계정 정보, 학생 원자료는 Git·이슈·PR에 올리지 않는다.
+- 다음은 npm으로 설치한 CLI를 쓰는 PowerShell 예다. 이 저장소의 별도 도구 폴더를 쓰는 경우 `$env:FIREBASE_CLI_JS`에 해당 설치의 동일한 JS 경로를 지정한다. 로그인은 브라우저에서 운영자가 완료한다.
+
+```powershell
+$env:FIREBASE_CLI_JS = Join-Path (npm root -g) 'firebase-tools\lib\bin\firebase.js'
+node $env:FIREBASE_CLI_JS login
+node tools/beta0921/cutover.mjs inspect
+```
+
+`inspect`는 서버를 읽기만 한다. 규칙 릴리스와 원문, 복합 색인과 필드 예외, 인증 제공자 여부, 구판 3개와 V2 보드 및 owners·claims·entries를 백업한다. 랭킹 문서는 하나의 서버 readTime으로 읽는다. 다른 게임의 문서는 가져오지 않는다. Windows의 백업 위치는 `%LOCALAPPDATA%\SyntaxAtlas\HallV2\dsgames-fecef\<ID>`다. 다른 운영체제에서는 홈 폴더 아래 동일한 상대 경로를 쓴다. 계정 전용 로컬 저장소에서 실행한다. 원문을 보관하는 파일은 기밀이다. 원문 없이 집계만 있는 콘솔 확인 내역으로 이관하지 않는다.
+
+- `report.json`의 각 읽기 결과, complete, rulesStatus, knownSharedRules, entries, anonymous, active, legacyReadOnly, plan을 확인한다. 권한 누락, 스키마 불일치, 소유권 충돌, 컷 불일치, 예상하지 못한 문서가 있으면 중단한다. 진단 결과와 백업 경로, 복구 방안을 먼저 보고한 뒤 운영자의 승인을 기다린다.
+- `node tools/beta0921/migrate.mjs <비공개-스냅샷.json>`은 별도 평문 형식의 사전 집계 명령이다. 세 키 `syntaxAtlasHall`, `syntaxAtlasHallD1`, `syntaxAtlasHallD2`의 값은 각각 `{board,cut,decks}`다. 확인된 빈 판은 board와 cut이 모두 null이다. 이 파일과 새 도구의 Firestore 타입 보존용 snapshot.json은 형식이 다르다. 이관 대상은 공개판에 남은 행뿐이다. 소유자를 표시명으로 추측하지 않는다. 확인된 만료 UID 등 별도 제외 대상이 있으면 자동 적용을 중단하고 대조한다.
+- 배포본과 같은 단일 구판 규칙은 9388982의 SHA-256으로 식별한다. 세 구판을 지원하는 0.9.20 규칙도 인식한다. `candidate.rules`는 버전별 기존 범위에 V2와 구판 쓰기 잠금 조건을 추가한다. 타 게임의 규칙이 다르면 별도 검토 후 재검증한다. 원격 규칙과 색인을 저장소 파일로 일괄 배포하지 않는다.
+
+## 승인 이후의 단계별 명령
+
+한 단계마다 점검하고 진행한다. 아래 `$id`는 **직전 inspect**의 백업 ID다. 이전 단계의 ID를 고정해서 일괄 실행하지 않는다. 각 쓰기 전에 새 백업을 만들고 검토 시점의 규칙·문서와 비교한다. 실패하거나 응답이 끊기면 재실행 전에 inspect로 상태부터 확인한다.
+
+1. entries 복합 색인이 MISSING일 때만 다음을 실행한다. 다른 색인 삭제나 교체는 지원하지 않는다. COLLECTION 범위의 clearedBattles↓, tier↓, bestDamage↓, acceptedAt↑, 기본 문서 ID↑가 READY인지 확인한다.
+
+```powershell
+node tools/beta0921/cutover.mjs index $id --confirm=dsgames-fecef/index
+```
+
+2. 점검한 후보와 운영 원문의 차이를 확인한다. 운영자가 승인한 후보만 Firestore → 규칙에서 게시한다. 마지막으로 확인한 릴리스가 바뀌었다면 중단한다. 전환 도구는 규칙을 자동 게시하지 않는다. 다시 inspect하여 V2, knownSharedRules, anonymous, READY를 확인한다.
+3. 구판 쓰기를 잠그고 V2도 닫아 둔다. 보드 상태는 schemaVersion 2, active false, legacyReadOnly true다. 다시 inspect하여 잠근 시점의 최종 자료를 확인한다.
+
+```powershell
+node tools/beta0921/cutover.mjs freeze $id --confirm=dsgames-fecef/freeze
+```
+
+4. 중복 UID는 A안으로 최고 한 건을 선택하고 V2가 더 높거나 동점이면 유지한다. 최초 접수 순은 구판 → D1 → D2의 각 acceptedOrder를 따른다. 이전 표시명을 전송하지 않고 기존 V2 별칭 또는 새 자동 별칭을 쓴다. 새 매핑·소유권·공개 행과 이관 표식을 한 번의 조건부 커밋으로 반영한다. 변경 전 백업과 journal.json은 함께 보존한다.
+
+```powershell
+node tools/beta0921/cutover.mjs import $id --confirm=dsgames-fecef/import
+```
+
+5. 다시 inspect하여 재실행 예상 변경이 0건이고 서버 TOP 50의 문서 순서가 A안과 일치하는지 확인한다. 예상 건수와 미상 값, 소유권 및 공개 필드도 대조한다. 이상이 없을 때만 활성화한다.
+
+```powershell
+node tools/beta0921/cutover.mjs activate $id --confirm=dsgames-fecef/activate
+```
+
+6. [공개 게임](https://yeomt.github.io/SyntaxAtlas/)에서 명예의 전당 → 전체 순위 TOP 50 → 새로고침으로 목록과 정렬을 확인한다. 기존 브라우저의 전송 거부 기록은 같은 프로필에서 ‘전송 다시 시도’를 사용한다. 비공개·기기 전용 기록을 소급 등록하지 않는다. 테스트 기록을 운영 순위에 남기지 않는다.
+
+## 이상 시 복구
+
+- 공개 전에는 잠긴 동일 이관의 journal과 원문, 전체 변경본, 문서 버전을 확인하고 이관분만 원복한다. 구판 쓰기는 잠긴 채로 남는다. 응답이 유실됐더라도 이관 표식으로 원래 작업을 확인한다. 이관 전이면 되돌릴 데이터 쓰기는 없다.
+
+```powershell
+node tools/beta0921/cutover.mjs rollback $id --confirm=dsgames-fecef/rollback
+```
+
+- 공개 후에는 확인된 백업 ID로 즉시 접근을 닫는다. 새로 접수된 기록과 매핑을 보존한다. 공개 전 원복을 실행할 수 없다.
+
+```powershell
+node tools/beta0921/cutover.mjs pause $id --confirm=dsgames-fecef/pause
+```
+
+- 규칙 자체에 문제가 있으면 이후 타 게임 변경분을 대조하고 별도 승인으로 Syntax Atlas 구간만 백업 버전으로 복원한다. 구판 실명 전송 및 쓰기를 자동으로 열지 않는다. 추가 색인은 자동 삭제하지 않는다. 로컬 세이브와 대기열은 유지한다.

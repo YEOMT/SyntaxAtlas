@@ -1,5 +1,5 @@
-// Offline preflight only. Never print private keys, legacy names or raw rows.
-// The optional transaction adapter is injected separately by an approved operator.
+// Direct invocation is offline only. cutover.mjs reuses this planner for a sealed,
+// conditional Firestore commit. Never log private keys, legacy names or raw rows.
 import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {isDeepStrictEqual} from 'node:util';
