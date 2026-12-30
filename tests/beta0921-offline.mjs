@@ -91,7 +91,7 @@ const restart=async(offline,record=false)=>{
  if(offline)assert.ok(response.fromServiceWorker());
  await containsRecord();
 };
-try{
+async function upgrade(){
  await launch();
  await lobby();
  assert.equal(await p.evaluate(async()=>!!(await navigator.serviceWorker.getRegistration())),false);
@@ -232,14 +232,38 @@ try{
  await open();await state('ready');
  await containsRecord();
  note('defer now and activate on next launch');
+}
+async function freshB(){
+ live=b;
+ await launch();
+ await lobby();
+ await open();await state('idle');await close();
+ await p.locator('#player-name').fill(profileName);
+ await p.locator('#start-run').tap();
+ await p.locator('#start-battle').waitFor();
+ await p.evaluate(async()=>{
+  localStorage.setItem('other-app','keep');
+  await (await caches.open('another-project')).put('/OtherGame/value',new Response('safe'));
+ });
+ await p.goto(base+'#lobby');
+ await p.locator('#start-run').waitFor({state:'attached'});
+ await open();await state('idle');
+ await act('download');await state('ready');
+ await containsRecord();
+ note('fresh full pack and stored profile');
+}
+try{
+ if(process.argv.includes('--remove-only'))await freshB();
+ else await upgrade();
  await act('remove');
+ const removalStart=performance.now();
  await p.getByRole('button',{name:'자료 삭제',exact:true}).tap();
  await expect(p.locator('#toast')).toContainText('자료를 삭제');
  assert.ok((await readyKeys()).length<20);
  const sentinel=await p.evaluate(async()=>[localStorage.getItem('other-app'),await (await (await caches.open('another-project')).match('/OtherGame/value')).text()]);
  assert.deepEqual(sentinel,['keep','safe']);
  await containsRecord();
- note('delete pack only, keep profile and unrelated data');
+ note('delete pack only, keep profile and unrelated data',{ms:Math.round(performance.now()-removalStart)});
  await close();
  await p.locator('#continue-run').tap();
  await p.locator('#start-battle').tap();

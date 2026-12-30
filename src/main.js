@@ -223,7 +223,7 @@ function rememberProgress(state,closed=false){
     if(session.warned&&!closed&&key!==session.last)return;
     session.prior=closed
       ?await store.writeProgress(session.playerId,session.prior,state,{closed,localOnly})
-      :await store.writeAutoProgress(session.playerId,session.prior,state,{localOnly:localOnly||session.warned});
+      :await store.writeAutoProgress(session.playerId,session.prior,state,{localOnly:localOnly||!!session.warned});
     session.warned=false;
   }).catch(error=>{
     if(!session.warned||closed)toast((closed?'종료 상태를 저장하지 못했습니다. ':'최근 진행 저장 실패. 수동 슬롯을 사용하세요. ')+error.message);

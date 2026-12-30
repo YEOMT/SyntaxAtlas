@@ -100,3 +100,34 @@ test('0921 per-profile cancellation, auth change quarantine, offline race and in
  };
  await service.flush();transport.submit=real;await service.flush();assert.equal(calls.length,1);
 });
+
+test('0921 expired credential is recoverable, denied writes wait for manual retry, disabled clients stay private',async()=>{
+ const {service,transport,end,calls,restart,history}=sandbox();
+ const {playerId}=profile;
+ const login=transport.identity;
+ await end('offline-loss',3,1200);
+ transport.identity=async()=>{throw Object.assign(Error(),{code:'auth/user-token-expired'});};
+ assert.equal((await service.flush()).retryable,true);
+ assert.equal((await service.getStatus({playerId})).state,'PENDING');
+ assert.equal(calls.length,0);
+ transport.identity=login;
+ await restart().flush();assert.equal(calls.length,1);
+ await end('denied',4,1300);
+ const submit=transport.submit;
+ let attempts=0;
+ transport.submit=async()=>{attempts++;throw Object.assign(Error(),{code:'permission-denied'});};
+ assert.equal((await service.flush()).retryable,false);
+ for(let i=0;i<3;i++)await restart().flush();
+ assert.equal(attempts,1);
+ assert.equal((await service.getStatus({playerId})).state,'REJECTED');
+ transport.submit=submit;await service.retry(playerId);await service.flush();
+ assert.equal(calls.length,2);
+ transport.configured=false;
+ const disabled=restart(),lost=run(49,9000,'local');
+ assert.equal(await disabled.begin(playerId,lost),false);
+ await disabled.capture(lost,profile,{participate:true});
+ assert.equal((await disabled.getStatus({playerId})).state,'UNCONFIGURED');
+ transport.configured=true;await restart().flush();
+ assert.equal(calls.length,2);
+ assert.equal(history.size,3);
+});
