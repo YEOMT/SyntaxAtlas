@@ -33,14 +33,24 @@ export function createUnifiedTransport({enabled=import.meta.env?.VITE_HALL_FIRES
  }
  async function identity(preferred,{shouldContinue,expectedUid}){
   const {api,db,uid,owner,active}=await connect(shouldContinue,expectedUid);
+  let claiming=false;
   const info=await api.runTransaction(db,async tx=>{
    active();
    const snapshot=await tx.get(owner);
    active();
    if(snapshot.exists())return binding(snapshot.data());
+   claiming=true;
    tx.set(owner,binding(preferred));
    tx.set(api.doc(db,HALL_BOARD+'/claims/'+preferred.rowKey),{uid});
    return binding(preferred);
+  }).catch(async error=>{
+   // Two tabs can both read a missing mapping. Only adopt a committed
+   // response from this authenticated owner's private document.
+   active();
+   if(!claiming||error.code!=='permission-denied')throw error;
+   const actual=await api.getDocFromServer(owner);
+   if(!actual.exists())throw error;
+   return binding(actual.data());
   });
   active();return {...info,uid};
  }
@@ -49,7 +59,9 @@ export function createUnifiedTransport({enabled=import.meta.env?.VITE_HALL_FIRES
   if(!validScore(data)||data.alias!==subject.alias)throw failure('invalid-argument');
   const {api,db,active,owner}=await connect(shouldContinue,subject.uid);
   const ref=api.doc(db,HALL_BOARD+'/entries/'+subject.rowKey);
+  let writing=false;
   return api.runTransaction(db,async tx=>{
+   writing=false;
    active();
    const info=binding((await tx.get(owner)).data());
    if(info.rowKey!==subject.rowKey||info.alias!==subject.alias)throw failure('AUTH_CHANGED');
@@ -57,8 +69,21 @@ export function createUnifiedTransport({enabled=import.meta.env?.VITE_HALL_FIRES
    if(!await allowed())throw failure('cancelled');
    active();
    if(previous.exists()&&compareScores(data,entry(subject.rowKey,previous.data()))>=0)return 'KEPT';
+   writing=true;
    tx.set(ref,{...data,tier:data.difficulty,acceptedAt:api.serverTimestamp()});
    return 'REGISTERED';
+  }).catch(async error=>{
+   // Firestore may check strict-improvement rules before reporting a
+   // transaction conflict. Read back only after a verified attempted write.
+   // A real permission failure or an unchanged lower score remains a failure.
+   active();
+   if(!writing||error.code!=='permission-denied'||!await allowed())throw error;
+   const latest=await api.getDocFromServer(ref);
+   active();
+   if(!latest.exists()||!await allowed())throw error;
+   const winner=entry(subject.rowKey,latest.data());
+   if(winner.alias!==subject.alias||compareScores(data,winner)<0)throw error;
+   return 'KEPT';
   });
  }
  async function listTop({subject,shouldContinue}){

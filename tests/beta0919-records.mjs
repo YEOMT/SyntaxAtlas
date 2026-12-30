@@ -55,8 +55,8 @@ try{
         listTop:async()=>{
           q.reads++;
           if(q.reads===1)throw Error('offline simulation');
-          const entries=Array.from({length:q.reads===2?50:0},(_,i)=>({uid:'qa'+i,displayName:'길고긴여행자의별명'+i,bestDamage:2300-i,clearedBattles:50}));
-          return {entries,uid:'qa49'};
+          const entries=Array.from({length:q.reads===2?50:0},(_,i)=>({owner:'qa'+i,rank:i+1,alias:'별빛여우-'+(1000+i),difficulty:i%2+1,starterDeckId:'traveler',bestDamage:2300-i,clearedBattles:50}));
+          return {entries,key:'qa49'};
         }
       },{profile});
     };
@@ -151,9 +151,11 @@ try{
    await L('.hall-list [role=row]').last().scrollIntoViewIfNeeded();
    assert.equal(await L('.hall-list [role=row]').count(),51);
    const picker=L('.hall-board-select');
-   assert.ok((await picker.boundingBox()).width>=90);
+   assert.equal(await picker.count(),0);
+   assert.equal(await L('.hall-own').count(),1);
+   assert.match(await L('.hall-own').innerText(),/별빛여우-1049/);
    if(width===390)await shot('hall');
-   await picker.selectOption({index:await picker.evaluate(el=>el.selectedIndex===0?1:0)});
+   await press('.hall-summary button');
    await L('.hall-empty').waitFor();
    await press('#hall-device');
    await p.getByText('원정을 마치면 이 기기에 기록이 남아요.').waitFor();

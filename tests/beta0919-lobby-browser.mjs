@@ -33,6 +33,8 @@ async function open(width,height){
   await p.route('**/*',route=>{
     const request=new URL(route.request().url());
     if(request.origin!==new URL(url).origin)return route.abort();
+    if(request.pathname==='/src/services/unifiedTransport.js'&&!baseline)
+      return route.fulfill({contentType:'text/javascript',body:'export const createUnifiedTransport=()=>({configured:true,identity(){throw Error(\'Unexpected network submission\')}})'});
     if(request.pathname==='/src/services/firestoreHallTransport.js')
       return route.fulfill({contentType:'text/javascript',body:
         'export const createFirestoreHallTransport=()=>({configured:true,getUid(){throw Error("Unexpected network submission")}})'});
@@ -64,6 +66,22 @@ async function visible(locator){
 }
 async function consent(p,width){
   const l=s=>p.locator(s);
+  if(!baseline){
+    await expect(l('#share-best,#share-notice')).toHaveCount(0);
+    await act(l('.lobby-settings'));
+    const toggle=p.getByTestId('ranking-auto');
+    await expect(toggle).toBeChecked();
+    await act(toggle);await expect(toggle).not.toBeChecked();
+    await expect(l('.auto-rank')).toContainText('기기에만 기록합니다.');
+    await act(toggle);await expect(toggle).toBeChecked();
+    await expect(l('.auto-rank')).toContainText('다음 새 원정부터 참여합니다.');
+    await expect(l('.auto-rank strong')).toHaveText(/^내 공용 별칭 · .+-[0-9]{4}$/);
+    assert.ok((await visible(toggle)).fits);
+    await shot(p,'consent-'+width);
+    await p.keyboard.press('Escape');
+    assert.ok((await visible(l('#start-run'))).fits);
+    return;
+  }
   await expect(l('#share-best')).not.toBeChecked();
   await act(l('#share-best'));
   await expect(l('#share-best')).toBeChecked();
@@ -197,7 +215,7 @@ async function profiles(p,width){
   const reload=async()=>{await p.reload({waitUntil:'domcontentloaded'});await ready(p);};
   // Profile 1 is started through the real form. Profile 2 has a prepared
   // checkpoint and a manual slot for the ownership and edit tests.
-  await act(l('#share-best'));
+  if(baseline)await act(l('#share-best'));
   await l('#player-name').fill(one);
   await expect(l('.traveler-name-preview')).toHaveText(one);
   await act(l('#start-run'));

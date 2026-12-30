@@ -37,7 +37,7 @@ try{
   };
   q.hallMock=()=>openHallOfFame({persistent:true,getStatus:async()=>({state:'LOCAL_ONLY'}),
     deviceSummary:async()=>({best:null,clears:[],runs:[{displayName:'흰구름',clearedBattles:12,bestDamage:210}]}),
-    listTop:async()=>({entries:Array.from({length:50},(_,i)=>({uid:'test'+i,displayName:'무척긴닉네임학생여행자'+i,clearedBattles:50,bestDamage:3013-i})),uid:'test49'})},
+    listTop:async()=>({entries:Array.from({length:50},(_,i)=>({owner:'test'+i,rank:i+1,alias:'별빛여우-'+(1000+i),difficulty:i%2+1,starterDeckId:'editor',clearedBattles:50,bestDamage:3013-i})),key:'test49'})},
     {profile:player,rulesetId:DIFFICULTY_RULESETS[0]});
   const {controller:c,resolution:r}=attack(1,42,'He needs friend.',{returnController:true});
   // The attack fixture isolates the run from profile writes. For this
@@ -134,10 +134,11 @@ try{
  await L('.hall-entry').last().scrollIntoViewIfNeeded();
  await p.screenshot({path:'.local-validation/beta0919/hall-d1.jpg',quality:85});
  const select=L('.hall-board-select');
- assert.equal(await select.evaluate(n=>n.selectedOptions[0].textContent),'난이도 1');
- await select.selectOption({index:1});
- await L('.hall-entry').last().waitFor();
- assert.equal(await select.evaluate(n=>n.selectedOptions[0].textContent),'난이도 2');
+ assert.equal(await select.count(),0);
+ assert.equal(await L('.hall-entry').count(),50);
+ assert.equal(await L('.hall-entry .level').first().textContent(),'난이도 1');
+ assert.equal(await L('.hall-entry .level').last().textContent(),'난이도 2');
+ assert.equal(await L('.hall-own').count(),1);
  await tap('#hall-device');
  await tap('.device-history summary');
  assert.match(await L('.device-history').innerText(),/흰구름/);await close();
