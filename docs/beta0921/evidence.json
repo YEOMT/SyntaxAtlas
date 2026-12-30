@@ -1,0 +1,11 @@
+{
+  "phase": "evidence",
+  "results": {
+    "audit20": 0,
+    "rank-oracle": 0,
+    "public": 0,
+    "journey-selftest": 0,
+    "smoke": 0
+  },
+  "passed": true
+}

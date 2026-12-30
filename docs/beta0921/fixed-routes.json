@@ -1,0 +1,197 @@
+{
+  "total": 10,
+  "passed": 10,
+  "failed": 0,
+  "routes": [
+    {
+      "testId": "school-7-d1",
+      "difficulty": 1,
+      "seed": "school-7",
+      "commands": 1336,
+      "attacks": 73,
+      "battles": 50,
+      "rewards": 47,
+      "bosses": [
+        3,
+        7,
+        12,
+        17,
+        22,
+        27,
+        32,
+        37,
+        42,
+        47
+      ],
+      "shopAfter": [
+        3,
+        12,
+        22,
+        32,
+        42,
+        47
+      ],
+      "choices": [
+        "card.and",
+        "WHICH"
+      ],
+      "restores": 25,
+      "duplicates": 53,
+      "final": "FINAL50_CLEAR"
+    },
+    {
+      "testId": "school-7-d2",
+      "difficulty": 2,
+      "seed": "school-7",
+      "commands": 1351,
+      "attacks": 75,
+      "battles": 50,
+      "rewards": 47,
+      "bosses": [
+        3,
+        7,
+        12,
+        17,
+        22,
+        27,
+        32,
+        37,
+        42,
+        47
+      ],
+      "shopAfter": [
+        3,
+        12,
+        22,
+        32,
+        42,
+        47
+      ],
+      "choices": [
+        "card.and",
+        "WHICH"
+      ],
+      "restores": 25,
+      "duplicates": 53,
+      "final": "FINAL50_CLEAR"
+    }
+  ],
+  "firstBoss": [
+    {
+      "testId": "pilot15-rune1",
+      "seed": "pilot15",
+      "deck": "traveler",
+      "picked": "rune.malachite",
+      "granted": [
+        "card.give",
+        "card.to"
+      ],
+      "restores": 3,
+      "duplicates": 1
+    },
+    {
+      "testId": "pilot15-rune2",
+      "seed": "pilot15",
+      "deck": "traveler",
+      "picked": "rune.gerund",
+      "granted": [
+        "card.give",
+        "card.to"
+      ],
+      "restores": 3,
+      "duplicates": 1
+    },
+    {
+      "testId": "pilot15-rune3",
+      "seed": "pilot15",
+      "deck": "traveler",
+      "picked": "rune.pinkDiamond",
+      "granted": [
+        "card.give",
+        "card.to"
+      ],
+      "restores": 3,
+      "duplicates": 1
+    },
+    {
+      "testId": "pilot15-skip",
+      "seed": "pilot15",
+      "deck": "traveler",
+      "picked": "skip",
+      "granted": [
+        "card.give",
+        "card.to"
+      ],
+      "restores": 3,
+      "duplicates": 1
+    },
+    {
+      "testId": "class251968-rune1",
+      "seed": "class251968",
+      "deck": "herald",
+      "picked": "rune.gerund",
+      "granted": [
+        "card.give",
+        "card.to"
+      ],
+      "restores": 3,
+      "duplicates": 1
+    },
+    {
+      "testId": "class251968-rune2",
+      "seed": "class251968",
+      "deck": "herald",
+      "picked": "rune.relative",
+      "granted": [
+        "card.give",
+        "card.to"
+      ],
+      "restores": 3,
+      "duplicates": 1
+    },
+    {
+      "testId": "class251968-rune3",
+      "seed": "class251968",
+      "deck": "herald",
+      "picked": "rune.malachite",
+      "granted": [
+        "card.give",
+        "card.to"
+      ],
+      "restores": 3,
+      "duplicates": 1
+    },
+    {
+      "testId": "class251968-skip",
+      "seed": "class251968",
+      "deck": "herald",
+      "picked": "skip",
+      "granted": [
+        "card.give",
+        "card.to"
+      ],
+      "restores": 3,
+      "duplicates": 1
+    }
+  ],
+  "firstDelta": [
+    {
+      "testId": "school-7-d2",
+      "step": "battle 19 command 403 SUBMIT",
+      "attack": 22,
+      "before": [
+        19,
+        965,
+        680,
+        true
+      ],
+      "after": [
+        19,
+        1253,
+        680,
+        true
+      ]
+    }
+  ],
+  "errors": []
+}

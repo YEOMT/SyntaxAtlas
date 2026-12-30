@@ -1,0 +1,22 @@
+{
+  "builds": [
+    "601b277e2161fb0f9cfafe78",
+    "0be81b9b0b00d565c51100e6"
+  ],
+  "results": [
+    {
+      "name": "fresh full pack and stored profile"
+    },
+    {
+      "name": "delete pack only, keep profile and unrelated data",
+      "ms": 3137
+    },
+    {
+      "name": "reverse-generation update held during resumed run",
+      "active": "0be81b9b0b00d565c51100e6",
+      "prepared": "601b277e2161fb0f9cfafe78"
+    }
+  ],
+  "errors": [],
+  "status": "PASS"
+}

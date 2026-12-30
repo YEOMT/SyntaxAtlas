@@ -1,0 +1,40 @@
+{
+  "active": "692683fea47df75e49a0a0a7",
+  "prepared": "ed76262d8642dc035ab2f71e",
+  "checks": [
+    {
+      "choice": 0,
+      "rune": "rune.longSentence",
+      "finalPower": 521,
+      "shopRevision": 49,
+      "preservedAfterUpdate": true,
+      "duplicateSettlement": false
+    },
+    {
+      "choice": 1,
+      "rune": "rune.infinitive",
+      "finalPower": 521,
+      "shopRevision": 49,
+      "preservedAfterUpdate": true,
+      "duplicateSettlement": false
+    },
+    {
+      "choice": 2,
+      "rune": "rune.svoo",
+      "finalPower": 521,
+      "shopRevision": 49,
+      "preservedAfterUpdate": true,
+      "duplicateSettlement": false
+    },
+    {
+      "choice": 3,
+      "rune": null,
+      "finalPower": 521,
+      "shopRevision": 49,
+      "preservedAfterUpdate": true,
+      "duplicateSettlement": false
+    }
+  ],
+  "errors": [],
+  "status": "PASS"
+}

@@ -1,0 +1,52 @@
+{
+  "denials": 26,
+  "changes": [
+    50,
+    0
+  ],
+  "report": {
+    "listed": 60,
+    "invalid": 0,
+    "expired": 3,
+    "duplicate": 6,
+    "unknownDifficulty": 46,
+    "unknownDeck": 51,
+    "owners": 51,
+    "outside": 1,
+    "sample": [
+      {
+        "rank": 1,
+        "clearedBattles": 26,
+        "difficulty": 2,
+        "bestDamage": 100
+      },
+      {
+        "rank": 1,
+        "clearedBattles": 26,
+        "difficulty": 2,
+        "bestDamage": 100
+      },
+      {
+        "rank": 1,
+        "clearedBattles": 26,
+        "difficulty": 2,
+        "bestDamage": 100
+      },
+      {
+        "rank": 4,
+        "clearedBattles": 26,
+        "difficulty": null,
+        "bestDamage": 100
+      },
+      {
+        "rank": 4,
+        "clearedBattles": 26,
+        "difficulty": 1,
+        "bestDamage": 100
+      }
+    ]
+  },
+  "rows": 50,
+  "auth": "anonymous",
+  "concurrency": true
+}

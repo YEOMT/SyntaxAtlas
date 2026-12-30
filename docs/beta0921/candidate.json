@@ -1,0 +1,11 @@
+{
+  "phase": "candidate",
+  "results": {
+    "version": 0,
+    "grammar21": 0,
+    "rank-candidate": 0,
+    "assets": 0,
+    "fixed-routes": 0
+  },
+  "passed": true
+}

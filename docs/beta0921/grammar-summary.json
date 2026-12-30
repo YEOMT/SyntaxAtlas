@@ -1,0 +1,161 @@
+{
+  "mode": "--candidate",
+  "APP_VERSION": "0.90.21",
+  "policy": "grading.0921.v1",
+  "submissions": 208,
+  "pairs": 56,
+  "untested": 0,
+  "passed": true,
+  "groups": {
+    "if-old-lapis": {
+      "submissions": 24,
+      "grades": {
+        "MINOR": 12,
+        "FULL": 12
+      },
+      "failedSubmissions": 0,
+      "comparisons": 12,
+      "reversed": 0,
+      "failedPairs": 0
+    },
+    "if-old-none": {
+      "submissions": 24,
+      "grades": {
+        "MINOR": 12,
+        "FULL": 12
+      },
+      "failedSubmissions": 0,
+      "comparisons": 12,
+      "reversed": 0,
+      "failedPairs": 0
+    },
+    "if-old-fossil": {
+      "submissions": 24,
+      "grades": {
+        "MINOR": 12,
+        "FULL": 12
+      },
+      "failedSubmissions": 0,
+      "comparisons": 12,
+      "reversed": 0,
+      "failedPairs": 0
+    },
+    "if-old-reverse": {
+      "submissions": 6,
+      "grades": {
+        "MINOR": 3,
+        "FULL": 3
+      },
+      "failedSubmissions": 0,
+      "comparisons": 3,
+      "reversed": 0,
+      "failedPairs": 0
+    },
+    "if-new-lapis": {
+      "submissions": 10,
+      "grades": {
+        "MINOR": 5,
+        "FULL": 5
+      },
+      "failedSubmissions": 0,
+      "comparisons": 5,
+      "reversed": 0,
+      "failedPairs": 0
+    },
+    "if-new-fossil": {
+      "submissions": 10,
+      "grades": {
+        "MINOR": 5,
+        "FULL": 5
+      },
+      "failedSubmissions": 0,
+      "comparisons": 5,
+      "reversed": 0,
+      "failedPairs": 0
+    },
+    "what-bare": {
+      "submissions": 22,
+      "grades": {
+        "FULL": 22
+      },
+      "failedSubmissions": 0,
+      "comparisons": 0,
+      "reversed": 0,
+      "failedPairs": 0
+    },
+    "what-to": {
+      "submissions": 22,
+      "grades": {
+        "FULL": 22
+      },
+      "failedSubmissions": 0,
+      "comparisons": 0,
+      "reversed": 0,
+      "failedPairs": 0
+    },
+    "motion-bare": {
+      "submissions": 12,
+      "grades": {
+        "FULL": 12
+      },
+      "failedSubmissions": 0,
+      "comparisons": 0,
+      "reversed": 0,
+      "failedPairs": 0
+    },
+    "motion-comma": {
+      "submissions": 12,
+      "grades": {
+        "FULL": 12
+      },
+      "failedSubmissions": 0,
+      "comparisons": 0,
+      "reversed": 0,
+      "failedPairs": 0
+    },
+    "motion-extra": {
+      "submissions": 8,
+      "grades": {
+        "FULL": 8
+      },
+      "failedSubmissions": 0,
+      "comparisons": 0,
+      "reversed": 0,
+      "failedPairs": 0
+    },
+    "motion-control": {
+      "submissions": 4,
+      "grades": {
+        "FULL": 4
+      },
+      "failedSubmissions": 0,
+      "comparisons": 0,
+      "reversed": 0,
+      "failedPairs": 0
+    },
+    "imperative": {
+      "submissions": 14,
+      "grades": {
+        "MINOR": 7,
+        "FULL": 7
+      },
+      "failedSubmissions": 0,
+      "comparisons": 7,
+      "reversed": 0,
+      "failedPairs": 0
+    },
+    "guard": {
+      "submissions": 16,
+      "grades": {
+        "ZERO": 5,
+        "FRAGMENT": 1,
+        "MINOR": 6,
+        "FULL": 4
+      },
+      "failedSubmissions": 0,
+      "comparisons": 0,
+      "reversed": 0,
+      "failedPairs": 0
+    }
+  }
+}

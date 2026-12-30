@@ -27,7 +27,7 @@ const server=createServer(async(req,res)=>{
   res.end(body);
  }catch{res.writeHead(404);res.end();}
 });
-async function prepare({commands,goal}){
+async function prepare({commands,goal,boss}){
  const store=await new LocalStore({registry}).init();
  const profile={...newProfile('UpdateGate'),difficulty2Unlocked:true,firstRuneIntroSeen:true,
   storyClearCount:1,highestCompletedStage:10,finalClearIds:['qa:FINAL50_CLEAR'],
@@ -36,7 +36,10 @@ async function prepare({commands,goal}){
  function send(cmd){const r=c.dispatch(cmd);if(!r.ok)throw Error(cmd.type+' '+r.message);}
  send({type:'NEW_RUN',config:{starterDeckId:'traveler',difficulty:1,seed:'school-7',vocabularyMode:'BEGINNER'}});
  for(const cmd of JSON.parse(commands.replaceAll('__RUN__',c.getState().runId))){
-  send(cmd);
+  if(boss){
+   // Preserve the real cards and selected forms immediately before the kill.
+   if(cmd.type!=='SUBMIT'||c.getState().progress.battleNumber!==3){send(cmd);continue;}
+  }else send(cmd);
   const s=c.getState();
   if(s.status!==goal)continue;
   await store.saveProfile(c.getProfile());
@@ -72,7 +75,9 @@ await new Promise(done=>server.listen(0,'127.0.0.1',done));
 const base='http://127.0.0.1:'+server.address().port+route;
 const browser=await chromium.launch();
 try{
- for(const [goal,screen] of [['BATTLE','.hand-section'],['REWARD','.reward-backdrop'],['SHOP','.shop-page']]){
+ const routes=process.argv.includes('--first-boss')?[0,1,2,3].map(i=>['BATTLE','.hand-section',i]):
+  [['BATTLE','.hand-section'],['REWARD','.reward-backdrop'],['SHOP','.shop-page']];
+ for(const [goal,screen,choice] of routes){
   live=a;
   const ctx=await browser.newContext({hasTouch:true,isMobile:true,viewport:{width:390,height:844}});
   const p=await ctx.newPage();
@@ -82,7 +87,7 @@ try{
   await p.getByTestId('offline-open').tap();
   await p.locator('[data-testid=offline-status][data-state=idle]').waitFor();
   await p.addScriptTag({content});
-  const id=await p.evaluate(x=>window.prepare(x),{commands,goal});
+  const id=await p.evaluate(x=>window.prepare(x),{commands,goal,boss:choice!==undefined});
   await p.reload();
   await p.locator('#continue-run').tap();
   await p.locator(screen).waitFor().catch(async error=>{
@@ -108,6 +113,41 @@ try{
   assert.ok(await p.locator(screen).isVisible());
   const after=await p.evaluate(id=>window.readRun(id),id);
   assert.deepEqual(after,before);
+  if(choice!==undefined){
+   assert.equal(before.progress.battleNumber,3);
+   await p.locator('#attack-submit').tap();
+   const offers=p.locator('dialog[open] .reward-choice[data-rune-id]');
+   await offers.first().waitFor();
+   await p.locator('dialog[open] .mixed-rewards:not([data-opening])').waitFor();
+   assert.equal(await offers.count(),3);
+   const rune=choice===3?null:await offers.nth(choice).getAttribute('data-rune-id');
+   await (choice===3?p.locator('#skip-reward'):offers.nth(choice).locator('button.primary')).tap();
+   await p.locator('.shop-page').waitFor().catch(async error=>{
+    await p.screenshot({path:join(out,'offer-'+choice+'-failure.jpg')});
+    throw error;
+   });
+   await p.waitForFunction(async id=>(await window.readRun(id))?.status==='SHOP',id);
+   const shop=await p.evaluate(id=>window.readRun(id),id);
+   assert.equal(shop.progress.battleNumber,4);
+   assert.equal(shop.runes.orderedInstanceIds.length,before.runes.orderedInstanceIds.length+Number(!!rune));
+   assert.equal(shop.settlementIds.length,before.settlementIds.length+1);
+   assert.equal(shop.stats.lastAttack.accepted,true);
+   assert.equal(await p.evaluate(()=>performance.timeOrigin),time);
+   assert.equal(await p.locator('html').getAttribute('data-build-id'),A.buildId);
+   await p.screenshot({path:join(out,'shop-'+choice+'.jpg')});
+   await p.getByRole('button',{name:'로비',exact:true}).tap();
+   await p.getByRole('button',{name:'로비로',exact:true}).tap();
+   await p.waitForFunction(build=>document.documentElement.dataset.buildId===build,B.buildId);
+   await p.locator('#continue-run').tap();
+   await p.locator('.shop-page').waitFor();
+   await p.addScriptTag({content});
+   assert.deepEqual(await p.evaluate(id=>window.readRun(id),id),shop);
+   report.checks.push({choice,rune,finalPower:shop.stats.lastAttack.finalPower,shopRevision:shop.revision,
+    preservedAfterUpdate:true,duplicateSettlement:false});
+   console.log('PASS first boss',choice,rune);
+   await ctx.close();
+   continue;
+  }
   await p.screenshot({path:join(out,goal+'.jpg')});
   report.checks.push({goal,revision:before.revision,unchangedRun:true,forcedNavigation:false});
   console.log('PASS',goal,before.revision);

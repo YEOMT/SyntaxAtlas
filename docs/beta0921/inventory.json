@@ -1,0 +1,185 @@
+{
+  "sourceRevision": "625521cf81eaaa736d9dff5bfb675fe0cef9e978",
+  "supplied": {
+    "files": 258,
+    "bytes": 286236587,
+    "byExtension": {
+      "(other)": [
+        1,
+        0
+      ],
+      ".png": [
+        187,
+        213844793
+      ],
+      ".mp3": [
+        15,
+        65101010
+      ],
+      ".txt": [
+        3,
+        13582
+      ],
+      ".wav": [
+        50,
+        7274716
+      ],
+      ".svg": [
+        1,
+        1846
+      ],
+      ".webmanifest": [
+        1,
+        640
+      ]
+    },
+    "groupsOverlap": {
+      "stages": 254846822,
+      "scenePNG": 61614947,
+      "monsterPNG": 135966461
+    }
+  },
+  "failures": [],
+  "mode": "candidate",
+  "base": {
+    "files": 258,
+    "bytes": 286236587,
+    "byExtension": {
+      "(other)": [
+        1,
+        0
+      ],
+      ".png": [
+        187,
+        213844793
+      ],
+      ".mp3": [
+        15,
+        65101010
+      ],
+      ".txt": [
+        3,
+        13582
+      ],
+      ".wav": [
+        50,
+        7274716
+      ],
+      ".svg": [
+        1,
+        1846
+      ],
+      ".webmanifest": [
+        1,
+        640
+      ]
+    },
+    "groupsOverlap": {
+      "stages": 254846822,
+      "scenePNG": 61614947,
+      "monsterPNG": 135966461
+    }
+  },
+  "current": {
+    "files": 258,
+    "bytes": 286236694,
+    "byExtension": {
+      "(other)": [
+        1,
+        0
+      ],
+      ".png": [
+        187,
+        213844793
+      ],
+      ".mp3": [
+        15,
+        65101010
+      ],
+      ".txt": [
+        3,
+        13672
+      ],
+      ".wav": [
+        50,
+        7274716
+      ],
+      ".svg": [
+        1,
+        1846
+      ],
+      ".webmanifest": [
+        1,
+        657
+      ]
+    },
+    "groupsOverlap": {
+      "stages": 254846822,
+      "scenePNG": 61614947,
+      "monsterPNG": 135966461
+    }
+  },
+  "compareBase": "625521cf81eaaa736d9dff5bfb675fe0cef9e978",
+  "distribution": {
+    "files": 272,
+    "bytes": 291504233,
+    "byExtension": {
+      "(other)": [
+        1,
+        0
+      ],
+      ".png": [
+        187,
+        213844793
+      ],
+      ".woff2": [
+        5,
+        2558972
+      ],
+      ".mp3": [
+        15,
+        65101010
+      ],
+      ".txt": [
+        3,
+        13672
+      ],
+      ".js": [
+        6,
+        2154006
+      ],
+      ".css": [
+        1,
+        515751
+      ],
+      ".wav": [
+        50,
+        7274716
+      ],
+      ".svg": [
+        1,
+        1846
+      ],
+      ".html": [
+        1,
+        1975
+      ],
+      ".webmanifest": [
+        1,
+        657
+      ],
+      ".json": [
+        1,
+        36835
+      ]
+    },
+    "groupsOverlap": {
+      "stages": 254846822,
+      "scenePNG": 61614947,
+      "monsterPNG": 135966461
+    }
+  },
+  "identicalMediaByContent": [],
+  "potentialBytesSaved": 0,
+  "pass": true
+}
