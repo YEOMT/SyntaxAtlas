@@ -1,6 +1,6 @@
 # 0.9.21 공용 순위 전환 및 복구
 
-공개 쓰기와 운영 이관은 이 PR에서 실행하지 않았다. Pages에 정적 파일을 배포하는 작업만으로는 새 판이 열리지 않는다.
+운영 방침은 **구판을 이관하지 않고 새 순위표에서 접수를 시작**하는 것이다. Pages와 Firestore는 별도로 전환한다. 구판 문서와 개인 기록을 초기화하지 않는다.
 
 ## 자료 범위와 순서
 
@@ -43,6 +43,27 @@ node tools/beta0921/cutover.mjs index $id --confirm=dsgames-fecef/index
 ```
 
 2. 점검한 후보와 운영 원문의 차이를 확인한다. 운영자가 승인한 후보만 Firestore → 규칙에서 게시한다. 마지막으로 확인한 릴리스가 바뀌었다면 중단한다. 전환 도구는 규칙을 자동 게시하지 않는다. 다시 inspect하여 V2, knownSharedRules, anonymous, READY를 확인한다.
+
+### 빈 순위표로 시작하는 경우 (채택)
+
+구판 3개 컬렉션의 기존 기록은 옮기거나 삭제하지 않는다. 처음 여는 경우에만 `syntaxAtlasHallV2/board`와 하위 문서가 모두 없는지 확인한다. 색인과 규칙 확인 후 다음 명령은 설정 문서 한 개만 생성한다.
+
+```powershell
+node tools/beta0921/cutover.mjs fresh $id --confirm=dsgames-fecef/fresh
+```
+
+콘솔에서 직접 전환할 때도 같은 문서를 한 번에 생성한다. `schemaVersion`은 숫자 2, `active`, `legacyReadOnly`, `freshStart`는 모두 불리언 true다. 이미 문서가 있으면 덮어쓰지 않는다. 구판 쓰기가 닫히고 V2만 열린다. `inspect`는 이 모드에서 V2의 소유권·순서를 검증하며 구판과 차이가 있어도 이관을 계획하지 않는다.
+
+공개 게임에서 전체 순위와 새로고침을 확인한다. 첫 조회는 별칭을 연결하지만 점수를 만들지 않는다. 기준은 **서버 접수 시점**이다. 구판 공개 기록이나 기기 전용 기록을 다시 보내지 않는다. 이미 통합판 참여를 선택한 0.9.21 기기의 미전송 V2 기록은 연결 복귀 또는 재시도로 접수될 수 있다.
+
+중지할 때는 아래 `pause` 명령을 쓰거나 콘솔에서 `active`만 false로 바꾼다. `freshStart`와 `legacyReadOnly`를 유지한다. 중지 중에도 구판 이관은 차단된다. 검토와 승인 후 최신 inspect ID로 재개한다. 기존 점수와 별칭을 그대로 유지한다.
+
+```powershell
+node tools/beta0921/cutover.mjs resume-fresh $id --confirm=dsgames-fecef/resume-fresh
+```
+
+### 구판 이관 절차 (이번 전환에서는 사용하지 않음)
+
 3. 구판 쓰기를 잠그고 V2도 닫아 둔다. 보드 상태는 schemaVersion 2, active false, legacyReadOnly true다. 다시 inspect하여 잠근 시점의 최종 자료를 확인한다.
 
 ```powershell

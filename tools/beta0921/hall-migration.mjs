@@ -37,7 +37,8 @@ export function configOf(doc) {
   if (!doc) return null;
   const c=decode(doc.fields);
   check(c.schemaVersion===2 && typeof c.active==='boolean' && typeof c.legacyReadOnly==='boolean' &&
-    keys(c,['schemaVersion','active','legacyReadOnly','migrationId']) &&
+    keys(c,['schemaVersion','active','legacyReadOnly','migrationId','freshStart']) &&
+    (!('freshStart' in c) || c.freshStart===true && c.legacyReadOnly && !('migrationId' in c)) &&
     (!('migrationId' in c) || idValid(c.migrationId) && !c.active && c.legacyReadOnly),
     'Unrecognized board configuration. Review it manually.');
   return c;
@@ -71,6 +72,12 @@ function validateV2(rows) {
 
 export async function stage({docs,readTime}) {
   const config=configOf(docs[board]);
+  // A board opened without an import must stay separate even after an emergency pause.
+  if (config?.freshStart) {
+    const v2=Object.fromEntries(Object.entries(docs).filter(([k])=>k.startsWith(board+'/')));
+    const current=validateV2(mapValues(v2,doc=>decode(doc.fields)));
+    return {config,updates:{},current,report:{freshStart:true,changed:0,before:current.count,after:current.count}};
+  }
   const rows=mapValues(docs,doc=>decode(doc.fields));
   const legacy={};
   for (const source of sources) {
@@ -100,14 +107,28 @@ export async function stage({docs,readTime}) {
 }
 
 const frozen={schemaVersion:2,active:false,legacyReadOnly:true};
+export async function startFresh(store,snapshot,op) {
+  const {docs}=snapshot;
+  const config=configOf(docs[board]);
+  if (op==='fresh') {
+    check(!config && !Object.keys(docs).some(k=>k.startsWith(board+'/')),'A fresh board requires an empty V2 namespace');
+    check((await store.top()).length===0,'V2 already has scores');
+  } else {
+    check(op==='resume-fresh' && config?.freshStart && !config.active,'Not a paused fresh board');
+    await verify(store,snapshot);
+  }
+  // Create-only on first launch, guarded by the board version on resume.
+  await store.commit(docs,{[board]:encode({...frozen,active:true,freshStart:true})});
+}
 export async function freeze(store,snapshot) {
   const {config}=await stage(snapshot);
   check(!config || !config.active && !config.legacyReadOnly,'Already active or frozen');
   await store.commit(snapshot.docs,{[board]:encode(frozen)});
 }
 export async function pause(store,doc) {
-  check(configOf(doc)?.active,'V2 not active');
-  await store.commit({[board]:doc},{[board]:encode(frozen)});
+  const config=configOf(doc);
+  check(config?.active,'V2 not active');
+  await store.commit({[board]:doc},{[board]:encode({...config,active:false})});
 }
 
 export async function importFrozen(store,backup,id,saveJournal) {

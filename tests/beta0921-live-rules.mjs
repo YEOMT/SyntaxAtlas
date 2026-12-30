@@ -34,8 +34,8 @@ assert.equal(candidateRules(original.replace('initialBoard','changedBoard')).sta
 
 let env=await init(original);
 const dbFor=uid=>env.authenticatedContext(uid,{firebase:{sign_in_provider:'anonymous'}}).firestore();
-const configure=active=>env.withSecurityRulesDisabled(ctx=>ctx.firestore().doc(HALL_BOARD)
-  .set({schemaVersion:2,active,legacyReadOnly:true}));
+const configure=(active,options={})=>env.withSecurityRulesDisabled(ctx=>ctx.firestore().doc(HALL_BOARD)
+  .set({schemaVersion:2,active,legacyReadOnly:true,...options}));
 const readOwner=()=>dbFor('student').doc(HALL_BOARD+'/owners/student').get();
 const list=()=>dbFor('student').collection(HALL_BOARD+'/entries').orderBy('clearedBattles','desc')
    .orderBy('tier','desc').orderBy('bestDamage','desc').orderBy('acceptedAt').limit(50).get();
@@ -68,6 +68,10 @@ try {
   assert.equal((await list()).size,0);
   await assertFails(submitClient('student',{displayName:'demo',clearedBattles:5,bestDamage:20}));
   await assertFails(dbFor('student').doc('syntaxAtlasHallD2/board').get());
+  await configure(true,{freshStart:true});
+  assert.equal((await list()).size,0);
+  await assertFails(dbFor('student').doc(HALL_BOARD).update({freshStart:false}));
+  await assertFails(submitClient('student',{displayName:'demo',clearedBattles:6,bestDamage:40}));
   console.log('PASS missing/inactive/active config, frozen legacy, no new legacy grants',hash(candidate));
   const flow=async (name,fn)=>{await env.clearFirestore();await fn();console.log('PASS',name);};
   await testSoccerCoexistence({flow,environment:env,dbFor,firestoreSDK:sdk,assertFails,submitClient});
