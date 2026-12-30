@@ -1,0 +1,102 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {UnifiedHall} from '../src/services/unifiedHall.js';
+import {emptyHallState} from '../src/services/hallOfFame.js';
+import {buildBestAttackSnapshot,buildClearRecord} from '../src/services/clearLeaderboard.js';
+import {GRADING_POLICY} from '../src/data/betaPolicy.js';
+import {DIFFICULTY_RULESETS} from '../shared/hallLocalContract.js';
+import {compareScores} from '../shared/unifiedHall.js';
+
+const profile={playerId:'private-owner',displayName:'PRIVATE'};
+function run(n=49,power=1000,id='run-ended'){
+ const r={version:'0.14.0',playFeedbackPolicy:'play-feedback.0.15.0',runId:id,gradingPolicy:GRADING_POLICY,config:{starterDeckId:'traveler',bossPolicy:'boss.095.v1',difficulty:1},revision:20,status:n===50?'CONTENT_COMPLETE':'DEFEAT',progress:{battleNumber:Math.min(n+1,50),stageId:'stage.final',contentBoundary:n===50?'FINAL50_CLEAR':null},settlementIds:Array.from({length:n},(_,i)=>`${id}:${i+1}:VICTORY`),finale:{}};
+ r.finale.bestAttackSnapshot=buildBestAttackSnapshot({run:r,resolution:{attackId:id+'.attack',accepted:true,status:'VALID',finalPower:power,actualHpLoss:1,overkill:power-1,versions:{language:'0.14.0',balance:'0.10.2'},sentenceSnapshot:{orderedTokens:[{cardDefId:'card.i',lexemeId:'lex.i',selectionId:'form.i',surface:'I'},{cardDefId:'card.run',lexemeId:'lex.run',selectionId:'form.run.past',surface:'ran'}],punctuation:[]}}});
+ if(n===50){r.clearKind='FINAL_CLEAR';r.finale.clearRecord=buildClearRecord({runId:id,playerId:profile.playerId,displayName:profile.displayName,campaignVersion:r.version,rulesetId:DIFFICULTY_RULESETS[0],bestAttackSnapshot:r.finale.bestAttackSnapshot,completionEvidence:{boundary:'FINAL50_CLEAR',phaseClearReceipts:[48,49,50].map(battleNumber=>({battleNumber,runId:id,settlementId:`${id}:${battleNumber}:VICTORY`}))},eligible:true});}
+ return r;
+}
+
+function sandbox(){
+ let state=emptyHallState(),remote=null;
+ const uid='PRIVATE_UID',calls=[],history=new Set();
+ const store={available:true,getHallState:async()=>structuredClone(state),async updateHallState(fn,archive){
+  const id=archive?.deviceRun?.candidate.runId;
+  state=fn(structuredClone(state),history.has(id));
+  if(id)history.add(id);
+  return structuredClone(state);
+ }};
+ const transport={configured:true,identity:async({alias,rowKey})=>({alias,rowKey,uid}),async submit(score,{allowed}){
+  assert(await allowed());
+  calls.push(score);
+  if(remote&&compareScores(score,remote)>=0)return 'KEPT';
+  remote=score;return 'REGISTERED';
+ }};
+ const restart=()=>new UnifiedHall({store,transport});
+ const service=restart();
+ async function end(id,n,power,player=profile,configure=()=>{}){
+  const r=run(n,power,id);
+  configure(r);
+  const participate=await service.begin(player.playerId,r);
+  await service.capture(r,player,{participate});return r;
+ }
+ return {calls,transport,service,restart,end,store,history};
+}
+test('0921 automatic loss, local history, offline restart, lost reply, same wins damage, full clear',async()=>{
+ const {calls,transport,service,restart,end,history}=sandbox();
+ const playerId=profile.playerId;
+ assert((await service.preference(playerId)).allowed);
+ await end('private-run',6,3000);
+ assert.deepEqual(calls,[]);
+ const send=transport.submit;
+ transport.submit=async(...args)=>{await send(...args);throw Error('reply lost');};
+ assert((await service.flush()).retryable);
+ transport.submit=send;
+ const next=restart();
+ await Promise.all([next.flush(),next.flush()]);
+ assert.equal(calls.length,2);
+ assert.deepEqual(calls[0],calls[1]);
+ assert.deepEqual(Object.keys(calls[0]).sort(),['alias','bestDamage','clearedBattles','difficulty','starterDeckId']);
+ assert.equal(calls[0].bestDamage,3000);
+ assert.doesNotMatch(JSON.stringify(calls),/private|I ran/i);
+ await end('minor',6,100);await next.flush();assert.equal(calls.length,2);
+ await end('better',6,9000);await next.flush();assert.equal(calls.at(-1).bestDamage,9000);
+ const clear=await end('victory',50,500);await service.capture(clear,profile,{participate:true});await next.flush();
+ assert.equal(calls.length,4);assert.equal(calls.at(-1).clearedBattles,50);assert.equal(history.size,4);
+ assert.equal((await next.getStatus({playerId})).state,'REGISTERED');
+});
+test('0921 no retroactive approval, no public leak on restored/private/abandoned/QA, fresh after opt-in',async()=>{
+ const {service,end,restart,calls,store}=sandbox(),id=profile.playerId;
+ await store.updateHallState(s=>({...s,participation:{[JSON.stringify(id)]:false},pending:{old:{playerId:id}}}));
+ assert.equal((await restart().preference(id)).allowed,false);
+ await end('opted',44,4000);
+ await service.setParticipation(id,true);
+ const mid=run(30,2000,'mid');assert(await service.begin(id,mid));
+ await service.setParticipation(id,false);await service.setParticipation(id,true);
+ await restart().capture(mid,profile,{participate:true});
+ await restart().capture(run(35,5000,'import'),profile,{participate:true,restored:true});
+ await end('practice',4,100,profile,r=>r.config.practice=true);
+ await end('old',5,500,profile,r=>r.gradingPolicy='grading.0920.v1');
+ const pause=run(40,1000,'abandon');pause.status='BATTLE';await service.begin(id,pause);
+ await service.capture(pause,profile,{participate:true});
+ await service.flush();assert.equal(calls.length,0);
+ await end('fresh',2,150);await restart().flush();assert.equal(calls.length,1);
+ await end('later',3,190);await service.setParticipation(id,false);await restart().flush();assert.equal(calls.length,1);
+});
+test('0921 per-profile cancellation, auth change quarantine, offline race and invalid schema',async()=>{
+ const {service,transport,end,calls,restart}=sandbox();
+ await end('first',6,3000);await end('second',4,800,{...profile,playerId:'other'});
+ await service.setParticipation(profile.playerId,false);await restart().flush();
+ assert.deepEqual(calls.map(r=>r.clearedBattles),[4]);
+ await end('third',7,400,{...profile,playerId:'other'});
+ const original=transport.identity;
+ transport.identity=async p=>({...await original(p),uid:'different'});
+ const result=await service.flush();
+ assert.equal(result.retryable,false);assert.equal((await service.getStatus({playerId:'other'})).state,'REJECTED');
+ await restart().flush();assert.equal(calls.length,1);
+ transport.identity=original;await service.retry('other');
+ const real=transport.submit;
+ transport.submit=async(score,{allowed})=>{
+  await restart().setParticipation('other',false);
+  assert.equal(await allowed(),false);throw Object.assign(Error(),{code:'cancelled'});
+ };
+ await service.flush();transport.submit=real;await service.flush();assert.equal(calls.length,1);
+});

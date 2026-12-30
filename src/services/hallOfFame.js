@@ -159,6 +159,7 @@ export class HallOfFameService{
    if(alreadyRecorded&&!exclude)return s;
    if(exclude){s.excludedRunIds=[...new Set([...(s.excludedRunIds??[]),run.runId])];for(const [id,row]of Object.entries(s.pending))if(row.candidate.runId===run.runId)delete s.pending[id];for(const [id,row]of Object.entries(s.best))if(row.runId===run.runId){delete s.best[id];delete s.statuses[id];}}
    if(s.excludedRunIds?.includes(run.runId))candidate=null;
+   if(candidate&&this.recordEnd)return this.recordEnd(s,candidate,profile.playerId,run,options,allowed);
    return candidate?mergeEndedCapture(s,candidate,profile.playerId,this.currentUid,run.status,
      allowed&&!this.blocked.has(profile.playerId)):s;
   },{...(completed?{profile,completedRun:run}:{}),deviceRun});

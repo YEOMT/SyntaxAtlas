@@ -11,11 +11,11 @@ import {upgradeOffers} from '../src/ui/shopOffers.js';
 
 test('0.9.20 keeps the 0.9.19 registry addressable without changing the economy',()=>{
  const s=start('traveler').getState();
- assert.equal(APP_VERSION,'0.90.20');
- assert.equal(versionLabel(APP_VERSION),'0.9.20 베타');
+ assert.equal(APP_VERSION,'0.90.21');
+ assert.equal(versionLabel(APP_VERSION),'0.9.21 베타');
  assert.equal(versionLabel('0.90.19'),'0.9.19 베타');
  assert.equal(GRADING_0918,'grading.0918.v1');
- assert.equal(GRADING_POLICY,'grading.0920.v1');
+ assert.equal(GRADING_POLICY,'grading.0921.v1');
  assert.equal(s.gradingPolicy,GRADING_POLICY);
  assert.equal(s.balancePolicy,'balance.099.v1');
  assert.equal(submissionRegistry(s),gradingRegistry);

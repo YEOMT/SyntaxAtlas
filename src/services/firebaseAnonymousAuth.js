@@ -32,11 +32,11 @@ export function createFirebaseAnonymousAuth({config=firebaseAnonymousConfig(),lo
  }
  return {configured,
   async getUid({shouldContinue}={}){return(await user(shouldContinue)).current.uid;},
-  async getClient({expectedUid,shouldContinue}={}){
-   const {current,app}=await user(shouldContinue);
+  async getClient({expectedUid,shouldContinue,withSession=false}={}){
+   const {current,app,auth}=await user(shouldContinue);
    if(expectedUid&&current.uid!==expectedUid)throw failure('AUTH_CHANGED','기록에 연결된 익명 인증이 달라졌습니다.');
    if(shouldContinue&&!shouldContinue())throw failure('hall/cancelled','현재 장면에서는 전송하지 않습니다.');
-   return {uid:current.uid,app};
+   return {uid:current.uid,app,...(withSession?{auth}:{})};
   },
   async getSession({expectedUid,forceRefresh=false}={}){
    const {current,auth}=await user();

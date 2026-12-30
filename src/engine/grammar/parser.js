@@ -269,6 +269,17 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
   }
   return out;
  }
+ // In an action pseudo-cleft the object gap belongs to lexical DO.
+ // Follow only the complement chain, never an auxiliary or a modifier.
+ function actionSubject(subject){
+  if(subject?.nominal?.kind!=='NOMINAL_WHAT'||subject.nominal.gapRole!=='OBJECT')return;
+  const clause=subject.children[0].clauseData;
+  let predicate=clause;
+  while(predicate?.complement?.kind==='NONFINITE_PHRASE')predicate=predicate.complement.clauseData;
+  const gap=predicate?.complement;
+  if(gap?.kind==='GAP'&&gap.gapRole==='OBJECT'&&gap.antecedentHead===subject.head&&
+     tok(predicate.verbIndex)?.lex.lemma==='do')return clause.subject;
+ }
  function parseNPAtom(start,npRole,{depth=0,prep=null,allowPostPP=true,allowRelative=true}={}) {
   tick();if(depth>limits.depth||!tok(start))return [];
   const out=[];const t=tok(start);
@@ -546,7 +557,7 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
   }
   return variants;
  }
- function finishAdjuncts(start,verbLemma,{requireLocation=false,hasObject=false,experience=false,end=tokens.length,depth=0,allowPurpose=true,modal=null}={}) {
+ function finishAdjuncts(start,verbLemma,{requireLocation=false,hasObject=false,experience=false,end=tokens.length,depth=0,allowPurpose=true,modal=null,movingSubject=null}={}) {
   const out=[];
   const visit=(p,combined,location)=>{
    tick();if(p>end)return;if(out.length>limits.candidates){const e=new Error('ADJUNCT_CANDIDATES');e.code='ENGINE_LIMIT';throw e;}
@@ -559,7 +570,17 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
    if(hasRole(p,'PLACE_ADVERB')&&tok(p).sense.contextualBareRoles.some(rule=>
     rule.role==='PLACE_ADVERB'&&rule.verbs.includes(verbLemma)&&(!rule.intransitiveOnly||!hasObject)&&
     (!rule.requiresObject||syntax098&&hasObject&&!combined.children.some(c=>c.kind==='AdvP'&&hasRole(c.head,'PLACE_ADVERB'))))){
-    visit(p+1,merge(combined,advPhrase(p),{end:p+1}),true);
+    const place=merge(combined,advPhrase(p),{end:p+1});
+    visit(p+1,place,true);
+    // A directional adverb completes an intransitive motion predicate.
+    // An integrated depictive predicates a state of that same subject.
+    const next=p+1;
+    if(movingSubject&&next<end&&comma!==next){
+     const tails=ingAt(next)?
+      desertNonfinite(next,end,depth,{kind:'ING',function:'MANNER',interpretation:'PARTICIPLE',controller:movingSubject}):
+      parseAP(next,{depth,subject:movingSubject,governor:verbLemma});
+     for(const tail of tails)if(tail.end===end)out.push(merge(place,tail,{end}));
+    }
    }
   };
   visit(start,phrase('ADJUNCTS',start,start,start),false);return out;
@@ -1060,6 +1081,10 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
   // finite perfect auxiliary licensing a second participle. The perfect
   // participial adjunct has an independent -ing head (having ...).
   if(syntax0915&&nonfiniteKind==='PP'&&source.lexicalIndex!==vi)continue;
+  // A malformed action complement is not a broken BE auxiliary.
+  // Have its lexical verb provide the base-form or valency diagnosis.
+  if(registry.syntax0921&&tok(vi).lex.lemma==='be'&&source.lexicalIndex===vi+1&&
+     source.issues?.length&&actionSubject(subject))continue;
   const chain=plain?{...source,mood:'MANDATIVE',tenseFamily:null,chainWellFormed:!source.issues.length}:source;
   const lexicalIndex=chain.lexicalIndex,verb=tok(lexicalIndex);
   const intervening=chain.interveningAdverbIndices??[];
@@ -1147,6 +1172,11 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
    // Do not reinterpret a person as the event, or license it after BECOME.
    if(registry.syntax0916&&internalFrame==='frame.svc.np'&&verb.lex.lemma==='be'&&subject&&!personalSubject(subject))
     complements.push(...activities(pos,end,depth,'SUBJECT_COMPLEMENT',{actor:true,pronounOnly:true}));
+   if(registry.syntax0921&&internalFrame==='frame.svc.np'&&verb.lex.lemma==='be'&&tok(pos)?.lex.pos==='VERB'){
+    const controller=actionSubject(subject);
+    if(controller)complements.push(...nonfiniteOptions(pos,end,depth,{kind:'BARE',function:'SUBJECT_COMPLEMENT',controller})
+     .map(n=>({...n,npRole:'COMPLEMENT'})));
+   }
    if(grading&&internalFrame==='frame.svo'&&registry.institutionalObjects[word(pos)]?.includes(verb.lex.lemma)){
     complements=complements.map(c=>c.head===pos&&c.end===pos+1?
      {...c,issues:c.issues.filter(i=>i.code!=='DETERMINER_REQUIRED')}:c);
@@ -1549,6 +1579,7 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
     const hasObject=internalFrame==='frame.svo'&&complement.kind==='NP'&&complement.npRole==='OBJECT'||
      syntax0910&&passive&&!!subject&&binding.sourceFrameId==='frame.svo';
     for(const suffix of finishAdjuncts(complement.end,verb.lex.lemma,{
+     movingSubject:registry.syntax0921&&internalFrame==='frame.sv'&&!passive&&registry.motionPredicates.includes(verb.lex.lemma)?subject:null,
      hasObject,modal:chain.modal,experience:polished&&chain.aspects?.includes('PERFECT'),
      requireLocation:internalFrame==='frame.beLocative'&&!locationGap,end,depth,
      allowPurpose:!desert||internalFrame!=='frame.svc.adj'

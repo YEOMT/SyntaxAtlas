@@ -139,6 +139,6 @@ export function skyEvidence(best,{tokens,registry,candidateCount,workUnits,limit
   result.grammarHits=grammarHits.filter(h=>h.id!=='hit.mainFrame');
   result.evidenceMarks=result.grammarHits.map(h=>({evidenceKey:h.evidenceKey,cardIds:h.cardIds}));
  }
- const analyzed=corridor?addCorridorEvidence(result,tokens,hasGrammar095(registry.gradingPolicy),hasGrammar0910(registry.gradingPolicy),registry.syntax0920):result;
+ const analyzed=corridor?addCorridorEvidence(result,tokens,hasGrammar095(registry.gradingPolicy),hasGrammar0910(registry.gradingPolicy),registry.syntax0920,registry.syntax0921):result;
  return registry.participialAdjunctPolicy?addClausePunctuationEvidence(analyzed,{tokens,sourceNodes,best,punctuation,syntax0917:registry.syntax0917,r2:hasFairness(registry.gradingPolicy)}):analyzed;
 }
