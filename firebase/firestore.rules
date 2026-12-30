@@ -91,22 +91,70 @@ service cloud.firestore {
     && tag.acceptedOrder is int && tag.acceptedOrder == board.revision
     && tag.starterDeckId in ['traveler','herald','editor','collector','storyteller'];
   }
+  // Version 2 never accepts a name or an arbitrary sort key from the client.
+  function legacyWrites() {
+   let path = /databases/$(database)/documents/syntaxAtlasHallV2/board;
+   return !exists(path) || get(path).data.get('legacyReadOnly', false) != true;
+  }
+  function boardReady() {
+   let config = get(/databases/$(database)/documents/syntaxAtlasHallV2/board).data;
+   return config.schemaVersion == 2 && config.active == true;
+  }
+  function safeAlias(alias) {
+   return alias is string && alias.matches('^(별빛|노을|은빛|새벽|달빛|하늘|바다|구름)(여우|사슴|수달|고래|참새|나비|토끼|펭귄)-[0-9]{4}$');
+  }
+  match /syntaxAtlasHallV2/board/owners/{ownerId} {
+   allow get: if anonymous() && request.auth.uid == ownerId && boardReady();
+   allow create: if anonymous() && request.auth.uid == ownerId && boardReady()
+    && request.resource.data.keys().hasOnly(['rowKey','alias'])
+    && request.resource.data.rowKey.matches('^[0-9a-f]{32}$') && safeAlias(request.resource.data.alias)
+    && !exists(/databases/$(database)/documents/syntaxAtlasHallV2/board/entries/$(request.resource.data.rowKey))
+    && getAfter(/databases/$(database)/documents/syntaxAtlasHallV2/board/claims/$(request.resource.data.rowKey)).data.uid == ownerId;
+  }
+  match /syntaxAtlasHallV2/board/claims/{rowKey} {
+   allow create: if anonymous() && boardReady() && request.resource.data.keys().hasOnly(['uid'])
+    && request.resource.data.uid == request.auth.uid
+    && getAfter(/databases/$(database)/documents/syntaxAtlasHallV2/board/owners/$(request.auth.uid)).data.rowKey == rowKey;
+  }
+  match /syntaxAtlasHallV2/board/entries/{rowKey} {
+   function owned() {
+    let owner = get(/databases/$(database)/documents/syntaxAtlasHallV2/board/owners/$(request.auth.uid)).data;
+    return owner.rowKey == rowKey && owner.alias == request.resource.data.alias
+     && get(/databases/$(database)/documents/syntaxAtlasHallV2/board/claims/$(rowKey)).data.uid == request.auth.uid;
+   }
+   function score(d) {
+    return d.keys().hasOnly(['alias','clearedBattles','difficulty','bestDamage','starterDeckId','tier','acceptedAt'])
+     && d.clearedBattles is int && d.clearedBattles >= 0 && d.clearedBattles <= 50
+     && d.difficulty is int && d.difficulty in [1,2] && d.tier is int && d.tier == d.difficulty
+     && d.bestDamage is int && d.bestDamage >= 0 && d.bestDamage <= 9007199254740991
+     && d.starterDeckId in ['traveler','herald','editor','collector','storyteller']
+     && d.acceptedAt == request.time && safeAlias(d.alias);
+   }
+   function improves(a,b) {
+    return a.clearedBattles > b.clearedBattles || a.clearedBattles == b.clearedBattles &&
+     (a.tier > b.tier || a.tier == b.tier && a.bestDamage > b.bestDamage);
+   }
+   allow get: if anonymous() && boardReady();
+   allow list: if anonymous() && boardReady() && request.query.limit <= 50;
+   allow create: if anonymous() && boardReady() && owned() && score(request.resource.data);
+   allow update: if anonymous() && boardReady() && owned() && score(request.resource.data) && improves(request.resource.data,resource.data);
+  }
   match /{hall}/decks {
    allow get: if deckAccess(hall);
-   allow create: if deckAccess(hall) && pairedDeck(hall, {});
-   allow update: if deckAccess(hall) && pairedDeck(hall, resource.data.rows);
+   allow create: if deckAccess(hall) && legacyWrites() && pairedDeck(hall, {});
+   allow update: if deckAccess(hall) && legacyWrites() && pairedDeck(hall, resource.data.rows);
   }
   match /{hall}/board {
    allow get: if hallAccess(hall);
-   allow create: if hallAccess(hall) && initialBoard(request.resource.data, hall);
-   allow update: if hallAccess(hall) && updateBoard(resource.data, request.resource.data, hall);
+   allow create: if hallAccess(hall) && legacyWrites() && initialBoard(request.resource.data, hall);
+   allow update: if hallAccess(hall) && legacyWrites() && updateBoard(resource.data, request.resource.data, hall);
    allow delete: if false;
   }
   match /{hall}/cut {
    allow get: if hallAccess(hall);
-   allow create: if hallAccess(hall) && request.resource.data.revision == 1
+   allow create: if hallAccess(hall) && legacyWrites() && request.resource.data.revision == 1
     && matchingCut(getAfter(/databases/$(database)/documents/$(hall)/board).data, request.resource.data);
-   allow update: if hallAccess(hall) && request.resource.data.revision == resource.data.revision + 1
+   allow update: if hallAccess(hall) && legacyWrites() && request.resource.data.revision == resource.data.revision + 1
     && matchingCut(getAfter(/databases/$(database)/documents/$(hall)/board).data, request.resource.data);
    allow delete: if false;
   }

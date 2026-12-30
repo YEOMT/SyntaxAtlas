@@ -1,0 +1,13 @@
+{
+  "suite": "CANDIDATE ADAPTER",
+  "checks": 80,
+  "top50": 50,
+  "highest": [
+    "pilot-040",
+    26,
+    2,
+    7887,
+    "traveler",
+    1
+  ]
+}

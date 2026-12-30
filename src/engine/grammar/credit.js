@@ -433,25 +433,29 @@ function commandForm(ts,trial,punctuation){
  const {registry}=trial;
  const marker=t=>['if','when'].includes(t?.lex.lemma);
  const preposed=marker(ts[0]),start=preposed?punctuation[0]?.gapIndex:0;
- if(preposed&&(!start||start>=ts.length)||!preposed&&(punctuation.length||!ts.some(marker)))return;
+ const standalone=registry.syntax0921&&!punctuation.length&&!ts.some(marker);
+ if(!standalone&&(preposed?(!start||start>=ts.length):punctuation.length||!ts.some(marker)))return;
  if(!verb(ts[start])&&!pos(ts[start],'ADVERB'))return;
  const head=ts.slice(start).find(verb);
  if(!head||registry.formById[head.selectionId]?.lexemeId!==head.lex.id)return;
  const plain=formsForCard(head.cardDefId,{registry}).find(f=>f.lexemeId===head.lex.id&&
   word(f)===head.lex.lemma&&['BASE','PRESENT'].includes(f.grammaticalFeatures.tense));
  if(!plain||plain.id===head.selectionId)return;
+ // Without a clause establishing command context, only a syncretic
+ // first form can be recovered. Never change a word or infer an object.
+ if(standalone&&(head.position!==0||word(head)!==word(plain)))return;
  const fixed=ts.slice(),cid=id(head);
  fixed[head.position]={...head,selectionId:plain.id,surface:plain.surface,forms:[plain]};
  const proof=trial.parse(fixed);
  if(proof?.status!=='VALID'||proof.issues.length||proof.coverage.unlicensedCardIds.length)return;
  const root=proof.nodes.find(n=>n.id===proof.rootNodeId);
- if(root?.type!=='ADVERBIAL_CONNECTION'||root.linkRole!=='ADVERBIAL_CLAUSE')return;
+ if(standalone?root?.type!=='CLAUSE':root?.type!=='ADVERBIAL_CONNECTION'||root.linkRole!=='ADVERBIAL_CLAUSE')return;
  const connector=ts.find(t=>id(t)===root.connector);
  const main=proof.clauses.find(c=>c.id===proof.mainClauseId);
  const vp=proof.verbPhrases.find(v=>v.clauseId===main?.id&&v.verbCardIds?.[0]===cid);
- if(!marker(connector)||main?.mood!=='IMPERATIVE'||!vp||
+ if(!standalone&&!marker(connector)||main?.mood!=='IMPERATIVE'||!vp||
     proof.nodes.find(n=>n.id===main.nodeId)?.cardIds[0]!==id(ts[start])||
-    !proof.clauses.some(c=>c.parentClauseId===main.id&&c.role==='ADVERBIAL'&&c.finite))return;
+    !standalone&&!proof.clauses.some(c=>c.parentClauseId===main.id&&c.role==='ADVERBIAL'&&c.finite))return;
 
  // Keep the real arguments and the unaffected clause. The corrected head
  // cannot supply a frame, link, tense or rune witness in the submission.
@@ -464,7 +468,7 @@ function commandForm(ts,trial,punctuation){
   verbPhrases:proof.verbPhrases.map(v=>v===vp?{...v,chainWellFormed:false,issueIds:[problem.id]}:v),
   grammarHits:proof.grammarHits.filter(h=>!h.cardIds.includes(cid)),
   evidenceMarks:proof.evidenceMarks.filter(h=>!h.cardIds.includes(cid))};
- return {base,issues:[problem],examples:[trial.example(fixed)],praiseKo:connector.surface+'절을 잘 만들었어요.'};
+ return {base,issues:[problem],examples:[trial.example(fixed)],praiseKo:standalone?'같은 낱말의 형태만 확인하세요.':connector.surface+'절을 잘 만들었어요.'};
 }
 
 // The only second edit allowed after recovering a selected participle is
@@ -840,6 +844,19 @@ function complementRepair(ts,raw,trial){
  };
  for(let i=1;i<ts.length;i++){
   const v=ts[i],prev=ts[i-1],to=word(prev)==='to';
+  // A non-action WHAT subject does not license a bare complement.
+  // Prefer a verified infinitive over a speculative progressive repair.
+  if(trial.registry.syntax0921&&prev.lex.lemma==='be'&&verb(v)&&word(v)===v.lex.lemma&&
+     raw.issues.some(e=>e.code==='AUXILIARY_FORM_REQUIRED'&&e.cardIds.includes(id(v)))&&
+     raw.nominalStructures?.some(n=>n.kind==='NOMINAL_WHAT'&&n.externalRole==='SUBJECT')){
+   const p=proofFor(trial.insert(i,'to'),i,'MISSING_INFINITIVE_TO',
+    '동작을 말하려면 '+v.surface+' 앞에 to를 넣어 보세요.',
+    a=>a.clauses.some(c=>c.verbCardId===id(prev)&&a.nominalStructures.some(n=>
+     n.nodeId===c.subjectNodeId&&n.kind==='NOMINAL_WHAT'&&n.gapRole==='OBJECT'))&&
+     a.nonfinitePhrases.some(n=>n.function==='SUBJECT_COMPLEMENT'&&n.cardIds[0]===null&&n.cardIds[1]===id(v)),
+    {gap:i,anchorId:id(prev),expected:'to'});
+   if(p)return p;
+  }
   if(!complete(raw)){
    // A modal or an infinitive marker may lose its copula. A clean
    // reparse must assign that very marker and BE to the same predicate.

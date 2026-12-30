@@ -1,0 +1,26 @@
+{
+  "active": "692683fea47df75e49a0a0a7",
+  "prepared": "ed76262d8642dc035ab2f71e",
+  "checks": [
+    {
+      "goal": "BATTLE",
+      "revision": 1,
+      "unchangedRun": true,
+      "forcedNavigation": false
+    },
+    {
+      "goal": "REWARD",
+      "revision": 15,
+      "unchangedRun": true,
+      "forcedNavigation": false
+    },
+    {
+      "goal": "SHOP",
+      "revision": 49,
+      "unchangedRun": true,
+      "forcedNavigation": false
+    }
+  ],
+  "errors": [],
+  "status": "PASS"
+}

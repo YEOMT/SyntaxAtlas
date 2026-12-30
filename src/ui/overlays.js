@@ -377,7 +377,8 @@ export function openRecentAttack(state,profile,options){
 }
 
 /** Emits a new settings value; caller owns profile persistence and AudioManager configuration. */
-export function openSettings(settings = {}, onChange, onGuide) {
+import {offlineSettings} from './offline.js';
+export function openSettings(settings = {}, onChange, onGuide, ranking) {
   // Profiles created before per-track volume used 100 for a missing BGM field.
   let value={speed:1,sfxVolume:60,bgmVolume:'sfxVolume' in settings?100:80,muted:false,effectsOff:false,...settings};
   const update=patch=>{value={...value,...patch};try{Promise.resolve(onChange?.({...value})).catch(error=>toast(`설정을 저장하지 못했습니다: ${error.message}`));}catch(error){toast(`설정을 바꾸지 못했습니다: ${error.message}`);}};
@@ -400,7 +401,7 @@ export function openSettings(settings = {}, onChange, onGuide) {
       toggle('effectsOff','효과 감소',!!value.effectsOff,next=>{if(next)impactHaptics.cancel();update({effectsOff:next});}),
       impactHaptics.supported()&&toggle(null,'타격 진동',impactHaptics.enabled(),impactHaptics.setEnabled),
       small('공격·피격 표시는 유지됩니다.'),globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches&&small('기기의 동작 줄이기를 적용 중입니다.')));
-  view=modal('설정',[groups,el('div',{class:'settings-footer'},onGuide&&button('튜토리얼 다시 보기',()=>{view.close();onGuide();},'secondary'),links,
+  view=modal('설정',[groups,el('div',{class:'settings-footer'},onGuide&&button('튜토리얼 다시 보기',()=>{view.close();onGuide();},'secondary'),ranking,offlineSettings(),links,
     el('div',{class:'game-info',text:`게임 정보 · Syntax Atlas ${versionLabel(APP_VERSION)}`}))],{size:'settings'});return view;
 }
 

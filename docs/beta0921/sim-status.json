@@ -1,0 +1,13 @@
+{
+  "phase": "sim",
+  "results": {
+    "version": 0,
+    "B": 0,
+    "C": 0,
+    "engine": 0,
+    "player": 0,
+    "full": 0
+  },
+  "passed": true,
+  "revision": "8319cd83d9aa9e5bb0d333fc3c7be9b5c0e3ae1d"
+}

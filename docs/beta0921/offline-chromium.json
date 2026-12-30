@@ -1,0 +1,111 @@
+{
+  "builds": [
+    "601b277e2161fb0f9cfafe78",
+    "0be81b9b0b00d565c51100e6"
+  ],
+  "results": [
+    {
+      "name": "standalone flag offer and postpone"
+    },
+    {
+      "name": "legacy online launch and preserved profile, no automatic full pack",
+      "before": {
+        "decodeMs": [
+          [
+            "combat.png",
+            500,
+            2172,
+            724
+          ],
+          [
+            "monsters/01_idle.png",
+            517,
+            1254,
+            1254
+          ],
+          [
+            "monsters/01_hit.png",
+            365,
+            1254,
+            1254
+          ]
+        ],
+        "pageHeap": 11900000
+      },
+      "reqMedia": 15
+    },
+    {
+      "name": "quota rejected"
+    },
+    {
+      "name": "rotate, pause, close Chromium, relaunch and resume",
+      "verified": 16
+    },
+    {
+      "name": "full pack and continued interaction",
+      "received": 257,
+      "bytes": 292038277,
+      "usage": 291727621,
+      "during": {
+        "decodeMs": [
+          [
+            "combat.png",
+            382,
+            2172,
+            724
+          ],
+          [
+            "monsters/01_idle.png",
+            480,
+            1254,
+            1254
+          ],
+          [
+            "monsters/01_hit.png",
+            421,
+            1254,
+            1254
+          ]
+        ],
+        "pageHeap": 14300000
+      }
+    },
+    {
+      "name": "offline Chromium process restart, Range, suspend and audio output",
+      "status": 206,
+      "range": "bytes 12-27/3755933",
+      "length": 16,
+      "complete": 3755933,
+      "same": true,
+      "peaks": [
+        0.6046295166015625,
+        0.246002197265625
+      ],
+      "seconds": [
+        1.8106666666666669,
+        1.810666666666667
+      ]
+    },
+    {
+      "name": "missing content detected and repaired"
+    },
+    {
+      "name": "automatic online update, settings defers activation",
+      "ms": 5278,
+      "bytes": 4451516,
+      "files": 7,
+      "peak": 296222735
+    },
+    {
+      "name": "other active tab prevents application"
+    },
+    {
+      "name": "boot failure, one rollback and preserved profile"
+    },
+    {
+      "name": "defer now and activate on next launch"
+    }
+  ],
+  "errors": [],
+  "status": "FAIL"
+}

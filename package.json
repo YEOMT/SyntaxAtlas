@@ -1,6 +1,6 @@
 {
   "name": "syntax-atlas",
-  "version": "0.90.20",
+  "version": "0.90.21",
   "private": true,
   "type": "module",
   "engines": {
@@ -12,6 +12,9 @@
     "preview": "vite preview --host 0.0.0.0",
     "test": "node --test --test-isolation=none --test-reporter=tap tests/*.test.js",
     "validate:data": "node tools/validate-data.js",
+    "test:offline": "node tests/beta0921-offline.mjs",
+    "test:unified": "node tests/beta0921-ranking-emulator.mjs",
+    "test:hall-ui": "node tests/beta0921-ranking-browser.mjs",
     "test:decks": "node tools/simulate-decks.js",
     "test:e2e": "node tests/e2e.mjs",
     "package": "python3 tools/package-release.py",

@@ -8,9 +8,12 @@ import {acknowledgeStarterDecks,mergeStarterDecks,pendingStarterDeckIds,unlocked
 import {warmStarterArt} from './ui/starterDeckArt.js';
 import {showStarterReveals} from './ui/starterReveal.js';
 import {LocalLeaderboardRepository,MemoryLeaderboardRepository,rulesetForRun} from './services/clearLeaderboard.js';
+import {bootOffline} from './ui/offline.js';
 import {DIFFICULTY_RULESETS,publicRuleset} from '../shared/hallLocalContract.js';
-import {HallOfFameService,isEndedHallRun,shouldCaptureHallResult} from './services/hallOfFame.js';
-import {createFirestoreHallTransport} from './services/firestoreHallTransport.js';
+import {isEndedHallRun,shouldCaptureHallResult} from './services/hallOfFame.js';
+import {UnifiedHall} from './services/unifiedHall.js';
+import {createUnifiedTransport} from './services/unifiedTransport.js';
+import {rankingSettings} from './ui/rankingSettings.js';
 import {openHallOfFame,hallStatusText} from './ui/hallOfFame.js';
 import {renderEnding} from './ui/ending.js';
 import {canAutoPlayEnding} from './ui/endingEligibility.js';
@@ -99,7 +102,7 @@ const musicDirector=createMusicDirector(audio);
 const root=document.querySelector('#app');
 const firstPreparation=createFirstPreparationGate();
 const store=new LocalStore({registry});
-const hall=new HallOfFameService({store,transport:createFirestoreHallTransport()});
+const hall=new UnifiedHall({store,transport:createUnifiedTransport()});
 const debugSession=new URLSearchParams(location.search).has('debug');
 const sessionLeaderboard=new MemoryLeaderboardRepository();
 let rankingSessionFallback=false;
@@ -220,7 +223,7 @@ function rememberProgress(state,closed=false){
     if(session.warned&&!closed&&key!==session.last)return;
     session.prior=closed
       ?await store.writeProgress(session.playerId,session.prior,state,{closed,localOnly})
-      :await store.writeAutoProgress(session.playerId,session.prior,state,{localOnly:localOnly||session.warned});
+      :await store.writeAutoProgress(session.playerId,session.prior,state,{localOnly:localOnly||!!session.warned});
     session.warned=false;
   }).catch(error=>{
     if(!session.warned||closed)toast((closed?'종료 상태를 저장하지 못했습니다. ':'최근 진행 저장 실패. 수동 슬롯을 사용하세요. ')+error.message);
@@ -262,10 +265,29 @@ async function showHallOfFame(){
  const route=location.hash,contextCurrent=hallRequestGuard({lobbyOnly:!fromEnding});
  const shouldContinue=()=>location.hash===route&&contextCurrent();
  await saveQueue.catch(()=>{});if(!shouldContinue()||document.querySelector('dialog[open]'))return;
- openHallOfFame(hall,{profile,rulesetId:fromEnding?rulesetForRun(controller.getState()):DIFFICULTY_RULESETS[0],shouldContinue,repository:leaderboard(),trackBack:true,onRetrySubmission:()=>hall.flush({shouldContinue}),onClose:()=>{if(fromEnding&&shouldContinue())changeRoute('lobby');}});
+ openHallOfFame(hall,{profile,rulesetId:fromEnding?rulesetForRun(controller.getState()):DIFFICULTY_RULESETS[0],shouldContinue,repository:leaderboard(),trackBack:true,onRetrySubmission:retryHall,onClose:()=>{if(fromEnding&&shouldContinue())changeRoute('lobby');}});
 }
 const finalClear=state=>state?.status==='CONTENT_COMPLETE'&&state.clearKind==='FINAL_CLEAR'&&state.progress?.contentBoundary==='FINAL50_CLEAR';
-const flushHall=()=>{const shouldContinue=hallRequestGuard();if(shouldContinue())void hall.flush({shouldContinue}).catch(error=>console.warn('Hall transmission pending',error));};
+let retryTimer=null,retries=0;
+function flushHall(){
+ const shouldContinue=hallRequestGuard();
+ if(!shouldContinue()||!hall.configured||!store.available||debugSession||!navigator.onLine)return;
+ clearTimeout(retryTimer);
+ const attempt=()=>hall.flush({shouldContinue});
+ // IndexedDB and the owner transaction also protect browsers without Web Locks.
+ const job=navigator.locks?navigator.locks.request('syntax-atlas-hall-21',attempt):attempt();
+ void job.then(result=>{
+  if(!shouldContinue())return;
+  if(result?.retryable&&retries<6){
+   clearTimeout(retryTimer);
+   const delay=Math.min(60000,1500*2**retries++);
+   retryTimer=setTimeout(flushHall,delay*(0.8+Math.random()*0.4));
+  }else if(result?.status==='COMPLETE')retries=0;
+ }).catch(()=>{ /* a local write failed; leave the outbox for the next wake */ });
+}
+async function retryHall(){
+ await hall.retry(profile?.playerId);retries=0;flushHall();
+}
 function clearCompletionReturn(){if(!store.available)return;saveQueue=saveQueue.catch(()=>{}).then(()=>store.clearCompletedReturn()).catch(error=>console.warn('Completion return pointer',error));return saveQueue;}
 // Defeat may be rendered before (turn pass) or after (attack) the IDB transaction.
 let unsavedDefeat=null;
@@ -349,6 +371,9 @@ async function retryEndingSave(state){
 }
 hall.subscribe(refreshHallStatus);
 window.addEventListener('online',flushHall);
+window.addEventListener('hashchange',()=>{if(location.hash==='#lobby')flushHall();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)flushHall();});
+window.addEventListener('pageshow',event=>{if(event.persisted)flushHall();});
 // Back never dispatches a gameplay command or changes the saved revision.
 // Record/practice entries unwind on their own, above this route boundary.
 const runHistory=installRunHistory(()=>{
@@ -387,15 +412,9 @@ async function startRun(config,{sameSeed=false}={}){
     const result=candidate.dispatch({type:'NEW_RUN',playerId:profile.playerId,config:{character:'traveler',starterDeckId,difficulty:config.difficulty??1,vocabularyMode:config.vocabularyMode||'BEGINNER',...(debugSession?{debug:true}:{}),...(config.seed?{seed:config.seed}:{})},profile});
     if(!result.ok){toast(result.message);return;}
     const playerId=profile.playerId,initial=candidate.getState();
-    let localOnly=config.localOnly!==false||!hall.configured||!store.available;
-    if(hall.configured&&config.participate!==undefined){
-      try{await hall.setParticipation(playerId,config.participate);}
-      catch{localOnly=true;toast('참여 설정을 저장하지 못해 이번 기록은 이 기기에만 남겨요.');}
-    }
-    if(!localOnly){
-      const consent=await hall.participationChoice(playerId).catch(()=>null);
-      localOnly=consent?.checked!==true||consent.needsConfirmation;
-    }
+    let localOnly=true;
+    try{localOnly=!await hall.begin(playerId,initial,{debug:debugSession,newProfile:!config.profileId});}
+    catch{toast('참여 설정을 확인하지 못해 이번 원정은 기기에만 기록해요.');}
     // The original progress stays recoverable until the first new checkpoint
     // has been validated, read back and committed in the same transaction.
     let progress=null;
@@ -659,14 +678,18 @@ function openOverlay(kind){
         const guard=hallRequestGuard({lobbyOnly:true});
         const shouldContinue=()=>current()&&(deviceOnly||guard());
         openHallOfFame(hall,{parent,profile,rulesetId,repository:leaderboard(),deviceOnly,shouldContinue,trackBack:true,
-          onRetrySubmission:deviceOnly?undefined:()=>hall.flush({shouldContinue})});
+          onRetrySubmission:deviceOnly?undefined:retryHall});
       },
     };
     if(kind==='recent')return openRecentAttack(run,profile,options);
     const initialTab=['BATTLE','SHOP'].includes(run?.status)?'grammar':'summary';
     return openRecords(profile,run,{...options,initialTab});
   }
-  if(kind==='settings')return openSettings(settings(),next=>updateSettings(next),()=>openTutorialPractice(root));
+  if(kind==='settings'){
+   const owner=controller;
+   return openSettings(settings(),next=>updateSettings(next),()=>openTutorialPractice(root),
+   rankingSettings(hall,profile?.playerId,()=>{if(owner===controller&&location.hash==='#game')localOnlyRun=true;}));
+  }
   if(kind==='saves')return showSaves();
   if(kind==='lobby')return leaveToLobby();
 }
@@ -724,7 +747,7 @@ function render(fresh=false){
     if(state.clearKind==='FINAL_CLEAR'&&state.status==='CONTENT_COMPLETE'){musicDirector.endingResult(state,controller);cleanup=renderFinalClear(root,state,{viewer:profile,playerName:state.finale?.clearRecord?.displayName||profile?.displayName,sessionOnly:!store.available||rankingSessionFallback,localSaved:store.available&&persistedEndingRunId===state.runId,onRetryLocal:()=>retryEndingSave(state),onLobby:leaveToLobby,onSaves:()=>openOverlay('saves'),onLeaderboard:showClearLeaderboard,onHallOfFame:showHallOfFame,onReplayEnding:()=>replayEnding(state),registrationStatus:'등록 상태 확인 중…'});refreshHallStatus();return;}
     if(state.status==='CONTENT_COMPLETE'||state.status==='DEFEAT'){renderResult(root,state,{viewer:profile,onNew:()=>startRun({displayName:profile.displayName,profileId:profile.playerId,starterDeckId:state.config.starterDeckId,difficulty:state.config.difficulty,vocabularyMode:state.config.vocabularyMode,localOnly:localOnlyRun}),onRetrySeed:()=>startRun({displayName:profile.displayName,profileId:profile.playerId,localOnly:localOnlyRun,...state.config}),onLoad:()=>openOverlay('saves'),onSaves:()=>openOverlay('saves'),onLobby:leaveToLobby,onRecords:()=>openOverlay('records')});showDeviceRetry();return;}
   }
-  renderLobby(root,{storageAvailable:store.available,profiles,activeProfile:profile,hall,hasSaves:availableSaves,
+  renderLobby(root,{storageAvailable:store.available,profiles,activeProfile:profile,hasSaves:availableSaves,
     onContinue:(recent,current)=>showSaves(false,{recent,current}),onStart:startRun,onLoad:()=>openOverlay('saves'),onHallOfFame:showHallOfFame,onSettings:()=>openOverlay('settings'),onRecords:()=>openOverlay('records'),onSandbox:import.meta.env.DEV?()=>changeRoute('sandbox'):null,
     onStarterChoice:id=>{if(profile)void persistProfile({...profile,selectedStarterDeckId:id});},
     onProfile:selectLobbyProfile,onCreateProfile:()=>selectLobbyProfile('')});
@@ -759,4 +782,7 @@ try{await store.init();profiles=await store.listProfiles();profile=await recover
    }
  }
 }catch(error){memoryWarning=true;console.warn('Local persistence unavailable',error);}
-render();if(memoryWarning)toast('로컬 저장소를 사용할 수 없습니다. 현재 탭에서 플레이는 계속할 수 있습니다.');
+render();
+flushHall();
+bootOffline({canApply:()=>!starting&&!presenting&&!memoryWarning,settled:()=>saveQueue,storageOK:!memoryWarning});
+if(memoryWarning)toast('로컬 저장소를 사용할 수 없습니다. 현재 탭에서 플레이는 계속할 수 있습니다.');

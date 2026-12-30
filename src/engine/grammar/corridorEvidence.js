@@ -12,7 +12,7 @@ export function unrealResult(vp,syntax095,allowMixed){
 }
 
 /** Derive constructions from selected constituent/VP identities, never word order strings. */
-export function addCorridorEvidence(analysis,tokens,syntax095=false,allowMixed=false,syntax0920=false){
+export function addCorridorEvidence(analysis,tokens,syntax095=false,allowMixed=false,syntax0920=false,syntax0921=false){
  const {nodes,clauses,verbPhrases:vps,grammarHits:hits,issues}=analysis;
  const token=id=>tokens.find(t=>t.cardInstanceId===id),node=id=>nodes.find(n=>n.id===id);
  const clean=vp=>vp?.finiteCardId&&vp.chainWellFormed&&!vp.issueIds.length;
@@ -36,8 +36,14 @@ export function addCorridorEvidence(analysis,tokens,syntax095=false,allowMixed=f
    // A broken result cannot turn hypothetical past morphology into
    // factual time evidence. Keep any independently well-formed perfect
    // in the condition, without crediting the conditional or its boss hit.
-   if(syntax0920&&clean(c)&&c.tenseFamily==='PAST'&&unrealResult(r,syntax095,allowMixed))
+   if(syntax0920&&clean(c)&&c.tenseFamily==='PAST'&&unrealResult(r,syntax095,allowMixed)){
     withholdFactualTense(c);
+    // The same condition/result relation cannot regain a separate link
+    // multiplier through a malformed result. Preserve real link witnesses
+    // for rune analysis, and never promote the chain to a valid mood.
+    if(syntax0921&&pastPerfect(c)&&!clean(r))for(const h of hits)
+     if(h.tag==='LINK.CLAUSE'&&h.linkNodeId===n.id)h.overlapsPerfectCondition=c.id;
+   }
    continue;
   }
   let kind=null;
@@ -74,7 +80,8 @@ export function corridorScoreEvidence(analysis){
  }
  for(const row of eligibleRows.filter(r=>['PAST_PERFECT','PRESENT_PERFECT_PROGRESSIVE'].includes(r.kind)&&!removed.has('hit.'+r.id))){
   const tags=row.kind==='PAST_PERFECT'?['TIME.PAST','TIME.PERFECT']:['TIME.PERFECT','TIME.PROGRESSIVE'];
-  suppress(row,h=>tags.includes(h.tag)&&h.scopeNodeId===row.nodeId);
+  suppress(row,h=>tags.includes(h.tag)&&h.scopeNodeId===row.nodeId||
+   h.overlapsPerfectCondition&&row.verbPhraseIds.includes(h.overlapsPerfectCondition));
  }
  const filtered=hits.filter(h=>h.bonusEligible!==false&&!removed.has(h.id));return {...analysis,grammarHits:filtered,hits:filtered,suppressedScoreEvidence:[...removed.values()]};
 }

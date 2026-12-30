@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "steps": [
+    {
+      "name": "static inventory",
+      "builds": [
+        {
+          "id": "601b277e2161fb0f9cfafe78",
+          "files": 269,
+          "bytes": 291453394
+        },
+        {
+          "id": "0be81b9b0b00d565c51100e6",
+          "files": 269,
+          "bytes": 293247182
+        }
+      ],
+      "unchangedMedia": 257,
+      "changedFiles": 7,
+      "corruptTarget": "assets/index-w3Ore91O.js"
+    },
+    {
+      "name": "install online 601b277e2161fb0f9cfafe78"
+    },
+    {
+      "name": "offline new page 601b277e2161fb0f9cfafe78",
+      "files": 269
+    },
+    {
+      "name": "reject corrupted update",
+      "brokenResponses": 1
+    },
+    {
+      "name": "offline new page 601b277e2161fb0f9cfafe78",
+      "files": 269
+    },
+    {
+      "name": "retry and stage update",
+      "unchangedMediaDownloads": 0
+    },
+    {
+      "name": "apply update from lobby"
+    },
+    {
+      "name": "offline new page 0be81b9b0b00d565c51100e6",
+      "files": 269
+    }
+  ],
+  "browserErrors": [],
+  "externalRequests": [],
+  "blockedBuildResponses": 3,
+  "chromium": "134.0.6998.35"
+}

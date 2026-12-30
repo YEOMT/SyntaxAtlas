@@ -2,7 +2,6 @@ import {el,button,modal} from './dom.js';
 import {starterBadge} from './starterDeckArt.js';
 import {recordTabs,trackRecordBack} from './recordTabs.js';
 import {renderClearLeaderboard,versionNote} from './finale.js';
-import {DIFFICULTY_RULESETS,difficultyLabel} from '../../shared/hallLocalContract.js';
 import {PLAY_FEEDBACK_RULESET} from '../data/playFeedbackPolicy.js';
 import {sceneBackdrop} from '../services/sceneAssets.js';
 import './hallOfFame.css';
@@ -11,24 +10,18 @@ const labels={UNCONFIGURED:'공용 랭킹 준비 중',INELIGIBLE_RULESET:'이 �
 export function hallRegistrationLabel(status){return labels[typeof status==='string'?status:status?.state]||'';}
 export const hallStatusText=hallRegistrationLabel;
 const progress=record=>record.clearedBattles===50?'CLEAR':`${record.clearedBattles} / 50`;
-const rankingStats=(r,index)=>['이 브라우저 기록 · ',el('span',{text:index+1+'위'}),' · ',el('span',{text:progress(r)}),' · ',el('span',{text:'최고 위력 '+r.bestDamage.toLocaleString('ko-KR')})];
 const stats=record=>`${progress(record)} · 최고 위력 ${record.bestDamage.toLocaleString('ko-KR')}`;
 
-function entryRow(record,rank,own,viewer=null){
-  return el('div',{class:`hall-entry${own?' hall-own':''}`,dataset:{uid:record.uid,rank},role:'row'},
-    el('div',{class:'hall-row',role:'presentation'},
-      el('span',{role:'cell'},el('span',{class:'hall-rank',text:rank})),
-      el('span',{class:'hall-traveler',role:'cell'},
-        own&&el('small',{text:'이 브라우저 기록'}),
-        button(record.displayName,event=>{
-          // Keep the selected name open on tab changes. Collapsing a long
-          // name on blur would shorten the table and move the last row.
-          const name=event.currentTarget;
-          name.setAttribute('aria-pressed',String(name.getAttribute('aria-pressed')!=='true'));
-          name.focus({preventScroll:true});
-        },'hall-name',{title:record.displayName,'aria-pressed':'false'}),starterBadge(record.starterDeckId,viewer)),
-      el('span',{role:'cell',text:progress(record)}),
-      el('strong',{role:'cell',class:'hall-damage',text:record.bestDamage.toLocaleString('ko-KR')})));
+function entryRow(r,mine,viewer){
+ const cell=(text,cls)=>el('span',{class:cls,role:'cell',text});
+ return el('div',{class:'hall-entry'+(mine?' hall-own':''),dataset:{rank:r.rank},role:'row'},
+  el('div',{class:'hall-row',role:'presentation'},
+   el('span',{role:'cell'},el('span',{class:'hall-rank',text:r.rank})),
+   el('span',{role:'cell',class:'hall-traveler'},mine&&el('small',{text:'나'}),r.alias),
+   cell(r.clearedBattles===50?'완주':r.clearedBattles+'승','wins'),
+   cell('난이도 '+(r.difficulty??'—'),'level'),
+   el('span',{role:'cell'},r.starterDeckId?starterBadge(r.starterDeckId,viewer):'—'),
+   cell(r.bestDamage.toLocaleString('ko-KR'),'hall-damage')));
 }
 
 // Opened from records, reuse its modal shell. The original nodes retain all
@@ -66,7 +59,7 @@ export function openHallOfFame(service,{profile,rulesetId=PLAY_FEEDBACK_RULESET,
     if(!current()||ticket!==generation)return;
     const refresh=status?.state==='PENDING'&&next.state==='REGISTERED';
     status=next;showStatus();
-    if(next.state!=='PENDING')dialog.querySelector('.retry-submission')?.remove();
+    if(!['PENDING','REJECTED'].includes(next.state))dialog.querySelector('.retry-submission')?.remove();
     if(refresh&&requested)void loadPublic(tabs.panels.get('public'));
   };
   const finish=()=>{
@@ -88,22 +81,10 @@ export function openHallOfFame(service,{profile,rulesetId=PLAY_FEEDBACK_RULESET,
   const query={playerId:profile?.playerId,rulesetId};
   const notices=el('div',{class:'hall-notices',role:'status'});
   const message=el('p',{class:'hall-connection'});
-  const tabs=recordTabs('hall','명예의 전당',deviceOnly?[['device','내 기기 기록']]:[['public','공용 랭킹'],['device','내 기기 기록']],(key,panel)=>{
+  const tabs=recordTabs('hall','명예의 전당',deviceOnly?[['device','내 기기 기록']]:[['public','전체 순위 TOP 50'],['device','내 기기 기록']],(key,panel)=>{
     if(!['UNCONFIGURED','FAILED'].includes(status.state))message.hidden=key==='device';
     if(key==='device'&&!panel.childElementCount)loadDevice(panel);
     if(key==='public'&&!requested)void loadPublic(panel);
-  });
-  const picker=el('select',{'aria-label':'공용 랭킹 난이도',class:'hall-board-select'},
-    [...DIFFICULTY_RULESETS,PLAY_FEEDBACK_RULESET].map(id=>el('option',{value:id,selected:rulesetId===id,text:difficultyLabel(id)})));
-  picker.addEventListener('change',async()=>{
-    if(picker.value===rulesetId)return;
-    const ticket=++readTicket;
-    rulesetId=query.rulesetId=picker.value;
-    requested=false;
-    const panel=tabs.panels.get('public');
-    panel.replaceChildren(picker);
-    await refreshRegistration();
-    if(current()&&ticket===readTicket&&!requested)void loadPublic(panel);
   });
   const shell=el('section',{class:'hall-of-fame'},tabs.list,notices,...tabs.panels.values());
   content.append(shell);
@@ -111,7 +92,6 @@ export function openHallOfFame(service,{profile,rulesetId=PLAY_FEEDBACK_RULESET,
   notices.append(message);
   message.textContent='기록을 읽는 중입니다.';
 
-  const best=id=>profile?.playerId?service.getOwnBest({...query,rulesetId:id}):null;
   function loadDevice(panel){
     const local=el('div',{class:'hall-local-best'});
     const board=el('section',{class:'finale-leaderboard'});
@@ -169,53 +149,46 @@ export function openHallOfFame(service,{profile,rulesetId=PLAY_FEEDBACK_RULESET,
       await onRetrySubmission();
       await refreshRegistration();
     }catch{if(current())message.textContent='온라인 전송 대기 · 나중에 다시 시도해 주세요.';}
-    finally{retried=false;btn.disabled=false;if(status.state!=='PENDING')btn.remove();}
+    finally{retried=false;btn.disabled=false;if(!['PENDING','REJECTED'].includes(status.state))btn.remove();}
   }
   let readTicket=0;
   async function loadPublic(panel){
     const ticket=++readTicket;
-    panel.replaceChildren();
-    const reload=()=>{if(current()){showStatus();void loadPublic(panel);}};
+    const visible=()=>current()&&ticket===readTicket;
     requested=true;
     const guide=el('details',{class:'hall-rules'},el('summary',{text:'순위 기준'}),
-      el('p',{text:'클리어한 전투 수가 많은 순으로 최대 50명을 표시합니다. 50전 완주자끼리만 최고 위력으로 비교합니다.'}),
-      el('p',{text:'기기·브라우저의 익명 인증으로 여행자를 구분합니다. 서버가 모든 플레이를 재검증하지는 않습니다. 원문은 기기에만 남습니다.'}));
-    const list=el('div',{class:'hall-list',tabIndex:0,role:'table','aria-label':'공용 랭킹'});
-    const position=el('p',{class:'hall-own-position'});
-    const summary=el('div',{class:'hall-summary'},picker,position,guide);
-    panel.append(list,summary);
-    if(['UNCONFIGURED','INELIGIBLE_RULESET','FAILED'].includes(status.state)){
-      list.replaceChildren(...(status.state==='UNCONFIGURED'?[]:[picker]),guide);summary.remove();guide.open=true;return;
+      el('p',{text:'승리 수 → 난이도 → 최대 피해 순입니다. 동률은 공동 순위로, 먼저 등록된 기록부터 50개까지 표시합니다.'}),
+      el('p',{text:'게임에서 만든 별칭과 원정 기록만 공개돼요. 같은 브라우저를 쓰는 여행자는 한 자리를 공유할 수 있어요. 참여는 설정에서 변경합니다.'}));
+    const list=el('div',{class:'hall-list unified',tabIndex:0,role:'table','aria-label':'전체 순위 TOP 50'});
+    const position=el('p',{class:'hall-own-position',role:'status'});
+    const reload=button('새로고침',()=>{if(visible()){showStatus();void loadPublic(panel);}},'secondary');
+    const summary=el('div',{class:'hall-summary'},position,reload,guide);
+    panel.replaceChildren(list,summary);
+    if(['UNCONFIGURED','FAILED'].includes(status.state)){
+      position.textContent='지금은 기기 기록만 확인할 수 있습니다.';reload.remove();return;
     }
-    if(navigator.onLine===false){
-      summary.prepend(button('다시 불러오기',reload,'secondary'));
-      message.textContent=status.state==='PENDING'?'오프라인 · 온라인 전송 대기':'오프라인 · 명예의 전당을 불러올 수 없습니다.';
-      return;
+    if(['PENDING','REJECTED'].includes(status.state)&&onRetrySubmission)
+      summary.insertBefore(button('전송 다시 시도',retry,'secondary retry-submission'),guide);
+    function display({entries,own,key,time},offline){
+      const mine=entries.find(row=>row.owner===key);
+      list.replaceChildren(el('div',{class:'hall-columns',role:'row'},
+        ['순위','공용 별칭','승리','난이도','시작 덱','최대 피해'].map(text=>el('span',{text,role:'columnheader'}))),
+        ...entries.map(row=>entryRow(row,row===mine,profile)));
+      if(!entries.length)list.append(el('p',{class:'hall-empty',text:'아직 등록된 기록이 없습니다.'}));
+      const detail=mine?'내 기록 · '+mine.rank+'위':own?'50위 밖 · '+stats(own):'게임에서 만든 별칭과 원정 기록만 공개돼요.';
+      position.textContent=offline?'저장된 목록 · '+new Date(time).toLocaleString('ko-KR')+' · '+detail:detail;
     }
-    position.textContent='공용 랭킹을 읽는 중입니다.';
+    position.textContent='전체 순위 TOP 50을 읽는 중입니다.';
     try{
-      const {entries,uid}=await service.listTop({rulesetId,shouldContinue:current});
-      if(!current()||ticket!==readTicket)return;
-      const rows=entries.slice(0,50);
-      const index=uid?rows.findIndex(row=>row.uid===uid):-1;
-      list.append(el('div',{class:'hall-columns',role:'row'},['순위','여행자','진행도','최고 위력'].map(text=>el('span',{text,role:'columnheader'}))),
-        ...rows.map((row,i)=>entryRow(row,i+1,i===index,profile)));
-      if(!rows.length)list.append(el('p',{class:'hall-empty',text:'아직 등록된 기록이 없습니다.'}));
-      if(index>=0)position.replaceChildren(...rankingStats(rows[index],index));
-      else{
-        const outside=uid&&profile?.playerId&&(status.state==='OUTSIDE_TOP50'||(rows.length===50&&['REGISTERED','KEPT'].includes(status.state)));
-        position.textContent='확인된 내 순위가 없습니다.';
-        if(outside){
-          const own=await Promise.resolve(best(rulesetId)).catch(()=>null);
-          if(current()&&own)position.textContent='50위 밖 · 기기 기록 '+stats(own);
-        }
-      }
-      if(status.state==='PENDING'&&onRetrySubmission&&current())summary.insertBefore(button('전송 다시 시도',retry,'secondary retry-submission'),guide);
-    }catch(error){
-      if(!current()||ticket!==readTicket)return;
-      summary.prepend(button('다시 불러오기',reload,'secondary'));
-      position.textContent='내 기기 기록을 확인할 수 있습니다.';
-      message.textContent=navigator.onLine===false||error?.code==='OFFLINE'?'오프라인 · 명예의 전당을 불러오지 못했습니다':'랭킹을 불러오지 못했습니다';
+      if(!navigator.onLine)throw Error();
+      const rows=await service.listTop({shouldContinue:visible});
+      if(visible())display(rows,false);
+    }catch{
+      if(!visible())return;
+      message.textContent=(navigator.onLine?'순위를 불러오지 못했습니다.':'오프라인')+' '+hallStatusText(status);
+      position.textContent='내 기기 기록은 확인할 수 있습니다.';
+      const cache=await service.cached?.().catch(()=>null);
+      if(cache&&visible())display(cache,true);
     }
   }
   async function start(){

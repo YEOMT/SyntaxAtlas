@@ -1,0 +1,21 @@
+{"width":390,"height":844,"touch":true,"fastPairPass":20,"misses":[]}
+390 844 insert then tap 3/3
+390 844 additional checks PASS
+{"width":844,"height":390,"touch":true,"fastPairPass":20,"misses":[]}
+844 390 insert then tap 3/3
+844 390 additional checks PASS
+{"width":360,"height":800,"touch":true,"fastPairPass":20,"misses":[]}
+360 800 insert then tap 3/3
+360 800 additional checks PASS
+{"width":768,"height":1024,"touch":true,"fastPairPass":20,"misses":[]}
+768 1024 insert then tap 3/3
+768 1024 additional checks PASS
+{"width":1024,"height":768,"touch":true,"fastPairPass":20,"misses":[]}
+1024 768 insert then tap 3/3
+1024 768 additional checks PASS
+{"width":1366,"height":768,"touch":false,"fastPairPass":20,"misses":[]}
+1366 768 insert then tap 3/3
+1366 768 additional checks PASS
+{"width":1920,"height":1080,"touch":false,"fastPairPass":20,"misses":[]}
+1920 1080 insert then tap 3/3
+1920 1080 additional checks PASS

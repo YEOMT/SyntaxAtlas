@@ -1,0 +1,15 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "entries",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "clearedBattles", "order": "DESCENDING" },
+        { "fieldPath": "tier", "order": "DESCENDING" },
+        { "fieldPath": "bestDamage", "order": "DESCENDING" },
+        { "fieldPath": "acceptedAt", "order": "ASCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}
