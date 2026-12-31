@@ -8,7 +8,7 @@ import {HALL_BOARD as board,createIdentity} from '../shared/unifiedHall.js';
 import {makeFirestoreHallUpdate} from '../shared/firestoreHallContract.js';
 import {approved,capture} from '../tools/beta0921/cutover.mjs';
 import {sources,emulatorStore,candidateRules,indexState} from '../tools/beta0921/hall-admin.mjs';
-import {freeze,importFrozen,verify,finish,stage,pause,configOf} from '../tools/beta0921/hall-migration.mjs';
+import {startFresh,freeze,importFrozen,verify,finish,stage,pause,configOf} from '../tools/beta0921/hall-migration.mjs';
 
 const store=emulatorStore();
 const projectId='demo-syntax-atlas';
@@ -34,7 +34,7 @@ assert.equal(indexState([{...deployed,queryScope:'COLLECTION_GROUP'}]),'MISSING'
 assert.equal(indexState([{...deployed,state:'CREATING'}]),'CREATING');
 assert.equal(indexState([{...deployed,fields:[...index.fields].reverse()}]),'MISSING');
 assert.equal(approved([]).op,'inspect');
-for (const op of ['index','freeze','import','rollback','activate','pause']) {
+for (const op of ['index','fresh','resume-fresh','freeze','import','rollback','activate','pause']) {
   assert.throws(()=>approved([op,id()]));
   assert.throws(()=>approved([op,id(),'--confirm=wrong/'+op]));
 }
@@ -134,6 +134,49 @@ try {
   await pause(store,version(live));
   await assertFails(player.collection(entries.slice(0,-1)).limit(50).get());
   assert.deepEqual(data(await inspect()),data(live));
+  await test.clearFirestore();
+  // A legacy ranking can stay in place without becoming a candidate in V2.
+  const legacy=makeFirestoreHallUpdate(null,{displayName:'LOCAL_FIXTURE',clearedBattles:50,bestDamage:300},'old');
+  await admin(async db=>{
+    await db.doc(sources[0]+'/board').set(legacy.board);
+    await db.doc(sources[0]+'/cut').set(legacy.cut);
+  });
+  const prior=await inspect();
+  assert.equal((await stage(prior)).report.changed,1);
+  await startFresh(store,prior,'fresh');
+  const opened=await inspect();
+  assert.equal(configOf(version(opened)).freshStart,true);
+  assert.deepEqual(data(opened),data(prior));
+  assert.equal(await verify(store,opened),0);
+  assert.equal((await player.collection(entries.slice(0,-1)).limit(50).get()).size,0);
+  await assert.rejects(startFresh(store,opened,'fresh'),/empty V2/);
+  await assert.rejects(startFresh(store,prior,'fresh'),/HTTP/);
+  await assert.rejects(startFresh(store,opened,'resume-fresh'),/paused fresh/);
+  const identity=createIdentity();
+  await admin(async db=>{
+    const batch=db.batch();
+    batch.set(db.doc(board+'/owners/new'),identity);
+    batch.set(db.doc(board+'/claims/'+identity.rowKey),{uid:'new'});
+    await batch.commit();
+  });
+  await player.doc(entries+identity.rowKey).set({alias:identity.alias,difficulty:1,tier:1,clearedBattles:2,
+    bestDamage:100,starterDeckId:'traveler',acceptedAt:require('firebase/firestore').serverTimestamp()});
+  await pause(store,version(opened));
+  const paused=await inspect();
+  assert.equal(configOf(version(paused)).freshStart,true);
+  await assertFails(player.collection(entries.slice(0,-1)).limit(50).get());
+  await assert.rejects(seal(paused),/repeat/);
+  await assert.rejects(startFresh(store,paused,'fresh'),/empty V2/);
+  await startFresh(store,paused,'resume-fresh');
+  const resumed=await inspect();
+  assert.deepEqual(data(resumed),data(paused));
+  assert.equal(await verify(store,resumed),1);
+  assert.equal((await player.collection(entries.slice(0,-1)).limit(50).get()).docs[0].id,identity.rowKey);
+  assert.deepEqual(resumed.docs[sources[0]+'/board'],prior.docs[sources[0]+'/board']);
+  assert.deepEqual(resumed.docs[sources[0]+'/cut'],prior.docs[sources[0]+'/cut']);
+  await admin(db=>db.doc(board).delete());
+  await assert.rejects(startFresh(store,await inspect(),'fresh'),/empty V2/);
+  console.log('PASS fresh launch, no backfill, first registration, pause/resume, no reset or stale writes');
   await test.clearFirestore();
   const blank=await inspect();
   await freeze(store,blank);

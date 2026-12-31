@@ -8,7 +8,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import {isDeepStrictEqual as same} from 'node:util';
 import {HALL_BOARD as board} from '../../shared/unifiedHall.js';
 import {production,project,candidateRules,indexState,check} from './hall-admin.mjs';
-import {configOf,stage,freeze,importFrozen,verify,finish,pause} from './hall-migration.mjs';
+import {configOf,stage,startFresh,freeze,importFrozen,verify,finish,pause} from './hall-migration.mjs';
 
 const repo=realpathSync(resolve(dirname(fileURLToPath(import.meta.url)),'../..'));
 const digest=data=>createHash('sha256').update(data).digest('hex');
@@ -88,7 +88,7 @@ export function approved(args) {
   const [op='inspect',id,confirm]=args;
   if (op==='inspect') check(args.length<=1,'inspect takes no arguments');
   else {
-    check(['index','freeze','import','activate','rollback','pause'].includes(op) &&
+    check(['index','fresh','resume-fresh','freeze','import','activate','rollback','pause'].includes(op) &&
       args.length===3 && /^[a-f0-9]{32}$/.test(id) && confirm==='--confirm='+project+'/'+op,
     'Only an explicitly confirmed operation with its reviewed backup ID is allowed');
   }
@@ -129,7 +129,10 @@ async function main() {
   check(report.rulesStatus==='V2' && report.knownSharedRules,'Shared rules differ. Stop for review.');
   if (op!=='rollback') check(report.anonymous && report.entries==='READY','Auth or index not ready');
   const store=api.firestore;
-  if (op==='freeze') {
+  const fresh=op==='fresh' || op==='resume-fresh';
+  if (fresh) {
+    await startFresh(store,state.snapshot,op);
+  } else if (op==='freeze') {
     await freeze(store,state.snapshot);
   } else if (op==='import') {
     const changes=await importFrozen(store,state.snapshot,backup,journal=>save('journal.json',journal));
@@ -140,7 +143,7 @@ async function main() {
     await finish(store,state.snapshot,read(original,'snapshot.json'),read(original,'journal.json'),op);
   }
   const result=configOf((await store.board()).config);
-  check(result?.active===(op==='activate') && result.legacyReadOnly &&
+  check(result?.active===(op==='activate' || fresh) && result.legacyReadOnly && Boolean(result.freshStart)===fresh &&
     Boolean(result.migrationId)===(op==='import'),'Check write outcome before retry');
   console.log('Verified',op,'Run inspect before the next step.');
 }
