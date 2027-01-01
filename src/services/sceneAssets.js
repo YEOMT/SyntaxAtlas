@@ -42,7 +42,29 @@ export const MONSTER_ASSETS=Object.freeze({
   'enemy.stage2.03':pair('stage-02','06',1.7,[1254,1254,136,130,1186,1120]),
   'boss.stage2':{...pair('stage-02','07',1.5,[1254,1254,12,76,1250,1199],'breathe'),impactAnchor:[.55,.45]},
 });
-export const sceneAssetUrl=path=>path?assetUrl('file',{file:path}):null;
+// Keep the artist's logical path (including the stage folder) for geometry,
+// pose selectors and saves. Only the delivery URL depends on the encoder.
+export function sceneVariants(keepPng=[]){
+ const files=new Map();
+ const add=file=>{
+  if(file?.endsWith('.png'))files.set(file,file.slice(0,-4)+'.webp');
+ };
+ for(const scene of Object.values(SCENE_ASSETS)){
+  [scene.background,scene.entry,scene.combat,...Object.values(scene.combatByEnemy??{})].forEach(add);
+ }
+ for(const monster of Object.values(MONSTER_ASSETS)){
+  for(const pose of [monster,...Object.values(monster.states??{})]){
+   add(pose.idle);add(pose.hit);
+  }
+ }
+ for(const file of keepPng)files.delete(file);
+ return files;
+}
+// Vite dev serves the originals. Production and static modules use the same
+// path map, excluding any PNG which won the build-time size/quality check.
+const variants=import.meta.env?.DEV?new Map():sceneVariants(
+ typeof __ATLAS_KEEP_PNG__==='undefined'?[]:__ATLAS_KEEP_PNG__);
+export const sceneAssetUrl=path=>path?assetUrl('file',{file:variants.get(path)??path}):null;
 export const sceneBackgroundPath=(scene,kind,enemyId)=>kind==='combat'?SCENE_ASSETS[scene]?.combatByEnemy?.[enemyId]??SCENE_ASSETS[scene]?.combat:SCENE_ASSETS[scene]?.[kind];
 const warned=new Set();
 export function warnAsset(url){if(!warned.has(url)){warned.add(url);console.warn('Optional scene asset unavailable:',url);}}

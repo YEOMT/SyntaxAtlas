@@ -91,7 +91,7 @@ export function attachMonster(element,enemy,name,prepared,settings){
   };
   const resize=new ResizeObserver(fit);resize.observe(slot);fit();
   function bindPoses(plan){
-    for(const [kind,record] of Object.entries(plan.assets)){if(kind==='background'||!record||images.has(record.url))continue;const img=doc.createElement('img');images.set(record.url,img);img.alt='';img.draggable=false;img.className='monster-image';img.dataset.sourceFile=record.url.split('/').at(-1);img.style.objectPosition=art.anchor;img.style.visibility='hidden';img.decoding='async';reaction.append(img);
+    for(const [kind,record] of Object.entries(plan.assets)){if(kind==='background'||!record||images.has(record.url))continue;const img=doc.createElement('img');images.set(record.url,img);img.alt='';img.draggable=false;img.className='monster-image';img.dataset.sourceFile=art[kind].split('/').at(-1);img.style.objectPosition=art.anchor;img.style.visibility='hidden';img.decoding='async';reaction.append(img);
       unbind.push(bindPreparedImage(img,record,ok=>{if(!alive)return;if(ok)img.dataset.ready='true';else{img.dataset.failed='true';warnAsset(img.src);}fit();show();}));}
     const next=art.states?.[Number(art.stateKey)-1]?.idle;
     if(next){

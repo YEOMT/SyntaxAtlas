@@ -48,9 +48,12 @@ try{
   report.portraitCardReturn='real hand placement → board body tap → immediate return without a modal; menu lobby accessible';
  }
  const pc=await browser.newPage({viewport:{width:1280,height:720}});await pc.goto(base+'#lobby');await pc.locator('#player-name').fill('Production PC QA');await pc.locator('#start-run').click();await pc.locator('#start-battle').click();await pc.locator('#guided-confirm').waitFor();await pc.getByRole('button',{name:'튜토리얼 메뉴',exact:true}).click();await pc.getByRole('button',{name:'튜토리얼 건너뛰기',exact:true}).click();await pc.getByRole('dialog').getByRole('button',{name:'건너뛰기',exact:true}).click();await expect(pc.locator('.guided-coach')).toHaveCount(0);const hb=await pc.locator('.hand-cards>.word-card:not([hidden])').first().boundingBox();assert.equal(hb.height,102);assert.equal(await pc.locator('.combat-sentence').getAttribute('data-columns'),'12');report.compiledPC={hand:hb,boardBody:await pc.locator('.responsive-battle').evaluate(n=>getComputedStyle(n).getPropertyValue('--board-body'))};assert.equal(report.compiledPC.boardBody.trim(),'64px');await pc.close();
- const resources=report.responses.filter(r=>/\.(js|css)(\?|$)|assets\/(lobby|stages)\/.+\.(png|mp3)(\?|$)/.test(r.url));
+ const resources=report.responses.filter(r=>/\.(js|css)(\?|$)|assets\/(lobby|stages)\/.+\.(png|webp|mp3)(\?|$)/.test(r.url));
  assert.ok(resources.some(r=>r.url.endsWith('.js')));assert.ok(resources.some(r=>r.url.endsWith('.css')));
- for(const path of ['assets/lobby/background.png','assets/stages/stage-01/entry.png','assets/stages/stage-01/combat.png'])assert.ok(resources.some(r=>r.url.endsWith(path)&&r.status===200),path);
+ for(const path of ['assets/lobby/background.webp','assets/stages/stage-01/entry.webp','assets/stages/stage-01/combat.webp']){
+  assert.ok(resources.some(r=>r.url.endsWith(path)&&r.status===200&&r.contentType.startsWith('image/webp')),path);
+  assert.ok(!resources.some(r=>r.url.endsWith(path.replace('.webp','.png'))),path);
+ }
  assert.ok(resources.every(r=>r.status>=200&&r.status<300));assert.ok(resources.filter(r=>/\.(js|css)$/.test(r.url)).every(r=>!r.contentType?.includes('text/html')));assert.deepEqual(report.errors,[]);
  assert.deepEqual(report.failed.filter(r=>!r.error?.includes('ERR_ABORTED')),[]);assert.deepEqual(report.rankingRequests,[]);report.status='PASS';
 }catch(error){report.status='FAIL';report.error=error.stack;throw error;}finally{await fs.writeFile(out+'/report.json',JSON.stringify(report,null,2));await context.close();await browser.close();}

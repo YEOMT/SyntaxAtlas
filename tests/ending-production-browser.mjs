@@ -2,6 +2,9 @@
 import {chromium,expect} from '@playwright/test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import sharp from 'sharp';
+import {sceneVariants} from '../src/services/sceneAssets.js';
 import {spawn} from 'node:child_process';
 import {buildFinaleUiPlan} from './helpers/finale-ui-plan.js';
 import {RunController} from '../src/game/runController.js';
@@ -35,8 +38,19 @@ try{
  browser=await chromium.launch();context=await browser.newContext({viewport:{width:1440,height:900}});page=await context.newPage();page.setDefaultTimeout(15000);page.on('pageerror',e=>report.errors.push(e.message));
  await page.goto('http://127.0.0.1:4193/SyntaxAtlas/#game');await page.locator('#start-run').waitFor();report.checks.push({name:'fresh-game-link-without-archive-shows-lobby',status:'PASS'});
  const originals=JSON.parse(await fs.readFile(new URL('./fixtures/last-sentence-assets.json',import.meta.url),'utf8'));
- const assets=await page.evaluate(async originals=>{const rows=[];for(const original of originals){const url=new URL('/SyntaxAtlas/'+original.path,location.origin),r=await fetch(url);if(!r.ok)throw Error(url+': '+r.status);const bytes=await r.arrayBuffer(),sha256=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(n=>n.toString(16).padStart(2,'0')).join('');let size;if(original.path.endsWith('.png')){const image=new Image();image.src=url;await image.decode();size=[image.naturalWidth,image.naturalHeight];}rows.push({path:original.path,url:url.href,status:r.status,sha256,bytes:bytes.byteLength,size});}return rows;},originals);
- for(const row of assets){const original=originals.find(x=>x.path===row.path);assert.equal(row.sha256,original.sha256);assert.equal(row.bytes,original.bytes);}report.checks.push({name:'seven-originals-production-SyntaxAtlas-subpath',status:'PASS',assets});
+ const {files}=JSON.parse(await fs.readFile('dist/offline-manifest.json','utf8'));
+ const delivered=[];
+ for(const original of originals){
+  const png=await fs.readFile('public/'+original.path);
+  assert.equal(createHash('sha256').update(png).digest('hex'),original.sha256);
+  assert.equal(png.length,original.bytes);
+  if(!original.path.endsWith('.png')){delivered.push(original);continue;}
+  const path=sceneVariants().get(original.path),file=files.find(f=>f.url===path);
+  const {width,height}=await sharp(png).metadata();
+  delivered.push({path,bytes:file.size,sha256:file.sha256,size:[width,height]});
+ }
+ const assets=await page.evaluate(async originals=>{const rows=[];for(const original of originals){const url=new URL('/SyntaxAtlas/'+original.path,location.origin),r=await fetch(url);if(!r.ok)throw Error(url+': '+r.status);const bytes=await r.arrayBuffer(),sha256=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(n=>n.toString(16).padStart(2,'0')).join('');let size;if(original.path.endsWith('.webp')){const image=new Image();image.src=url;await image.decode();size=[image.naturalWidth,image.naturalHeight];}rows.push({path:original.path,url:url.href,status:r.status,sha256,bytes:bytes.byteLength,size});}return rows;},delivered);
+ for(const row of assets){const original=delivered.find(x=>x.path===row.path);assert.equal(row.sha256,original.sha256);assert.equal(row.bytes,original.bytes);assert.deepEqual(row.size,original.size);}report.checks.push({name:'seven-originals-production-SyntaxAtlas-subpath',status:'PASS',assets});
 
  await page.evaluate(({run,profile})=>new Promise((resolve,reject)=>{const op=indexedDB.open('sentence-balatro-v0-1',1);op.onsuccess=()=>{const db=op.result,tx=db.transaction(['profiles','slots'],'readwrite');tx.objectStore('profiles').put(profile);tx.objectStore('slots').put({key:profile.playerId+':1',slot:1,playerId:profile.playerId,version:run.version,savedAt:Date.now(),run});tx.oncomplete=()=>{db.close();resolve();};tx.onerror=()=>reject(tx.error);};op.onerror=()=>reject(op.error);}),{run:start,profile:plan.profile});
  await page.reload();await page.getByRole('combobox',{name:'로컬 프로필 선택'}).selectOption(plan.profile.playerId);await page.getByRole('button',{name:'불러오기',exact:true}).click();await page.getByRole('button',{name:'슬롯 1 불러오기',exact:true}).click();await page.locator('#attack-submit').waitFor();
