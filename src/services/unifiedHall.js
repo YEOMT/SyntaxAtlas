@@ -1,13 +1,13 @@
 import {HallOfFameService,hallEligible} from './hallOfFame.js';
 import {DIFFICULTY_RULESETS,selectHallCandidate} from '../../shared/hallLocalContract.js';
 import {canQueue,compareScores,createIdentity,publicScore,validScore,HALL_PROTOCOL} from '../../shared/unifiedHall.js';
-import {GRADING_POLICY} from '../data/betaPolicy.js';
+import {GRADING_POLICY,GRADING_0921} from '../data/betaPolicy.js';
 
 const key=id=>JSON.stringify(id??null);
 const data=s=>s.public21??={subject:{...createIdentity(),uid:null},profiles:{}};
 const account=(s,id)=>data(s).profiles[key(id)]??={starts:{},status:'NONE'};
 const enabled=(s,id)=>s.participation?.[key(id)]!==false;
-const fresh=run=>run.gradingPolicy===GRADING_POLICY&&GRADING_POLICY==='grading.0921.v1';
+const fresh=run=>[GRADING_0921,GRADING_POLICY].includes(run.gradingPolicy);
 const same=(a,b)=>!!a&&a.runId===b.runId&&a.protocol===HALL_PROTOCOL&&a.device===b.device;
 const online=()=>globalThis.navigator?.onLine!==false;
 const terminal=new Set(['permission-denied','invalid-argument','invalid-response','failed-precondition','AUTH_CHANGED','UNCONFIGURED']);

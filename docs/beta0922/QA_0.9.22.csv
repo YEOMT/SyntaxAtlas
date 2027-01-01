@@ -1,0 +1,48 @@
+﻿ID,영역,시험 절차,main 검사 또는 실험 결과,후보 합격 기준,기준 자료 또는 필요 증거,후보 상태,기기와 빌드,실행 횟수,실제 결과와 증거,담당
+B01,기준,"검수 SHA와 최신 원격 main의 차이, 앱 버전, 정책 식별",0454121 / 0.90.21,후보 0.90.22·새 정책과 이전 정책 매핑 확인,results/source.json,PASS,Windows Node 24.19.0 / 0.90.22,2,origin/main 0454121 일치. 0.90.21·grading.0921 보존 및 0.90.22·grading.0922 구분. REPORT.md,Codex
+B02,빌드,전체 단위·데이터·빌드·관련 브라우저 테스트,"beta0921 4파일 29/29, 전체 미실시",실행 명령과 결과·실패 원인 명시,results/previous/node21.log,PARTIAL,Windows Node 24.19.0 / 0.90.22,1세트,데이터·전체 테스트·빌드와 관련 브라우저 검증. 이전 UI 전제 검사 실패와 사유는 REPORT.md 참고,Codex
+M01,조작,10개 뷰포트에서 입력과 레이아웃,129/130,"130/130, 초기화·페이지 오류 0",results/mobile/mobile.json,PASS,Windows Chromium 134 / 0.90.22,130,10화면 각 13검사. 하단 스크롤 누락 1→0. mobile.md,Codex
+M02,조작,"빠른 회수 및 다음 탭, 앞·중간·끝 삽입",120/120 및 30/30 하위 반복 통과,위치·순서·수량·탭 ID 일치,results/mobile/mobile.json,PASS,Windows Chromium 134 / 0.90.22,120+30,"회수와 빠른 다음 탭, 삽입 위치·수량·순서 통과. mobile.md",Codex
+M03,조작,568×320 및 667×375 조합대 23장 직접 드롭,"2/4, 568에서 두 번 실패",4/4 및 문제 경로 20회 누락·중복 0,results/mobile/drop-trace.json,PASS,Windows Chromium 134 / 0.90.22,4+24,2/4→4/4. 568×320 마지막 칸 24회 모두 ADD_CARD 1회. mobile.md,Codex
+M04,조작,"하단 체류 스크롤 및 진입 직후 놓기, 형태 버튼 직접 탭",진입 중 20px 이동,의도한 스크롤·탭·드롭이 각각 한 번,results/mobile/568x320-limit.png,PASS,Windows Chromium 134 / 0.90.22,1세트,114px 스크롤·23 경계·형태 버튼. 부하 중 취소 전 5px 이동 한 번 후 동일 단독 검사 통과. mobile.md,Codex
+M05,조작,"룬 설명과 재배열, 쉼표, 12장 손패, 교환 취소, 회전 취소",에뮬레이션 통과,"기기에서도 정상, 다음 탭 손실 0",results/mobile/mobile.json,PARTIAL,Windows Chromium 134 / 0.90.22,10화면,룬·쉼표·교환 취소·회전·다음 탭 통과. 터치 에뮬레이션 한정. mobile.md,Codex
+M06,전투 정보,10뷰포트 × 2-2·2-4·4-3·4-5,"34/40, 배율 잘림 6 및 그중 HP 2","가림 0/40, 임시 CSS 없이 판정",results/mobile/vitals.json,PASS,Windows Chromium 134 / 0.90.22,40,34→40. HP·배율 가림 0. mobile.md,Codex
+M07,전투 정보,전장 높이 77·78·111·112px와 후반 저항·최종 3개 전투,미실시,목표와 HP 표시·버튼 접근 가능,실제 캡처,PASS,Windows Chromium 134 / 0.90.22,38조합,77px의 9-1 추가 오류 수정. 전장 77/78/111/112 및 최종 3전. mobile/screens.csv,Codex
+M08,원정,첫 보스 두 시작 덱 × 룬 세 개와 건너뛰기,8/8,"상점 → 4전, 중복 정산 0",results/fixed/results.csv,PASS,Windows Node 24.19.0 / 0.90.22,8,"두 시작 덱에서 3종 선택·건너뛰기, 상점과 4전 정상. results.json fixed",Codex
+M09,원정,두 난이도 school-7 고정 경로,"50전씩 완주, 148공격","모든 보상·상점·종료 상태 정상, 차이 설명",results/fixed/summary.json,PASS,Windows Node 24.19.0 / 0.90.22,2×50,"난이도 1·2 모두 FINAL50_CLEAR, 공격 73/75, 첫 차이 없음. results.json fixed",Codex
+M10,저장,각 경로 재개·중복 명령 방지,각 25회·53회,저장·재개와 멱등성 유지,results/fixed/summary.json,PASS,Windows Node 24.19.0 / 0.90.22,50+106,"각 25회 복원·53회 중복 거부, 보상 47·상점 6. offline.md",Codex
+M11,저장,구버전 6문장 × 두 난이도 편집 및 정산 후 복원,같은 버전 12/12,"이전→후보 12/12, 원래 정책·피해 유지",results/restore/restore.json,PASS,Windows Node 24.19.0 / 0.90.22,12,구버전 편집본 제출 시 연습 맥락 앱 버전 차이 12건 수정. 최종 12/12 이력 일치. results.json restore,Codex
+P01,오프라인,전체 A 설치·망 차단·다시 열기·B 준비,통과,A 유지 후 B 적용,results/pwa/probe.json,PASS,Windows Chromium 134 / 0.90.22,1세트,SW01 등 설치·오프라인·갱신. results.json worker,Codex
+P02,오프라인,탭 중복 적용·구판 복귀·자료 제거,통과,"동시 적용 차단, 타 캐시·원정 보존",results/pwa/probe.json,PASS,Windows Chromium 134 / 0.90.22,1세트,구판 복귀·동시 탭 보호·타 캐시 보존. results.json worker,Codex
+P03,오프라인,"A 한 항목 삭제, B 준비·재시도·적용",SW08 3/3 실패,"lost 해소, B 로드와 오프라인 매체 성공",results/pwa/probe.json,PASS,Windows Chromium 134 / 0.90.22,1세트,SW08 실패 재현 후 누락된 구팩에서 다음 완성팩으로 전환. offline.md,Codex
+P04,오프라인,"셸 활성화, 다운로드와 화면이 같은 이미지 요청 중 일시중지",SW09 3/3 실패,"화면 응답 200, 중지·재개 정상",results/pwa/probe.json,PASS,Windows Chromium 134 / 0.90.22,1세트,"SW09 실패 재현 후 화면이 공유하는 요청 응답 유지, 중지·재개. offline.md",Codex
+P05,오프라인,기존 클라이언트가 PNG URL 재요청,의도적으로 제거 시 실패 관찰,게시 폴더에서 원래 경로와 바이트 보존,qa/images/legacy.cjs,PASS,Node 24 + sharp 0.35.6 / 0.90.22,132,모든 구판 URL의 기존 바이트 보존. images/legacy.json,Codex
+P06,오프라인,실제 A/B 전체팩·손상 후보 거부·증분 적용·오프라인 재기동,후보 미구현,"공통 파일 재다운로드 0, 해시·부팅 일치",qa/pwa/full-build.mjs,PARTIAL,Windows Chromium 134 / 0.90.22,5,초기 후보 1회 및 최종판 2회 성공. 기준판의 업데이트 확인 버튼 대기에서 2회 시간 초과. delivery.json,Codex
+P07,오프라인,구판 워커 대기·저장 공간 부족·탭 종료·재접속,미실시,"플레이 중 교체 없음, 실패 시 원정 보존·복구 가능",production A/B,PASS,Windows Chromium 134 / 0.90.22,6,대기 워커·탭 종료·손상·공간 부족 후 복구. delivery.json,Codex
+P08,오프라인,구판 전체팩 사용 중 전투·보상·상점에서 업데이트 거절 후 다음 로비 적용,미실시,중복 지급·구버전 혼용 0,production A/B,PASS,Windows Chromium 134 / 0.90.22,3,"전투·보상·상점에서 적용을 미룬 후 로비에서 변경, 재개 상태 동일. delivery.json",Codex
+G01,문법,DEG 정도 표현과 목적격 주어,18개 ZERO,"18개 FULL, 행위자·목적어 정확",results/grammar/cases.json,PASS,Windows Node 24.19.0 / 0.90.22,18,"ZERO 18→0. 전부 FULL, 주어와 목적어 분리. grammar.csv",Codex
+G02,문법,NP 명사구 행위자와 CTRL 대조,"12개 GAP, 6개 정상",18개 FULL 및 올바른 선행사,results/grammar/cases.json,PASS,Windows Node 24.19.0 / 0.90.22,18,"명사구 행위자 12개 연결 복구, 대조 6개 보존. grammar.csv",Codex
+G03,문법,OBJ 5형식과 부정사,"6개 거절, 6개 연결 문제",12개 제출·FULL·SVOC 및 목적어 연결,results/grammar/cases.json,PASS,Windows Node 24.19.0 / 0.90.22,12,거부 6 및 연결 누락 6→0. SVOC와 부정사 목적어 확인. grammar.csv,Codex
+G04,문법,HARD 명시 형용사의 품사 및 형식,11개 오분류,11개 모두 5형식과 형용사 보어,results/grammar/cases.json,PASS,Windows Node 24.19.0 / 0.90.22,11,형용사 역할 및 5형식 오분류 11→0. grammar.csv,Codex
+G05,문법,CONTENT 명사 뒤 내용절,13개 ZERO,"내용절 13개 FULL, 관계절 근거 오염 0",results/grammar/cases.json,PASS,Windows Node 24.19.0 / 0.90.22,13,ZERO 13→0. 4·7·8·9·10지역 추가 15회. results.json regional,Codex
+G06,문법,DUP 중복 목적어,"4개 FULL, 2개 감점","6개 모두 감점 및 구체적 진단, 0점 금지",results/grammar/cases.json,PASS,Windows Node 24.19.0 / 0.90.22,6,잘못된 FULL 4→0. 모두 MINOR와 중복 목적어 위치. grammar.csv,Codex
+G07,문법,"NEG 12개 오문, KEEP 36개 정상 대조",48/48,모두 기대 판정 유지,results/grammar/cases.json,PASS,Windows Node 24.19.0 / 0.90.22,48,오문 12건 진단·대조 36건 보존. grammar.csv,Codex
+G08,룬·보스,가넷·에메랄드·비취 장착 47전,추가 3회 중 1개 불일치,3/3 형식·발동 순서 및 횟수 일치,results/grammar/cases.json,PASS,Windows Node 24.19.0 / 0.90.22,3,2/3→3/3. 기억 형식과 룬 순서·횟수 확인. results.json effects,Codex
+G09,문법,동사 6개 × 일반 문형 18가지,108/108,"정문 96개 FULL, 오문 12개 진단",results/transfer/summary.json,PASS,Windows Node 24.19.0 / 0.90.22,108,"정문 96 FULL, 오문 12 MINOR. grammar.csv",Codex
+G10,문법,이전 208입력 및 점수 비교 56쌍,208/208 및 56/56,"통과 유지, 미검사 0",results/previous/previous208.json,PASS,Windows Node 24.19.0 / 0.90.22,208+56쌍,누락과 점수 역전 없음. results.json prior,Codex
+G11,문법,검수표 밖 새 단어·시제·문형 조합과 24장 장문,미실시,"별도 36개 이상 권장, 실패·시간 원인 기록",추가 테스트,PASS,Windows Node 24.19.0 / 0.90.22,36+1,별도 조합 36개와 24장 장문. 10/37→37/37. grammar.csv,Codex
+I01,이미지,PNG 재고와 대상 파일,"187개 원본 일치, 대상 132","원본 보존, 유지 55장 바이트 동일",results/images/bench-assets.csv,PASS,Node 24 + sharp 0.35.6 / 0.90.22,187,"대상 132, 유지 55. 원본 변경 없음. 신규 C 24장만 별도 보관. images.md",Codex
+I02,이미지,파일별 해상도·알파·PSNR·SSIM,선별 WebP 132개 통과,실제 dist 전부 기준 충족,results/images/bench-summary.json,PASS,Node 24 + sharp 0.35.6 / 0.90.22,132,"구 원화 기준 24장 불일치. 사용자 최신 원화로 재대조 132/132, 임계값 유지. images/verify-assets.csv",Codex
+I03,이미지,"전투 50개, 배경 29개, 몬스터 103개",원본 및 논리 이름 유지 실험 통과,실제 경로에서 누락 및 포즈 배치 오류 0,results/images/probe-logical.json,PASS,Windows Chromium 134 / 0.90.22,50,배경 29·포즈 103 경로 확인. images/browser.json,Codex
+I04,이미지,골렘·19·24·27·33·46·47·48~50전 대기·피격,URL만 치환 시 89개 포즈와 시계 오류,위치·마스크·시계·배경 정상,results/images/probe-naive.json,PASS,Windows Chromium 134 / 0.90.22,103,포즈·배치·골렘·최종 전투 확인. images/verify-battles.json,Codex
+I05,이미지,"배경·몬스터 파일 용량, 신규 오프라인 목록","대상 시험 35.98MB, 전체팩 추정 118.36MB","대상 60% 이상 절감, 팩 180MB 이하, 해시 일치",실제 dist,PASS,Node 24 + sharp 0.35.6 / 0.90.22,269파일,설치 자료 291453453→133691681 B. delivery.json,Codex
+I06,이미지,투명 경계·산란광·암부·눈동자·가는 선 원본 비교,수치만 검사,실기기 및 PC에서 원본 대비 깨짐 없음,비교 캡처,PARTIAL,Windows Chromium 134 / 0.90.22,1세트,PC에서 눈동자·투명 경계·세부 확인. 실기기 미실시. images.md,Codex
+D01,실기기,"iPhone Safari 세로·가로, 주소창·안전영역·스와이프",미실시,"HP와 배율, 23→24장, 룬 탭, 원정 보존",iOS 기종 및 버전,NOT RUN,실기기 없음,0,OS·설치 앱·실물 입력은 별도 확인 필요,Codex
+D02,실기기,iPhone 홈 화면 앱 설치·강제 종료·비행기 모드·업데이트,미실시,"오프라인 재실행, 이어하기, 로비에서 안전 적용",iOS 기종 및 버전,NOT RUN,실기기 없음,0,OS·설치 앱·실물 입력은 별도 확인 필요,Codex
+D03,실기기,Android Chrome 빠른 탭·회전·뒤로가기·중단 복귀,미실시,임의 로비 복귀·누락·중복 없음,Android 기종 및 버전,NOT RUN,실기기 없음,0,OS·설치 앱·실물 입력은 별도 확인 필요,Codex
+D04,실기기,Android 설치 앱 비행기 모드 재실행·공간 부족·망 전환,미실시,"구판 자료 보호, 이어받기, 전투 진행",Android 기종 및 버전,NOT RUN,실기기 없음,0,OS·설치 앱·실물 입력은 별도 확인 필요,Codex
+D05,실기기,"보급형 태블릿 장시간 반복 전투, 고득점 피격·보상과 상점",미실시,"프레임·메모리·발열 기록, 장면 전환 정지 0",측정 방법 및 로그,NOT RUN,실기기 없음,0,OS·설치 앱·실물 입력은 별도 확인 필요,Codex
+D06,실기기,전화·화면 잠금·탭 종료를 공격·보상·상점에서 반복,미실시,진행 손실·재정산·실패 세이브 부활 0,재개 전후 상태,NOT RUN,실기기 없음,0,OS·설치 앱·실물 입력은 별도 확인 필요,Codex
+D07,회귀,"PC 및 태블릿 가로·세로, 마우스 조작·화면 크기 변경",PC 실제 화면 미실시,기존 비율·문구·점수 연출·보스 크기 유지,브라우저 캡처,PASS,Windows Chromium 134 / 0.90.22,4화면,"PC·태블릿 드래그 4회, 실제 제출 3회. mobile.md",Codex
+R01,출시,저장·기록·V2 공용 랭킹 분리,beta0921 로컬 테스트 한정,"기존 V2 유지, 운영 쓰기·이관 0",로컬 증거,PASS,Windows Chromium 134 / 0.90.22,8화면,"V2 로컬 대역과 회귀검사, 운영 이관·쓰기 없음. REPORT.md",Codex
+R02,출시,신규 브랜치와 PR,명세만 작성,"미검증 항목 명시, 병합·배포 보류",PR 링크,PASS,GitHub / 0.90.22,1,https://github.com/YEOMT/SyntaxAtlas/pull/108 · head codex/beta-0922-stability · base main 재조회, 미병합·미배포,Codex

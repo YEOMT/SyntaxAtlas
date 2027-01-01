@@ -1,6 +1,6 @@
 {
   "name": "syntax-atlas",
-  "version": "0.90.21",
+  "version": "0.90.22",
   "private": true,
   "type": "module",
   "engines": {
@@ -52,6 +52,7 @@
   },
   "devDependencies": {
     "@playwright/test": "1.51.1",
+    "sharp": "0.35.6",
     "vite": "8.3.2"
   },
   "dependencies": {

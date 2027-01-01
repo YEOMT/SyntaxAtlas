@@ -1,0 +1,183 @@
+{
+  "commit": "0454121f0b50bce8bfca80b8da21e4c0842e9977",
+  "mode": "verify",
+  "node": "v24.19.0",
+  "sharp": "0.35.6",
+  "vips": "8.18.8",
+  "webp": "1.6.0",
+  "guard": {
+    "psnrVisibleDB": 34,
+    "ssimVisibleBlocks": 0.98,
+    "alphaChanges": 0
+  },
+  "all": {
+    "count": 187,
+    "before": 214127952,
+    "after": 56079801,
+    "saved": 158048151,
+    "savedPct": 73.810145,
+    "decodedRGBA": 853321456,
+    "selected": {
+      "png": 55,
+      "webp": 132
+    },
+    "tested": {
+      "webp": {
+        "n": 132,
+        "failed": 0,
+        "bytes": 51303692
+      }
+    },
+    "minPSNR": 34.111946,
+    "minSSIM": 0.980582,
+    "alphaChanges": 0
+  },
+  "scoped": {
+    "count": 132,
+    "before": 209351843,
+    "after": 51303692,
+    "saved": 158048151,
+    "savedPct": 75.494034,
+    "decodedRGBA": 830428016,
+    "selected": {
+      "webp": 132
+    },
+    "tested": {
+      "webp": {
+        "n": 132,
+        "failed": 0,
+        "bytes": 51303692
+      }
+    },
+    "minPSNR": 34.111946,
+    "minSSIM": 0.980582,
+    "alphaChanges": 0
+  },
+  "byGroup": {
+    "monsters": {
+      "count": 103,
+      "before": 135966461,
+      "after": 24985954,
+      "saved": 110980507,
+      "savedPct": 81.623443,
+      "decodedRGBA": 647962032,
+      "selected": {
+        "webp": 103
+      },
+      "tested": {
+        "webp": {
+          "n": 103,
+          "failed": 0,
+          "bytes": 24985954
+        }
+      },
+      "minPSNR": 34.434327,
+      "minSSIM": 0.980679,
+      "alphaChanges": 0
+    },
+    "stages": {
+      "count": 24,
+      "before": 61898106,
+      "after": 24727064,
+      "saved": 37171042,
+      "savedPct": 60.051986,
+      "decodedRGBA": 150998944,
+      "selected": {
+        "webp": 24
+      },
+      "tested": {
+        "webp": {
+          "n": 24,
+          "failed": 0,
+          "bytes": 24727064
+        }
+      },
+      "minPSNR": 34.111946,
+      "minSSIM": 0.984325,
+      "alphaChanges": 0
+    },
+    "scenes": {
+      "count": 5,
+      "before": 11487276,
+      "after": 1590674,
+      "saved": 9896602,
+      "savedPct": 86.152731,
+      "decodedRGBA": 31467040,
+      "selected": {
+        "webp": 5
+      },
+      "tested": {
+        "webp": {
+          "n": 5,
+          "failed": 0,
+          "bytes": 1590674
+        }
+      },
+      "minPSNR": 36.739209,
+      "minSSIM": 0.980582,
+      "alphaChanges": 0
+    },
+    "other": {
+      "count": 55,
+      "before": 4776109,
+      "after": 4776109,
+      "saved": 0,
+      "savedPct": 0,
+      "decodedRGBA": 22893440,
+      "selected": {
+        "png": 55
+      },
+      "tested": {},
+      "minPSNR": null,
+      "minSSIM": null,
+      "alphaChanges": 0
+    }
+  },
+  "campaign": {
+    "battles": 50,
+    "mixedSize": [
+      19,
+      24,
+      27,
+      33,
+      46
+    ],
+    "boundsDelta": [
+      [
+        1,
+        248
+      ],
+      [
+        2,
+        211
+      ],
+      [
+        3,
+        47
+      ],
+      [
+        4,
+        183
+      ],
+      [
+        5,
+        122
+      ],
+      [
+        6,
+        136
+      ],
+      [
+        7,
+        55
+      ]
+    ],
+    "maxInitialRGBA": 18874816
+  },
+  "manifest": {
+    "buildId": "5df2fd9c1a563a719e8d33e8",
+    "files": 269,
+    "bytes": 133691585
+  },
+  "errors": []
+}

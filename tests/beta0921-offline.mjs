@@ -16,7 +16,7 @@ assert.notEqual(A.buildId,B.buildId);
 let live=old,network=true,slow=false,ctx,p,cdp;
 const report={builds:[A.buildId,B.buildId],results:[],errors:[],status:'FAIL'},requests=[];
 const note=(name,details={})=>{report.results.push({name,...details});console.log('PASS',name,details);};
-const types={'.html':'text/html;charset=UTF-8','.js':'text/javascript','.css':'text/css','.png':'image/png','.mp3':'audio/mpeg','.svg':'image/svg+xml',
+const types={'.html':'text/html;charset=UTF-8','.js':'text/javascript','.css':'text/css','.png':'image/png','.webp':'image/webp','.mp3':'audio/mpeg','.svg':'image/svg+xml',
  '.wav':'audio/wav','.woff2':'font/woff2','.webmanifest':'application/manifest+json','.json':'application/json'};
 const server=createServer(async(req,res)=>{
  try{
@@ -24,7 +24,7 @@ const server=createServer(async(req,res)=>{
   if(!path.startsWith(route)||!network)throw Error();
   const file=path.slice(route.length)||'index.html';
   const body=await readFile(resolve(live,file));
-  if(slow&&file.endsWith('png'))await new Promise(done=>setTimeout(done,120));
+  if(slow&&/\.(png|webp)$/.test(file))await new Promise(done=>setTimeout(done,120));
   if(!network)throw Error();
   requests.push({file,size:body.length});
   res.writeHead(200,{'Content-Type':types[extname(file)]||'application/octet-stream','Cache-Control':'no-store','Content-Length':body.length});
@@ -70,16 +70,20 @@ const quota=quotaSize=>cdp.send('Storage.overrideQuotaForOrigin',{origin,quotaSi
 const measure=async()=>{
  await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
  try{
-  return await p.evaluate(async()=>{
+  const names=['combat','monsters/01_idle','monsters/01_hit'].map(stem=>{
+   const base='assets/stages/stage-01/'+stem;
+   return (live===a?A:live===b?B:null)?.files.some(f=>f.url===base+'.webp')?base+'.webp':base+'.png';
+  });
+  return await p.evaluate(async files=>{
    const times=[];
-   for(const file of ['combat.png','monsters/01_idle.png','monsters/01_hit.png']){
+   for(const file of files){
     const img=new Image(),start=performance.now();
-    img.src='assets/stages/stage-01/'+file;
+    img.src=file;
     await img.decode();
     times.push([file,Math.round(performance.now()-start),img.naturalWidth,img.naturalHeight]);
    }
    return {decodeMs:times,pageHeap:performance.memory?.usedJSHeapSize||null};
-  });
+  },names);
  }finally{await cdp.send('Emulation.setCPUThrottlingRate',{rate:1});}
 };
 const readyKeys=()=>p.evaluate(async()=> (await (await caches.open('syntaxatlas:/SyntaxAtlas/:verified-v1')).keys()).map(r=>r.url.split('/').pop()));
@@ -114,7 +118,7 @@ async function upgrade(){
  note('standalone flag offer and postpone');
  await containsRecord();
  await open();await state('idle');
- const reqMedia=requests.filter(x=>x.file.endsWith('.png')).length;
+ const reqMedia=requests.filter(x=>/\.(png|webp)$/.test(x.file)).length;
  assert.ok(reqMedia<40);
  await sc('initial');
  note('legacy online launch and preserved profile, no automatic full pack',{before,reqMedia});
@@ -176,7 +180,7 @@ async function upgrade(){
  console.log('audio meters',sound);assert.equal(sound.status,206);assert.equal(sound.length,16);assert.ok(sound.complete>100000&&sound.same&&sound.peaks.every(n=>n>0)&&sound.seconds.every(n=>n>=1.8));
  assert.equal(requests.length,seen);
  note('offline Chromium process restart, Range, suspend and audio output',sound);
- const lost=A.files.find(f=>f.url.endsWith('01_hit.png'));
+ const lost=A.files.find(f=>/\/01_hit\.(png|webp)$/.test(f.url));
  await close();
  assert.ok(await p.evaluate(async h=>(await caches.open('syntaxatlas:/SyntaxAtlas/:verified-v1')).delete('.files/'+h),lost.sha256));
  await open();await state('lost');
@@ -195,6 +199,10 @@ async function upgrade(){
  const changed=requests.slice(start).filter(r=>!['sw.js','offline-manifest.json'].includes(r.file));
  assert.ok(changed.length>0);
  assert.equal(changed.filter(r=>/\.(?:png|woff2|mp3|wav)$/.test(r.file)).length,0);
+ for(const r of changed.filter(r=>r.file.endsWith('.webp'))){
+  const candidate=B.files.find(f=>f.url===r.file);
+  assert.ok(candidate&&!A.files.some(f=>f.sha256===candidate.sha256),'unchanged WebP was downloaded');
+ }
  const peak=await p.evaluate(async()=> (await navigator.storage.estimate()).usage);
  await p.setViewportSize({width:390,height:844});await status().scrollIntoViewIfNeeded();await sc('staged');
  note('automatic online update, settings defers activation',{ms:Math.round(performance.now()-first),bytes:changed.reduce((t,r)=>t+r.size,0),files:changed.length,peak});

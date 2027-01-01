@@ -1,0 +1,2334 @@
+{
+  "before": {
+    "grammar": {
+      "mode": "--baseline",
+      "battle": true,
+      "node": "v24.19.0",
+      "packageVersion": "0.90.21",
+      "policy": "grading.0921.v1",
+      "parserSHA256": "6e6b3953c274dd07b82e774785d684b5860194d549ce935fdcc3173e3f2a6dc4",
+      "count": 126,
+      "positive": 108,
+      "grades": {
+        "ZERO": 36,
+        "FULL": 75,
+        "UNSUPPORTED": 6,
+        "MINOR": 8,
+        "LOCAL": 1
+      },
+      "submissions": {
+        "COMMITTED": 120,
+        "REFUSED_UNSUPPORTED": 6
+      },
+      "failed": 70,
+      "additionalRuneSubmissions": {
+        "FAIL": 1,
+        "PASS": 2
+      },
+      "families": {
+        "DEG": {
+          "n": 18,
+          "failed": 18,
+          "grades": {
+            "ZERO": 18
+          },
+          "reasons": {
+            "CREDIT": 18
+          }
+        },
+        "NP": {
+          "n": 12,
+          "failed": 12,
+          "grades": {
+            "FULL": 12
+          },
+          "reasons": {
+            "GAP": 12
+          }
+        },
+        "CTRL": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "FULL": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        },
+        "OBJ": {
+          "n": 12,
+          "failed": 12,
+          "grades": {
+            "UNSUPPORTED": 6,
+            "FULL": 6
+          },
+          "reasons": {
+            "UNSUPPORTED": 6,
+            "GAP": 4,
+            "FRAME": 2
+          }
+        },
+        "HARD": {
+          "n": 11,
+          "failed": 11,
+          "grades": {
+            "FULL": 11
+          },
+          "reasons": {
+            "FRAME": 11
+          }
+        },
+        "CONTENT": {
+          "n": 13,
+          "failed": 13,
+          "grades": {
+            "ZERO": 13
+          },
+          "reasons": {
+            "CREDIT": 13
+          }
+        },
+        "DUP": {
+          "n": 6,
+          "failed": 4,
+          "grades": {
+            "FULL": 4,
+            "MINOR": 2
+          },
+          "reasons": {
+            "FALSE_FULL": 4,
+            "PASS": 2
+          }
+        },
+        "NEG": {
+          "n": 12,
+          "failed": 0,
+          "grades": {
+            "ZERO": 5,
+            "MINOR": 6,
+            "LOCAL": 1
+          },
+          "reasons": {
+            "PASS": 12
+          }
+        },
+        "KEEP": {
+          "n": 36,
+          "failed": 0,
+          "grades": {
+            "FULL": 36
+          },
+          "reasons": {
+            "PASS": 36
+          }
+        }
+      }
+    },
+    "transfer": {
+      "mode": "--baseline",
+      "battle": true,
+      "node": "v24.19.0",
+      "packageVersion": "0.90.21",
+      "policy": "grading.0921.v1",
+      "parserSHA256": "6e6b3953c274dd07b82e774785d684b5860194d549ce935fdcc3173e3f2a6dc4",
+      "count": 108,
+      "positive": 96,
+      "grades": {
+        "FULL": 96,
+        "MINOR": 12
+      },
+      "submissions": {
+        "COMMITTED": 108
+      },
+      "failed": 0,
+      "additionalRuneSubmissions": {},
+      "families": {
+        "OBL": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "FULL": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        },
+        "GER-S": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "FULL": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        },
+        "GER-O": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "FULL": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        },
+        "GER-P": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "FULL": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        },
+        "IT": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "FULL": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        },
+        "WATCH": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "FULL": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        },
+        "ALLOW": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "FULL": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        },
+        "HELP": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "FULL": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        },
+        "IND": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "FULL": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        },
+        "WH": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "FULL": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        },
+        "PASSIVE": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "FULL": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        },
+        "PERFECT": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "FULL": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        },
+        "CONDITION": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "FULL": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        },
+        "REL": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "FULL": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        },
+        "COMP": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "FULL": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        },
+        "AFTER": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "FULL": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        },
+        "BAD-CAN": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "MINOR": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        },
+        "BAD-AGREE": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "MINOR": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        }
+      }
+    },
+    "fixed": {
+      "total": 10,
+      "passed": 10,
+      "failed": 0,
+      "routes": [
+        {
+          "testId": "school-7-d1",
+          "difficulty": 1,
+          "seed": "school-7",
+          "commands": 1336,
+          "attacks": 73,
+          "battles": 50,
+          "rewards": 47,
+          "bosses": [
+            3,
+            7,
+            12,
+            17,
+            22,
+            27,
+            32,
+            37,
+            42,
+            47
+          ],
+          "shopAfter": [
+            3,
+            12,
+            22,
+            32,
+            42,
+            47
+          ],
+          "choices": [
+            "card.and",
+            "WHICH"
+          ],
+          "restores": 25,
+          "duplicates": 53,
+          "final": "FINAL50_CLEAR"
+        },
+        {
+          "testId": "school-7-d2",
+          "difficulty": 2,
+          "seed": "school-7",
+          "commands": 1351,
+          "attacks": 75,
+          "battles": 50,
+          "rewards": 47,
+          "bosses": [
+            3,
+            7,
+            12,
+            17,
+            22,
+            27,
+            32,
+            37,
+            42,
+            47
+          ],
+          "shopAfter": [
+            3,
+            12,
+            22,
+            32,
+            42,
+            47
+          ],
+          "choices": [
+            "card.and",
+            "WHICH"
+          ],
+          "restores": 25,
+          "duplicates": 53,
+          "final": "FINAL50_CLEAR"
+        }
+      ],
+      "firstBoss": [
+        {
+          "testId": "pilot15-rune1",
+          "seed": "pilot15",
+          "deck": "traveler",
+          "picked": "rune.malachite",
+          "granted": [
+            "card.give",
+            "card.to"
+          ],
+          "restores": 3,
+          "duplicates": 1
+        },
+        {
+          "testId": "pilot15-rune2",
+          "seed": "pilot15",
+          "deck": "traveler",
+          "picked": "rune.gerund",
+          "granted": [
+            "card.give",
+            "card.to"
+          ],
+          "restores": 3,
+          "duplicates": 1
+        },
+        {
+          "testId": "pilot15-rune3",
+          "seed": "pilot15",
+          "deck": "traveler",
+          "picked": "rune.pinkDiamond",
+          "granted": [
+            "card.give",
+            "card.to"
+          ],
+          "restores": 3,
+          "duplicates": 1
+        },
+        {
+          "testId": "pilot15-skip",
+          "seed": "pilot15",
+          "deck": "traveler",
+          "picked": "skip",
+          "granted": [
+            "card.give",
+            "card.to"
+          ],
+          "restores": 3,
+          "duplicates": 1
+        },
+        {
+          "testId": "class251968-rune1",
+          "seed": "class251968",
+          "deck": "herald",
+          "picked": "rune.gerund",
+          "granted": [
+            "card.give",
+            "card.to"
+          ],
+          "restores": 3,
+          "duplicates": 1
+        },
+        {
+          "testId": "class251968-rune2",
+          "seed": "class251968",
+          "deck": "herald",
+          "picked": "rune.relative",
+          "granted": [
+            "card.give",
+            "card.to"
+          ],
+          "restores": 3,
+          "duplicates": 1
+        },
+        {
+          "testId": "class251968-rune3",
+          "seed": "class251968",
+          "deck": "herald",
+          "picked": "rune.malachite",
+          "granted": [
+            "card.give",
+            "card.to"
+          ],
+          "restores": 3,
+          "duplicates": 1
+        },
+        {
+          "testId": "class251968-skip",
+          "seed": "class251968",
+          "deck": "herald",
+          "picked": "skip",
+          "granted": [
+            "card.give",
+            "card.to"
+          ],
+          "restores": 3,
+          "duplicates": 1
+        }
+      ],
+      "firstDelta": [],
+      "errors": []
+    },
+    "effects": {
+      "HARD-01": {
+        "want": {
+          "frame": "SVOC",
+          "runes": [
+            "rune.svoc"
+          ]
+        },
+        "frame": "SVO",
+        "loadout": [
+          "svoc",
+          "svo",
+          "adverbs"
+        ],
+        "events": [
+          {
+            "sourceId": "rune.svo",
+            "before": 320,
+            "after": 896
+          },
+          {
+            "sourceId": "rune.adverbs",
+            "before": 896,
+            "after": 976
+          }
+        ],
+        "pass": false
+      },
+      "KEEP-25": {
+        "want": {
+          "frame": "SVOC",
+          "runes": [
+            "rune.svoc"
+          ]
+        },
+        "frame": "SVOC",
+        "loadout": [
+          "svoc",
+          "svo",
+          "adverbs"
+        ],
+        "events": [
+          {
+            "sourceId": "rune.svoc",
+            "before": 420,
+            "after": 1512
+          }
+        ],
+        "pass": true
+      },
+      "KEEP-32": {
+        "want": {
+          "frame": "SV",
+          "runes": [
+            "rune.adverbs"
+          ]
+        },
+        "frame": "SV",
+        "loadout": [
+          "svoc",
+          "svo",
+          "adverbs"
+        ],
+        "events": [
+          {
+            "sourceId": "rune.adverbs",
+            "before": 96,
+            "after": 176
+          }
+        ],
+        "pass": true
+      }
+    },
+    "prior": {
+      "mode": "--candidate",
+      "APP_VERSION": "0.90.21",
+      "policy": "grading.0921.v1",
+      "submissions": 208,
+      "pairs": 56,
+      "untested": 0,
+      "passed": true,
+      "groups": {
+        "if-old-lapis": {
+          "submissions": 24,
+          "grades": {
+            "MINOR": 12,
+            "FULL": 12
+          },
+          "failedSubmissions": 0,
+          "comparisons": 12,
+          "reversed": 0,
+          "failedPairs": 0
+        },
+        "if-old-none": {
+          "submissions": 24,
+          "grades": {
+            "MINOR": 12,
+            "FULL": 12
+          },
+          "failedSubmissions": 0,
+          "comparisons": 12,
+          "reversed": 0,
+          "failedPairs": 0
+        },
+        "if-old-fossil": {
+          "submissions": 24,
+          "grades": {
+            "MINOR": 12,
+            "FULL": 12
+          },
+          "failedSubmissions": 0,
+          "comparisons": 12,
+          "reversed": 0,
+          "failedPairs": 0
+        },
+        "if-old-reverse": {
+          "submissions": 6,
+          "grades": {
+            "MINOR": 3,
+            "FULL": 3
+          },
+          "failedSubmissions": 0,
+          "comparisons": 3,
+          "reversed": 0,
+          "failedPairs": 0
+        },
+        "if-new-lapis": {
+          "submissions": 10,
+          "grades": {
+            "MINOR": 5,
+            "FULL": 5
+          },
+          "failedSubmissions": 0,
+          "comparisons": 5,
+          "reversed": 0,
+          "failedPairs": 0
+        },
+        "if-new-fossil": {
+          "submissions": 10,
+          "grades": {
+            "MINOR": 5,
+            "FULL": 5
+          },
+          "failedSubmissions": 0,
+          "comparisons": 5,
+          "reversed": 0,
+          "failedPairs": 0
+        },
+        "what-bare": {
+          "submissions": 22,
+          "grades": {
+            "FULL": 22
+          },
+          "failedSubmissions": 0,
+          "comparisons": 0,
+          "reversed": 0,
+          "failedPairs": 0
+        },
+        "what-to": {
+          "submissions": 22,
+          "grades": {
+            "FULL": 22
+          },
+          "failedSubmissions": 0,
+          "comparisons": 0,
+          "reversed": 0,
+          "failedPairs": 0
+        },
+        "motion-bare": {
+          "submissions": 12,
+          "grades": {
+            "FULL": 12
+          },
+          "failedSubmissions": 0,
+          "comparisons": 0,
+          "reversed": 0,
+          "failedPairs": 0
+        },
+        "motion-comma": {
+          "submissions": 12,
+          "grades": {
+            "FULL": 12
+          },
+          "failedSubmissions": 0,
+          "comparisons": 0,
+          "reversed": 0,
+          "failedPairs": 0
+        },
+        "motion-extra": {
+          "submissions": 8,
+          "grades": {
+            "FULL": 8
+          },
+          "failedSubmissions": 0,
+          "comparisons": 0,
+          "reversed": 0,
+          "failedPairs": 0
+        },
+        "motion-control": {
+          "submissions": 4,
+          "grades": {
+            "FULL": 4
+          },
+          "failedSubmissions": 0,
+          "comparisons": 0,
+          "reversed": 0,
+          "failedPairs": 0
+        },
+        "imperative": {
+          "submissions": 14,
+          "grades": {
+            "MINOR": 7,
+            "FULL": 7
+          },
+          "failedSubmissions": 0,
+          "comparisons": 7,
+          "reversed": 0,
+          "failedPairs": 0
+        },
+        "guard": {
+          "submissions": 16,
+          "grades": {
+            "ZERO": 5,
+            "FRAGMENT": 1,
+            "MINOR": 6,
+            "FULL": 4
+          },
+          "failedSubmissions": 0,
+          "comparisons": 0,
+          "reversed": 0,
+          "failedPairs": 0
+        }
+      }
+    },
+    "restore": {
+      "checks": 12,
+      "failed": 0,
+      "result": [
+        {
+          "id": "DEG-01",
+          "difficulty": 1,
+          "pass": true,
+          "grade": "ZERO",
+          "power": 0,
+          "frame": null
+        },
+        {
+          "id": "HARD-01",
+          "difficulty": 1,
+          "pass": true,
+          "grade": "FULL",
+          "power": 400,
+          "frame": "frame.svo"
+        },
+        {
+          "id": "KEEP-25",
+          "difficulty": 1,
+          "pass": true,
+          "grade": "FULL",
+          "power": 420,
+          "frame": "frame.svoc"
+        },
+        {
+          "id": "KEEP-31",
+          "difficulty": 1,
+          "pass": true,
+          "grade": "FULL",
+          "power": 331,
+          "frame": "frame.svoc"
+        },
+        {
+          "id": "KEEP-32",
+          "difficulty": 1,
+          "pass": true,
+          "grade": "FULL",
+          "power": 120,
+          "frame": "frame.sv"
+        },
+        {
+          "id": "CONTENT-01",
+          "difficulty": 1,
+          "pass": true,
+          "grade": "ZERO",
+          "power": 0,
+          "frame": null
+        },
+        {
+          "id": "DEG-01",
+          "difficulty": 2,
+          "pass": true,
+          "grade": "ZERO",
+          "power": 0,
+          "frame": null
+        },
+        {
+          "id": "HARD-01",
+          "difficulty": 2,
+          "pass": true,
+          "grade": "FULL",
+          "power": 400,
+          "frame": "frame.svo"
+        },
+        {
+          "id": "KEEP-25",
+          "difficulty": 2,
+          "pass": true,
+          "grade": "FULL",
+          "power": 420,
+          "frame": "frame.svoc"
+        },
+        {
+          "id": "KEEP-31",
+          "difficulty": 2,
+          "pass": true,
+          "grade": "FULL",
+          "power": 331,
+          "frame": "frame.svoc"
+        },
+        {
+          "id": "KEEP-32",
+          "difficulty": 2,
+          "pass": true,
+          "grade": "FULL",
+          "power": 120,
+          "frame": "frame.sv"
+        },
+        {
+          "id": "CONTENT-01",
+          "difficulty": 2,
+          "pass": true,
+          "grade": "ZERO",
+          "power": 0,
+          "frame": null
+        }
+      ]
+    },
+    "worker": [
+      {
+        "id": "SW01-full-offline",
+        "pass": true
+      },
+      {
+        "id": "SW02-prepared-old-usable",
+        "pass": true
+      },
+      {
+        "id": "SW03-other-tab",
+        "pass": true
+      },
+      {
+        "id": "SW04-webp-offline",
+        "pass": true
+      },
+      {
+        "id": "SW05-rollback",
+        "pass": true
+      },
+      {
+        "id": "SW06-remove",
+        "pass": true
+      },
+      {
+        "id": "SW07-eviction-detected",
+        "pass": true
+      },
+      {
+        "id": "SW08-lost-A-recover-to-complete-B",
+        "pass": false
+      },
+      {
+        "id": "SW09-pause-foreground-survives",
+        "pass": false
+      },
+      {
+        "id": "SW10-resume",
+        "pass": true
+      },
+      {
+        "id": "CTRL-legacy-URL-removed",
+        "pass": true
+      }
+    ]
+  },
+  "after": {
+    "grammar": {
+      "mode": "--candidate",
+      "battle": true,
+      "node": "v24.19.0",
+      "packageVersion": "0.90.22",
+      "policy": "grading.0922.v1",
+      "parserSHA256": "ab0f8d9081e24205ee484c537ca19517fe7179cf0a58c1e87cd9fa5ad885c971",
+      "count": 126,
+      "positive": 108,
+      "grades": {
+        "FULL": 108,
+        "MINOR": 12,
+        "ZERO": 5,
+        "LOCAL": 1
+      },
+      "submissions": {
+        "COMMITTED": 126
+      },
+      "failed": 0,
+      "additionalRuneSubmissions": {
+        "PASS": 3
+      },
+      "families": {
+        "DEG": {
+          "n": 18,
+          "failed": 0,
+          "grades": {
+            "FULL": 18
+          },
+          "reasons": {
+            "PASS": 18
+          }
+        },
+        "NP": {
+          "n": 12,
+          "failed": 0,
+          "grades": {
+            "FULL": 12
+          },
+          "reasons": {
+            "PASS": 12
+          }
+        },
+        "CTRL": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "FULL": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        },
+        "OBJ": {
+          "n": 12,
+          "failed": 0,
+          "grades": {
+            "FULL": 12
+          },
+          "reasons": {
+            "PASS": 12
+          }
+        },
+        "HARD": {
+          "n": 11,
+          "failed": 0,
+          "grades": {
+            "FULL": 11
+          },
+          "reasons": {
+            "PASS": 11
+          }
+        },
+        "CONTENT": {
+          "n": 13,
+          "failed": 0,
+          "grades": {
+            "FULL": 13
+          },
+          "reasons": {
+            "PASS": 13
+          }
+        },
+        "DUP": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "MINOR": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        },
+        "NEG": {
+          "n": 12,
+          "failed": 0,
+          "grades": {
+            "ZERO": 5,
+            "MINOR": 6,
+            "LOCAL": 1
+          },
+          "reasons": {
+            "PASS": 12
+          }
+        },
+        "KEEP": {
+          "n": 36,
+          "failed": 0,
+          "grades": {
+            "FULL": 36
+          },
+          "reasons": {
+            "PASS": 36
+          }
+        }
+      }
+    },
+    "transfer": {
+      "mode": "--candidate",
+      "battle": true,
+      "node": "v24.19.0",
+      "packageVersion": "0.90.22",
+      "policy": "grading.0922.v1",
+      "parserSHA256": "ab0f8d9081e24205ee484c537ca19517fe7179cf0a58c1e87cd9fa5ad885c971",
+      "count": 108,
+      "positive": 96,
+      "grades": {
+        "FULL": 96,
+        "MINOR": 12
+      },
+      "submissions": {
+        "COMMITTED": 108
+      },
+      "failed": 0,
+      "additionalRuneSubmissions": {},
+      "families": {
+        "OBL": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "FULL": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        },
+        "GER-S": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "FULL": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        },
+        "GER-O": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "FULL": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        },
+        "GER-P": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "FULL": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        },
+        "IT": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "FULL": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        },
+        "WATCH": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "FULL": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        },
+        "ALLOW": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "FULL": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        },
+        "HELP": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "FULL": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        },
+        "IND": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "FULL": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        },
+        "WH": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "FULL": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        },
+        "PASSIVE": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "FULL": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        },
+        "PERFECT": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "FULL": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        },
+        "CONDITION": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "FULL": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        },
+        "REL": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "FULL": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        },
+        "COMP": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "FULL": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        },
+        "AFTER": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "FULL": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        },
+        "BAD-CAN": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "MINOR": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        },
+        "BAD-AGREE": {
+          "n": 6,
+          "failed": 0,
+          "grades": {
+            "MINOR": 6
+          },
+          "reasons": {
+            "PASS": 6
+          }
+        }
+      }
+    },
+    "fixed": {
+      "total": 10,
+      "passed": 10,
+      "failed": 0,
+      "routes": [
+        {
+          "testId": "school-7-d1",
+          "difficulty": 1,
+          "seed": "school-7",
+          "commands": 1336,
+          "attacks": 73,
+          "battles": 50,
+          "rewards": 47,
+          "bosses": [
+            3,
+            7,
+            12,
+            17,
+            22,
+            27,
+            32,
+            37,
+            42,
+            47
+          ],
+          "shopAfter": [
+            3,
+            12,
+            22,
+            32,
+            42,
+            47
+          ],
+          "choices": [
+            "card.and",
+            "WHICH"
+          ],
+          "restores": 25,
+          "duplicates": 53,
+          "final": "FINAL50_CLEAR"
+        },
+        {
+          "testId": "school-7-d2",
+          "difficulty": 2,
+          "seed": "school-7",
+          "commands": 1351,
+          "attacks": 75,
+          "battles": 50,
+          "rewards": 47,
+          "bosses": [
+            3,
+            7,
+            12,
+            17,
+            22,
+            27,
+            32,
+            37,
+            42,
+            47
+          ],
+          "shopAfter": [
+            3,
+            12,
+            22,
+            32,
+            42,
+            47
+          ],
+          "choices": [
+            "card.and",
+            "WHICH"
+          ],
+          "restores": 25,
+          "duplicates": 53,
+          "final": "FINAL50_CLEAR"
+        }
+      ],
+      "firstBoss": [
+        {
+          "testId": "pilot15-rune1",
+          "seed": "pilot15",
+          "deck": "traveler",
+          "picked": "rune.malachite",
+          "granted": [
+            "card.give",
+            "card.to"
+          ],
+          "restores": 3,
+          "duplicates": 1
+        },
+        {
+          "testId": "pilot15-rune2",
+          "seed": "pilot15",
+          "deck": "traveler",
+          "picked": "rune.gerund",
+          "granted": [
+            "card.give",
+            "card.to"
+          ],
+          "restores": 3,
+          "duplicates": 1
+        },
+        {
+          "testId": "pilot15-rune3",
+          "seed": "pilot15",
+          "deck": "traveler",
+          "picked": "rune.pinkDiamond",
+          "granted": [
+            "card.give",
+            "card.to"
+          ],
+          "restores": 3,
+          "duplicates": 1
+        },
+        {
+          "testId": "pilot15-skip",
+          "seed": "pilot15",
+          "deck": "traveler",
+          "picked": "skip",
+          "granted": [
+            "card.give",
+            "card.to"
+          ],
+          "restores": 3,
+          "duplicates": 1
+        },
+        {
+          "testId": "class251968-rune1",
+          "seed": "class251968",
+          "deck": "herald",
+          "picked": "rune.gerund",
+          "granted": [
+            "card.give",
+            "card.to"
+          ],
+          "restores": 3,
+          "duplicates": 1
+        },
+        {
+          "testId": "class251968-rune2",
+          "seed": "class251968",
+          "deck": "herald",
+          "picked": "rune.relative",
+          "granted": [
+            "card.give",
+            "card.to"
+          ],
+          "restores": 3,
+          "duplicates": 1
+        },
+        {
+          "testId": "class251968-rune3",
+          "seed": "class251968",
+          "deck": "herald",
+          "picked": "rune.malachite",
+          "granted": [
+            "card.give",
+            "card.to"
+          ],
+          "restores": 3,
+          "duplicates": 1
+        },
+        {
+          "testId": "class251968-skip",
+          "seed": "class251968",
+          "deck": "herald",
+          "picked": "skip",
+          "granted": [
+            "card.give",
+            "card.to"
+          ],
+          "restores": 3,
+          "duplicates": 1
+        }
+      ],
+      "firstDelta": [],
+      "errors": []
+    },
+    "effects": {
+      "HARD-01": {
+        "want": {
+          "frame": "SVOC",
+          "runes": [
+            "rune.svoc"
+          ]
+        },
+        "frame": "SVOC",
+        "loadout": [
+          "svoc",
+          "svo",
+          "adverbs"
+        ],
+        "events": [
+          {
+            "sourceId": "rune.svoc",
+            "before": 436,
+            "after": 1569
+          }
+        ],
+        "pass": true
+      },
+      "KEEP-25": {
+        "want": {
+          "frame": "SVOC",
+          "runes": [
+            "rune.svoc"
+          ]
+        },
+        "frame": "SVOC",
+        "loadout": [
+          "svoc",
+          "svo",
+          "adverbs"
+        ],
+        "events": [
+          {
+            "sourceId": "rune.svoc",
+            "before": 420,
+            "after": 1512
+          }
+        ],
+        "pass": true
+      },
+      "KEEP-32": {
+        "want": {
+          "frame": "SV",
+          "runes": [
+            "rune.adverbs"
+          ]
+        },
+        "frame": "SV",
+        "loadout": [
+          "svoc",
+          "svo",
+          "adverbs"
+        ],
+        "events": [
+          {
+            "sourceId": "rune.adverbs",
+            "before": 96,
+            "after": 176
+          }
+        ],
+        "pass": true
+      }
+    },
+    "prior": {
+      "mode": "--candidate",
+      "APP_VERSION": "0.90.22",
+      "policy": "grading.0922.v1",
+      "submissions": 208,
+      "pairs": 56,
+      "untested": 0,
+      "passed": true,
+      "groups": {
+        "if-old-lapis": {
+          "submissions": 24,
+          "grades": {
+            "MINOR": 12,
+            "FULL": 12
+          },
+          "failedSubmissions": 0,
+          "comparisons": 12,
+          "reversed": 0,
+          "failedPairs": 0
+        },
+        "if-old-none": {
+          "submissions": 24,
+          "grades": {
+            "MINOR": 12,
+            "FULL": 12
+          },
+          "failedSubmissions": 0,
+          "comparisons": 12,
+          "reversed": 0,
+          "failedPairs": 0
+        },
+        "if-old-fossil": {
+          "submissions": 24,
+          "grades": {
+            "MINOR": 12,
+            "FULL": 12
+          },
+          "failedSubmissions": 0,
+          "comparisons": 12,
+          "reversed": 0,
+          "failedPairs": 0
+        },
+        "if-old-reverse": {
+          "submissions": 6,
+          "grades": {
+            "MINOR": 3,
+            "FULL": 3
+          },
+          "failedSubmissions": 0,
+          "comparisons": 3,
+          "reversed": 0,
+          "failedPairs": 0
+        },
+        "if-new-lapis": {
+          "submissions": 10,
+          "grades": {
+            "MINOR": 5,
+            "FULL": 5
+          },
+          "failedSubmissions": 0,
+          "comparisons": 5,
+          "reversed": 0,
+          "failedPairs": 0
+        },
+        "if-new-fossil": {
+          "submissions": 10,
+          "grades": {
+            "MINOR": 5,
+            "FULL": 5
+          },
+          "failedSubmissions": 0,
+          "comparisons": 5,
+          "reversed": 0,
+          "failedPairs": 0
+        },
+        "what-bare": {
+          "submissions": 22,
+          "grades": {
+            "FULL": 22
+          },
+          "failedSubmissions": 0,
+          "comparisons": 0,
+          "reversed": 0,
+          "failedPairs": 0
+        },
+        "what-to": {
+          "submissions": 22,
+          "grades": {
+            "FULL": 22
+          },
+          "failedSubmissions": 0,
+          "comparisons": 0,
+          "reversed": 0,
+          "failedPairs": 0
+        },
+        "motion-bare": {
+          "submissions": 12,
+          "grades": {
+            "FULL": 12
+          },
+          "failedSubmissions": 0,
+          "comparisons": 0,
+          "reversed": 0,
+          "failedPairs": 0
+        },
+        "motion-comma": {
+          "submissions": 12,
+          "grades": {
+            "FULL": 12
+          },
+          "failedSubmissions": 0,
+          "comparisons": 0,
+          "reversed": 0,
+          "failedPairs": 0
+        },
+        "motion-extra": {
+          "submissions": 8,
+          "grades": {
+            "FULL": 8
+          },
+          "failedSubmissions": 0,
+          "comparisons": 0,
+          "reversed": 0,
+          "failedPairs": 0
+        },
+        "motion-control": {
+          "submissions": 4,
+          "grades": {
+            "FULL": 4
+          },
+          "failedSubmissions": 0,
+          "comparisons": 0,
+          "reversed": 0,
+          "failedPairs": 0
+        },
+        "imperative": {
+          "submissions": 14,
+          "grades": {
+            "MINOR": 7,
+            "FULL": 7
+          },
+          "failedSubmissions": 0,
+          "comparisons": 7,
+          "reversed": 0,
+          "failedPairs": 0
+        },
+        "guard": {
+          "submissions": 16,
+          "grades": {
+            "ZERO": 5,
+            "FRAGMENT": 1,
+            "MINOR": 6,
+            "FULL": 4
+          },
+          "failedSubmissions": 0,
+          "comparisons": 0,
+          "reversed": 0,
+          "failedPairs": 0
+        }
+      }
+    },
+    "restore": {
+      "checks": 12,
+      "failed": 0,
+      "result": [
+        {
+          "id": "DEG-01",
+          "difficulty": 1,
+          "pass": true,
+          "grade": "ZERO",
+          "power": 0,
+          "frame": null
+        },
+        {
+          "id": "HARD-01",
+          "difficulty": 1,
+          "pass": true,
+          "grade": "FULL",
+          "power": 400,
+          "frame": "frame.svo"
+        },
+        {
+          "id": "KEEP-25",
+          "difficulty": 1,
+          "pass": true,
+          "grade": "FULL",
+          "power": 420,
+          "frame": "frame.svoc"
+        },
+        {
+          "id": "KEEP-31",
+          "difficulty": 1,
+          "pass": true,
+          "grade": "FULL",
+          "power": 331,
+          "frame": "frame.svoc"
+        },
+        {
+          "id": "KEEP-32",
+          "difficulty": 1,
+          "pass": true,
+          "grade": "FULL",
+          "power": 120,
+          "frame": "frame.sv"
+        },
+        {
+          "id": "CONTENT-01",
+          "difficulty": 1,
+          "pass": true,
+          "grade": "ZERO",
+          "power": 0,
+          "frame": null
+        },
+        {
+          "id": "DEG-01",
+          "difficulty": 2,
+          "pass": true,
+          "grade": "ZERO",
+          "power": 0,
+          "frame": null
+        },
+        {
+          "id": "HARD-01",
+          "difficulty": 2,
+          "pass": true,
+          "grade": "FULL",
+          "power": 400,
+          "frame": "frame.svo"
+        },
+        {
+          "id": "KEEP-25",
+          "difficulty": 2,
+          "pass": true,
+          "grade": "FULL",
+          "power": 420,
+          "frame": "frame.svoc"
+        },
+        {
+          "id": "KEEP-31",
+          "difficulty": 2,
+          "pass": true,
+          "grade": "FULL",
+          "power": 331,
+          "frame": "frame.svoc"
+        },
+        {
+          "id": "KEEP-32",
+          "difficulty": 2,
+          "pass": true,
+          "grade": "FULL",
+          "power": 120,
+          "frame": "frame.sv"
+        },
+        {
+          "id": "CONTENT-01",
+          "difficulty": 2,
+          "pass": true,
+          "grade": "ZERO",
+          "power": 0,
+          "frame": null
+        }
+      ]
+    },
+    "worker": [
+      {
+        "id": "SW01-full-offline",
+        "pass": true
+      },
+      {
+        "id": "SW02-prepared-old-usable",
+        "pass": true
+      },
+      {
+        "id": "SW03-other-tab",
+        "pass": true
+      },
+      {
+        "id": "SW04-webp-offline",
+        "pass": true
+      },
+      {
+        "id": "SW05-rollback",
+        "pass": true
+      },
+      {
+        "id": "SW06-remove",
+        "pass": true
+      },
+      {
+        "id": "SW07-eviction-detected",
+        "pass": true
+      },
+      {
+        "id": "SW08-lost-A-recover-to-complete-B",
+        "pass": true
+      },
+      {
+        "id": "SW09-pause-foreground-survives",
+        "pass": true
+      },
+      {
+        "id": "SW10-resume",
+        "pass": true
+      },
+      {
+        "id": "CTRL-legacy-URL-removed",
+        "pass": true
+      }
+    ]
+  },
+  "regional": [
+    {
+      "battle": 17,
+      "text": "I have a dream that I will become a teacher",
+      "frame": "frame.svo",
+      "grade": "FULL",
+      "roles": [
+        "MAIN",
+        "NOMINAL"
+      ],
+      "tags": [
+        "FRAME.SVO",
+        "TIME.FUTURE_WILL"
+      ],
+      "score": 1322,
+      "library": [
+        "NOMINAL_THAT"
+      ],
+      "nominal": [
+        [
+          "NOMINAL_THAT",
+          "NOUN_COMPLEMENT",
+          "VALID"
+        ]
+      ],
+      "events": [
+        [
+          "rune.svo",
+          378,
+          1058
+        ],
+        [
+          "stage.04",
+          1058,
+          1322
+        ],
+        [
+          "boss.skyShield.release",
+          1322,
+          1322
+        ],
+        [
+          "FINAL_POWER",
+          1322,
+          1322
+        ]
+      ]
+    },
+    {
+      "battle": 17,
+      "text": "I have a dream that I remember",
+      "frame": "frame.svo",
+      "grade": "FULL",
+      "roles": [
+        "MAIN",
+        "RELATIVE"
+      ],
+      "tags": [
+        "FRAME.SVO",
+        "CLAUSE.RELATIVE.OBJECT"
+      ],
+      "score": 1700,
+      "library": [],
+      "nominal": [],
+      "events": [
+        [
+          "rune.svo",
+          486,
+          1360
+        ],
+        [
+          "stage.04",
+          1360,
+          1700
+        ],
+        [
+          "boss.skyShield.release",
+          1700,
+          1700
+        ],
+        [
+          "FINAL_POWER",
+          1700,
+          1700
+        ]
+      ]
+    },
+    {
+      "battle": 17,
+      "text": "I have a dream that makes me happy",
+      "frame": "frame.svo",
+      "grade": "FULL",
+      "roles": [
+        "MAIN",
+        "RELATIVE"
+      ],
+      "tags": [
+        "FRAME.SVO",
+        "CLAUSE.RELATIVE.SUBJECT"
+      ],
+      "score": 1952,
+      "library": [],
+      "nominal": [],
+      "events": [
+        [
+          "rune.svo",
+          558,
+          1562
+        ],
+        [
+          "stage.04",
+          1562,
+          1952
+        ],
+        [
+          "boss.skyShield.release",
+          1952,
+          1952
+        ],
+        [
+          "FINAL_POWER",
+          1952,
+          1952
+        ]
+      ]
+    },
+    {
+      "battle": 32,
+      "text": "I have a dream that I will become a teacher",
+      "frame": "frame.svo",
+      "grade": "FULL",
+      "roles": [
+        "MAIN",
+        "NOMINAL"
+      ],
+      "tags": [
+        "FRAME.SVO",
+        "TIME.FUTURE_WILL"
+      ],
+      "score": 264,
+      "library": [
+        "NOMINAL_THAT"
+      ],
+      "nominal": [
+        [
+          "NOMINAL_THAT",
+          "NOUN_COMPLEMENT",
+          "VALID"
+        ]
+      ],
+      "events": [
+        [
+          "rune.svo",
+          378,
+          1058
+        ],
+        [
+          "boss.emberScale.reduce",
+          1058,
+          264
+        ],
+        [
+          "FINAL_POWER",
+          264,
+          264
+        ]
+      ]
+    },
+    {
+      "battle": 32,
+      "text": "I have a dream that I remember",
+      "frame": "frame.svo",
+      "grade": "FULL",
+      "roles": [
+        "MAIN",
+        "RELATIVE"
+      ],
+      "tags": [
+        "FRAME.SVO",
+        "CLAUSE.RELATIVE.OBJECT"
+      ],
+      "score": 340,
+      "library": [],
+      "nominal": [],
+      "events": [
+        [
+          "rune.svo",
+          486,
+          1360
+        ],
+        [
+          "boss.emberScale.reduce",
+          1360,
+          340
+        ],
+        [
+          "FINAL_POWER",
+          340,
+          340
+        ]
+      ]
+    },
+    {
+      "battle": 32,
+      "text": "I have a dream that makes me happy",
+      "frame": "frame.svo",
+      "grade": "FULL",
+      "roles": [
+        "MAIN",
+        "RELATIVE"
+      ],
+      "tags": [
+        "FRAME.SVO",
+        "CLAUSE.RELATIVE.SUBJECT"
+      ],
+      "score": 390,
+      "library": [],
+      "nominal": [],
+      "events": [
+        [
+          "rune.svo",
+          558,
+          1562
+        ],
+        [
+          "boss.emberScale.reduce",
+          1562,
+          390
+        ],
+        [
+          "FINAL_POWER",
+          390,
+          390
+        ]
+      ]
+    },
+    {
+      "battle": 37,
+      "text": "I have a dream that I will become a teacher",
+      "frame": "frame.svo",
+      "grade": "FULL",
+      "roles": [
+        "MAIN",
+        "NOMINAL"
+      ],
+      "tags": [
+        "FRAME.SVO",
+        "TIME.FUTURE_WILL"
+      ],
+      "score": 1058,
+      "library": [
+        "NOMINAL_THAT"
+      ],
+      "nominal": [
+        [
+          "NOMINAL_THAT",
+          "NOUN_COMPLEMENT",
+          "VALID"
+        ]
+      ],
+      "events": [
+        [
+          "rune.svo",
+          378,
+          1058
+        ],
+        [
+          "boss.dualRelativeSeal",
+          1058,
+          1058
+        ],
+        [
+          "FINAL_POWER",
+          1058,
+          1058
+        ]
+      ]
+    },
+    {
+      "battle": 37,
+      "text": "I have a dream that I remember",
+      "frame": "frame.svo",
+      "grade": "FULL",
+      "roles": [
+        "MAIN",
+        "RELATIVE"
+      ],
+      "tags": [
+        "FRAME.SVO",
+        "CLAUSE.RELATIVE.OBJECT"
+      ],
+      "score": 1700,
+      "library": [],
+      "nominal": [],
+      "events": [
+        [
+          "rune.svo",
+          486,
+          1360
+        ],
+        [
+          "stage.08",
+          1360,
+          1700
+        ],
+        [
+          "boss.dualRelativeSeal",
+          1700,
+          1700
+        ],
+        [
+          "FINAL_POWER",
+          1700,
+          1700
+        ]
+      ]
+    },
+    {
+      "battle": 37,
+      "text": "I have a dream that makes me happy",
+      "frame": "frame.svo",
+      "grade": "FULL",
+      "roles": [
+        "MAIN",
+        "RELATIVE"
+      ],
+      "tags": [
+        "FRAME.SVO",
+        "CLAUSE.RELATIVE.SUBJECT"
+      ],
+      "score": 1952,
+      "library": [],
+      "nominal": [],
+      "events": [
+        [
+          "rune.svo",
+          558,
+          1562
+        ],
+        [
+          "stage.08",
+          1562,
+          1952
+        ],
+        [
+          "boss.dualRelativeSeal",
+          1952,
+          1952
+        ],
+        [
+          "FINAL_POWER",
+          1952,
+          1952
+        ]
+      ]
+    },
+    {
+      "battle": 42,
+      "text": "I have a dream that I will become a teacher",
+      "frame": "frame.svo",
+      "grade": "FULL",
+      "roles": [
+        "MAIN",
+        "NOMINAL"
+      ],
+      "tags": [
+        "FRAME.SVO",
+        "TIME.FUTURE_WILL"
+      ],
+      "score": 1322,
+      "library": [
+        "NOMINAL_THAT"
+      ],
+      "nominal": [
+        [
+          "NOMINAL_THAT",
+          "NOUN_COMPLEMENT",
+          "VALID"
+        ]
+      ],
+      "events": [
+        [
+          "rune.svo",
+          378,
+          1058
+        ],
+        [
+          "stage.09",
+          1058,
+          1322
+        ],
+        [
+          "FINAL_POWER",
+          1322,
+          1322
+        ]
+      ]
+    },
+    {
+      "battle": 42,
+      "text": "I have a dream that I remember",
+      "frame": "frame.svo",
+      "grade": "FULL",
+      "roles": [
+        "MAIN",
+        "RELATIVE"
+      ],
+      "tags": [
+        "FRAME.SVO",
+        "CLAUSE.RELATIVE.OBJECT"
+      ],
+      "score": 1360,
+      "library": [],
+      "nominal": [],
+      "events": [
+        [
+          "rune.svo",
+          486,
+          1360
+        ],
+        [
+          "FINAL_POWER",
+          1360,
+          1360
+        ]
+      ]
+    },
+    {
+      "battle": 42,
+      "text": "I have a dream that makes me happy",
+      "frame": "frame.svo",
+      "grade": "FULL",
+      "roles": [
+        "MAIN",
+        "RELATIVE"
+      ],
+      "tags": [
+        "FRAME.SVO",
+        "CLAUSE.RELATIVE.SUBJECT"
+      ],
+      "score": 1562,
+      "library": [],
+      "nominal": [],
+      "events": [
+        [
+          "rune.svo",
+          558,
+          1562
+        ],
+        [
+          "FINAL_POWER",
+          1562,
+          1562
+        ]
+      ]
+    },
+    {
+      "battle": 47,
+      "text": "I have a dream that I will become a teacher",
+      "frame": "frame.svo",
+      "grade": "FULL",
+      "roles": [
+        "MAIN",
+        "NOMINAL"
+      ],
+      "tags": [
+        "FRAME.SVO",
+        "TIME.FUTURE_WILL"
+      ],
+      "score": 1058,
+      "library": [
+        "NOMINAL_THAT"
+      ],
+      "nominal": [
+        [
+          "NOMINAL_THAT",
+          "NOUN_COMPLEMENT",
+          "VALID"
+        ]
+      ],
+      "events": [
+        [
+          "rune.svo",
+          378,
+          1058
+        ],
+        [
+          "boss.clauseThreads",
+          1058,
+          1058
+        ],
+        [
+          "FINAL_POWER",
+          1058,
+          1058
+        ]
+      ]
+    },
+    {
+      "battle": 47,
+      "text": "I have a dream that I remember",
+      "frame": "frame.svo",
+      "grade": "FULL",
+      "roles": [
+        "MAIN",
+        "RELATIVE"
+      ],
+      "tags": [
+        "FRAME.SVO",
+        "CLAUSE.RELATIVE.OBJECT"
+      ],
+      "score": 1360,
+      "library": [],
+      "nominal": [],
+      "events": [
+        [
+          "rune.svo",
+          486,
+          1360
+        ],
+        [
+          "boss.clauseThreads",
+          1360,
+          1360
+        ],
+        [
+          "FINAL_POWER",
+          1360,
+          1360
+        ]
+      ]
+    },
+    {
+      "battle": 47,
+      "text": "I have a dream that makes me happy",
+      "frame": "frame.svo",
+      "grade": "FULL",
+      "roles": [
+        "MAIN",
+        "RELATIVE"
+      ],
+      "tags": [
+        "FRAME.SVO",
+        "CLAUSE.RELATIVE.SUBJECT"
+      ],
+      "score": 1562,
+      "library": [],
+      "nominal": [],
+      "events": [
+        [
+          "rune.svo",
+          558,
+          1562
+        ],
+        [
+          "boss.clauseThreads",
+          1562,
+          1562
+        ],
+        [
+          "FINAL_POWER",
+          1562,
+          1562
+        ]
+      ]
+    }
+  ]
+}

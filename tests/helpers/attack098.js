@@ -24,7 +24,7 @@ export function attack(difficulty,battleNumber,text,{
  const state=c.getState();
  check(state.config.difficulty===difficulty,'Difficulty mismatch');
  if(battleNumber!==1){
- state.progress={battleNumber,stageId:({7:'stage.02',12:'stage.03',17:'stage.04',37:'stage.08',42:'stage.09',47:'stage.10'})[battleNumber],
+ state.progress={battleNumber,stageId:({7:'stage.02',12:'stage.03',17:'stage.04',32:'stage.07',37:'stage.08',42:'stage.09',47:'stage.10'})[battleNumber],
   roundIndex:battleNumber===7?3:4,contentBoundary:null};
  state.eligibility.runOwnUnlocks=['pack.corridor','pack.clauseLink','pack.svoo','pack.comparison'];
  }

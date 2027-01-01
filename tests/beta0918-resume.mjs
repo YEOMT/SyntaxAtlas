@@ -69,7 +69,7 @@ for(const [i,dir] of [v16,v17].entries()){
      // Its language, actual choices, score, and boss evidence are inherited.
      const expectedAttack=copy(before.resolution);
      assert.equal(expectedAttack.practiceContext.appVersion,'0.90.'+(16+i));
-     expectedAttack.practiceContext.appVersion='0.90.21';
+     expectedAttack.practiceContext.appVersion='0.90.22';
      assert.deepEqual(copy(after.resolution),expectedAttack);
      assert.equal(after.resolution.bossStateAfter.unlocked,true);
      checked.add('released');

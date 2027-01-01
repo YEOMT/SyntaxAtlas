@@ -22,7 +22,14 @@ const guard=`<script>
 if(navigator.serviceWorker?.controller)setTimeout(()=>{
  if(window.__atlasStarted)return;
  const port=new MessageChannel();
- port.port1.onmessage=e=>{if(e.data?.rolledBack)location.reload()};
+ port.port1.onmessage=e=>{
+  if(e.data?.rolledBack){location.reload();return;}
+  if(window.__atlasStarted)return;
+  const retry=document.createElement('a');
+  retry.href='./?offline-repair#lobby';
+  retry.textContent='게임 자료를 열 수 없어요. 인터넷 연결 후 자료 다시 받기';
+  document.body.replaceChildren(retry);
+ };
  navigator.serviceWorker.controller?.postMessage({
   atlas:'rollback',id:document.documentElement.dataset.buildId
  },[port.port2]);
