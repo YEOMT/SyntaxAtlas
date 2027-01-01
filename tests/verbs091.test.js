@@ -208,7 +208,7 @@ test('0.9.15 • verify every historical reading and the new frame inventory on 
 
 test('0.9.16 • 199 preserved readings plus an imagined activity as a direct object',()=>{
  const current=registryForVersion(start().getState());
- assert.equal(current.gradingPolicy,'grading.0921.v1');
+ assert.equal(current.gradingPolicy,'grading.0922.v1');
  assert.equal(grading0916.gradingPolicy,'grading.0916.v1');
  for(const rules of [grading0916,current])assert.equal(verifyVerbReadings(rules,{...readings0915,
   picture:{...readings0915.picture,'svo.gerund':'She pictures working with the teacher'}

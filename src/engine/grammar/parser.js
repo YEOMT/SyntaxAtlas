@@ -253,8 +253,9 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
   const base=phrase('AP',start,p+1,p,{hits:[...degrees.map(i=>({...hit('MODIFIER.ADVERB',i,i+1),...(explicitTarget?{modifierCardIds:[tok(i).cardInstanceId],targetCardIds:[tok(p).cardInstanceId]}:{})})),...(attributive?[{...hit('MODIFIER.ADJECTIVE',p,p+1),...(explicitTarget?{targetCardIds:[]}:{})}]:[])],roles:[...degrees.map(i=>role(i,'ADVERB')),role(p,'ADJECTIVE')]});
   const out=[base];if(desert&&!attributive&&depth<limits.depth){
    const controlled=linked&&subject&&word(subject.head)!=='it'&&registry.toughAdjectives.includes(usage?.lemma);
-   if(!controlled&&tok(p).senses.some(s=>s.infinitiveComplement))for(const n of nonfiniteOptions(p+1,tokens.length,depth,{kind:'TO',function:'ADJECTIVE_COMPLEMENT'}))out.push(merge(base,n,{end:n.end}));
-   if(polish061&&subject&&tok(p).senses.some(s=>s.subjectObjectInfinitive))for(const n of nonfiniteOptions(p+1,tokens.length,depth,{kind:'TO',function:'ADJECTIVE_COMPLEMENT',objectGap:subject,adjectiveObjectGap:true,governorHead:p}))out.push(merge(base,n,{end:n.end}));
+   const placeholder=registry.syntax0922&&subject&&word(subject.head)==='it'&&registry.toughAdjectives.includes(usage?.lemma);
+   if(!controlled&&(placeholder||tok(p).senses.some(s=>s.infinitiveComplement)))for(const n of nonfiniteOptions(p+1,tokens.length,depth,{kind:'TO',function:'ADJECTIVE_COMPLEMENT'}))out.push(merge(base,n,{end:n.end}));
+   if(polish061&&subject&&!placeholder&&tok(p).senses.some(s=>s.subjectObjectInfinitive))for(const n of nonfiniteOptions(p+1,tokens.length,depth,{kind:'TO',function:'ADJECTIVE_COMPLEMENT',objectGap:subject,adjectiveObjectGap:true,governorHead:p}))out.push(merge(base,n,{end:n.end}));
   }return out;
  }
  // Finite clauses after a marker must account for a real subject and predicate.
@@ -385,6 +386,22 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
    }
    if(snow&&determinant!==null&&['more','most','enough'].includes(word(determinant)))np.hits.push({...hit(`QUANTIFIER.${word(determinant).toUpperCase()}`,determinant,p+1,p),markerCardIds:[tok(determinant).cardInstanceId],comboImplemented:false});
    out.push(np);
+   // A noun can take a finite proposition without donating a relative gap.
+   // Leave relativesAt free to test subject and object gaps independently.
+   if(word(np.end)==='that'&&registry.contentClauseNouns?.includes(nounLex.lemma)){
+    for(const content of markedClauses(np.end,tokens.length,depth,'NOUN_COMPLEMENT')){
+     const expanded=merge(np,content,{end:content.end,attachment:'NOUN_COMPLEMENT'});
+     // An optionally transitive verb without an overt object, or a
+     // dative followed by a recipient pronoun, favors the relative gap.
+     // Don't turn an ordinary full object into a recipient by default.
+     const clause=content.children[0];
+     const objects=clause.children.filter(n=>n.npRole==='OBJECT');
+     if(!objects.length||objects.some(n=>usageFor(n.head,'PRONOUN'))&&
+        bindings(tok(clause.head)).some(b=>b.frameId==='frame.svoo'))
+      expanded.interpretationPriority++;
+     out.push(expanded);
+    }
+   }
    if(syntax097&&word(np.end)==='than'&&depth<limits.depth){
     // The comparison standard of an attributive adjective follows the
     // noun it modifies. Extend that existing comparison exactly once.
@@ -1134,13 +1151,32 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
     for(const ap of [...complements]){
      // Tough movement: explicit actor after FOR, missing *object*
      // controlled by the matrix subject. Dummy IT is handled separately.
-     if(classroom&&subject&&tok(ap.head).senses.some(s=>s.subjectObjectInfinitive)&&word(ap.end)==='for'){
+     const degree=ap.hits.some(h=>h.tag.startsWith('DEGREE.'));
+     if(classroom&&subject&&word(ap.end)==='for'&&(tok(ap.head).senses.some(s=>s.subjectObjectInfinitive)||registry.syntax0922&&degree)){
       for(const actor of parseNP(ap.end+1,'PP_OBJECT',{depth,prep:'for',allowPostPP:false,allowRelative:false})){
        if(word(actor.end)!=='to')continue;
        const agent=phrase('INFINITIVE_ACTOR',ap.end,actor.end,actor.head,{issues:actor.issues,roles:[role(ap.end,'PREPOSITION'),...actor.roles],children:[actor]});
-       const fn=ap.hits.some(h=>h.tag.startsWith('DEGREE.'))?'DEGREE_COMPLEMENT':'ADJECTIVE_COMPLEMENT';
-       for(const n of nonfiniteOptions(actor.end,end,depth,{kind:'TO',function:fn,objectGap:subject,controller:actor,adjectiveObjectGap:true,governorHead:ap.head})){
-        complements.push(merge(merge(ap,agent,{end:actor.end}),n,{end:n.end}));
+       const fn=degree?'DEGREE_COMPLEMENT':'ADJECTIVE_COMPLEMENT';
+       const options={kind:'TO',function:fn,controller:actor};
+       const extended=merge(ap,agent,{end:actor.end});
+       // Bind a real open argument first, ahead of the competing PP + noun
+       // modifier. An intransitive or saturated VP needs only a controller.
+       const explicit=registry.syntax0922&&degree;
+       if(!explicit||word(subject.head)!=='it'){
+        for(const n of nonfiniteOptions(actor.end,end,depth,{...options,objectGap:subject,adjectiveObjectGap:true,governorHead:ap.head})){
+         const linked=merge(extended,n,{end:n.end});
+         if(explicit)linked.interpretationPriority-=2;
+         complements.push(linked);
+        }
+       }
+       if(explicit)for(const n of nonfiniteOptions(actor.end,end,depth,options)){
+        // Do not use the saturated fallback to reintroduce the same
+        // object after a tough adjective (the gap already owns it).
+        if(word(subject.head)!=='it'&&registry.toughAdjectives.includes(usageFor(ap.head,'ADJECTIVE')?.lemma)&&
+           n.children.some(c=>c.npRole==='OBJECT'))continue;
+        const full=merge(extended,n,{end:n.end});
+        full.interpretationPriority--;
+        complements.push(full);
        }
       }
      }
@@ -1402,7 +1438,17 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
      return np(object.end+1,'COMPLEMENT').filter(n=>usageFor(n.head,'NOUN')).map(n=>wrap({
       ...n,start:object.end,roles:[role(object.end,'PREPOSITION'),...n.roles]}));
     }
-    const cs=kind==='adj'?parseAP(object.end,{depth}):kind==='np'?np(object.end,'COMPLEMENT'):desert?nonfiniteOptions(object.end,end,depth,{kind:kind==='to'?'TO':kind==='ing'?'ING':kind==='pp'?'PP':'BARE',function:'OBJECT_COMPLEMENT',controller:object,...(throughActor?{objectGap}:{}),...(ember&&['ing','pp'].includes(kind)?{interpretation:'PARTICIPLE'}:{})}):parseNonfinite(object.end,end,depth,kind==='to');
+    const cs=kind==='adj'?parseAP(object.end,{depth,...(registry.syntax0922?{subject:object}:{})}):kind==='np'?np(object.end,'COMPLEMENT'):desert?nonfiniteOptions(object.end,end,depth,{kind:kind==='to'?'TO':kind==='ing'?'ING':kind==='pp'?'PP':'BARE',function:'OBJECT_COMPLEMENT',controller:object,...(throughActor?{objectGap}:{}),...(ember&&['ing','pp'].includes(kind)?{interpretation:'PARTICIPLE'}:{})}):parseNonfinite(object.end,end,depth,kind==='to');
+    if(registry.syntax0922&&kind==='adj'){
+     for(const ap of cs){
+      // Prefer the selected adjectival sense only in a licensed OC frame.
+      const chosen=registry.formById[tok(ap.head).selectionId];
+      if(registry.lexemeById[chosen?.lexemeId]?.pos==='ADJECTIVE'&&usageFor(ap.head,'ADVERB'))
+       ap.interpretationPriority=(ap.interpretationPriority??0)-1;
+      if(ap.children.some(n=>n.nonfinite?.function==='ADJECTIVE_COMPLEMENT'))
+       ap.interpretationPriority=(ap.interpretationPriority??0)-2;
+     }
+    }
     // The lower predicate must actually license the gap. In a chain of
     // infinitives only the innermost open argument owns the antecedent.
     const linkedComplements=throughActor&&fairGrading&&objectGap.relativeGap?cs.filter(c=>{
@@ -1582,8 +1628,17 @@ export function parseSupportedClause(tokens,registry,{historicalReceipt=false,pu
      movingSubject:registry.syntax0921&&internalFrame==='frame.sv'&&!passive&&registry.motionPredicates.includes(verb.lex.lemma)?subject:null,
      hasObject,modal:chain.modal,experience:polished&&chain.aspects?.includes('PERFECT'),
      requireLocation:internalFrame==='frame.beLocative'&&!locationGap,end,depth,
-     allowPurpose:!desert||internalFrame!=='frame.svc.adj'
+     allowPurpose:!desert||internalFrame!=='frame.svc.adj'&&!(
+      registry.syntax0922&&internalFrame==='frame.svoc.adj'&&
+      registry.toughAdjectives.includes(usageFor(complement.complement?.head,'ADJECTIVE')?.lemma))
     })) {
+     // A selected predicative adjective must not escape valency checks
+     // through an SVO + manner adverb + purpose infinitive reading.
+     if(registry.syntax0922&&internalFrame==='frame.svo'&&availableFrames.includes('frame.svoc.adj')){
+      const modifier=suffix.children[0];
+      if(modifier?.kind==='AdvP'&&registry.lexemeById[registry.formById[tok(modifier.head).selectionId]?.lexemeId]?.pos==='ADJECTIVE'&&
+         registry.toughAdjectives.includes(usageFor(modifier.head,'ADJECTIVE')?.lemma)&&word(modifier.end)==='to')continue;
+     }
      if(beta&&objectGap&&suffix.children.some(p=>p.preposition==='like')&&availableBindings.some(b=>b.governedLike))continue;
      if(ember&&internalFrame==='frame.svo'&&bindings(verb).some(b=>b.construction==='PERCEPTION')&&suffix.children.some(p=>p.nonfinite?.function==='PURPOSE'))continue;
      if(ember&&verb.lex.lemma==='be'&&internalFrame==='frame.svc.np'&&ingAt(complement.start)&&complement.kind==='NP'&&complement.children.some(p=>p.kind==='AP'))continue;

@@ -19,7 +19,7 @@ for(const difficulty of [1,2]){
   const result=send(c,cmd.type,cmd);
   if(cmd.type==='SUBMIT'){
    const r=result.resolution;
-   assert.equal(r.sentenceSnapshot.gradingPolicy,'grading.0921.v1');
+   assert.equal(r.sentenceSnapshot.gradingPolicy,'grading.0922.v1');
    const [battle,prior,hp,killed]=references[count++];
    assert.equal(r.killed,killed);
    assert.equal(r.actualHpLoss,hp);

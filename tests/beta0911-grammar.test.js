@@ -11,7 +11,7 @@ for(const d of [1,2])test('0911 · 50 independent physical submissions D'+d,()=>
  for(const [id,battle,goal,text,,,position] of cases){
   const r=attack(d,+battle,text);
   const a=r.analysis, tokens=r.sentenceSnapshot.orderedTokens;
-  assert.equal(r.sentenceSnapshot.gradingPolicy,'grading.0921.v1');
+  assert.equal(r.sentenceSnapshot.gradingPolicy,'grading.0922.v1');
   assert.equal(new Set(tokens.map(t=>t.cardInstanceId)).size,tokens.length);
   if(goal==='EMBED_ERROR'){
    assert.ok(['MINOR','LOCAL'].includes(a.credit.grade),id);
