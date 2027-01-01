@@ -152,10 +152,14 @@ export function bindCardDrag(container, onDrop, { enabled = () => true, canDrop 
           return {id:node.dataset.cardId,node,left,right,top:top+zone.scrollTop,bottom:bottom+zone.scrollTop};
         }),active.id);
       }
-      const options={cross:active.zone==='hand',touch:active.coarse,previous:active.target};
+      // Keep the unshifted content geometry; a scroll puts a different row
+      // under the pointer, so do not carry the previous row's snap margin.
+      const scroll=zone.scrollTop;
+      const previous=active.target?.scroll===scroll?active.target:null;
+      const options={cross:active.zone==='hand',touch:active.coarse,previous};
       const hold=active.hold;
       if(hold?.ready&&hold.scroll===zone.scrollTop&&Math.hypot(x-hold.x,y-hold.y)<6)options.armedId=hold.id;
-      return {zone,targetZone:'sentence',...sentenceDrop(active.rows,x,y+zone.scrollTop,options)};
+      return {zone,scroll,targetZone:'sentence',...sentenceDrop(active.rows,x,y+scroll,options)};
     }
     const card = target.closest('.word-card');
     if(card?.dataset.sealed==='true'||['OPERATION','OBSTACLE'].includes(card?.dataset.cardKind))return null;
@@ -208,7 +212,7 @@ export function bindCardDrag(container, onDrop, { enabled = () => true, canDrop 
       else {resetHold();next=null;}
     }
     const old=active.target;
-    if(next&&old&&old.zone===next.zone&&old.card===next.card&&old.mode===next.mode&&old.after===next.after)return;
+    if(next&&old&&old.zone===next.zone&&old.scroll===next.scroll&&old.card===next.card&&old.mode===next.mode&&old.after===next.after)return;
     clearPreview();
     if(!next)return;
     active.target=next;
@@ -228,16 +232,32 @@ export function bindCardDrag(container, onDrop, { enabled = () => true, canDrop 
       if(free>=11)item.node.style.setProperty('--preview-shift',sign*Math.min(12,free-3)+'px');
     }
   };
-  const autoScroll=()=>{
+  const autoScroll=now=>{
     scrollFrame=0;
     if(!active?.dragging)return;
     if(!valid()){cleanup();return;}
     const zone=container.querySelector(ownerDialog?'.practice-board':'.combat-sentence');
     if(!zone||zone.scrollHeight<=zone.clientHeight+1)return;
     const r=zone.getBoundingClientRect(),{x,y}=active.pointer;
-    if(x<r.left||x>r.right||y<r.top||y>r.bottom)return;
+    const inside=x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom;
+    const direction=!inside?0:y<r.top+18?-1:y>r.bottom-18?1:0;
+    if(!direction){active.edge=null;return;}
+    // A hand card crosses the lower edge on its way into the board. Wait
+    // for a deliberate pause, or a continued push towards that same edge.
+    if(active.edge?.direction!==direction)active.edge={direction,y,since:now,frames:0};
+    const edge=active.edge;
+    if(!edge.scrolling){
+      const push=(y-edge.y)*direction;
+      if(push < -4){edge.y=y;edge.since=now;edge.frames=0;}
+      // A delayed frame during a quick crossing isn't a sustained hold.
+      if(push<6&&(++edge.frames<5||now-edge.since<125)){
+        scrollFrame=requestAnimationFrame(autoScroll);
+        return;
+      }
+      edge.scrolling=true;
+    }
     const start=zone.scrollTop;
-    zone.scrollTop+=y<r.top+18?-5:y>r.bottom-18?5:0;
+    zone.scrollTop+=direction*5;
     if(zone.scrollTop===start)return;
     preview(x,y);
     scrollFrame=requestAnimationFrame(autoScroll);
@@ -293,7 +313,7 @@ export function bindCardDrag(container, onDrop, { enabled = () => true, canDrop 
     const directTap=touchTap&&isCompletedCardTap({x:saved.startX,y:saved.startY},{x:e.clientX,y:e.clientY},bounds);
     const current=saved.dragging&&targetAt(e.clientX,e.clientY),last=saved.target;
     const near=saved.pointer&&Math.hypot(e.clientX-saved.pointer.x,e.clientY-saved.pointer.y)<(saved.coarse?12:7);
-    const target=last&&last.mode!=='FULL'&&current?.zone===last.zone&&
+    const target=last&&last.mode!=='FULL'&&current?.zone===last.zone&&current.scroll===last.scroll&&
       (last.mode==='SWAP'?current.mode==='SWAP'&&current.card===last.card&&
         last.label?.getClientRects().length:
         near||current.mode==='INSERT'&&current.index===last.index)&&permitted(last)?last:null;

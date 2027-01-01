@@ -64,16 +64,17 @@ html[data-handheld=true][data-portrait=false] body[data-stage-theme] #app .respo
   padding:2px 4px!important; gap:1px; height:100%; align-items:center;
   & .enemy-mechanics {min-width:0; max-height:100%; overflow-y:auto; scrollbar-width:thin}
   & .battle-target-guide {
-    display:flex; flex-wrap:nowrap; width:100%; padding:0; border:0; gap:3px;
+    /* The bonus and action bases are widths, even before resistance unlocks. */
+    display:flex; flex-flow:row nowrap; width:100%; padding:0; border:0; gap:3px;
     min-height:24px; align-self:end; grid-row:3;
   }
   & .battle-guide-actions {flex:1 0 108px; gap:3px}
-  /* The 96px + 108px bases represent widths. In a column, those two
-     controls extend upwards over the entire resistance readout. */
-  &:has(.normal-resistance) .battle-target-guide {flex-direction:row}
+  /* Without a second action, leave room for a two-line target + rate. */
+  & .battle-guide-actions:not(:has(.boss-guide-button)) {flex-basis:64px}
   & .battle-guide-actions button {min-width:0; height:24px; padding:0 1px; white-space:nowrap}
-  & .region-bonus-line {flex:0 1 96px; min-width:38px; padding:0 1px; text-align:center}
-  & .region-bonus {display:block; line-height:11px}
+  & .region-bonus-line {display:grid; place-items:center; flex:0 1 96px; min-width:38px; padding:0 1px; text-align:center}
+  /* Discard the portrait second row and its gap when the rate wraps. */
+  & .region-bonus {display:block; grid-area:auto; line-height:11px}
 }
 html[data-handheld=true][data-portrait=false] body[data-stage-theme] #app .responsive-battle
 .enemy-area[data-guide-space=minimal] .enemy-info:has(.battle-guide-actions) {
