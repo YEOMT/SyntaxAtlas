@@ -1,5 +1,7 @@
 # Syntax Atlas 0.9.22 베타 검증 결과
 
+[PR #108](https://github.com/YEOMT/SyntaxAtlas/pull/108)의 병합 대상이 main임을 생성 후 다시 확인했다. 47개 인수 항목 중 37개 통과, 4개 부분 확인(B02·M05·P06·I06), 실기기 6개 미실시다.
+
 기준은 원격 main `0454121f0b50bce8bfca80b8da21e4c0842e9977`이다. #107 병합본과 검수판이 일치했다. 작업 브랜치는 `codex/beta-0922-stability`, 패키지 버전은 `0.90.22`다. 로컬 Windows, Node 24.19.0, Python 3.12, Playwright Chromium 134.0.6998.35에서 검사했다. 운영 Firebase는 연결하지 않았다.
 
 [47개 인수 항목](QA_0.9.22.csv) · [명령별 수치](results.json) · [문법 비교](grammar.csv) · [화면 및 터치](mobile.md) · [이미지별 검증](images.md) · [오프라인](offline.md) · [빌드 교체 기록](delivery.json)

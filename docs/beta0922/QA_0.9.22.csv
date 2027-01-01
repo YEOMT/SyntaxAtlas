@@ -45,4 +45,4 @@ D05,실기기,"보급형 태블릿 장시간 반복 전투, 고득점 피격·�
 D06,실기기,전화·화면 잠금·탭 종료를 공격·보상·상점에서 반복,미실시,진행 손실·재정산·실패 세이브 부활 0,재개 전후 상태,NOT RUN,실기기 없음,0,OS·설치 앱·실물 입력은 별도 확인 필요,Codex
 D07,회귀,"PC 및 태블릿 가로·세로, 마우스 조작·화면 크기 변경",PC 실제 화면 미실시,기존 비율·문구·점수 연출·보스 크기 유지,브라우저 캡처,PASS,Windows Chromium 134 / 0.90.22,4화면,"PC·태블릿 드래그 4회, 실제 제출 3회. mobile.md",Codex
 R01,출시,저장·기록·V2 공용 랭킹 분리,beta0921 로컬 테스트 한정,"기존 V2 유지, 운영 쓰기·이관 0",로컬 증거,PASS,Windows Chromium 134 / 0.90.22,8화면,"V2 로컬 대역과 회귀검사, 운영 이관·쓰기 없음. REPORT.md",Codex
-R02,출시,신규 브랜치와 PR,명세만 작성,"미검증 항목 명시, 병합·배포 보류",PR 링크,PENDING,GitHub / 0.90.22,1,codex/beta-0922-stability → main. 병합·배포는 사용자 승인 범위 밖. REPORT.md,Codex
+R02,출시,신규 브랜치와 PR,명세만 작성,"미검증 항목 명시, 병합·배포 보류",PR 링크,PASS,GitHub / 0.90.22,1,https://github.com/YEOMT/SyntaxAtlas/pull/108 · head codex/beta-0922-stability · base main 재조회, 미병합·미배포,Codex
