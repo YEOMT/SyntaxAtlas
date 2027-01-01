@@ -1,0 +1,65 @@
+{
+  "browser": "134.0.6998.35",
+  "viewport": [
+    844,
+    390
+  ],
+  "fetched": [
+    [
+      "assets/lobby/deck-emblems.png",
+      200,
+      "image/png"
+    ],
+    [
+      "assets/lobby/background.webp",
+      200,
+      "image/webp"
+    ],
+    [
+      "assets/lobby/deck-emblems.png",
+      200,
+      "image/png"
+    ],
+    [
+      "assets/lobby/background.webp",
+      200,
+      "image/webp"
+    ],
+    [
+      "assets/stages/stage-01/entry.webp",
+      200,
+      "image/webp"
+    ],
+    [
+      "assets/stages/stage-01/entry.webp",
+      200,
+      "image/webp"
+    ],
+    [
+      "assets/stages/stage-01/combat.webp",
+      200,
+      "image/webp"
+    ],
+    [
+      "assets/stages/stage-01/monsters/01_idle.webp",
+      200,
+      "image/webp"
+    ],
+    [
+      "assets/stages/stage-01/monsters/01_hit.webp",
+      200,
+      "image/webp"
+    ],
+    [
+      "assets/stages/stage-01/combat.webp",
+      200,
+      "image/webp"
+    ]
+  ],
+  "errors": [],
+  "paint": {
+    "entry": "assets/stages/stage-01/entry.webp",
+    "play": "assets/stages/stage-01/combat.webp"
+  },
+  "buildId": "5df2fd9c1a563a719e8d33e8"
+}

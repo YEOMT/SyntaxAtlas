@@ -1,0 +1,518 @@
+{
+  "summary": {
+    "probe": "none",
+    "browser": "134.0.6998.35",
+    "viewport": [
+      390,
+      844
+    ],
+    "assets": 132,
+    "webp": 132,
+    "battles": 50,
+    "poses": 103,
+    "scenes": 29,
+    "errors": []
+  },
+  "backdrops": [
+    [
+      "assets/lobby/background.png",
+      1672,
+      941
+    ],
+    [
+      "assets/shop/background.png",
+      1672,
+      941
+    ],
+    [
+      "assets/defeat/background.png",
+      1672,
+      941
+    ],
+    [
+      "assets/ending/background.png",
+      1672,
+      941
+    ],
+    [
+      "assets/hall/background.png",
+      1672,
+      941
+    ],
+    [
+      "assets/stages/stage-01/entry.png",
+      1672,
+      941
+    ],
+    [
+      "assets/stages/stage-01/combat.png",
+      2172,
+      724
+    ],
+    [
+      "assets/stages/stage-02/entry.png",
+      1672,
+      941
+    ],
+    [
+      "assets/stages/stage-02/combat.png",
+      2172,
+      724
+    ],
+    [
+      "assets/stages/stage-03/entry.png",
+      1672,
+      941
+    ],
+    [
+      "assets/stages/stage-03/combat.png",
+      2172,
+      724
+    ],
+    [
+      "assets/stages/stage-04/entry.png",
+      1672,
+      941
+    ],
+    [
+      "assets/stages/stage-04/combat.png",
+      2172,
+      724
+    ],
+    [
+      "assets/stages/stage-05/entry.png",
+      1672,
+      941
+    ],
+    [
+      "assets/stages/stage-05/combat.png",
+      2172,
+      724
+    ],
+    [
+      "assets/stages/stage-06/entry.png",
+      1672,
+      941
+    ],
+    [
+      "assets/stages/stage-06/combat.png",
+      2172,
+      724
+    ],
+    [
+      "assets/stages/stage-07/entry.png",
+      1672,
+      941
+    ],
+    [
+      "assets/stages/stage-07/combat.png",
+      2172,
+      724
+    ],
+    [
+      "assets/stages/stage-08/entry.png",
+      1672,
+      941
+    ],
+    [
+      "assets/stages/stage-08/combat.png",
+      2172,
+      724
+    ],
+    [
+      "assets/stages/stage-09/entry.png",
+      1672,
+      941
+    ],
+    [
+      "assets/stages/stage-09/combat.png",
+      2172,
+      724
+    ],
+    [
+      "assets/stages/stage-10/entry.png",
+      1672,
+      941
+    ],
+    [
+      "assets/stages/stage-10/combat.png",
+      2172,
+      724
+    ],
+    [
+      "assets/stages/stage-11/entry.png",
+      1672,
+      941
+    ],
+    [
+      "assets/stages/stage-11/48_combat.png",
+      2172,
+      724
+    ],
+    [
+      "assets/stages/stage-11/49_combat.png",
+      2172,
+      724
+    ],
+    [
+      "assets/stages/stage-11/50_combat.png",
+      2172,
+      724
+    ]
+  ],
+  "checks": [
+    {
+      "battle": 1,
+      "frames": [
+        "assets/stages/stage-01/monsters/01_idle.webp",
+        "assets/stages/stage-01/monsters/01_hit.webp"
+      ]
+    },
+    {
+      "battle": 2,
+      "frames": [
+        "assets/stages/stage-01/monsters/02_idle.webp",
+        "assets/stages/stage-01/monsters/02_hit.webp"
+      ]
+    },
+    {
+      "battle": 3,
+      "frames": [
+        "assets/stages/stage-01/monsters/03_idle.webp",
+        "assets/stages/stage-01/monsters/03_hit.webp"
+      ]
+    },
+    {
+      "battle": 4,
+      "frames": [
+        "assets/stages/stage-02/monsters/04_idle.webp",
+        "assets/stages/stage-02/monsters/04_hit.webp"
+      ]
+    },
+    {
+      "battle": 5,
+      "frames": [
+        "assets/stages/stage-02/monsters/05_idle.webp",
+        "assets/stages/stage-02/monsters/05_hit.webp"
+      ]
+    },
+    {
+      "battle": 6,
+      "frames": [
+        "assets/stages/stage-02/monsters/06_idle.webp",
+        "assets/stages/stage-02/monsters/06_hit.webp"
+      ]
+    },
+    {
+      "battle": 7,
+      "frames": [
+        "assets/stages/stage-02/monsters/07_idle.webp",
+        "assets/stages/stage-02/monsters/07_hit.webp"
+      ]
+    },
+    {
+      "battle": 8,
+      "frames": [
+        "assets/stages/stage-03/monsters/08_idle.webp",
+        "assets/stages/stage-03/monsters/08_hit.webp"
+      ]
+    },
+    {
+      "battle": 9,
+      "frames": [
+        "assets/stages/stage-03/monsters/09_idle.webp",
+        "assets/stages/stage-03/monsters/09_hit.webp"
+      ]
+    },
+    {
+      "battle": 10,
+      "frames": [
+        "assets/stages/stage-03/monsters/10__idle.webp",
+        "assets/stages/stage-03/monsters/10_hit.webp"
+      ]
+    },
+    {
+      "battle": 11,
+      "frames": [
+        "assets/stages/stage-03/monsters/11__idle.webp",
+        "assets/stages/stage-03/monsters/11_hit.webp"
+      ]
+    },
+    {
+      "battle": 12,
+      "frames": [
+        "assets/stages/stage-03/monsters/12_3_idle.webp",
+        "assets/stages/stage-03/monsters/12_hit.webp",
+        "assets/stages/stage-03/monsters/12_2_idle.webp",
+        "assets/stages/stage-03/monsters/12_1_idle.webp",
+        "assets/stages/stage-03/monsters/12_0_idle.webp"
+      ]
+    },
+    {
+      "battle": 13,
+      "frames": [
+        "assets/stages/stage-04/monsters/13_idle.webp",
+        "assets/stages/stage-04/monsters/13_hit.webp"
+      ]
+    },
+    {
+      "battle": 14,
+      "frames": [
+        "assets/stages/stage-04/monsters/14_idle.webp",
+        "assets/stages/stage-04/monsters/14_hit.webp"
+      ]
+    },
+    {
+      "battle": 15,
+      "frames": [
+        "assets/stages/stage-04/monsters/15_idle.webp",
+        "assets/stages/stage-04/monsters/15_hit.webp"
+      ]
+    },
+    {
+      "battle": 16,
+      "frames": [
+        "assets/stages/stage-04/monsters/16_idle.webp",
+        "assets/stages/stage-04/monsters/16_hit.webp"
+      ]
+    },
+    {
+      "battle": 17,
+      "frames": [
+        "assets/stages/stage-04/monsters/17_idle.webp",
+        "assets/stages/stage-04/monsters/17_hit.webp"
+      ]
+    },
+    {
+      "battle": 18,
+      "frames": [
+        "assets/stages/stage-05/monsters/18_idle.webp",
+        "assets/stages/stage-05/monsters/18_hit.webp"
+      ]
+    },
+    {
+      "battle": 19,
+      "frames": [
+        "assets/stages/stage-05/monsters/19_idle.webp",
+        "assets/stages/stage-05/monsters/19_hit.webp"
+      ]
+    },
+    {
+      "battle": 20,
+      "frames": [
+        "assets/stages/stage-05/monsters/20_idle.webp",
+        "assets/stages/stage-05/monsters/20_hit.webp"
+      ]
+    },
+    {
+      "battle": 21,
+      "frames": [
+        "assets/stages/stage-05/monsters/21_idle.webp",
+        "assets/stages/stage-05/monsters/21_hit.webp"
+      ]
+    },
+    {
+      "battle": 22,
+      "frames": [
+        "assets/stages/stage-05/monsters/22_idle.webp",
+        "assets/stages/stage-05/monsters/22_hit.webp"
+      ]
+    },
+    {
+      "battle": 23,
+      "frames": [
+        "assets/stages/stage-06/monsters/23_idle.webp",
+        "assets/stages/stage-06/monsters/23_hit.webp"
+      ]
+    },
+    {
+      "battle": 24,
+      "frames": [
+        "assets/stages/stage-06/monsters/24_idle.webp",
+        "assets/stages/stage-06/monsters/24_hit.webp"
+      ]
+    },
+    {
+      "battle": 25,
+      "frames": [
+        "assets/stages/stage-06/monsters/25_idle.webp",
+        "assets/stages/stage-06/monsters/25_hit.webp"
+      ]
+    },
+    {
+      "battle": 26,
+      "frames": [
+        "assets/stages/stage-06/monsters/26_idle.webp",
+        "assets/stages/stage-06/monsters/26_hit.webp"
+      ]
+    },
+    {
+      "battle": 27,
+      "frames": [
+        "assets/stages/stage-06/monsters/27_idle.webp",
+        "assets/stages/stage-06/monsters/27_hit.webp"
+      ]
+    },
+    {
+      "battle": 28,
+      "frames": [
+        "assets/stages/stage-07/monsters/28_idle.webp",
+        "assets/stages/stage-07/monsters/28_hit.webp"
+      ]
+    },
+    {
+      "battle": 29,
+      "frames": [
+        "assets/stages/stage-07/monsters/29_idle.webp",
+        "assets/stages/stage-07/monsters/29_hit.webp"
+      ]
+    },
+    {
+      "battle": 30,
+      "frames": [
+        "assets/stages/stage-07/monsters/30_idle.webp",
+        "assets/stages/stage-07/monsters/30_hit.webp"
+      ]
+    },
+    {
+      "battle": 31,
+      "frames": [
+        "assets/stages/stage-07/monsters/31_idle.webp",
+        "assets/stages/stage-07/monsters/31_hit.webp"
+      ]
+    },
+    {
+      "battle": 32,
+      "frames": [
+        "assets/stages/stage-07/monsters/32_idle.webp",
+        "assets/stages/stage-07/monsters/32_hit.webp"
+      ]
+    },
+    {
+      "battle": 33,
+      "frames": [
+        "assets/stages/stage-08/monsters/33_idle.webp",
+        "assets/stages/stage-08/monsters/33_hit.webp"
+      ]
+    },
+    {
+      "battle": 34,
+      "frames": [
+        "assets/stages/stage-08/monsters/34_idle.webp",
+        "assets/stages/stage-08/monsters/34_hit.webp"
+      ]
+    },
+    {
+      "battle": 35,
+      "frames": [
+        "assets/stages/stage-08/monsters/35_idle.webp",
+        "assets/stages/stage-08/monsters/35_hit.webp"
+      ]
+    },
+    {
+      "battle": 36,
+      "frames": [
+        "assets/stages/stage-08/monsters/36_idle.webp",
+        "assets/stages/stage-08/monsters/36_hit.webp"
+      ]
+    },
+    {
+      "battle": 37,
+      "frames": [
+        "assets/stages/stage-08/monsters/37_idle.webp",
+        "assets/stages/stage-08/monsters/37_hit.webp"
+      ]
+    },
+    {
+      "battle": 38,
+      "frames": [
+        "assets/stages/stage-09/monsters/38_idle.webp",
+        "assets/stages/stage-09/monsters/38_hit.webp"
+      ]
+    },
+    {
+      "battle": 39,
+      "frames": [
+        "assets/stages/stage-09/monsters/39_idle.webp",
+        "assets/stages/stage-09/monsters/39_hit.webp"
+      ]
+    },
+    {
+      "battle": 40,
+      "frames": [
+        "assets/stages/stage-09/monsters/40_idle.webp",
+        "assets/stages/stage-09/monsters/40_hit.webp"
+      ]
+    },
+    {
+      "battle": 41,
+      "frames": [
+        "assets/stages/stage-09/monsters/41_idle.webp",
+        "assets/stages/stage-09/monsters/41_hit.webp"
+      ]
+    },
+    {
+      "battle": 42,
+      "frames": [
+        "assets/stages/stage-09/monsters/42_idle.webp",
+        "assets/stages/stage-09/monsters/42_hit.webp"
+      ]
+    },
+    {
+      "battle": 43,
+      "frames": [
+        "assets/stages/stage-10/monsters/43_idle.webp",
+        "assets/stages/stage-10/monsters/43_hit.webp"
+      ]
+    },
+    {
+      "battle": 44,
+      "frames": [
+        "assets/stages/stage-10/monsters/44_idle.webp",
+        "assets/stages/stage-10/monsters/44_hit.webp"
+      ]
+    },
+    {
+      "battle": 45,
+      "frames": [
+        "assets/stages/stage-10/monsters/45_idle.webp",
+        "assets/stages/stage-10/monsters/45_hit.webp"
+      ]
+    },
+    {
+      "battle": 46,
+      "frames": [
+        "assets/stages/stage-10/monsters/46_idle.webp",
+        "assets/stages/stage-10/monsters/46_hit.webp"
+      ]
+    },
+    {
+      "battle": 47,
+      "frames": [
+        "assets/stages/stage-10/monsters/47_idle.webp",
+        "assets/stages/stage-10/monsters/48_hit.webp"
+      ]
+    },
+    {
+      "battle": 48,
+      "frames": [
+        "assets/stages/stage-11/monsters/48_idle.webp",
+        "assets/stages/stage-11/monsters/48_hit.webp"
+      ]
+    },
+    {
+      "battle": 49,
+      "frames": [
+        "assets/stages/stage-11/monsters/49_idle.webp",
+        "assets/stages/stage-11/monsters/49_hit.webp"
+      ]
+    },
+    {
+      "battle": 50,
+      "frames": [
+        "assets/stages/stage-11/monsters/50_idle.webp",
+        "assets/stages/stage-11/monsters/50_hit.webp"
+      ]
+    }
+  ]
+}

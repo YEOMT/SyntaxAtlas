@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {mkdirSync,readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
 import {chromium} from '@playwright/test';
 import {createServer} from 'vite';
 import {sceneVariants} from '../src/services/sceneAssets.js';
@@ -36,22 +37,13 @@ try{
     }
     console.log('Vite source originals',paths.length);
   }finally{await server.close();}
-  const paths=new Map();
   const pair=(file,previous=false)=>{
     const left=previous?resolve('public',file):reference(file);
     const right=dist==='source'?reference(file):resolve(dist,variants.get(file));
-    return [left,right].map(path=>{
-      const url='https://compare.invalid/'+paths.size;
-      paths.set(url,path);
-      return url;
-    });
+    return [left,right].map(path=>pathToFileURL(path).href);
   };
   // Detach from the closed dev server before rendering the local-only pairs.
-  await page.goto('about:blank');
-  await page.route('https://compare.invalid/**',route=>{
-    const file=paths.get(route.request().url());
-    return route.fulfill({path:file,contentType:file.endsWith('.webp')?'image/webp':'image/png'});
-  });
+  await page.goto(import.meta.url);
   const shot=async(name,body,columns)=>{
     await page.setContent('<style>body {margin:12px;background:#141c29;color:#fff;font:13px system-ui;display:grid;gap:10px;grid-template-columns:repeat('+columns+',max-content)} section{display:grid;grid-template-columns:1fr 1fr;gap:2px} header{grid-column:span 2;text-align:center} div{overflow:hidden} img{display:block}</style>'+body);
     await page.evaluate(()=>Promise.all([...document.images].map(async img=>{
@@ -60,7 +52,10 @@ try{
     await page.screenshot({path:resolve(out,name+'.png'),fullPage:true});
   };
   const summary=(file,prev=false)=>'<section><header>'+file.slice('assets/stages/'.length)+' · '+(prev?'0.9.21':'PNG')+' / WebP</header>'+pair(file,prev).map(src=>'<img width="172" src="'+src+'">').join('')+'</section>';
-  if(dist!=='source')await shot('stage-updates',stages.map(p=>summary(p,true)).join(''),3);
+  if(dist!=='source')for(let i=0;i<stages.length;i+=6){
+    // Keep the decode set bounded even for full-resolution originals.
+    await shot('stage-updates-'+(1+i/6),stages.slice(i,i+6).map(p=>summary(p,true)).join(''),3);
+  }
   const samples=[
     ['shop/background',720,350],['stages/stage-04/entry',340,130],['stages/stage-11/50_combat',980,210],
     ['stages/stage-01/monsters/01_idle',500,620],['stages/stage-03/monsters/12_hit',560,400],

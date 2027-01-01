@@ -1,0 +1,1505 @@
+[
+  {
+    "id": "enemy.stage1.01",
+    "battle": 1,
+    "paths": [
+      "assets/stages/stage-01/monsters/01_idle.png",
+      "assets/stages/stage-01/monsters/01_hit.png"
+    ],
+    "background": "assets/stages/stage-01/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1254,
+      1254,
+      248,
+      251,
+      1032,
+      1048
+    ],
+    "actual": [
+      1254,
+      1254,
+      0,
+      19,
+      1240,
+      1254
+    ],
+    "boundsMaxDelta": 248,
+    "initialRGBA": 18870240,
+    "before": 3652051,
+    "after": 2222130
+  },
+  {
+    "id": "enemy.stage1.02",
+    "battle": 2,
+    "paths": [
+      "assets/stages/stage-01/monsters/02_idle.png",
+      "assets/stages/stage-01/monsters/02_hit.png"
+    ],
+    "background": "assets/stages/stage-01/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1254,
+      1254,
+      193,
+      293,
+      1166,
+      1015
+    ],
+    "actual": [
+      1254,
+      1254,
+      0,
+      85,
+      1184,
+      1226
+    ],
+    "boundsMaxDelta": 211,
+    "initialRGBA": 18870240,
+    "before": 3844119,
+    "after": 2223496
+  },
+  {
+    "id": "boss.stage1",
+    "battle": 3,
+    "paths": [
+      "assets/stages/stage-01/monsters/03_idle.png",
+      "assets/stages/stage-01/monsters/03_hit.png"
+    ],
+    "background": "assets/stages/stage-01/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1254,
+      1254,
+      36,
+      47,
+      1248,
+      1207
+    ],
+    "actual": [
+      1254,
+      1254,
+      0,
+      9,
+      1254,
+      1254
+    ],
+    "boundsMaxDelta": 47,
+    "initialRGBA": 18870240,
+    "before": 5778851,
+    "after": 2682934
+  },
+  {
+    "id": "enemy.stage2.01",
+    "battle": 4,
+    "paths": [
+      "assets/stages/stage-02/monsters/04_idle.png",
+      "assets/stages/stage-02/monsters/04_hit.png"
+    ],
+    "background": "assets/stages/stage-02/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1254,
+      1254,
+      125,
+      222,
+      1162,
+      1091
+    ],
+    "actual": [
+      1254,
+      1254,
+      0,
+      39,
+      1234,
+      1236
+    ],
+    "boundsMaxDelta": 183,
+    "initialRGBA": 18870240,
+    "before": 3929006,
+    "after": 531498
+  },
+  {
+    "id": "enemy.stage2.02",
+    "battle": 5,
+    "paths": [
+      "assets/stages/stage-02/monsters/05_idle.png",
+      "assets/stages/stage-02/monsters/05_hit.png"
+    ],
+    "background": "assets/stages/stage-02/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1536,
+      1024,
+      122,
+      93,
+      1499,
+      930
+    ],
+    "actual": [
+      1536,
+      1024,
+      0,
+      31,
+      1532,
+      1024
+    ],
+    "boundsMaxDelta": 122,
+    "initialRGBA": 18873024,
+    "before": 5835022,
+    "after": 612966
+  },
+  {
+    "id": "enemy.stage2.03",
+    "battle": 6,
+    "paths": [
+      "assets/stages/stage-02/monsters/06_idle.png",
+      "assets/stages/stage-02/monsters/06_hit.png"
+    ],
+    "background": "assets/stages/stage-02/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1254,
+      1254,
+      136,
+      130,
+      1186,
+      1120
+    ],
+    "actual": [
+      1254,
+      1254,
+      0,
+      9,
+      1232,
+      1254
+    ],
+    "boundsMaxDelta": 136,
+    "initialRGBA": 18870240,
+    "before": 4345894,
+    "after": 588464
+  },
+  {
+    "id": "boss.stage2",
+    "battle": 7,
+    "paths": [
+      "assets/stages/stage-02/monsters/07_idle.png",
+      "assets/stages/stage-02/monsters/07_hit.png"
+    ],
+    "background": "assets/stages/stage-02/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1254,
+      1254,
+      12,
+      76,
+      1250,
+      1199
+    ],
+    "actual": [
+      1254,
+      1254,
+      0,
+      23,
+      1254,
+      1254
+    ],
+    "boundsMaxDelta": 55,
+    "initialRGBA": 18870240,
+    "before": 6430148,
+    "after": 997066
+  },
+  {
+    "id": "enemy.stage3.01",
+    "battle": 8,
+    "paths": [
+      "assets/stages/stage-03/monsters/08_idle.png",
+      "assets/stages/stage-03/monsters/08_hit.png"
+    ],
+    "background": "assets/stages/stage-03/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1402,
+      1122,
+      0,
+      19,
+      1372,
+      1122
+    ],
+    "actual": [
+      1402,
+      1122,
+      0,
+      19,
+      1372,
+      1122
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18874464,
+    "before": 5205129,
+    "after": 679538
+  },
+  {
+    "id": "enemy.stage3.02",
+    "battle": 9,
+    "paths": [
+      "assets/stages/stage-03/monsters/09_idle.png",
+      "assets/stages/stage-03/monsters/09_hit.png"
+    ],
+    "background": "assets/stages/stage-03/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1254,
+      1254,
+      0,
+      23,
+      1240,
+      1254
+    ],
+    "actual": [
+      1254,
+      1254,
+      0,
+      23,
+      1240,
+      1254
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18870240,
+    "before": 4240885,
+    "after": 638156
+  },
+  {
+    "id": "enemy.stage3.03",
+    "battle": 10,
+    "paths": [
+      "assets/stages/stage-03/monsters/10__idle.png",
+      "assets/stages/stage-03/monsters/10_hit.png"
+    ],
+    "background": "assets/stages/stage-03/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1402,
+      1122,
+      0,
+      47,
+      1370,
+      1082
+    ],
+    "actual": [
+      1402,
+      1122,
+      0,
+      47,
+      1370,
+      1082
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18874464,
+    "before": 4456627,
+    "after": 614778
+  },
+  {
+    "id": "enemy.stage3.04",
+    "battle": 11,
+    "paths": [
+      "assets/stages/stage-03/monsters/11__idle.png",
+      "assets/stages/stage-03/monsters/11_hit.png"
+    ],
+    "background": "assets/stages/stage-03/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1536,
+      1024,
+      0,
+      19,
+      1518,
+      1024
+    ],
+    "actual": [
+      1536,
+      1024,
+      0,
+      19,
+      1518,
+      1024
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18873024,
+    "before": 6295193,
+    "after": 715016
+  },
+  {
+    "id": "boss.stage3",
+    "battle": 12,
+    "paths": [
+      "assets/stages/stage-03/monsters/12_3_idle.png",
+      "assets/stages/stage-03/monsters/12_hit.png",
+      "assets/stages/stage-03/monsters/12_0_idle.png",
+      "assets/stages/stage-03/monsters/12_1_idle.png",
+      "assets/stages/stage-03/monsters/12_2_idle.png"
+    ],
+    "background": "assets/stages/stage-03/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1312,
+      1199,
+      0,
+      0,
+      1312,
+      1199
+    ],
+    "actual": [
+      1312,
+      1199,
+      0,
+      0,
+      1312,
+      1199
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18874816,
+    "before": 6320881,
+    "after": 1042388
+  },
+  {
+    "id": "enemy.stage4.01",
+    "battle": 13,
+    "paths": [
+      "assets/stages/stage-04/monsters/13_idle.png",
+      "assets/stages/stage-04/monsters/13_hit.png"
+    ],
+    "background": "assets/stages/stage-04/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1312,
+      1199,
+      0,
+      17,
+      1311,
+      1199
+    ],
+    "actual": [
+      1312,
+      1199,
+      0,
+      17,
+      1311,
+      1199
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18874816,
+    "before": 4098051,
+    "after": 802186
+  },
+  {
+    "id": "enemy.stage4.02",
+    "battle": 14,
+    "paths": [
+      "assets/stages/stage-04/monsters/14_idle.png",
+      "assets/stages/stage-04/monsters/14_hit.png"
+    ],
+    "background": "assets/stages/stage-04/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1312,
+      1199,
+      0,
+      0,
+      1298,
+      1173
+    ],
+    "actual": [
+      1312,
+      1199,
+      0,
+      0,
+      1298,
+      1173
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18874816,
+    "before": 3524644,
+    "after": 760628
+  },
+  {
+    "id": "enemy.stage4.03",
+    "battle": 15,
+    "paths": [
+      "assets/stages/stage-04/monsters/15_idle.png",
+      "assets/stages/stage-04/monsters/15_hit.png"
+    ],
+    "background": "assets/stages/stage-04/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1312,
+      1199,
+      0,
+      0,
+      1268,
+      1126
+    ],
+    "actual": [
+      1312,
+      1199,
+      0,
+      0,
+      1268,
+      1126
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18874816,
+    "before": 3541908,
+    "after": 714944
+  },
+  {
+    "id": "enemy.stage4.04",
+    "battle": 16,
+    "paths": [
+      "assets/stages/stage-04/monsters/16_idle.png",
+      "assets/stages/stage-04/monsters/16_hit.png"
+    ],
+    "background": "assets/stages/stage-04/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1254,
+      1254,
+      0,
+      23,
+      1246,
+      1254
+    ],
+    "actual": [
+      1254,
+      1254,
+      0,
+      23,
+      1246,
+      1254
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18870240,
+    "before": 4677236,
+    "after": 1018988
+  },
+  {
+    "id": "boss.stage4",
+    "battle": 17,
+    "paths": [
+      "assets/stages/stage-04/monsters/17_idle.png",
+      "assets/stages/stage-04/monsters/17_hit.png"
+    ],
+    "background": "assets/stages/stage-04/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1312,
+      1199,
+      21,
+      9,
+      1300,
+      1199
+    ],
+    "actual": [
+      1312,
+      1199,
+      21,
+      9,
+      1300,
+      1199
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18874816,
+    "before": 4671095,
+    "after": 946682
+  },
+  {
+    "id": "enemy.stage5.01",
+    "battle": 18,
+    "paths": [
+      "assets/stages/stage-05/monsters/18_idle.png",
+      "assets/stages/stage-05/monsters/18_hit.png"
+    ],
+    "background": "assets/stages/stage-05/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1254,
+      1254,
+      0,
+      45,
+      1254,
+      1254
+    ],
+    "actual": [
+      1254,
+      1254,
+      0,
+      45,
+      1254,
+      1254
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18870240,
+    "before": 3984318,
+    "after": 620090
+  },
+  {
+    "id": "enemy.stage5.02",
+    "battle": 19,
+    "paths": [
+      "assets/stages/stage-05/monsters/19_idle.png",
+      "assets/stages/stage-05/monsters/19_hit.png"
+    ],
+    "background": "assets/stages/stage-05/combat.png",
+    "mixedSize": true,
+    "expected": [
+      1312,
+      1254,
+      57,
+      33,
+      1280,
+      1190
+    ],
+    "actual": [
+      1312,
+      1254,
+      57,
+      33,
+      1280,
+      1190
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18872528,
+    "before": 3726604,
+    "after": 574620
+  },
+  {
+    "id": "enemy.stage5.03",
+    "battle": 20,
+    "paths": [
+      "assets/stages/stage-05/monsters/20_idle.png",
+      "assets/stages/stage-05/monsters/20_hit.png"
+    ],
+    "background": "assets/stages/stage-05/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1312,
+      1199,
+      0,
+      21,
+      1300,
+      1199
+    ],
+    "actual": [
+      1312,
+      1199,
+      0,
+      21,
+      1300,
+      1199
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18874816,
+    "before": 3421034,
+    "after": 502404
+  },
+  {
+    "id": "enemy.stage5.04",
+    "battle": 21,
+    "paths": [
+      "assets/stages/stage-05/monsters/21_idle.png",
+      "assets/stages/stage-05/monsters/21_hit.png"
+    ],
+    "background": "assets/stages/stage-05/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1312,
+      1199,
+      0,
+      9,
+      1292,
+      1199
+    ],
+    "actual": [
+      1312,
+      1199,
+      0,
+      9,
+      1292,
+      1199
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18874816,
+    "before": 4139223,
+    "after": 705742
+  },
+  {
+    "id": "boss.stage5",
+    "battle": 22,
+    "paths": [
+      "assets/stages/stage-05/monsters/22_idle.png",
+      "assets/stages/stage-05/monsters/22_hit.png"
+    ],
+    "background": "assets/stages/stage-05/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1254,
+      1254,
+      0,
+      0,
+      1240,
+      1254
+    ],
+    "actual": [
+      1254,
+      1254,
+      0,
+      0,
+      1240,
+      1254
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18870240,
+    "before": 5311882,
+    "after": 882026
+  },
+  {
+    "id": "enemy.stage6.01",
+    "battle": 23,
+    "paths": [
+      "assets/stages/stage-06/monsters/23_idle.png",
+      "assets/stages/stage-06/monsters/23_hit.png"
+    ],
+    "background": "assets/stages/stage-06/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1254,
+      1254,
+      0,
+      25,
+      1254,
+      1254
+    ],
+    "actual": [
+      1254,
+      1254,
+      0,
+      25,
+      1254,
+      1254
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18870240,
+    "before": 4095858,
+    "after": 707466
+  },
+  {
+    "id": "enemy.stage6.02",
+    "battle": 24,
+    "paths": [
+      "assets/stages/stage-06/monsters/24_idle.png",
+      "assets/stages/stage-06/monsters/24_hit.png"
+    ],
+    "background": "assets/stages/stage-06/combat.png",
+    "mixedSize": true,
+    "expected": [
+      1312,
+      1254,
+      0,
+      51,
+      1298,
+      1254
+    ],
+    "actual": [
+      1312,
+      1254,
+      0,
+      51,
+      1298,
+      1254
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18872528,
+    "before": 4161059,
+    "after": 541466
+  },
+  {
+    "id": "enemy.stage6.03",
+    "battle": 25,
+    "paths": [
+      "assets/stages/stage-06/monsters/25_idle.png",
+      "assets/stages/stage-06/monsters/25_hit.png"
+    ],
+    "background": "assets/stages/stage-06/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1254,
+      1254,
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "actual": [
+      1254,
+      1254,
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18870240,
+    "before": 5443018,
+    "after": 1203972
+  },
+  {
+    "id": "enemy.stage6.04",
+    "battle": 26,
+    "paths": [
+      "assets/stages/stage-06/monsters/26_idle.png",
+      "assets/stages/stage-06/monsters/26_hit.png"
+    ],
+    "background": "assets/stages/stage-06/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1312,
+      1199,
+      0,
+      41,
+      1234,
+      1175
+    ],
+    "actual": [
+      1312,
+      1199,
+      0,
+      41,
+      1234,
+      1175
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18874816,
+    "before": 4495687,
+    "after": 582470
+  },
+  {
+    "id": "boss.stage6",
+    "battle": 27,
+    "paths": [
+      "assets/stages/stage-06/monsters/27_idle.png",
+      "assets/stages/stage-06/monsters/27_hit.png"
+    ],
+    "background": "assets/stages/stage-06/combat.png",
+    "mixedSize": true,
+    "expected": [
+      1312,
+      1254,
+      0,
+      0,
+      1311,
+      1254
+    ],
+    "actual": [
+      1312,
+      1254,
+      0,
+      0,
+      1311,
+      1254
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18872528,
+    "before": 5084960,
+    "after": 1075196
+  },
+  {
+    "id": "enemy.stage7.01",
+    "battle": 28,
+    "paths": [
+      "assets/stages/stage-07/monsters/28_idle.png",
+      "assets/stages/stage-07/monsters/28_hit.png"
+    ],
+    "background": "assets/stages/stage-07/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1312,
+      1199,
+      43,
+      54,
+      1264,
+      1199
+    ],
+    "actual": [
+      1312,
+      1199,
+      43,
+      54,
+      1264,
+      1199
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18874816,
+    "before": 4049137,
+    "after": 562340
+  },
+  {
+    "id": "enemy.stage7.02",
+    "battle": 29,
+    "paths": [
+      "assets/stages/stage-07/monsters/29_idle.png",
+      "assets/stages/stage-07/monsters/29_hit.png"
+    ],
+    "background": "assets/stages/stage-07/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1312,
+      1199,
+      0,
+      41,
+      1294,
+      1199
+    ],
+    "actual": [
+      1312,
+      1199,
+      0,
+      41,
+      1294,
+      1199
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18874816,
+    "before": 4396560,
+    "after": 525332
+  },
+  {
+    "id": "enemy.stage7.03",
+    "battle": 30,
+    "paths": [
+      "assets/stages/stage-07/monsters/30_idle.png",
+      "assets/stages/stage-07/monsters/30_hit.png"
+    ],
+    "background": "assets/stages/stage-07/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1536,
+      1024,
+      53,
+      25,
+      1498,
+      984
+    ],
+    "actual": [
+      1536,
+      1024,
+      53,
+      25,
+      1498,
+      984
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18873024,
+    "before": 5212914,
+    "after": 499210
+  },
+  {
+    "id": "enemy.stage7.04",
+    "battle": 31,
+    "paths": [
+      "assets/stages/stage-07/monsters/31_idle.png",
+      "assets/stages/stage-07/monsters/31_hit.png"
+    ],
+    "background": "assets/stages/stage-07/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1312,
+      1199,
+      0,
+      9,
+      1278,
+      1169
+    ],
+    "actual": [
+      1312,
+      1199,
+      0,
+      9,
+      1278,
+      1169
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18874816,
+    "before": 5209890,
+    "after": 714652
+  },
+  {
+    "id": "boss.stage7",
+    "battle": 32,
+    "paths": [
+      "assets/stages/stage-07/monsters/32_idle.png",
+      "assets/stages/stage-07/monsters/32_hit.png"
+    ],
+    "background": "assets/stages/stage-07/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1254,
+      1254,
+      0,
+      8,
+      1254,
+      1254
+    ],
+    "actual": [
+      1254,
+      1254,
+      0,
+      8,
+      1254,
+      1254
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18870240,
+    "before": 5804789,
+    "after": 868420
+  },
+  {
+    "id": "enemy.stage8.01",
+    "battle": 33,
+    "paths": [
+      "assets/stages/stage-08/monsters/33_idle.png",
+      "assets/stages/stage-08/monsters/33_hit.png"
+    ],
+    "background": "assets/stages/stage-08/combat.png",
+    "mixedSize": true,
+    "expected": [
+      1312,
+      1254,
+      0,
+      43,
+      1247,
+      1254
+    ],
+    "actual": [
+      1312,
+      1254,
+      0,
+      43,
+      1247,
+      1254
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18872528,
+    "before": 5410058,
+    "after": 2987020
+  },
+  {
+    "id": "enemy.stage8.02",
+    "battle": 34,
+    "paths": [
+      "assets/stages/stage-08/monsters/34_idle.png",
+      "assets/stages/stage-08/monsters/34_hit.png"
+    ],
+    "background": "assets/stages/stage-08/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1254,
+      1254,
+      21,
+      23,
+      1234,
+      1254
+    ],
+    "actual": [
+      1254,
+      1254,
+      21,
+      23,
+      1234,
+      1254
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18870240,
+    "before": 4829924,
+    "after": 2821960
+  },
+  {
+    "id": "enemy.stage8.03",
+    "battle": 35,
+    "paths": [
+      "assets/stages/stage-08/monsters/35_idle.png",
+      "assets/stages/stage-08/monsters/35_hit.png"
+    ],
+    "background": "assets/stages/stage-08/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1254,
+      1254,
+      0,
+      17,
+      1250,
+      1254
+    ],
+    "actual": [
+      1254,
+      1254,
+      0,
+      17,
+      1250,
+      1254
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18870240,
+    "before": 5256710,
+    "after": 2918992
+  },
+  {
+    "id": "enemy.stage8.04",
+    "battle": 36,
+    "paths": [
+      "assets/stages/stage-08/monsters/36_idle.png",
+      "assets/stages/stage-08/monsters/36_hit.png"
+    ],
+    "background": "assets/stages/stage-08/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1254,
+      1254,
+      0,
+      21,
+      1253,
+      1254
+    ],
+    "actual": [
+      1254,
+      1254,
+      0,
+      21,
+      1253,
+      1254
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18870240,
+    "before": 5433347,
+    "after": 3035920
+  },
+  {
+    "id": "boss.stage8",
+    "battle": 37,
+    "paths": [
+      "assets/stages/stage-08/monsters/37_idle.png",
+      "assets/stages/stage-08/monsters/37_hit.png"
+    ],
+    "background": "assets/stages/stage-08/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1254,
+      1254,
+      0,
+      0,
+      1238,
+      1254
+    ],
+    "actual": [
+      1254,
+      1254,
+      0,
+      0,
+      1238,
+      1254
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18870240,
+    "before": 6848353,
+    "after": 3205964
+  },
+  {
+    "id": "enemy.stage9.01",
+    "battle": 38,
+    "paths": [
+      "assets/stages/stage-09/monsters/38_idle.png",
+      "assets/stages/stage-09/monsters/38_hit.png"
+    ],
+    "background": "assets/stages/stage-09/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1254,
+      1254,
+      0,
+      22,
+      1253,
+      1254
+    ],
+    "actual": [
+      1254,
+      1254,
+      0,
+      22,
+      1253,
+      1254
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18870240,
+    "before": 4752989,
+    "after": 2725600
+  },
+  {
+    "id": "enemy.stage9.02",
+    "battle": 39,
+    "paths": [
+      "assets/stages/stage-09/monsters/39_idle.png",
+      "assets/stages/stage-09/monsters/39_hit.png"
+    ],
+    "background": "assets/stages/stage-09/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1254,
+      1254,
+      0,
+      18,
+      1238,
+      1230
+    ],
+    "actual": [
+      1254,
+      1254,
+      0,
+      18,
+      1238,
+      1230
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18870240,
+    "before": 5595227,
+    "after": 2660578
+  },
+  {
+    "id": "enemy.stage9.03",
+    "battle": 40,
+    "paths": [
+      "assets/stages/stage-09/monsters/40_idle.png",
+      "assets/stages/stage-09/monsters/40_hit.png"
+    ],
+    "background": "assets/stages/stage-09/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1254,
+      1254,
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "actual": [
+      1254,
+      1254,
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18870240,
+    "before": 6151775,
+    "after": 3113370
+  },
+  {
+    "id": "enemy.stage9.04",
+    "battle": 41,
+    "paths": [
+      "assets/stages/stage-09/monsters/41_idle.png",
+      "assets/stages/stage-09/monsters/41_hit.png"
+    ],
+    "background": "assets/stages/stage-09/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1254,
+      1254,
+      0,
+      1,
+      1240,
+      1254
+    ],
+    "actual": [
+      1254,
+      1254,
+      0,
+      1,
+      1240,
+      1254
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18870240,
+    "before": 5239432,
+    "after": 2719502
+  },
+  {
+    "id": "boss.stage9",
+    "battle": 42,
+    "paths": [
+      "assets/stages/stage-09/monsters/42_idle.png",
+      "assets/stages/stage-09/monsters/42_hit.png"
+    ],
+    "background": "assets/stages/stage-09/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1254,
+      1254,
+      0,
+      0,
+      1251,
+      1254
+    ],
+    "actual": [
+      1254,
+      1254,
+      0,
+      0,
+      1251,
+      1254
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18870240,
+    "before": 6404189,
+    "after": 3058284
+  },
+  {
+    "id": "enemy.stage10.01",
+    "battle": 43,
+    "paths": [
+      "assets/stages/stage-10/monsters/43_idle.png",
+      "assets/stages/stage-10/monsters/43_hit.png"
+    ],
+    "background": "assets/stages/stage-10/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1254,
+      1254,
+      0,
+      0,
+      1251,
+      1254
+    ],
+    "actual": [
+      1254,
+      1254,
+      0,
+      0,
+      1251,
+      1254
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18870240,
+    "before": 5978660,
+    "after": 1116124
+  },
+  {
+    "id": "enemy.stage10.02",
+    "battle": 44,
+    "paths": [
+      "assets/stages/stage-10/monsters/44_idle.png",
+      "assets/stages/stage-10/monsters/44_hit.png"
+    ],
+    "background": "assets/stages/stage-10/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1254,
+      1254,
+      0,
+      21,
+      1248,
+      1254
+    ],
+    "actual": [
+      1254,
+      1254,
+      0,
+      21,
+      1248,
+      1254
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18870240,
+    "before": 5671747,
+    "after": 806834
+  },
+  {
+    "id": "enemy.stage10.03",
+    "battle": 45,
+    "paths": [
+      "assets/stages/stage-10/monsters/45_idle.png",
+      "assets/stages/stage-10/monsters/45_hit.png"
+    ],
+    "background": "assets/stages/stage-10/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1254,
+      1254,
+      0,
+      7,
+      1222,
+      1238
+    ],
+    "actual": [
+      1254,
+      1254,
+      0,
+      7,
+      1222,
+      1238
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18870240,
+    "before": 6062231,
+    "after": 1016874
+  },
+  {
+    "id": "enemy.stage10.04",
+    "battle": 46,
+    "paths": [
+      "assets/stages/stage-10/monsters/46_idle.png",
+      "assets/stages/stage-10/monsters/46_hit.png"
+    ],
+    "background": "assets/stages/stage-10/combat.png",
+    "mixedSize": true,
+    "expected": [
+      1254,
+      1312,
+      0,
+      0,
+      1254,
+      1312
+    ],
+    "actual": [
+      1254,
+      1312,
+      0,
+      0,
+      1254,
+      1312
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18872528,
+    "before": 6269633,
+    "after": 1219214
+  },
+  {
+    "id": "boss.stage10",
+    "battle": 47,
+    "paths": [
+      "assets/stages/stage-10/monsters/47_idle.png",
+      "assets/stages/stage-10/monsters/48_hit.png"
+    ],
+    "background": "assets/stages/stage-10/combat.png",
+    "mixedSize": false,
+    "expected": [
+      1254,
+      1254,
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "actual": [
+      1254,
+      1254,
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18870240,
+    "before": 7818424,
+    "after": 1601222
+  },
+  {
+    "id": "boss.final.surface",
+    "battle": 48,
+    "paths": [
+      "assets/stages/stage-11/monsters/48_idle.png",
+      "assets/stages/stage-11/monsters/48_hit.png"
+    ],
+    "background": "assets/stages/stage-11/48_combat.png",
+    "mixedSize": false,
+    "expected": [
+      1254,
+      1254,
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "actual": [
+      1254,
+      1254,
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18870240,
+    "before": 7629144,
+    "after": 1395756
+  },
+  {
+    "id": "boss.final.deep",
+    "battle": 49,
+    "paths": [
+      "assets/stages/stage-11/monsters/49_idle.png",
+      "assets/stages/stage-11/monsters/49_hit.png"
+    ],
+    "background": "assets/stages/stage-11/49_combat.png",
+    "mixedSize": false,
+    "expected": [
+      1254,
+      1254,
+      0,
+      9,
+      1251,
+      1254
+    ],
+    "actual": [
+      1254,
+      1254,
+      0,
+      9,
+      1251,
+      1254
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18870240,
+    "before": 5857068,
+    "after": 1273972
+  },
+  {
+    "id": "boss.final.universal",
+    "battle": 50,
+    "paths": [
+      "assets/stages/stage-11/monsters/50_idle.png",
+      "assets/stages/stage-11/monsters/50_hit.png"
+    ],
+    "background": "assets/stages/stage-11/50_combat.png",
+    "mixedSize": false,
+    "expected": [
+      1254,
+      1254,
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "actual": [
+      1254,
+      1254,
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "boundsMaxDelta": 0,
+    "initialRGBA": 18870240,
+    "before": 5973939,
+    "after": 975230
+  }
+]

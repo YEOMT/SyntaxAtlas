@@ -1,0 +1,272 @@
+﻿Group,Sentence,A grade,B grade,A frame,B frame,A power,B power,A finding,B issue,B feedback,B interpretation,B pass
+DEG-01,the problem is simple enough for me to solve,ZERO,FULL,,frame.svc.adj,0,486,CREDIT|POWER,,완전한 문장!,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":6}]",True
+DEG-02,the problem is simple enough for him to solve,ZERO,FULL,,frame.svc.adj,0,469,CREDIT|POWER,,완전한 문장!,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":6}]",True
+DEG-03,the problem is simple enough for us to solve,ZERO,FULL,,frame.svc.adj,0,469,CREDIT|POWER,,완전한 문장!,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":6}]",True
+NP-01,the problem is simple enough for children to solve,FULL,FULL,frame.svc.adj,frame.svc.adj,479,469,GAP,,완전한 문장!,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":6}]",True
+NP-02,the problem is simple enough for the student to solve,FULL,FULL,frame.svc.adj,frame.svc.adj,514,504,GAP,,완전한 문장!,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":7}]",True
+CTRL-01,the problem is easy enough for them to solve,FULL,FULL,frame.svc.adj,frame.svc.adj,469,469,,,완전한 문장!,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":6}]",True
+DEG-04,the game is simple enough for me to play,ZERO,FULL,,frame.svc.adj,0,486,CREDIT|POWER,,완전한 문장!,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":6}]",True
+DEG-05,the game is simple enough for him to play,ZERO,FULL,,frame.svc.adj,0,469,CREDIT|POWER,,완전한 문장!,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":6}]",True
+DEG-06,the game is simple enough for us to play,ZERO,FULL,,frame.svc.adj,0,469,CREDIT|POWER,,완전한 문장!,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":6}]",True
+NP-03,the game is simple enough for children to play,FULL,FULL,frame.svc.adj,frame.svc.adj,479,469,GAP,,완전한 문장!,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":6}]",True
+NP-04,the game is simple enough for the student to play,FULL,FULL,frame.svc.adj,frame.svc.adj,514,504,GAP,,완전한 문장!,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":7}]",True
+CTRL-02,the game is easy enough for them to play,FULL,FULL,frame.svc.adj,frame.svc.adj,469,469,,,완전한 문장!,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":6}]",True
+DEG-07,the book is interesting enough for me to read,ZERO,FULL,,frame.svc.adj,0,486,CREDIT|POWER,,완전한 문장!,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":6}]",True
+DEG-08,the book is interesting enough for him to read,ZERO,FULL,,frame.svc.adj,0,469,CREDIT|POWER,,완전한 문장!,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":6}]",True
+DEG-09,the book is interesting enough for us to read,ZERO,FULL,,frame.svc.adj,0,469,CREDIT|POWER,,완전한 문장!,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":6}]",True
+NP-05,the book is interesting enough for children to read,FULL,FULL,frame.svc.adj,frame.svc.adj,479,469,GAP,,완전한 문장!,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":6}]",True
+NP-06,the book is interesting enough for the student to read,FULL,FULL,frame.svc.adj,frame.svc.adj,514,504,GAP,,완전한 문장!,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":7}]",True
+CTRL-03,the book is easy enough for them to read,FULL,FULL,frame.svc.adj,frame.svc.adj,469,469,,,완전한 문장!,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":6}]",True
+DEG-10,the story is too old for me to read,ZERO,FULL,,frame.svc.adj,0,469,CREDIT|POWER,,완전한 문장!,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":6}]",True
+DEG-11,the story is too old for him to read,ZERO,FULL,,frame.svc.adj,0,453,CREDIT|POWER,,완전한 문장!,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":6}]",True
+DEG-12,the story is too old for us to read,ZERO,FULL,,frame.svc.adj,0,453,CREDIT|POWER,,완전한 문장!,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":6}]",True
+NP-07,the story is too old for children to read,FULL,FULL,frame.svc.adj,frame.svc.adj,463,453,GAP,,완전한 문장!,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":6}]",True
+NP-08,the story is too old for the student to read,FULL,FULL,frame.svc.adj,frame.svc.adj,496,486,GAP,,완전한 문장!,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":7}]",True
+CTRL-04,the story is too difficult for them to read,FULL,FULL,frame.svc.adj,frame.svc.adj,453,453,,,완전한 문장!,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":6}]",True
+DEG-13,the idea is too important for me to reject,ZERO,FULL,,frame.svc.adj,0,469,CREDIT|POWER,,완전한 문장!,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":6}]",True
+DEG-14,the idea is too important for him to reject,ZERO,FULL,,frame.svc.adj,0,453,CREDIT|POWER,,완전한 문장!,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":6}]",True
+DEG-15,the idea is too important for us to reject,ZERO,FULL,,frame.svc.adj,0,453,CREDIT|POWER,,완전한 문장!,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":6}]",True
+NP-09,the idea is too important for children to reject,FULL,FULL,frame.svc.adj,frame.svc.adj,463,453,GAP,,완전한 문장!,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":6}]",True
+NP-10,the idea is too important for the student to reject,FULL,FULL,frame.svc.adj,frame.svc.adj,496,486,GAP,,완전한 문장!,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":7}]",True
+CTRL-05,the idea is too difficult for them to reject,FULL,FULL,frame.svc.adj,frame.svc.adj,453,453,,,완전한 문장!,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":6}]",True
+DEG-16,the question is too simple for me to answer,ZERO,FULL,,frame.svc.adj,0,486,CREDIT|POWER,,완전한 문장!,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":6}]",True
+DEG-17,the question is too simple for him to answer,ZERO,FULL,,frame.svc.adj,0,469,CREDIT|POWER,,완전한 문장!,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":6}]",True
+DEG-18,the question is too simple for us to answer,ZERO,FULL,,frame.svc.adj,0,469,CREDIT|POWER,,완전한 문장!,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":6}]",True
+NP-11,the question is too simple for children to answer,FULL,FULL,frame.svc.adj,frame.svc.adj,479,469,GAP,,완전한 문장!,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":6}]",True
+NP-12,the question is too simple for the student to answer,FULL,FULL,frame.svc.adj,frame.svc.adj,514,504,GAP,,완전한 문장!,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":7}]",True
+CTRL-06,the question is too hard for them to answer,FULL,FULL,frame.svc.adj,frame.svc.adj,486,486,,,완전한 문장!,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":6}]",True
+OBJ-01,I find this problem easy to solve,UNSUPPORTED,FULL,,frame.svoc,,420,UNSUPPORTED,,완전한 문장!,"[{""fn"":""ADJECTIVE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":3,""actor"":-1}]",True
+OBJ-02,we find the problem hard to solve,UNSUPPORTED,FULL,,frame.svoc,,420,UNSUPPORTED,,완전한 문장!,"[{""fn"":""ADJECTIVE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":3,""actor"":-1}]",True
+OBJ-03,she finds this problem difficult to solve,UNSUPPORTED,FULL,,frame.svoc,,401,UNSUPPORTED,,완전한 문장!,"[{""fn"":""ADJECTIVE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":3,""actor"":-1}]",True
+OBJ-04,he found the problem hard to solve,UNSUPPORTED,FULL,,frame.svoc,,504,UNSUPPORTED,,완전한 문장!,"[{""fn"":""ADJECTIVE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":3,""actor"":-1}]",True
+OBJ-05,she makes this problem easy to solve,UNSUPPORTED,FULL,,frame.svoc,,420,UNSUPPORTED,,완전한 문장!,"[{""fn"":""ADJECTIVE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":3,""actor"":-1}]",True
+OBJ-06,they made the problem difficult to solve,UNSUPPORTED,FULL,,frame.svoc,,504,UNSUPPORTED,,완전한 문장!,"[{""fn"":""ADJECTIVE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":3,""actor"":-1}]",True
+OBJ-07,I find this book easy to read,FULL,FULL,frame.svoc,frame.svoc,420,420,GAP,,완전한 문장!,"[{""fn"":""ADJECTIVE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":3,""actor"":-1}]",True
+OBJ-08,he finds the game difficult to play,FULL,FULL,frame.svoc,frame.svoc,401,401,GAP,,완전한 문장!,"[{""fn"":""ADJECTIVE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":3,""actor"":-1}]",True
+OBJ-09,we find the question hard to answer,FULL,FULL,frame.svo,frame.svoc,320,436,FRAME|GAP,,완전한 문장!,"[{""fn"":""ADJECTIVE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":3,""actor"":-1}]",True
+OBJ-10,he makes this book easy to read,FULL,FULL,frame.svoc,frame.svoc,420,420,GAP,,완전한 문장!,"[{""fn"":""ADJECTIVE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":3,""actor"":-1}]",True
+OBJ-11,I make this game easy to play,FULL,FULL,frame.svoc,frame.svoc,436,436,GAP,,완전한 문장!,"[{""fn"":""ADJECTIVE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":3,""actor"":-1}]",True
+OBJ-12,they made the question hard to answer,FULL,FULL,frame.svo,frame.svoc,397,546,FRAME|GAP,,완전한 문장!,"[{""fn"":""ADJECTIVE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":3,""actor"":-1}]",True
+HARD-01,I find it hard to read books,FULL,FULL,frame.svo,frame.svoc,320,436,FRAME|ROLE|RUNE_OR_BOSS,,완전한 문장!,"[{""fn"":""ADJECTIVE_COMPLEMENT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+HARD-02,we find it hard to solve the problem,FULL,FULL,frame.svo,frame.svoc,332,455,FRAME|ROLE,,완전한 문장!,"[{""fn"":""ADJECTIVE_COMPLEMENT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+HARD-03,he finds it hard to be honest,FULL,FULL,frame.svo,frame.svoc,320,436,FRAME|ROLE,,완전한 문장!,"[{""fn"":""ADJECTIVE_COMPLEMENT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+HARD-04,my teacher finds it hard to write,FULL,FULL,frame.svo,frame.svoc,320,436,FRAME|ROLE,,완전한 문장!,"[{""fn"":""ADJECTIVE_COMPLEMENT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+HARD-05,I find it very hard to help people,FULL,FULL,frame.svo,frame.svoc,362,495,FRAME|ROLE,,완전한 문장!,"[{""fn"":""ADJECTIVE_COMPLEMENT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+HARD-06,I find it hard for children to read,FULL,FULL,frame.svo,frame.svoc,355,481,FRAME|ROLE,,완전한 문장!,"[{""fn"":""NOUN_MODIFIER"",""gap"":""OBJECT"",""antecedent"":5,""actor"":5}]",True
+HARD-07,she makes it hard to work,FULL,FULL,frame.svo,frame.svoc,231,420,FRAME|ROLE,,완전한 문장!,"[{""fn"":""ADJECTIVE_COMPLEMENT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+HARD-08,he made it hard to read,FULL,FULL,frame.svo,frame.svoc,352,481,FRAME|ROLE,,완전한 문장!,"[{""fn"":""ADJECTIVE_COMPLEMENT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+HARD-09,I find my homework hard,FULL,FULL,frame.svo,frame.svoc,185,250,FRAME|ROLE,,완전한 문장!,[],True
+HARD-10,they found the game hard,FULL,FULL,frame.svo,frame.svoc,199,270,FRAME|ROLE,,완전한 문장!,[],True
+HARD-11,I find this book really hard,FULL,FULL,frame.svo,frame.svoc,199,267,FRAME|ROLE,,완전한 문장!,[],True
+CONTENT-01,I have a dream that I will become a teacher,ZERO,FULL,,frame.svo,0,378,CREDIT|POWER,,완전한 문장!,[],True
+CONTENT-02,he has a dream that he will help people,ZERO,FULL,,frame.svo,0,334,CREDIT|POWER,,완전한 문장!,[],True
+CONTENT-03,she has a dream that she will be a teacher,ZERO,FULL,,frame.svo,0,356,CREDIT|POWER,,완전한 문장!,[],True
+CONTENT-04,I had a dream that I was at school,ZERO,FULL,,frame.svo,0,355,CREDIT|POWER,,완전한 문장!,[],True
+CONTENT-05,he had a dream that he was a child,ZERO,FULL,,frame.svo,0,324,CREDIT|POWER,,완전한 문장!,[],True
+CONTENT-06,I have a dream that I can help people,ZERO,FULL,,frame.svo,0,297,CREDIT|POWER,,완전한 문장!,[],True
+CONTENT-07,I accept the idea that children can help us,ZERO,FULL,,frame.svo,0,261,CREDIT|POWER,,완전한 문장!,[],True
+CONTENT-08,I reject the idea that books are bad,ZERO,FULL,,frame.svo,0,234,CREDIT|POWER,,완전한 문장!,[],True
+CONTENT-09,I like the idea that children can be teachers,ZERO,FULL,,frame.svo,0,270,CREDIT|POWER,,완전한 문장!,[],True
+CONTENT-10,the idea that he will come is interesting,ZERO,FULL,,frame.svc.adj,0,249,CREDIT|POWER,,완전한 문장!,[],True
+CONTENT-11,the idea that children need time is important,ZERO,FULL,,frame.svc.adj,0,200,CREDIT|POWER,,완전한 문장!,[],True
+CONTENT-12,the idea that he can help us is good,ZERO,FULL,,frame.svc.adj,0,232,CREDIT|POWER,,완전한 문장!,[],True
+CONTENT-13,the chance that he will come is good,ZERO,FULL,,frame.svc.adj,0,249,CREDIT|POWER,,완전한 문장!,[],True
+DUP-01,I find this book easy to read it,FULL,MINOR,frame.svoc,frame.svoc,455,360,FALSE_FULL|NO_DIAGNOSIS,DUPLICATE_OBJECT,8번째 it → 삭제 · 앞에 나온 this book 부분이 read의 목적어예요. 뒤의 it 카드를 빼세요.,"[{""fn"":""ADJECTIVE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":3,""actor"":-1}]",True
+DUP-02,he finds this game difficult to play it,FULL,MINOR,frame.svoc,frame.svoc,436,343,FALSE_FULL|NO_DIAGNOSIS,DUPLICATE_OBJECT,8번째 it → 삭제 · 앞에 나온 this game 부분이 play의 목적어예요. 뒤의 it 카드를 빼세요.,"[{""fn"":""ADJECTIVE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":3,""actor"":-1}]",True
+DUP-03,she finds the question easy to answer it,FULL,MINOR,frame.svoc,frame.svoc,455,360,FALSE_FULL|NO_DIAGNOSIS,DUPLICATE_OBJECT,8번째 it → 삭제 · 앞에 나온 the question 부분이 answer의 목적어예요. 뒤의 it 카드를 빼세요.,"[{""fn"":""ADJECTIVE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":3,""actor"":-1}]",True
+DUP-04,we find the problem hard to solve it,FULL,MINOR,frame.svo,frame.svoc,332,360,FALSE_FULL|NO_DIAGNOSIS,DUPLICATE_OBJECT,8번째 it → 삭제 · 앞에 나온 the problem 부분이 solve의 목적어예요. 뒤의 it 카드를 빼세요.,"[{""fn"":""ADJECTIVE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":3,""actor"":-1}]",True
+DUP-05,the problem is easy for me to solve it,MINOR,MINOR,frame.svc.adj,frame.svc.adj,247,247,,DUPLICATE_OBJECT,9번째 it → 삭제 · 앞에 나온 the problem 부분이 solve의 목적어예요. 뒤의 it 카드를 빼세요.,"[{""fn"":""ADJECTIVE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":5}]",True
+DUP-06,the book is too difficult for him to read it,MINOR,MINOR,frame.svc.adj,frame.svc.adj,382,382,,DUPLICATE_OBJECT,10번째 it → 삭제 · 앞에 나온 the book 부분이 read의 목적어예요. 뒤의 it 카드를 빼세요.,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":6}]",True
+NEG-01,I have a book that he likes it,ZERO,ZERO,,,0,0,,DUPLICATE_OBJECT,앞에서 연결한 목적어와 동사 뒤의 목적어가 같은 자리에 겹칩니다.,[],True
+NEG-02,I have a friend that he is a teacher,ZERO,ZERO,,,0,0,,MISSING_REQUIRED_COMPLEMENT,동사에 필요한 목적어나 보어가 없습니다.,[],True
+NEG-03,I have a dream that I,ZERO,ZERO,,,0,0,,MISSING_REQUIRED_COMPLEMENT,동사에 필요한 목적어나 보어가 없습니다.,[],True
+NEG-04,the idea that he will is important,ZERO,ZERO,,,0,0,,CORE_WORD_ORDER,문장 순서를 확인하세요.,[],True
+NEG-05,he has a dream that she,ZERO,ZERO,,,0,0,,MISSING_REQUIRED_COMPLEMENT,동사에 필요한 목적어나 보어가 없습니다.,[],True
+NEG-06,the problem is easy for he to solve,MINOR,MINOR,frame.svc.adj,frame.svc.adj,238,238,,PRONOUN_CASE,문장 구조 확인,"[{""fn"":""ADJECTIVE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":5}]",True
+NEG-07,the question is too difficult for I to answer,MINOR,MINOR,frame.svc.adj,frame.svc.adj,410,410,,PRONOUN_CASE,문장 구조 확인,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":6}]",True
+NEG-08,I find it easy to reads,MINOR,MINOR,frame.svoc,frame.svoc,256,256,,INFINITIVE_BASE_REQUIRED,문장 구조 확인,"[{""fn"":""ADJECTIVE_COMPLEMENT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+NEG-09,I want he to come,MINOR,MINOR,frame.svoc,frame.svoc,308,308,,PRONOUN_CASE,문장 구조 확인,"[{""fn"":""OBJECT_COMPLEMENT"",""gap"":null,""antecedent"":-1,""actor"":2}]",True
+NEG-10,he can reads books,MINOR,MINOR,frame.svo,frame.svo,108,108,,AUXILIARY_FORM_REQUIRED,문장 구조 확인,[],True
+NEG-11,I will to go to school,MINOR,MINOR,frame.sv,frame.sv,132,132,,MODAL_BASE_REQUIRED,조동사 다음에는 to 없이 동사원형을 써요.,[],True
+NEG-12,he enjoys to read books,LOCAL,LOCAL,,,71,71,,GERUND_REQUIRED,enjoys 뒤에는 동명사를 써요. to read → reading 형태로 바꿔 보세요.,[],True
+KEEP-01,I feel what people think,FULL,FULL,frame.svo,frame.svo,162,162,,,완전한 문장!,[],True
+KEEP-02,I have shown him that the courage is really important and healthy,FULL,FULL,frame.svoo,frame.svoo,925,925,,,완전한 문장!,[],True
+KEEP-03,it is really healthy to have a dream,FULL,FULL,frame.svc.adj,frame.svc.adj,318,318,,,완전한 문장!,"[{""fn"":""SUBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+KEEP-04,it is kind of him to help me,FULL,FULL,frame.svc.adj,frame.svc.adj,302,302,,,완전한 문장!,"[{""fn"":""SUBJECT"",""gap"":null,""antecedent"":-1,""actor"":4}]",True
+KEEP-05,I know what to do,FULL,FULL,frame.svo,frame.svo,264,264,,,완전한 문장!,"[{""fn"":""OBJECT"",""gap"":""OBJECT"",""antecedent"":2,""actor"":-1}]",True
+KEEP-06,he knows where to go,FULL,FULL,frame.svo,frame.svo,252,252,,,완전한 문장!,"[{""fn"":""OBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+KEEP-07,I know who to give the book to,FULL,FULL,frame.svo,frame.svo,388,388,,,완전한 문장!,"[{""fn"":""OBJECT"",""gap"":""PREPOSITION_OBJECT"",""antecedent"":2,""actor"":-1}]",True
+KEEP-08,he has to do his homework,FULL,FULL,frame.svo,frame.svo,198,198,,,완전한 문장!,[],True
+KEEP-09,I feel like reading a book,FULL,FULL,frame.svc.np,frame.svc.np,234,234,,,완전한 문장!,"[{""fn"":""PREPOSITION_OBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+KEEP-10,I like books better than games,FULL,FULL,frame.svo,frame.svo,345,345,,,완전한 문장!,[],True
+KEEP-11,I know him better than she does,FULL,FULL,frame.svo,frame.svo,377,377,,,완전한 문장!,[],True
+KEEP-12,I enjoy helping people solve problems,FULL,FULL,frame.svo,frame.svo,252,252,,,완전한 문장!,"[{""fn"":""OBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1},{""fn"":""OBJECT_COMPLEMENT"",""gap"":null,""antecedent"":-1,""actor"":3}]",True
+KEEP-13,reading books makes me happy,FULL,FULL,frame.svoc,frame.svoc,331,331,,,완전한 문장!,"[{""fn"":""SUBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+KEEP-14,he is good at writing stories,FULL,FULL,frame.svc.adj,frame.svc.adj,222,222,,,완전한 문장!,"[{""fn"":""PREPOSITION_OBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+KEEP-15,I was given a book by him,FULL,FULL,frame.svo,frame.svo,456,456,,,완전한 문장!,[],True
+KEEP-16,I helped him do his homework,FULL,FULL,frame.svoc,frame.svoc,300,300,,,완전한 문장!,"[{""fn"":""OBJECT_COMPLEMENT"",""gap"":null,""antecedent"":-1,""actor"":2}]",True
+KEEP-17,we will go home when he comes,FULL,FULL,frame.sv,frame.sv,278,278,,,완전한 문장!,[],True
+KEEP-18,I want to read a book that makes me happy,FULL,FULL,frame.svo,frame.svo,882,882,,,완전한 문장!,"[{""fn"":""OBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+KEEP-19,the book I bought is interesting,FULL,FULL,frame.svc.adj,frame.svc.adj,402,402,,,완전한 문장!,[],True
+KEEP-20,I know that she was a child,FULL,FULL,frame.svo,frame.svo,432,432,,,완전한 문장!,[],True
+KEEP-21,I think that I will be a teacher,FULL,FULL,frame.svo,frame.svo,483,483,,,완전한 문장!,[],True
+KEEP-22,I have a dream of becoming a teacher,FULL,FULL,frame.svo,frame.svo,350,350,,,완전한 문장!,"[{""fn"":""PREPOSITION_OBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+KEEP-23,I am too tired to run,FULL,FULL,frame.svc.adj,frame.svc.adj,369,369,,,완전한 문장!,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+KEEP-24,he is old enough to go to school,FULL,FULL,frame.svc.adj,frame.svc.adj,479,479,,,완전한 문장!,"[{""fn"":""DEGREE_COMPLEMENT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+KEEP-25,I find it easy to read books,FULL,FULL,frame.svoc,frame.svoc,420,420,,,완전한 문장!,"[{""fn"":""ADJECTIVE_COMPLEMENT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+KEEP-26,I find it difficult to read,FULL,FULL,frame.svoc,frame.svoc,385,385,,,완전한 문장!,"[{""fn"":""ADJECTIVE_COMPLEMENT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+KEEP-27,I have a book to read,FULL,FULL,frame.svo,frame.svo,289,289,,,완전한 문장!,"[{""fn"":""NOUN_MODIFIER"",""gap"":""OBJECT"",""antecedent"":3,""actor"":3}]",True
+KEEP-28,I have a friend who can help me,FULL,FULL,frame.svo,frame.svo,522,522,,,완전한 문장!,[],True
+KEEP-29,he made me happy,FULL,FULL,frame.svoc,frame.svoc,254,254,,,완전한 문장!,[],True
+KEEP-30,the problem is hard to solve,FULL,FULL,frame.svc.adj,frame.svc.adj,246,246,,,완전한 문장!,"[{""fn"":""ADJECTIVE_COMPLEMENT"",""gap"":""DIRECT_OBJECT"",""antecedent"":1,""actor"":-1}]",True
+KEEP-31,I find reading books hard,FULL,FULL,frame.svoc,frame.svoc,331,331,,,완전한 문장!,"[{""fn"":""OBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+KEEP-32,he works hard,FULL,FULL,frame.sv,frame.sv,96,96,,,완전한 문장!,[],True
+KEEP-33,I have a dream that makes me happy,FULL,FULL,frame.svo,frame.svo,558,558,,,완전한 문장!,[],True
+KEEP-34,I have a dream that I remember,FULL,FULL,frame.svo,frame.svo,486,486,,,완전한 문장!,[],True
+KEEP-35,I remember the idea that she showed me,FULL,FULL,frame.svo,frame.svo,582,582,,,완전한 문장!,[],True
+KEEP-36,I know what makes him happy,FULL,FULL,frame.svo,frame.svo,207,207,,,완전한 문장!,[],True
+OBL-1,she has to read the book,FULL,FULL,frame.svo,frame.svo,198,198,,,완전한 문장!,[],True
+GER-S-1,reading the book is important,FULL,FULL,frame.svc.adj,frame.svc.adj,190,190,,,완전한 문장!,"[{""fn"":""SUBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+GER-O-1,we enjoy reading the book,FULL,FULL,frame.svo,frame.svo,201,201,,,완전한 문장!,"[{""fn"":""OBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+GER-P-1,he is good at reading the book,FULL,FULL,frame.svc.adj,frame.svc.adj,245,245,,,완전한 문장!,"[{""fn"":""PREPOSITION_OBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+IT-1,it is necessary for us to read the book,FULL,FULL,frame.svc.adj,frame.svc.adj,302,302,,,완전한 문장!,"[{""fn"":""SUBJECT"",""gap"":null,""antecedent"":-1,""actor"":4}]",True
+WATCH-1,I saw him read the book,FULL,FULL,frame.svoc,frame.svoc,300,300,,,완전한 문장!,"[{""fn"":""OBJECT_COMPLEMENT"",""gap"":null,""antecedent"":-1,""actor"":2}]",True
+ALLOW-1,the teacher allows us to read the book,FULL,FULL,frame.svoc,frame.svoc,436,436,,,완전한 문장!,"[{""fn"":""OBJECT_COMPLEMENT"",""gap"":null,""antecedent"":-1,""actor"":3}]",True
+HELP-1,they helped me read the book,FULL,FULL,frame.svoc,frame.svoc,300,300,,,완전한 문장!,"[{""fn"":""OBJECT_COMPLEMENT"",""gap"":null,""antecedent"":-1,""actor"":2}]",True
+IND-1,we know who can read the book,FULL,FULL,frame.svo,frame.svo,207,207,,,완전한 문장!,[],True
+WH-1,she knows where to read the book,FULL,FULL,frame.svo,frame.svo,302,302,,,완전한 문장!,"[{""fn"":""OBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+PASSIVE-1,the book was read by a student,FULL,FULL,frame.sv,frame.sv,303,303,,,완전한 문장!,[],True
+PERFECT-1,the student has read the book,FULL,FULL,frame.svo,frame.svo,252,252,,,완전한 문장!,[],True
+CONDITION-1,we will be happy if they read the book,FULL,FULL,frame.svc.adj,frame.svc.adj,517,517,,,완전한 문장!,[],True
+REL-1,I know a student who can read the book,FULL,FULL,frame.svo,frame.svo,504,504,,,완전한 문장!,[],True
+COMP-1,I want to read the book that my teacher likes,FULL,FULL,frame.svo,frame.svo,856,856,,,완전한 문장!,"[{""fn"":""OBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+AFTER-1,the teacher will help us when we read the book,FULL,FULL,frame.svo,frame.svo,500,500,,,완전한 문장!,[],True
+BAD-CAN-1,he can to read the book,MINOR,MINOR,frame.svo,frame.svo,122,122,,MODAL_BASE_REQUIRED,조동사 다음에는 to 없이 동사원형을 써요.,[],True
+BAD-AGREE-1,they has to read the book,MINOR,MINOR,frame.svo,frame.svo,158,158,,SUBJECT_VERB_AGREEMENT,문장 구조 확인,[],True
+OBL-2,she has to write the story,FULL,FULL,frame.svo,frame.svo,198,198,,,완전한 문장!,[],True
+GER-S-2,writing the story is important,FULL,FULL,frame.svc.adj,frame.svc.adj,190,190,,,완전한 문장!,"[{""fn"":""SUBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+GER-O-2,we enjoy writing the story,FULL,FULL,frame.svo,frame.svo,201,201,,,완전한 문장!,"[{""fn"":""OBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+GER-P-2,he is good at writing the story,FULL,FULL,frame.svc.adj,frame.svc.adj,245,245,,,완전한 문장!,"[{""fn"":""PREPOSITION_OBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+IT-2,it is necessary for us to write the story,FULL,FULL,frame.svc.adj,frame.svc.adj,302,302,,,완전한 문장!,"[{""fn"":""SUBJECT"",""gap"":null,""antecedent"":-1,""actor"":4}]",True
+WATCH-2,I saw him write the story,FULL,FULL,frame.svoc,frame.svoc,300,300,,,완전한 문장!,"[{""fn"":""OBJECT_COMPLEMENT"",""gap"":null,""antecedent"":-1,""actor"":2}]",True
+ALLOW-2,the teacher allows us to write the story,FULL,FULL,frame.svoc,frame.svoc,436,436,,,완전한 문장!,"[{""fn"":""OBJECT_COMPLEMENT"",""gap"":null,""antecedent"":-1,""actor"":3}]",True
+HELP-2,they helped me write the story,FULL,FULL,frame.svoc,frame.svoc,300,300,,,완전한 문장!,"[{""fn"":""OBJECT_COMPLEMENT"",""gap"":null,""antecedent"":-1,""actor"":2}]",True
+IND-2,we know who can write the story,FULL,FULL,frame.svo,frame.svo,207,207,,,완전한 문장!,[],True
+WH-2,she knows where to write the story,FULL,FULL,frame.svo,frame.svo,302,302,,,완전한 문장!,"[{""fn"":""OBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+PASSIVE-2,the story was written by a student,FULL,FULL,frame.sv,frame.sv,303,303,,,완전한 문장!,[],True
+PERFECT-2,the student has written the story,FULL,FULL,frame.svo,frame.svo,252,252,,,완전한 문장!,[],True
+CONDITION-2,we will be happy if they write the story,FULL,FULL,frame.svc.adj,frame.svc.adj,517,517,,,완전한 문장!,[],True
+REL-2,I know a student who can write the story,FULL,FULL,frame.svo,frame.svo,504,504,,,완전한 문장!,[],True
+COMP-2,I want to write the story that my teacher likes,FULL,FULL,frame.svo,frame.svo,856,856,,,완전한 문장!,"[{""fn"":""OBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+AFTER-2,the teacher will help us when we write the story,FULL,FULL,frame.svo,frame.svo,500,500,,,완전한 문장!,[],True
+BAD-CAN-2,he can to write the story,MINOR,MINOR,frame.svo,frame.svo,122,122,,MODAL_BASE_REQUIRED,조동사 다음에는 to 없이 동사원형을 써요.,[],True
+BAD-AGREE-2,they has to write the story,MINOR,MINOR,frame.svo,frame.svo,158,158,,SUBJECT_VERB_AGREEMENT,문장 구조 확인,[],True
+OBL-3,she has to solve the problem,FULL,FULL,frame.svo,frame.svo,198,198,,,완전한 문장!,[],True
+GER-S-3,solving the problem is important,FULL,FULL,frame.svc.adj,frame.svc.adj,190,190,,,완전한 문장!,"[{""fn"":""SUBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+GER-O-3,we enjoy solving the problem,FULL,FULL,frame.svo,frame.svo,201,201,,,완전한 문장!,"[{""fn"":""OBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+GER-P-3,he is good at solving the problem,FULL,FULL,frame.svc.adj,frame.svc.adj,245,245,,,완전한 문장!,"[{""fn"":""PREPOSITION_OBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+IT-3,it is necessary for us to solve the problem,FULL,FULL,frame.svc.adj,frame.svc.adj,302,302,,,완전한 문장!,"[{""fn"":""SUBJECT"",""gap"":null,""antecedent"":-1,""actor"":4}]",True
+WATCH-3,I saw him solve the problem,FULL,FULL,frame.svoc,frame.svoc,300,300,,,완전한 문장!,"[{""fn"":""OBJECT_COMPLEMENT"",""gap"":null,""antecedent"":-1,""actor"":2}]",True
+ALLOW-3,the teacher allows us to solve the problem,FULL,FULL,frame.svoc,frame.svoc,436,436,,,완전한 문장!,"[{""fn"":""OBJECT_COMPLEMENT"",""gap"":null,""antecedent"":-1,""actor"":3}]",True
+HELP-3,they helped me solve the problem,FULL,FULL,frame.svoc,frame.svoc,300,300,,,완전한 문장!,"[{""fn"":""OBJECT_COMPLEMENT"",""gap"":null,""antecedent"":-1,""actor"":2}]",True
+IND-3,we know who can solve the problem,FULL,FULL,frame.svo,frame.svo,207,207,,,완전한 문장!,[],True
+WH-3,she knows where to solve the problem,FULL,FULL,frame.svo,frame.svo,302,302,,,완전한 문장!,"[{""fn"":""OBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+PASSIVE-3,the problem was solved by a student,FULL,FULL,frame.sv,frame.sv,303,303,,,완전한 문장!,[],True
+PERFECT-3,the student has solved the problem,FULL,FULL,frame.svo,frame.svo,252,252,,,완전한 문장!,[],True
+CONDITION-3,we will be happy if they solve the problem,FULL,FULL,frame.svc.adj,frame.svc.adj,517,517,,,완전한 문장!,[],True
+REL-3,I know a student who can solve the problem,FULL,FULL,frame.svo,frame.svo,504,504,,,완전한 문장!,[],True
+COMP-3,I want to solve the problem that my teacher likes,FULL,FULL,frame.svo,frame.svo,856,856,,,완전한 문장!,"[{""fn"":""OBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+AFTER-3,the teacher will help us when we solve the problem,FULL,FULL,frame.svo,frame.svo,500,500,,,완전한 문장!,[],True
+BAD-CAN-3,he can to solve the problem,MINOR,MINOR,frame.svo,frame.svo,122,122,,MODAL_BASE_REQUIRED,조동사 다음에는 to 없이 동사원형을 써요.,[],True
+BAD-AGREE-3,they has to solve the problem,MINOR,MINOR,frame.svo,frame.svo,158,158,,SUBJECT_VERB_AGREEMENT,문장 구조 확인,[],True
+OBL-4,she has to play the game,FULL,FULL,frame.svo,frame.svo,198,198,,,완전한 문장!,[],True
+GER-S-4,playing the game is important,FULL,FULL,frame.svc.adj,frame.svc.adj,190,190,,,완전한 문장!,"[{""fn"":""SUBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+GER-O-4,we enjoy playing the game,FULL,FULL,frame.svo,frame.svo,201,201,,,완전한 문장!,"[{""fn"":""OBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+GER-P-4,he is good at playing the game,FULL,FULL,frame.svc.adj,frame.svc.adj,245,245,,,완전한 문장!,"[{""fn"":""PREPOSITION_OBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+IT-4,it is necessary for us to play the game,FULL,FULL,frame.svc.adj,frame.svc.adj,302,302,,,완전한 문장!,"[{""fn"":""SUBJECT"",""gap"":null,""antecedent"":-1,""actor"":4}]",True
+WATCH-4,I saw him play the game,FULL,FULL,frame.svoc,frame.svoc,300,300,,,완전한 문장!,"[{""fn"":""OBJECT_COMPLEMENT"",""gap"":null,""antecedent"":-1,""actor"":2}]",True
+ALLOW-4,the teacher allows us to play the game,FULL,FULL,frame.svoc,frame.svoc,436,436,,,완전한 문장!,"[{""fn"":""OBJECT_COMPLEMENT"",""gap"":null,""antecedent"":-1,""actor"":3}]",True
+HELP-4,they helped me play the game,FULL,FULL,frame.svoc,frame.svoc,300,300,,,완전한 문장!,"[{""fn"":""OBJECT_COMPLEMENT"",""gap"":null,""antecedent"":-1,""actor"":2}]",True
+IND-4,we know who can play the game,FULL,FULL,frame.svo,frame.svo,207,207,,,완전한 문장!,[],True
+WH-4,she knows where to play the game,FULL,FULL,frame.svo,frame.svo,302,302,,,완전한 문장!,"[{""fn"":""OBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+PASSIVE-4,the game was played by a student,FULL,FULL,frame.sv,frame.sv,303,303,,,완전한 문장!,[],True
+PERFECT-4,the student has played the game,FULL,FULL,frame.svo,frame.svo,252,252,,,완전한 문장!,[],True
+CONDITION-4,we will be happy if they play the game,FULL,FULL,frame.svc.adj,frame.svc.adj,517,517,,,완전한 문장!,[],True
+REL-4,I know a student who can play the game,FULL,FULL,frame.svo,frame.svo,504,504,,,완전한 문장!,[],True
+COMP-4,I want to play the game that my teacher likes,FULL,FULL,frame.svo,frame.svo,856,856,,,완전한 문장!,"[{""fn"":""OBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+AFTER-4,the teacher will help us when we play the game,FULL,FULL,frame.svo,frame.svo,500,500,,,완전한 문장!,[],True
+BAD-CAN-4,he can to play the game,MINOR,MINOR,frame.svo,frame.svo,122,122,,MODAL_BASE_REQUIRED,조동사 다음에는 to 없이 동사원형을 써요.,[],True
+BAD-AGREE-4,they has to play the game,MINOR,MINOR,frame.svo,frame.svo,158,158,,SUBJECT_VERB_AGREEMENT,문장 구조 확인,[],True
+OBL-5,she has to clean the room,FULL,FULL,frame.svo,frame.svo,207,207,,,완전한 문장!,[],True
+GER-S-5,cleaning the room is important,FULL,FULL,frame.svc.adj,frame.svc.adj,201,201,,,완전한 문장!,"[{""fn"":""SUBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+GER-O-5,we enjoy cleaning the room,FULL,FULL,frame.svo,frame.svo,214,214,,,완전한 문장!,"[{""fn"":""OBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+GER-P-5,he is good at cleaning the room,FULL,FULL,frame.svc.adj,frame.svc.adj,256,256,,,완전한 문장!,"[{""fn"":""PREPOSITION_OBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+IT-5,it is necessary for us to clean the room,FULL,FULL,frame.svc.adj,frame.svc.adj,313,313,,,완전한 문장!,"[{""fn"":""SUBJECT"",""gap"":null,""antecedent"":-1,""actor"":4}]",True
+WATCH-5,I saw him clean the room,FULL,FULL,frame.svoc,frame.svoc,314,314,,,완전한 문장!,"[{""fn"":""OBJECT_COMPLEMENT"",""gap"":null,""antecedent"":-1,""actor"":2}]",True
+ALLOW-5,the teacher allows us to clean the room,FULL,FULL,frame.svoc,frame.svoc,455,455,,,완전한 문장!,"[{""fn"":""OBJECT_COMPLEMENT"",""gap"":null,""antecedent"":-1,""actor"":3}]",True
+HELP-5,they helped me clean the room,FULL,FULL,frame.svoc,frame.svoc,314,314,,,완전한 문장!,"[{""fn"":""OBJECT_COMPLEMENT"",""gap"":null,""antecedent"":-1,""actor"":2}]",True
+IND-5,we know who can clean the room,FULL,FULL,frame.svo,frame.svo,216,216,,,완전한 문장!,[],True
+WH-5,she knows where to clean the room,FULL,FULL,frame.svo,frame.svo,315,315,,,완전한 문장!,"[{""fn"":""OBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+PASSIVE-5,the room was cleaned by a student,FULL,FULL,frame.sv,frame.sv,317,317,,,완전한 문장!,[],True
+PERFECT-5,the student has cleaned the room,FULL,FULL,frame.svo,frame.svo,264,264,,,완전한 문장!,[],True
+CONDITION-5,we will be happy if they clean the room,FULL,FULL,frame.svc.adj,frame.svc.adj,535,535,,,완전한 문장!,[],True
+REL-5,I know a student who can clean the room,FULL,FULL,frame.svo,frame.svo,522,522,,,완전한 문장!,[],True
+COMP-5,I want to clean the room that my teacher likes,FULL,FULL,frame.svo,frame.svo,882,882,,,완전한 문장!,"[{""fn"":""OBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+AFTER-5,the teacher will help us when we clean the room,FULL,FULL,frame.svo,frame.svo,518,518,,,완전한 문장!,[],True
+BAD-CAN-5,he can to clean the room,MINOR,MINOR,frame.svo,frame.svo,129,129,,MODAL_BASE_REQUIRED,조동사 다음에는 to 없이 동사원형을 써요.,[],True
+BAD-AGREE-5,they has to clean the room,MINOR,MINOR,frame.svo,frame.svo,165,165,,SUBJECT_VERB_AGREEMENT,문장 구조 확인,[],True
+OBL-6,she has to answer the question,FULL,FULL,frame.svo,frame.svo,207,207,,,완전한 문장!,[],True
+GER-S-6,answering the question is important,FULL,FULL,frame.svc.adj,frame.svc.adj,201,201,,,완전한 문장!,"[{""fn"":""SUBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+GER-O-6,we enjoy answering the question,FULL,FULL,frame.svo,frame.svo,214,214,,,완전한 문장!,"[{""fn"":""OBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+GER-P-6,he is good at answering the question,FULL,FULL,frame.svc.adj,frame.svc.adj,256,256,,,완전한 문장!,"[{""fn"":""PREPOSITION_OBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+IT-6,it is necessary for us to answer the question,FULL,FULL,frame.svc.adj,frame.svc.adj,313,313,,,완전한 문장!,"[{""fn"":""SUBJECT"",""gap"":null,""antecedent"":-1,""actor"":4}]",True
+WATCH-6,I saw him answer the question,FULL,FULL,frame.svoc,frame.svoc,314,314,,,완전한 문장!,"[{""fn"":""OBJECT_COMPLEMENT"",""gap"":null,""antecedent"":-1,""actor"":2}]",True
+ALLOW-6,the teacher allows us to answer the question,FULL,FULL,frame.svoc,frame.svoc,455,455,,,완전한 문장!,"[{""fn"":""OBJECT_COMPLEMENT"",""gap"":null,""antecedent"":-1,""actor"":3}]",True
+HELP-6,they helped me answer the question,FULL,FULL,frame.svoc,frame.svoc,314,314,,,완전한 문장!,"[{""fn"":""OBJECT_COMPLEMENT"",""gap"":null,""antecedent"":-1,""actor"":2}]",True
+IND-6,we know who can answer the question,FULL,FULL,frame.svo,frame.svo,216,216,,,완전한 문장!,[],True
+WH-6,she knows where to answer the question,FULL,FULL,frame.svo,frame.svo,315,315,,,완전한 문장!,"[{""fn"":""OBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+PASSIVE-6,the question was answered by a student,FULL,FULL,frame.sv,frame.sv,317,317,,,완전한 문장!,[],True
+PERFECT-6,the student has answered the question,FULL,FULL,frame.svo,frame.svo,264,264,,,완전한 문장!,[],True
+CONDITION-6,we will be happy if they answer the question,FULL,FULL,frame.svc.adj,frame.svc.adj,535,535,,,완전한 문장!,[],True
+REL-6,I know a student who can answer the question,FULL,FULL,frame.svo,frame.svo,522,522,,,완전한 문장!,[],True
+COMP-6,I want to answer the question that my teacher likes,FULL,FULL,frame.svo,frame.svo,882,882,,,완전한 문장!,"[{""fn"":""OBJECT"",""gap"":null,""antecedent"":-1,""actor"":-1}]",True
+AFTER-6,the teacher will help us when we answer the question,FULL,FULL,frame.svo,frame.svo,518,518,,,완전한 문장!,[],True
+BAD-CAN-6,he can to answer the question,MINOR,MINOR,frame.svo,frame.svo,129,129,,MODAL_BASE_REQUIRED,조동사 다음에는 to 없이 동사원형을 써요.,[],True
+BAD-AGREE-6,they has to answer the question,MINOR,MINOR,frame.svo,frame.svo,165,165,,SUBJECT_VERB_AGREEMENT,문장 구조 확인,[],True
+Extra degree,This book was too old for us to read,MINOR,FULL,frame.sv,frame.svc.adj,,,grade or evidence,,,"[[['DEGREE_COMPLEMENT', 'DIRECT_OBJECT', 1, 6]], ['MAIN', 'NONFINITE']]",True
+Extra degree,My story is interesting enough for her to read,ZERO,FULL,,frame.svc.adj,,,grade or evidence,,,"[[['DEGREE_COMPLEMENT', 'DIRECT_OBJECT', 1, 6]], ['MAIN', 'NONFINITE']]",True
+Extra degree,The questions are simple enough for him to answer,ZERO,FULL,,frame.svc.adj,,,grade or evidence,,,"[[['DEGREE_COMPLEMENT', 'DIRECT_OBJECT', 1, 6]], ['MAIN', 'NONFINITE']]",True
+Extra degree,That game is too difficult for the students to play,FULL,FULL,frame.svc.adj,frame.svc.adj,,,,,,"[[['DEGREE_COMPLEMENT', 'DIRECT_OBJECT', 1, 7]], ['MAIN', 'NONFINITE']]",True
+Extra degree,My idea was too important for them to reject,ZERO,FULL,,frame.svc.adj,,,grade or evidence,,,"[[['DEGREE_COMPLEMENT', 'DIRECT_OBJECT', 1, 6]], ['MAIN', 'NONFINITE']]",True
+Extra degree,The problem will be simple enough for you to solve,ZERO,FULL,,frame.svc.adj,,,grade or evidence,,,"[[['DEGREE_COMPLEMENT', 'DIRECT_OBJECT', 1, 7]], ['MAIN', 'NONFINITE']]",True
+Extra degree,The story was too old for she to read,ZERO,MINOR,,frame.svc.adj,,,,PRONOUN_CASE,,"[[['DEGREE_COMPLEMENT', 'DIRECT_OBJECT', 1, 6]], ['MAIN', 'NONFINITE']]",True
+Extra degree,My book is interesting enough for he to read,ZERO,MINOR,,frame.svc.adj,,,,PRONOUN_CASE,,"[[['DEGREE_COMPLEMENT', 'DIRECT_OBJECT', 1, 6]], ['MAIN', 'NONFINITE']]",True
+Extra degree,The game is simple enough for us to plays,ZERO,MINOR,,frame.svc.adj,,,,INFINITIVE_BASE_REQUIRED,,"[[['DEGREE_COMPLEMENT', 'DIRECT_OBJECT', 1, 6]], ['MAIN', 'NONFINITE']]",True
+Extra object,They find my story difficult to read,FULL,FULL,frame.svoc,frame.svoc,,,grade or evidence,,,"[[['ADJECTIVE_COMPLEMENT', 'DIRECT_OBJECT', 3, -1]], ['MAIN', 'NONFINITE']]",True
+Extra object,She found the question easy to answer,FULL,FULL,frame.svoc,frame.svoc,,,grade or evidence,,,"[[['ADJECTIVE_COMPLEMENT', 'DIRECT_OBJECT', 3, -1]], ['MAIN', 'NONFINITE']]",True
+Extra object,We will make this game easy to play,FULL,FULL,frame.svoc,frame.svoc,,,grade or evidence,,,"[[['ADJECTIVE_COMPLEMENT', 'DIRECT_OBJECT', 4, -1]], ['MAIN', 'NONFINITE']]",True
+Extra object,My friend finds that problem easy to solve,UNSUPPORTED,FULL,,frame.svoc,,,grade or evidence,,,"[[['ADJECTIVE_COMPLEMENT', 'DIRECT_OBJECT', 4, -1]], ['MAIN', 'NONFINITE']]",True
+Extra object,I found the problem difficult to solve,UNSUPPORTED,FULL,,frame.svoc,,,grade or evidence,,,"[[['ADJECTIVE_COMPLEMENT', 'DIRECT_OBJECT', 3, -1]], ['MAIN', 'NONFINITE']]",True
+Extra object,The teacher makes the question easy to answer,FULL,FULL,frame.svoc,frame.svoc,,,grade or evidence,,,"[[['ADJECTIVE_COMPLEMENT', 'DIRECT_OBJECT', 4, -1]], ['MAIN', 'NONFINITE']]",True
+Extra object,We find my story difficult to read it,FULL,MINOR,frame.svoc,frame.svoc,,,grade or evidence,DUPLICATE_OBJECT,,"[[['ADJECTIVE_COMPLEMENT', 'DIRECT_OBJECT', 3, -1]], ['MAIN', 'NONFINITE']]",True
+Extra object,She made the problem easy to solve it,FULL,MINOR,frame.svoc,frame.svoc,,,grade or evidence,DUPLICATE_OBJECT,,"[[['ADJECTIVE_COMPLEMENT', 'DIRECT_OBJECT', 3, -1]], ['MAIN', 'NONFINITE']]",True
+Extra object,They find the question difficult to answer it,FULL,MINOR,frame.svoc,frame.svoc,,,grade or evidence,DUPLICATE_OBJECT,,"[[['ADJECTIVE_COMPLEMENT', 'DIRECT_OBJECT', 3, -1]], ['MAIN', 'NONFINITE']]",True
+Extra adjective,My friends find it hard to be brave,FULL,FULL,frame.svo,frame.svoc,,,grade or evidence,,,"[[['ADJECTIVE_COMPLEMENT', None, -1, -1]], ['MAIN', 'NONFINITE']]",True
+Extra adjective,She found it very hard to write stories,FULL,FULL,frame.svo,frame.svoc,,,grade or evidence,,,"[[['ADJECTIVE_COMPLEMENT', None, -1, -1]], ['MAIN', 'NONFINITE']]",True
+Extra adjective,They make it hard to help children,FULL,FULL,frame.svo,frame.svoc,,,grade or evidence,,,"[[['ADJECTIVE_COMPLEMENT', None, -1, -1]], ['MAIN', 'NONFINITE']]",True
+Extra adjective,We find this question really hard,FULL,FULL,frame.svo,frame.svoc,,,grade or evidence,,,"[[], ['MAIN']]",True
+Extra adjective,The student found the book hard to read,FULL,FULL,frame.svo,frame.svoc,,,grade or evidence,,,"[[['ADJECTIVE_COMPLEMENT', 'DIRECT_OBJECT', 4, -1]], ['MAIN', 'NONFINITE']]",True
+Extra adjective,I will find it hard to work at home,FULL,FULL,frame.svo,frame.svoc,,,grade or evidence,,,"[[['ADJECTIVE_COMPLEMENT', None, -1, -1]], ['MAIN', 'NONFINITE']]",True
+Extra adjective,She find it hard to work at school,MINOR,MINOR,frame.svo,frame.svoc,,,,SUBJECT_VERB_AGREEMENT,,"[[['ADJECTIVE_COMPLEMENT', None, -1, -1]], ['MAIN', 'NONFINITE']]",True
+Extra adjective,We found it hard to makes friends,MINOR,MINOR,frame.svo,frame.svoc,,,,INFINITIVE_BASE_REQUIRED,,"[[['ADJECTIVE_COMPLEMENT', None, -1, -1]], ['MAIN', 'NONFINITE']]",True
+Extra adjective,I find it very hard to solves problems,MINOR,MINOR,frame.svo,frame.svoc,,,,INFINITIVE_BASE_REQUIRED,,"[[['ADJECTIVE_COMPLEMENT', None, -1, -1]], ['MAIN', 'NONFINITE']]",True
+Extra content,My friend had a dream that she was a teacher,ZERO,FULL,,frame.svo,,,grade or evidence,,,"[[], ['MAIN', 'NOMINAL']]",True
+Extra content,I remember the idea that we need time,ZERO,FULL,,frame.svo,,,grade or evidence,,,"[[], ['MAIN', 'NOMINAL']]",True
+Extra content,We like the idea that a teacher can help us,ZERO,FULL,,frame.svo,,,grade or evidence,,,"[[], ['MAIN', 'NOMINAL']]",True
+Extra content,The idea that students can teach children is good,FULL,FULL,frame.svc.adj,frame.svc.adj,,,grade or evidence,,,"[[], ['MAIN', 'NOMINAL']]",True
+Extra content,The chance that my friend will come is small,ZERO,FULL,,frame.svc.adj,,,grade or evidence,,,"[[], ['MAIN', 'NOMINAL']]",True
+Extra content,She has a dream that she will help people,ZERO,FULL,,frame.svo,,,grade or evidence,,,"[[], ['MAIN', 'NOMINAL']]",True
+Extra content,We have a game that he plays it,ZERO,ZERO,,,,,,DUPLICATE_OBJECT,,"[[], []]",True
+Extra content,My friend has a dream that she can,ZERO,ZERO,,,,,,MISSING_REQUIRED_COMPLEMENT,,"[[], []]",True
+Extra content,The idea that teachers needs time is good,ZERO,MINOR,,frame.svc.adj,,,,SUBJECT_VERB_AGREEMENT,,"[[], ['MAIN', 'NOMINAL']]",True
+Extra long,I think that the idea that children can help people is important and my teacher thinks that students can help people at school now,ZERO,FULL,,frame.svo,,,grade or evidence,,,"[[], ['MAIN', 'CONTENT_OBJECT', 'NOMINAL', 'COORDINATE', 'CONTENT_OBJECT']]",True

@@ -11,8 +11,9 @@ import {chromium} from 'playwright';
 
 const [dist='dist',kit='../beta0921-spec/reference/flow16',out='../beta0921-out/flow-browser']=process.argv.slice(2);
 await mkdir(out,{recursive:true});
-const report={passed:false,errors:[],routes:[],build:JSON.parse(await readFile(join(dist,'offline-manifest.json'))).buildId};
-const route='/SyntaxAtlas/',types={'.html':'text/html;charset=UTF-8','.js':'text/javascript','.css':'text/css','.png':'image/png',
+const inventory=JSON.parse(await readFile(join(dist,'offline-manifest.json')));
+const report={passed:false,errors:[],routes:[],build:inventory.buildId};
+const route='/SyntaxAtlas/',types={'.html':'text/html;charset=UTF-8','.js':'text/javascript','.css':'text/css','.png':'image/png','.webp':'image/webp',
  '.svg':'image/svg+xml','.woff2':'font/woff2','.json':'application/json','.webmanifest':'application/manifest+json','.mp3':'audio/mpeg','.wav':'audio/wav'};
 const server=createServer(async(req,res)=>{
  try{
@@ -118,6 +119,7 @@ const source=`
  window.runOffline=${runOffline.toString()};
 `;
 const bundle=await build({configFile:false,logLevel:'error',base:route,publicDir:false,
+ define:{__ATLAS_KEEP_PNG__:JSON.stringify(inventory.files.filter(f=>f.url.endsWith('.png')).map(f=>f.url))},
  plugins:[{name:'flow-entry',resolveId(id){if(id.endsWith('offline-validation-only.js'))return entry;},load(id){if(id.endsWith('offline-validation-only.js'))return source;}}],
  build:{target:'es2022',write:false,lib:{entry,name:'offlineRoute',formats:['iife']}}});
 const script=[bundle].flat().flatMap(x=>x.output).find(x=>x.isEntry).code;
