@@ -1,5 +1,5 @@
 import {APP_VERSION} from '../appVersion.js';
-import {GRADING_0921} from '../data/betaPolicy.js';
+import {GRADING_0921,GRADING_0922} from '../data/betaPolicy.js';
 import {vocabularySupplyAllowed} from '../data/vocabularyPolicy.js';
 import {registryForVersion} from '../data/language/index.js';
 
@@ -21,6 +21,6 @@ export function practiceContext(run){
  });
  // The receipt identifies the original classroom build. Finishing a saved
  // edit must produce the same history as submitting before the upgrade.
- const appVersion=run.gradingPolicy===GRADING_0921?'0.90.21':APP_VERSION;
+ const appVersion=run.gradingPolicy===GRADING_0921?'0.90.21':run.gradingPolicy===GRADING_0922?'0.90.22':APP_VERSION;
  return {appVersion,stageId,battleNumber,difficulty:run.config.difficulty,commaUnlocked:run.combat?.commaUnlocked===true,support};
 }

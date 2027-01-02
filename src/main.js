@@ -13,7 +13,7 @@ import {DIFFICULTY_RULESETS,publicRuleset} from '../shared/hallLocalContract.js'
 import {isEndedHallRun,shouldCaptureHallResult} from './services/hallOfFame.js';
 import {UnifiedHall} from './services/unifiedHall.js';
 import {createUnifiedTransport} from './services/unifiedTransport.js';
-import {rankingSettings} from './ui/rankingSettings.js';
+import {rankingSettings,confirmPublicName} from './ui/rankingSettings.js';
 import {openHallOfFame,hallStatusText} from './ui/hallOfFame.js';
 import {renderEnding} from './ui/ending.js';
 import {canAutoPlayEnding} from './ui/endingEligibility.js';
@@ -268,6 +268,15 @@ async function showHallOfFame(){
  const route=location.hash,contextCurrent=hallRequestGuard({lobbyOnly:!fromEnding});
  const shouldContinue=()=>location.hash===route&&contextCurrent();
  await saveQueue.catch(()=>{});if(!shouldContinue()||document.querySelector('dialog[open]'))return;
+ if(hall.configured&&hall.persistent&&profile?.playerId){
+  const id=profile.playerId,pref=await hall.preference(id).catch(()=>null);
+  if(!shouldContinue()||document.querySelector('dialog[open]'))return;
+  if(pref?.allowed&&!pref.confirmed){
+   const pending=await confirmPublicName(hall,profile,shouldContinue);
+   if(!shouldContinue()||document.querySelector('dialog[open]'))return;
+   if(pending)flushHall();
+  }
+ }
  openHallOfFame(hall,{profile,rulesetId:fromEnding?rulesetForRun(controller.getState()):DIFFICULTY_RULESETS[0],shouldContinue,repository:leaderboard(),trackBack:true,onRetrySubmission:retryHall,onClose:()=>{if(fromEnding&&shouldContinue())changeRoute('lobby');}});
 }
 const finalClear=state=>state?.status==='CONTENT_COMPLETE'&&state.clearKind==='FINAL_CLEAR'&&state.progress?.contentBoundary==='FINAL50_CLEAR';
@@ -416,7 +425,7 @@ async function startRun(config,{sameSeed=false}={}){
     if(!result.ok){toast(result.message);return;}
     const playerId=profile.playerId,initial=candidate.getState();
     let localOnly=true;
-    try{localOnly=!await hall.begin(playerId,initial,{debug:debugSession,newProfile:!config.profileId});}
+    try{localOnly=!await hall.begin(playerId,initial,{debug:debugSession,newProfile:!config.profileId,nickname:config.nickname});}
     catch{toast('참여 설정을 확인하지 못해 이번 원정은 기기에만 기록해요.');}
     // The original progress stays recoverable until the first new checkpoint
     // has been validated, read back and committed in the same transaction.
@@ -691,7 +700,7 @@ function openOverlay(kind){
   if(kind==='settings'){
    const owner=controller;
    return openSettings(settings(),next=>updateSettings(next),()=>openTutorialPractice(root),
-   rankingSettings(hall,profile?.playerId,()=>{if(owner===controller&&location.hash==='#game')localOnlyRun=true;}));
+   rankingSettings(hall,profile?.playerId,()=>{if(owner===controller&&location.hash==='#game')localOnlyRun=true;},profile?.displayName,flushHall));
   }
   if(kind==='saves')return showSaves();
   if(kind==='lobby')return leaveToLobby();
@@ -750,7 +759,7 @@ function render(fresh=false){
     if(state.clearKind==='FINAL_CLEAR'&&state.status==='CONTENT_COMPLETE'){musicDirector.endingResult(state,controller);cleanup=renderFinalClear(root,state,{viewer:profile,playerName:state.finale?.clearRecord?.displayName||profile?.displayName,sessionOnly:!store.available||rankingSessionFallback,localSaved:store.available&&persistedEndingRunId===state.runId,onRetryLocal:()=>retryEndingSave(state),onLobby:leaveToLobby,onSaves:()=>openOverlay('saves'),onLeaderboard:showClearLeaderboard,onHallOfFame:showHallOfFame,onReplayEnding:()=>replayEnding(state),registrationStatus:'등록 상태 확인 중…'});refreshHallStatus();return;}
     if(state.status==='CONTENT_COMPLETE'||state.status==='DEFEAT'){renderResult(root,state,{viewer:profile,onNew:()=>startRun({displayName:profile.displayName,profileId:profile.playerId,starterDeckId:state.config.starterDeckId,difficulty:state.config.difficulty,vocabularyMode:state.config.vocabularyMode,localOnly:localOnlyRun}),onRetrySeed:()=>startRun({displayName:profile.displayName,profileId:profile.playerId,localOnly:localOnlyRun,...state.config}),onLoad:()=>openOverlay('saves'),onSaves:()=>openOverlay('saves'),onLobby:leaveToLobby,onRecords:()=>openOverlay('records')});showDeviceRetry();return;}
   }
-  renderLobby(root,{storageAvailable:store.available,profiles,activeProfile:profile,hasSaves:availableSaves,
+  renderLobby(root,{storageAvailable:store.available,publicHall:hall.configured&&hall.persistent,profiles,activeProfile:profile,hasSaves:availableSaves,
     onContinue:(recent,current)=>showSaves(false,{recent,current}),onStart:startRun,onLoad:()=>openOverlay('saves'),onHallOfFame:showHallOfFame,onSettings:()=>openOverlay('settings'),onRecords:()=>openOverlay('records'),onSandbox:import.meta.env.DEV?()=>changeRoute('sandbox'):null,
     onStarterChoice:id=>{if(profile)void persistProfile({...profile,selectedStarterDeckId:id});},
     onProfile:selectLobbyProfile,onCreateProfile:()=>selectLobbyProfile('')});

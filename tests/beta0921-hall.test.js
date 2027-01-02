@@ -131,3 +131,76 @@ test('0921 expired credential is recoverable, denied writes wait for manual retr
  assert.equal(calls.length,2);
  assert.equal(history.size,3);
 });
+
+test('0923 • a confirmed public name belongs to the scoring profile, even after offline restart',async()=>{
+ const {service,restart,store,calls,transport}=sandbox();
+ const a={playerId:'a',displayName:'local student A'},b={playerId:'b',displayName:'private student B'};
+ const names=new Map([['a',a],['b',b]]);
+ store.getProfile=async id=>names.get(id)??null;
+ const start=async(player,nickname,n,serial)=>{
+  const r=run(n,100,serial);
+  const participate=await service.begin(player.playerId,r,{newProfile:true,nickname});
+  await service.capture(r,player,{participate});
+ };
+ await start(a,'  책여행자7  ',23,'a-1');
+ await start(b,'BlueFox',21,'b-1');
+ assert.equal((await service.preference('b')).nickname,'BlueFox');
+ assert.equal(calls.length,0);
+ await restart().flush();
+ assert.deepEqual(calls.map(s=>s.nickname),['책여행자7','BlueFox']);
+ assert.doesNotMatch(JSON.stringify(calls),/student|private|playerId|displayName|runId/);
+ assert.equal(await service.confirmNickname('b','두번째'),false);
+ const namesChanged=[];
+ transport.rename=async(expected,name,{allowed})=>{
+  assert.ok(await allowed());namesChanged.push([expected.nickname,name]);return 'UPDATED';
+ };
+ assert.equal(await service.confirmNickname('a','새별'),true);
+ await restart().flush();
+ assert.deepEqual(namesChanged,[['책여행자7','새별']]);
+ await start(b,'BlueFox',40,'b-2');
+ await service.setParticipation('b',false);
+ await service.confirmNickname('a','나중에');
+ names.delete('a');
+ await restart().flush();
+ assert.equal(calls.length,2);
+ assert.equal(namesChanged.length,1);
+ assert.equal((await store.getHallState()).public21.profiles['"a"'],undefined);
+});
+
+test('0923 • an unambiguous earlier winning receipt can opt in once. No implicit publication or transfer',async()=>{
+ const {service,store,transport,end,restart,calls}=sandbox();
+ const id=profile.playerId;
+ await end('old',17,500);await service.flush();
+ assert.equal(calls[0].nickname,undefined);
+ await store.updateHallState(s=>{delete s.public21.winner;return s;});
+ assert.equal((await service.preference(id)).confirmed,false);
+ assert.equal(await service.confirmNickname('unrelated','별빛'),false);
+ assert.equal(await service.confirmNickname(id,'여행가'),true);
+ const renamed=[];
+ transport.rename=async(expected,name,{allowed})=>{
+  assert.ok(await allowed());assert.deepEqual(expected,calls[0]);renamed.push(name);return 'UPDATED';
+ };
+ await restart().flush();
+ assert.deepEqual(renamed,['여행가']);
+ assert.equal((await service.preference(id)).confirmed,true);
+ await service.confirmNickname(id,'취소할이름');
+ await service.setParticipation(id,false);
+ await restart().flush();
+ assert.deepEqual(renamed,['여행가']);
+ assert.equal(calls.length,1);
+});
+
+test('0923 • invalid public names, tutorial and deleted profile outbox',async()=>{
+ const {service,end,calls,store}=sandbox();
+ for(const n of ['',' ','a\u200b','a\n','<b>','a b','x'.repeat(13),'\uFEFFabc','학교\t']){
+  await assert.rejects(service.confirmNickname('p',n),{code:'invalid-argument'});
+ }
+ const guide={...run(2,1,'intro'),tutorialSession:{active:true}};
+ assert.equal(await service.begin('p',guide,{newProfile:true,nickname:'연습생'}),false);
+ assert.equal((await service.preference('p')).nickname,'연습생');
+ await end('deleted',3,1000);
+ store.getProfile=async()=>null;
+ await service.flush();
+ assert.equal(calls.length,0);
+ assert.equal((await store.getHallState()).public21.profiles[JSON.stringify(profile.playerId)],undefined);
+});

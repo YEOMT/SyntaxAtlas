@@ -31,6 +31,7 @@ try{
        if(window.network==='fail')throw Error('network error');
        const entries=Array.from({length:window.network==='empty'?0:50},(_,i)=>({
         owner:i===49?subject.rowKey:'public-'+i,alias:i===49?subject.alias:'별빛여우-'+(1000+i),rank:i+1,
+        ...(i===0?{nickname:'문장을만드는푸른하늘나비'}:i===1?{nickname:'BlueSky7'}:{}),
         starterDeckId:i===0?null:i%2?'traveler':'editor',clearedBattles:50-i,
         difficulty:i===0?null:i%2+1,bestDamage:i===3?Number.MAX_SAFE_INTEGER:3000+i
        }));
@@ -58,6 +59,9 @@ try{
   const last=l('.hall-entry.hall-own');
   await last.waitFor();
   await expect(l('.hall-entry')).toHaveCount(50);
+  await expect(l('.hall-entry').first()).toContainText('문장을만드는푸른하늘나비');
+  await expect(l('.hall-entry').nth(1)).toContainText('BlueSky7');
+  await expect(l('.hall-entry').nth(2)).toContainText('별빛여우-1002');
   await expect(l('.hall-board-select')).toHaveCount(0);
   const check=await l('.hall-list').evaluate(list=>{
    const overlap=[],bounds=list.getBoundingClientRect();

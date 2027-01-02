@@ -1,3 +1,4 @@
+import {validNickname} from '../../shared/unifiedHall.js';
 import {el,button,modal} from './dom.js';
 import {starterBadge} from './starterDeckArt.js';
 import {recordTabs,trackRecordBack} from './recordTabs.js';
@@ -17,7 +18,7 @@ function entryRow(r,mine,viewer){
  return el('div',{class:'hall-entry'+(mine?' hall-own':''),dataset:{rank:r.rank},role:'row'},
   el('div',{class:'hall-row',role:'presentation'},
    el('span',{role:'cell'},el('span',{class:'hall-rank',text:r.rank})),
-   el('span',{role:'cell',class:'hall-traveler'},mine&&el('small',{text:'나'}),r.alias),
+   el('span',{role:'cell',class:'hall-traveler'},mine&&el('small',{text:'기기'}),validNickname(r.nickname)?r.nickname:r.alias),
    cell(r.clearedBattles===50?'완주':r.clearedBattles+'승','wins'),
    cell('난이도 '+(r.difficulty??'—'),'level'),
    el('span',{role:'cell'},r.starterDeckId?starterBadge(r.starterDeckId,viewer):'—'),
@@ -57,7 +58,7 @@ export function openHallOfFame(service,{profile,rulesetId=PLAY_FEEDBACK_RULESET,
     const ticket=++generation;
     const next=await service.getStatus(query).catch(()=>({state:'FAILED'}));
     if(!current()||ticket!==generation)return;
-    const refresh=status?.state==='PENDING'&&next.state==='REGISTERED';
+    const refresh=status?.state==='PENDING'&&!['PENDING','REJECTED'].includes(next.state);
     status=next;showStatus();
     if(!['PENDING','REJECTED'].includes(next.state))dialog.querySelector('.retry-submission')?.remove();
     if(refresh&&requested)void loadPublic(tabs.panels.get('public'));
@@ -158,7 +159,7 @@ export function openHallOfFame(service,{profile,rulesetId=PLAY_FEEDBACK_RULESET,
     requested=true;
     const guide=el('details',{class:'hall-rules'},el('summary',{text:'순위 기준'}),
       el('p',{text:'승리 수 → 난이도 → 최대 피해 순입니다. 동률은 공동 순위로, 먼저 등록된 기록부터 50개까지 표시합니다.'}),
-      el('p',{text:'게임에서 만든 별칭과 원정 기록만 공개돼요. 같은 브라우저를 쓰는 여행자는 한 자리를 공유할 수 있어요. 참여는 설정에서 변경합니다.'}));
+      el('p',{text:'공개 닉네임과 원정 기록이 표시돼요. 같은 브라우저에서는 최고 기록을 세운 여행자 한 명이 표시돼요. 참여는 설정에서 변경합니다.'}));
     const list=el('div',{class:'hall-list unified',tabIndex:0,role:'table','aria-label':'전체 순위 TOP 50'});
     const position=el('p',{class:'hall-own-position',role:'status'});
     const reload=button('새로고침',()=>{if(visible()){showStatus();void loadPublic(panel);}},'secondary');
@@ -172,10 +173,10 @@ export function openHallOfFame(service,{profile,rulesetId=PLAY_FEEDBACK_RULESET,
     function display({entries,own,key,time},offline){
       const mine=entries.find(row=>row.owner===key);
       list.replaceChildren(el('div',{class:'hall-columns',role:'row'},
-        ['순위','공용 별칭','승리','난이도','시작 덱','최대 피해'].map(text=>el('span',{text,role:'columnheader'}))),
+        ['순위','닉네임','승리','난이도','시작 덱','최대 피해'].map(text=>el('span',{text,role:'columnheader'}))),
         ...entries.map(row=>entryRow(row,row===mine,profile)));
       if(!entries.length)list.append(el('p',{class:'hall-empty',text:'아직 등록된 기록이 없습니다.'}));
-      const detail=mine?'내 기록 · '+mine.rank+'위':own?'50위 밖 · '+stats(own):'게임에서 만든 별칭과 원정 기록만 공개돼요.';
+      const detail=mine?'이 기기 기록 · '+mine.rank+'위':own?'이 기기 · 50위 밖 · '+stats(own):'공개 닉네임을 정하기 전에는 자동 별칭이 표시돼요.';
       position.textContent=offline?'저장된 목록 · '+new Date(time).toLocaleString('ko-KR')+' · '+detail:detail;
     }
     position.textContent='전체 순위 TOP 50을 읽는 중입니다.';

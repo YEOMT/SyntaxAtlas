@@ -1,8 +1,8 @@
 export function relativeSealLabel(m){
  if(m.unlocked)return '이중 인장 해제';
  const roles=m.roleEvidence;
- if(roles)return '주격 '+(roles.SUBJECT?'✓':'○')+' / 목적격 '+(roles.OBJECT?'✓':'○');
- return m.relativeRoles==='sameSentence'?'한 문장에 주격 + 목적격':'이중 인장';
+ if(roles)return '주격 관계대명사 '+(roles.SUBJECT?'✓':'○')+' / 목적격 관계대명사 '+(roles.OBJECT?'✓':'○');
+ return m.relativeRoles==='sameSentence'?'한 문장에 주격 + 목적격 필요':'이중 인장';
 }
 export function veilLabel(m){
  return m.active?'보호 장막 · 피해 ×'+(m.multiplier?.den===2?'½':'¼')+' · 4형식으로 해제':'보호 장막 해제';

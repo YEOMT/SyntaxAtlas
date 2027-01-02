@@ -1,3 +1,4 @@
+import {nicknameForInput} from '../../shared/unifiedHall.js';
 import {canSelectDifficulty} from '../game/difficulty.js';
 import {starterChoice} from './starterPicker.js';
 import {openClassroom} from './classroom.js';
@@ -11,9 +12,9 @@ import {fullscreenButton, appInstallButton} from './immersive.js';
 import {applyStageTheme} from './theme.js';
 import { el, button, modal, toast } from './dom.js';
 import './hallOfFame.css';
-export function renderLobby(root,{storageAvailable=true,profiles=[],activeProfile,onStart,onLoad,onProfile,onCreateProfile,onStarterChoice,onSandbox,onSettings,onRecords,onHallOfFame,hasSaves,onContinue}={}){
+export function renderLobby(root,{storageAvailable=true,publicHall=false,profiles=[],activeProfile,onStart,onLoad,onProfile,onCreateProfile,onStarterChoice,onSandbox,onSettings,onRecords,onHallOfFame,hasSaves,onContinue}={}){
   applyStageTheme(null);
-  const nameInput=el('input',{id:'player-name',type:'text',maxLength:24,placeholder:'닉네임을 입력하세요',value:activeProfile?.displayName||'',readOnly:!!activeProfile?.displayName?.trim(),'aria-label':'플레이어 이름',autocomplete:'off'});
+  const nameInput=el('input',{id:'player-name',type:'text',maxLength:24,placeholder:publicHall?'한글·영문·숫자 1~12자':'닉네임을 입력하세요',value:activeProfile?.displayName||'',readOnly:!!activeProfile?.displayName?.trim(),'aria-label':'플레이어 이름',autocomplete:'off'});
   const vocabularyModes=[['BEGINNER','초급'],['STANDARD','중급'],['ADVANCED','고급'],['FREE','자유']];
   const initialMode=vocabularyModes.some(([value])=>value===activeProfile?.settings?.vocabularyMode)?activeProfile.settings.vocabularyMode:'BEGINNER';
   const modeGroup=el('fieldset',{class:'vocabulary-field',id:'vocabulary-mode'},el('legend',{text:'어휘 수준'}),el('div',{class:'vocabulary-segments'},vocabularyModes.map(([value,text])=>el('label',{},el('input',{type:'radio',name:'vocabularyMode',value,checked:initialMode===value}),el('span',{text})))),el('small',{text:'어휘만 변경 · 점수와 규칙 동일'}));
@@ -27,7 +28,7 @@ export function renderLobby(root,{storageAvailable=true,profiles=[],activeProfil
     const name=owner||nameInput.value.trim();
     namePreview.textContent=name.length>12?name:'';
   }
-  nameInput.addEventListener('input',previewName);
+  nameInput.addEventListener('input',()=>{nameInput.setCustomValidity('');previewName();});
   previewName();
   const load=button('불러오기',()=>{
     onLoad?.()?.dialog?.addEventListener('close',readProgress,{once:true});
@@ -113,6 +114,12 @@ export function renderLobby(root,{storageAvailable=true,profiles=[],activeProfil
   }
   async function startJourney(confirmed=false){
     if(start.disabled||!setup.isConnected)return;
+    const publishing=publicHall&&!activeProfile?.displayName?.trim();
+    const nickname=publishing?nicknameForInput(nameInput.value):null;
+    if(publishing&&!nickname){
+      nameInput.setCustomValidity('별명은 한글·영문·숫자로 1~12자 입력하세요.');
+      nameInput.reportValidity();return;
+    }
     if(!confirmed&&recent){
       const replacement='새 원정을 시작하면 최근 진행이 바뀌어요. 저장 슬롯은 그대로 남아요.';
       const dialog=modal('새 원정을 시작할까요?',[
@@ -130,7 +137,7 @@ export function renderLobby(root,{storageAvailable=true,profiles=[],activeProfil
     waiting=setup.inert=true;syncButtons();
     try{
       await onStart?.({
-        expectedGeneration:recent?.generation??null,
+        expectedGeneration:recent?.generation??null,nickname,
         displayName:activeProfile?.displayName?.trim()?activeProfile.displayName:(nameInput.value.trim()||'여행자'),
         profileId:id,character:'traveler',starterDeckId:deck.value(),difficulty:Number(difficulty.value),vocabularyMode:selectedMode(),seed:seedInput.value.trim()||undefined
       });
@@ -140,7 +147,7 @@ export function renderLobby(root,{storageAvailable=true,profiles=[],activeProfil
     el('div',{class:'setup-fields'},
     el('div',{class:'setup-heading'},el('div',{class:'expedition-title'},el('span',{class:'traveler-icon','aria-hidden':'true'}),heading)),
     profiles.length?el('div',{class:'profile-row'},profileSelect,button('+',onCreateProfile,'quiet new-profile',{'aria-label':'새 프로필',title:'새 프로필'})):null,
-    !activeProfile?.displayName?.trim()?el('label',{class:'field profile-name-field'},el('span',{},'여행자 이름',el('small',{text:'실명 대신 별명을 써 주세요.'})),nameInput):null,
+    !activeProfile?.displayName?.trim()?el('label',{class:'field profile-name-field'},el('span',{},publicHall?'공개 닉네임':'여행자 이름',el('small',{text:publicHall?'랭킹에 표시돼요. 실명 대신 별명을 쓰세요.':'실명 대신 별명을 써 주세요.'})),nameInput):null,
     namePreview,resume,toggle,options),
     el('div',{class:'setup-actions'},
     retry,start,

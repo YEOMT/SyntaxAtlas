@@ -80,8 +80,8 @@ test('0922 · prior edits and settled records preserve their registry while retr
   const row=c.getState().stats.history.at(-1);
   const record=learningRecord(row);
   const check=createPractice(record).check();
-  assert.equal(verdict(record).appVersion,old?'0.90.21':'0.90.22');
-  assert.equal(verdict(record,check).appVersion,'0.90.22');
+  assert.equal(verdict(record).appVersion,old?'0.90.21':'0.90.23');
+  assert.equal(verdict(record,check).appVersion,'0.90.23');
   assert.equal(check.analysis.credit.policy,GRADING_POLICY);
   assert.equal(check.analysis.credit.grade,'FULL');
   assert.equal(c.dispatch({type:'FINISH_PRESENTATION',attackId:r.attackId}).ok,false);

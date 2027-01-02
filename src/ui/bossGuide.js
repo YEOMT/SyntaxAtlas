@@ -61,6 +61,14 @@ export function updateBossStatus(host,enemy,options={}){
  if(book&&bookClosed(options.turnEnd))lines.splice(0,lines.length,'이번 턴 회복 저지');
  host.hidden=!lines.length;host.dataset.bossMechanic=id;
   host.replaceChildren(...lines.map((text,i)=>el('span',{class:'boss-status-line',text,dataset:{statusKey:model.statusKeys[i]}})));
+ if(id==='DUAL_RELATIVE_SEAL'&&!model.defeated&&enemy.bossMechanic.roleEvidence&&!enemy.bossMechanic.unlocked){
+  const line=host.firstElementChild;
+  line.classList.add('relative-seals');
+  line.replaceChildren(...['SUBJECT','OBJECT'].map((role,i)=>{
+   const done=!!enemy.bossMechanic.roleEvidence[role];
+   return el('span',{class:done?'seal-done':'seal-open'},i?'목적격':'주격',el('span',{text:' 관계대명사'}),done?' ✓':' ○');
+  }));
+ }
  if(eye)host.firstChild.prepend(bossImage('foresight_eye','boss-eye'));
  if(book){
   const closed=bookClosed(options.turnEnd);

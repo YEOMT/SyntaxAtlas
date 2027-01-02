@@ -1,3 +1,5 @@
+import {bossReview} from './bossReview.js';
+import {GRADING_POLICY} from '../data/betaPolicy.js';
 import {analyzeSentence} from './grammar/index.js';
 import {inactiveRuneReview} from './runeReview.js';
 import {GRAMMAR_GUIDE,ROLE_GUIDE,SUBMISSION_LABELS} from '../data/grammarGuideData.js';
@@ -12,7 +14,9 @@ function creditEvidence(r){
 export function learningRecord(r){
  const a=r.analysis;
  const inactiveRunes=inactiveRuneReview(r);
+ const defense=a.credit?.policy===GRADING_POLICY?bossReview(r):null;
  return {version:['0.6.0','0.6.1','0.7.0','0.8.0','0.9.0','0.10.0','0.10.1','0.10.2','0.11.0','0.12.0','0.12.1','0.14.0'].includes(a.grammarVersion)?a.grammarVersion:LEARNING_VERSION,recordId:r.attackId,sentenceSnapshot:structuredClone(r.sentenceSnapshot),
+  ...(defense?{bossReview:defense}:{}),
   ...(inactiveRunes.length?{inactiveRunes}:{}),
   ...(a.interpretation?{interpretation:structuredClone(a.interpretation)}:{}),
   ...(r.practiceContext?{practiceContext:structuredClone(r.practiceContext),

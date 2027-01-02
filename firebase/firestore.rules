@@ -91,7 +91,7 @@ service cloud.firestore {
     && tag.acceptedOrder is int && tag.acceptedOrder == board.revision
     && tag.starterDeckId in ['traveler','herald','editor','collector','storyteller'];
   }
-  // Version 2 never accepts a name or an arbitrary sort key from the client.
+  // Version 2 keeps the owner's alias independent from the optional public nickname.
   function legacyWrites() {
    let path = /databases/$(database)/documents/syntaxAtlasHallV2/board;
    return !exists(path) || get(path).data.get('legacyReadOnly', false) != true;
@@ -122,8 +122,15 @@ service cloud.firestore {
     return owner.rowKey == rowKey && owner.alias == request.resource.data.alias
      && get(/databases/$(database)/documents/syntaxAtlasHallV2/board/claims/$(rowKey)).data.uid == request.auth.uid;
    }
+   function nickname(d) {
+    return d.nickname is string && d.nickname.matches('^[가-힣A-Za-z0-9]{1,12}$');
+   }
+   function rename(d) {
+    return d.diff(resource.data).affectedKeys().hasOnly(['nickname']) && nickname(d);
+   }
    function score(d) {
-    return d.keys().hasOnly(['alias','clearedBattles','difficulty','bestDamage','starterDeckId','tier','acceptedAt'])
+    return d.keys().hasOnly(['alias','clearedBattles','difficulty','bestDamage','starterDeckId','tier','acceptedAt','nickname'])
+     && (!('nickname' in d) || nickname(d))
      && d.clearedBattles is int && d.clearedBattles >= 0 && d.clearedBattles <= 50
      && d.difficulty is int && d.difficulty in [1,2] && d.tier is int && d.tier == d.difficulty
      && d.bestDamage is int && d.bestDamage >= 0 && d.bestDamage <= 9007199254740991
@@ -137,7 +144,9 @@ service cloud.firestore {
    allow get: if anonymous() && boardReady();
    allow list: if anonymous() && boardReady() && request.query.limit <= 50;
    allow create: if anonymous() && boardReady() && owned() && score(request.resource.data);
-   allow update: if anonymous() && boardReady() && owned() && score(request.resource.data) && improves(request.resource.data,resource.data);
+   allow update: if anonymous() && boardReady() && owned()
+    && ((score(request.resource.data) && improves(request.resource.data,resource.data))
+     || rename(request.resource.data));
   }
   match /{hall}/decks {
    allow get: if deckAccess(hall);

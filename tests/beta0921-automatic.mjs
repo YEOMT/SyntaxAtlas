@@ -109,10 +109,22 @@ try{
   assert.equal(sent[0].clearedBattles.integerValue,'0');
   assert.equal(new URL(p.url()).hash,'#game');
   await l('#open-hall-of-fame').tap();
+  await p.getByRole('button',{name:'자동 별칭 유지'}).tap();
   await l('.hall-entry.hall-own').waitFor();
   await expect(l('.hall-entry')).toHaveCount(1);
   await expect(l('.hall-entry')).toContainText(sent[0].alias.stringValue);
   assert.equal(sent.length,1);
+  await p.keyboard.press('Escape');
+  if(await l('.lobby-settings').isVisible())await l('.lobby-settings').tap();
+  else{await l('.lobby-menu').tap();await p.getByRole('button',{name:'설정',exact:true}).last().tap();}
+  await l('.edit-public-name input').fill('파란새7');
+  await p.getByRole('button',{name:'공개 이름 저장'}).tap();
+  await expect.poll(()=>sent.length,{timeout:20000}).toBe(2);
+  assert.deepEqual(Object.keys(sent[1]),['nickname']);
+  await p.keyboard.press('Escape');
+  await l('#open-hall-of-fame').tap();
+  await expect(l('.hall-entry.hall-own')).toContainText('파란새7',{timeout:15000});
+  assert.equal(sent.length,2);
  }else{
   assert.deepEqual(Object.keys(sent[0]).sort(),['alias','bestDamage','clearedBattles','difficulty','starterDeckId']);
   assert.equal(sent[0].clearedBattles,0);

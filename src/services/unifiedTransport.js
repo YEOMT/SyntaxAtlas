@@ -1,5 +1,5 @@
 import {createFirebaseAnonymousAuth} from './firebaseAnonymousAuth.js';
-import {HALL_BOARD,validAlias,validKey,validScore,compareScores,publicScore,rankScores} from '../../shared/unifiedHall.js';
+import {HALL_BOARD,validAlias,validNickname,validKey,validScore,compareScores,publicScore,rankScores} from '../../shared/unifiedHall.js';
 import {HALL_LIMIT} from '../../shared/hallLocalContract.js';
 
 const failure=code=>Object.assign(Error('공용 기록을 확인하지 못했습니다.'),{code});
@@ -86,6 +86,29 @@ export function createUnifiedTransport({enabled=import.meta.env?.VITE_HALL_FIRES
    return 'KEPT';
   });
  }
+ // The local service has to identify the winning profile first. Repeat the
+ // comparison inside the write transaction so an intervening win is safe.
+ async function rename(expected,nickname,{subject,shouldContinue,allowed}){
+  if(!validNickname(nickname)||!validScore(expected)||expected.alias!==subject.alias)throw failure('invalid-argument');
+  const {api,db,active,owner}=await connect(shouldContinue,subject.uid);
+  const ref=api.doc(db,HALL_BOARD+'/entries/'+subject.rowKey);
+  return api.runTransaction(db,async tx=>{
+   active();
+   const info=binding((await tx.get(owner)).data());
+   if(info.rowKey!==subject.rowKey||info.alias!==subject.alias)throw failure('AUTH_CHANGED');
+   const previous=await tx.get(ref);
+   if(!await allowed())throw failure('cancelled');
+   active();
+   if(!previous.exists())return 'STALE';
+   const row=entry(subject.rowKey,previous.data());
+   if(row.alias!==expected.alias||row.difficulty!==expected.difficulty||
+      row.starterDeckId!==expected.starterDeckId||compareScores(row,expected)!==0)return 'STALE';
+   if(row.nickname===nickname)return 'UPDATED';
+   if(row.nickname!==expected.nickname)return 'STALE';
+   tx.update(ref,{nickname});
+   return 'UPDATED';
+  });
+ }
  async function listTop({subject,shouldContinue}){
   const {api,db,active}=await connect(shouldContinue,subject.uid);
   const ref=api.collection(db,HALL_BOARD+'/entries');
@@ -100,5 +123,5 @@ export function createUnifiedTransport({enabled=import.meta.env?.VITE_HALL_FIRES
   }
   return {entries,own};
  }
- return {configured,identity,submit,listTop};
+ return {configured,identity,submit,rename,listTop};
 }

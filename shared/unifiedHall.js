@@ -8,17 +8,24 @@ const companions=['여우','사슴','수달','고래','참새','나비','토끼'
 const aliasPattern=new RegExp('^('+adjectives.join('|')+')('+companions.join('|')+')-[0-9]{4}$');
 export const validKey=x=>typeof x==='string'&&/^[a-f0-9]{32}$/.test(x);
 export const validAlias=x=>typeof x==='string'&&aliasPattern.test(x);
+// Only a separately confirmed public name may cross the local profile boundary.
+// Trim ordinary spaces, not tabs, controls or invisible Unicode format marks.
+export const validNickname=x=>typeof x==='string'&&/^[가-힣A-Za-z0-9]{1,12}$/u.test(x);
+export function nicknameForInput(value){
+ const name=typeof value==='string'?value.replace(/^ +| +$/g,''):'';
+ return validNickname(name)?name:null;
+}
 export function createIdentity(){
  const bytes=crypto.getRandomValues(new Uint8Array(20));
  return {rowKey:Array.from(bytes.slice(0,16),b=>b.toString(16).padStart(2,'0')).join(''),
   alias:adjectives[bytes[16]%8]+companions[bytes[17]%8]+'-'+String((bytes[18]*256+bytes[19])%10000).padStart(4,'0')};
 }
 // This projection is the only student data allowed on the wire.
-export function publicScore({alias,clearedBattles,difficulty,bestDamage,starterDeckId}){
- return {alias,clearedBattles,difficulty,bestDamage,starterDeckId};
+export function publicScore({alias,nickname,clearedBattles,difficulty,bestDamage,starterDeckId}){
+ return {alias,clearedBattles,difficulty,bestDamage,starterDeckId,...(nickname!==undefined?{nickname}:{})};
 }
 export function validScore(row,legacy=false){
- return validAlias(row?.alias)&&Number.isSafeInteger(row.clearedBattles)&&row.clearedBattles>=0&&row.clearedBattles<=50&&
+ return validAlias(row?.alias)&&(row.nickname===undefined||validNickname(row.nickname))&&Number.isSafeInteger(row.clearedBattles)&&row.clearedBattles>=0&&row.clearedBattles<=50&&
   Number.isSafeInteger(row.bestDamage)&&row.bestDamage>=0&&
   (row.difficulty===1||row.difficulty===2||legacy&&row.difficulty===null)&&
   (isStarterDeckId(row.starterDeckId)||legacy&&row.starterDeckId===null);
