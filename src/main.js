@@ -277,7 +277,7 @@ async function showHallOfFame(){
    if(pending)flushHall();
   }
  }
- openHallOfFame(hall,{profile,rulesetId:fromEnding?rulesetForRun(controller.getState()):DIFFICULTY_RULESETS[0],shouldContinue,repository:leaderboard(),trackBack:true,onRetrySubmission:retryHall,onClose:()=>{if(fromEnding&&shouldContinue())changeRoute('lobby');}});
+ openHallOfFame(hall,{profile,rulesetId:fromEnding?rulesetForRun(controller.getState()):DIFFICULTY_RULESETS[0],shouldContinue,repository:leaderboard(),trackBack:true,onRetrySubmission:retryHall,onClearQueued:debugSession?undefined:flushHall,onClose:()=>{if(fromEnding&&shouldContinue())changeRoute('lobby');}});
 }
 const finalClear=state=>state?.status==='CONTENT_COMPLETE'&&state.clearKind==='FINAL_CLEAR'&&state.progress?.contentBoundary==='FINAL50_CLEAR';
 let retryTimer=null,retries=0;
@@ -690,7 +690,7 @@ function openOverlay(kind){
         const guard=hallRequestGuard({lobbyOnly:true});
         const shouldContinue=()=>current()&&(deviceOnly||guard());
         openHallOfFame(hall,{parent,profile,rulesetId,repository:leaderboard(),deviceOnly,shouldContinue,trackBack:true,
-          onRetrySubmission:deviceOnly?undefined:retryHall});
+          onRetrySubmission:deviceOnly?undefined:retryHall,onClearQueued:deviceOnly||debugSession?undefined:flushHall});
       },
     };
     if(kind==='recent')return openRecentAttack(run,profile,options);

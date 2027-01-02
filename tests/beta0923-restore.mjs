@@ -7,8 +7,9 @@ import {RunController} from '../src/game/runController.js';
 import {bossReview} from '../src/engine/bossReview.js';
 import * as current from './helpers/starter096.js';
 
-const [previous,inputs]=process.argv.slice(2);
-assert.equal(JSON.parse(readFileSync(resolve(previous,'package.json'))).version,'0.90.22');
+const [previous,inputs,flag]=process.argv.slice(2);
+const source=flag==='--from-0923'?'0.90.23':'0.90.22';
+assert.equal(JSON.parse(readFileSync(resolve(previous,'package.json'))).version,source);
 const old=await import(pathToFileURL(resolve(previous,'tests/helpers/starter096.js')));
 const copy=x=>JSON.parse(JSON.stringify(x));
 const bosses=[3,7,12,17,22,27,32,37,42,47,48,49,50];
@@ -49,5 +50,5 @@ for(const difficulty of [1,2]){
   runs.push(scores);
  }
  assert.deepEqual(runs[0],runs[1]);
- console.log('PASS D'+difficulty+' restored 0.90.22 #37, all attacks match 0.90.23:',runs[0].length);
+ console.log('PASS D'+difficulty+' restored '+source+' #37, all attacks match 0.90.24:',runs[0].length);
 }

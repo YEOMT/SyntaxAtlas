@@ -10,10 +10,10 @@ const state=(status,n,stage='stage.final')=>({
 });
 test('0.21.1 real finale save and the presentation region of its shop',()=>{
  const {c}=assignedFinale();enterFinale(c);const run=c.getState(),before=structuredClone(run);
- assert.equal(saveSummary(run),'통사의 근원 · 48/50전 · 전투 중');
+ assert.equal(saveSummary(run),'언어의 근원 · 48/50전 · 전투 중');
  assert.deepEqual(run,before);
  assert.equal(saveSummary({...state('SHOP',48),shop:{stageId:'stage.final'}}),'별의 회랑 · 마지막 준비 상점');
- for(const n of [48,49,50])assert.equal(saveSummary(state('BATTLE',n)),'통사의 근원 · '+n+'/50전 · 전투 중');
+ for(const n of [48,49,50])assert.equal(saveSummary(state('BATTLE',n)),'언어의 근원 · '+n+'/50전 · 전투 중');
 });
 test('0.21.1 slot preview only advertises completion for a settled final victory',()=>{
  const run={...state('CONTENT_COMPLETE',50),clearKind:'FINAL_CLEAR'};

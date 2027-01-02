@@ -98,7 +98,8 @@ body[data-stage-theme] #app .preparation-identity h1 {
 }
 body[data-stage-theme] #app .intro-page.responsive-intro:not(.battle-preparation) {
   isolation:isolate;
-  & > :is(h1,p) {
+  gap:0;
+  & > :is(h1,p,.region-english) {
     align-self:center;
     width:fit-content;
     max-width:100%;
@@ -109,40 +110,52 @@ body[data-stage-theme] #app .intro-page.responsive-intro:not(.battle-preparation
     color:var(--scene-text);
     text-shadow:0 1px 3px var(--scene-shadow),0 2px 7px var(--scene-scrim);
   }
+  & > .region-english {
+    position:relative;
+    margin:clamp(10px,3.5vh,40px) 0 3px;
+    font:650 clamp(12px,1.45vw,20px)/1.35 var(--inscription);
+    text-transform:uppercase;
+    letter-spacing:clamp(.07em,calc(.8vw - 2px),.16em);
+    color:color-mix(in srgb,var(--scene-bright) 62%,white);
+    text-shadow:0 1px 2px var(--scene-shadow),0 1px 5px var(--scene-shadow),0 0 10px var(--scene-scrim);
+  }
   & > h1 {
     position:relative;
-    font:700 clamp(30px,4vw,52px)/1.32 var(--headline);
+    margin:0;
+    font:700 clamp(34px,4vw,56px)/1.32 var(--headline);
     letter-spacing:.015em;
-    margin:clamp(10px,3.5vh,40px) 0 0;
     color:color-mix(in srgb,var(--scene-title) 40%,white);
-  }
-  & > h1::before {
-    content:attr(data-chapter);
-    display:block;
-    font:650 clamp(12px,1.1vw,16px)/1.4 var(--inscription);
-    letter-spacing:.24em;
-    padding-left:.24em;
-    margin-bottom:.42em;
-    color:var(--scene-title);
   }
   & > h1::after {
     content:"";
     position:absolute;
     pointer-events:none;
     z-index:-1;
-    left:50%;top:76%;
+    left:50%;top:63%;
     transform:translate(-50%,-50%);
-    width:min(96vw,15em);
+    width:min(96vw,16em);
     height:6.4em;
-    background:radial-gradient(ellipse closest-side,color-mix(in srgb,var(--scene-shadow) 38%,transparent),color-mix(in srgb,var(--scene-shadow) 17%,transparent) 52%,transparent);
+    background:radial-gradient(ellipse closest-side,color-mix(in srgb,var(--scene-shadow) 55%,transparent),color-mix(in srgb,var(--scene-shadow) 24%,transparent) 52%,transparent);
   }
-  & > p {font:600 clamp(15px,1.22vw,18px)/1.55 var(--reading);margin:9px 0 0}
+  & > p {font:600 clamp(15px,1.22vw,18px)/1.55 var(--reading);margin:12px 0 0}
+  @media (min-width:700px) and (max-width:1024px) {
+    & > h1 {font-size:42px}
+    & > .region-english {font-size:15px}
+  }
+  @media (max-height:500px) {
+    & > .region-english {margin:0 0 2px;font-size:12px}
+    & > h1 {font-size:32px}
+    & > p {margin-top:6px;font-size:14px}
+  }
 }
-@media (max-height:500px) {
-  body[data-stage-theme] #app .intro-page.responsive-intro:not(.battle-preparation) {
-    & > h1 {font-size:26px;margin-top:0}
-    & > h1::before {margin-bottom:2px;font-size:11px}
-    & > p {margin-top:4px;font-size:14px}
+@keyframes region-dawn {from{opacity:0}}
+@keyframes region-rise {from{opacity:0;transform:translateY(5px)}}
+@media (prefers-reduced-motion:no-preference) {
+  body[data-stage-theme]:not(.effects-off) #app:has(> .responsive-intro > .region-english) {
+    & > .scene-backdrop-full[data-ready=true] {animation:region-dawn 250ms ease-out backwards}
+    & .region-english {animation:region-dawn 300ms 100ms ease-out backwards}
+    & .responsive-intro > h1 {animation:region-rise 340ms 180ms ease-out backwards}
+    & .responsive-intro > p {animation:region-dawn 300ms 300ms ease-out backwards}
   }
 }
 body :is(.dialog-header h2,.settings-group h3,.shop-page h1,.intro-page h1,.reward-choice h3,.result-page h1,.hall-local-best h3,.finale-leaderboard h3) {

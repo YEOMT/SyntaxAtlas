@@ -5,6 +5,8 @@ import {createServer} from 'vite';
 import assert from 'node:assert/strict';
 // Optional end-to-end mode after beta0921-cutover (empty, active demo board).
 const integration=process.argv.includes('--emulator');
+const upgrade=process.argv.includes('--upgrade');
+if(upgrade)assert(integration);
 const hosts={auth:process.env.FIREBASE_AUTH_EMULATOR_HOST,firestore:process.env.FIRESTORE_EMULATOR_HOST};
 if(integration){
  for(const host of Object.values(hosts))assert.match(host,/^(127\.0\.0\.1|localhost):\d+$/);
@@ -15,7 +17,9 @@ const server=await createServer({base:'/',logLevel:'error',server:{host:'127.0.0
 await server.listen();
 const base=server.resolvedUrls.local[0];
 const browser=await chromium.launch({timeout:180000});
+let legacy;
 try{
+ if(upgrade)legacy=await (await import('./helpers/hallUpgrade0924.js')).oldHall(hosts.firestore);
  const p=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true,serviceWorkers:'block',reducedMotion:'reduce'});
  p.setDefaultTimeout(60000);
  const errors=[],sent=[],requests=[];
@@ -35,6 +39,7 @@ try{
    return r.continue();
   }
   if(url.origin!==new URL(base).origin)return r.abort();
+  if(legacy?.sources.has(url.pathname))return r.fulfill({contentType:'text/javascript',body:legacy.sources.get(url.pathname)});
   if(integration)return r.continue();
   if(url.pathname.endsWith('/src/services/unifiedTransport.js'))return r.fulfill({contentType:'text/javascript',body:`
    export const createUnifiedTransport=()=>({configured:true,
@@ -49,17 +54,27 @@ try{
  await p.goto(base+'#lobby',{timeout:180000});
  const l=s=>p.locator(s);
  await l('#start-run').waitFor();
- const id=await p.evaluate(async()=>{
+ const id=await p.evaluate(async upgrade=>{
   const {LocalStore,newProfile}=await import('/src/services/localStore.js');
   const {registry}=await import('/src/data/language/index.js');
   const db=await new LocalStore({registry}).init();
-  const profile={...newProfile('PRIVATE_TEST'),guidedTutorialCompletedVersion:'0.2.1'};
+  const profile={...newProfile(upgrade?'바다별7':'PRIVATE_TEST'),guidedTutorialCompletedVersion:'0.2.1'};
   await db.saveProfile(profile);db.db.close();
   return profile.playerId;
- });
+ },upgrade);
  await p.reload({timeout:180000});
  await p.getByRole('combobox',{name:'로컬 프로필 선택'}).selectOption(id);
- await expect(p.getByRole('combobox',{name:'로컬 프로필 선택'}).locator('option:checked')).toContainText('PRIVATE_TEST');
+ await expect(p.getByRole('combobox',{name:'로컬 프로필 선택'}).locator('option:checked')).toContainText(upgrade?'바다별7':'PRIVATE_TEST');
+ if(upgrade){
+  // Confirm in settings first. Opening the online board would bring up
+  // Firebase's demo-only footer on top of the first battle controls.
+  if(await l('.lobby-settings').isVisible())await l('.lobby-settings').tap();
+  else{await l('.lobby-menu').tap();await p.getByRole('button',{name:'설정',exact:true}).last().tap();}
+  await expect(l('.edit-public-name input')).toHaveValue('바다별7');
+  await p.getByRole('button',{name:'공개 이름 저장'}).tap();
+  await p.getByText('새 기록에 사용할 이름을 저장했어요.').waitFor();
+  await p.keyboard.press('Escape');
+ }
  await l('#start-run').tap();await l('#start-battle').tap();await l('#first-battle-start').tap();
  await l('.prepare-button').waitFor();
  const attachProgress=()=>p.evaluate(async id=>{
@@ -101,10 +116,27 @@ try{
  assert.equal(sent.length,0);
  assert.equal(requests.length,0);
  await p.context().setOffline(false);
+ if(upgrade){
+  await inspectUntil(async()=> (await window.inspectProgress()).local.status==='REJECTED');
+  const prior=(await p.evaluate(()=>window.inspectProgress())).local;
+  assert.equal(prior.pending.score.nickname,'바다별7');
+  assert.equal(prior.pending.rejectedCode,undefined);
+  assert.equal(sent.length,1);
+  console.log('PASS 0.9.23 refused by old V2');
+  await legacy.update();
+  await p.reload();await attachProgress();
+ }
  await inspectUntil(async()=> (await window.inspectProgress()).local.status==='REGISTERED');
  await p.reload({timeout:180000});await l('#start-run').waitFor();
- assert.equal(sent.length,1);
- if(integration){
+ assert.equal(sent.length,upgrade?2:1);
+ if(upgrade){
+  assert.deepEqual(sent[0],sent[1]);
+  await l('#open-hall-of-fame').tap();
+  await expect(l('.hall-entry.hall-own')).toContainText('바다별7');
+  await expect(l('.hall-connection')).toHaveText('랭킹에 등록됐어요.');
+  assert.equal(sent.length,2);
+  console.log('PASS 0.9.24 IndexedDB recovered on restart, no second write');
+ }else if(integration){
   assert.deepEqual(Object.keys(sent[0]).sort(),['alias','bestDamage','clearedBattles','difficulty','starterDeckId','tier']);
   assert.equal(sent[0].clearedBattles.integerValue,'0');
   assert.equal(new URL(p.url()).hash,'#game');
@@ -132,4 +164,4 @@ try{
  assert.doesNotMatch(JSON.stringify(sent),/PRIVATE/);
  assert.deepEqual(errors,[]);
  console.log('PASS new run, reload + resume, offline loss, auto progress retired, durable queue, one anonymous submission on return and no resubmit at boot');
-}finally{await browser.close();await server.close();}
+}finally{await browser.close();await server.close();if(legacy?.sources.size)await legacy.update();}

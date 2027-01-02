@@ -26,7 +26,7 @@ try{
   await expect(page.locator('.shop-inventory')).toBeVisible();await expect(page.locator('#leave-shop')).toHaveText('상점 나가기');
   await expect(page.getByRole('button',{name:'저장',exact:true})).toHaveCount(1);await page.locator('#save-shop').click();await expect(page.locator('dialog[open]')).toHaveCount(1);await page.keyboard.press('Escape');
   await page.locator('#leave-shop').click();await page.getByRole('button',{name:'다음 지역으로',exact:true}).click();await expect(page.locator('.intro-page')).toBeVisible();await expect(page.locator('#attack-submit')).toHaveCount(0);
-  if(stage===10){await expect(page.locator('.intro-page h1')).toHaveText('통사의 근원');await capture('final-introduction');}
+  if(stage===10){await expect(page.locator('.intro-page h1')).toHaveText('언어의 근원');await capture('final-introduction');}
   // Save the newly supported post-shop introduction via the actual save dialog.
   await page.locator('.intro-footer').getByRole('button',{name:'저장',exact:true}).click();await page.getByRole('button',{name:'슬롯 2 저장',exact:true}).click();await page.locator('dialog [role=status]').filter({hasText:'저장했습니다'}).waitFor();await page.keyboard.press('Escape');
   const saved=await page.evaluate(playerId=>new Promise(resolve=>{const op=indexedDB.open('sentence-balatro-v0-1',1);op.onsuccess=()=>{const db=op.result,req=db.transaction('slots').objectStore('slots').get(playerId+':2');req.onsuccess=()=>{db.close();resolve(req.result.run);};};}),profile.playerId);validateRunState(saved,registryForVersion(saved.version));assert.equal(saved.shop.closed,true);assert.equal(saved.combat,null);

@@ -146,6 +146,10 @@ try{
  assert.equal((await list()).own.nickname,undefined);
  assert.equal(await submit({clearedBattles:27,difficulty:2,bestDamage:803,nickname:'NewUser'}),'REGISTERED');
  assert.equal((await list()).own.nickname,'NewUser');
+ for(const [i,nickname] of ['별빛','BlueSky','별빛2026','SkyBlue별빛123'].entries()){
+  assert.equal(await submit({clearedBattles:28+i,nickname}),'REGISTERED');
+  assert.equal((await list()).own.nickname,nickname);
+ }
  console.log('PASS cross-device nickname, immutable rank/time, duplicate names, consent and old clients');
  await configure(false);
  await deny(submit({clearedBattles:50}));

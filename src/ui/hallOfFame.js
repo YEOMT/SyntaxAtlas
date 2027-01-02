@@ -7,8 +7,10 @@ import {PLAY_FEEDBACK_RULESET} from '../data/playFeedbackPolicy.js';
 import {sceneBackdrop} from '../services/sceneAssets.js';
 import './hallOfFame.css';
 
-const labels={UNCONFIGURED:'공용 랭킹 준비 중',INELIGIBLE_RULESET:'이 규칙의 공용 랭킹은 지원하지 않습니다.',LOCAL_ONLY:'기기에 저장됨',OPTED_OUT:'참여 해제 · 이 기기에만 기록됩니다.',STORAGE_FAILED:'참여 설정 또는 기기 저장을 확인하지 못했습니다.',PENDING:'온라인 전송 대기',REGISTERED:'등록 완료',OUTSIDE_TOP50:'이번 기록은 등록 기준 밖',KEPT:'기존 등록 기록 유지',REJECTED:'기록을 등록하지 못했습니다'};
-export function hallRegistrationLabel(status){return labels[typeof status==='string'?status:status?.state]||'';}
+const labels={UNCONFIGURED:'공용 랭킹 준비 중',INELIGIBLE_RULESET:'이 규칙의 공용 랭킹은 지원하지 않습니다.',LOCAL_ONLY:'기기에 저장됨',OPTED_OUT:'참여 해제 · 이 기기에만 기록됩니다.',STORAGE_FAILED:'참여 설정 또는 기기 저장을 확인하지 못했습니다.',PENDING:'연결되면 자동으로 등록돼요.',REGISTERED:'랭킹에 등록됐어요.',OUTSIDE_TOP50:'이번 기록은 등록 기준 밖',KEPT:'기존 최고 기록을 유지했어요.',REJECTED:'기록을 전송하지 못했어요.'};
+export function hallRegistrationLabel(status){
+ if(status?.sending&&status.state==='PENDING')return '기록을 등록하고 있어요.';
+ return labels[typeof status==='string'?status:status?.state]||'';}
 export const hallStatusText=hallRegistrationLabel;
 const progress=record=>record.clearedBattles===50?'CLEAR':`${record.clearedBattles} / 50`;
 const stats=record=>`${progress(record)} · 최고 위력 ${record.bestDamage.toLocaleString('ko-KR')}`;
@@ -51,15 +53,21 @@ function localView(parent,onClose){
 }
 
 export function openHallOfFame(service,{profile,rulesetId=PLAY_FEEDBACK_RULESET,repository,memory=false,
-  parent,deviceOnly=!!parent,returnTo='로비',trackBack=false,onRetrySubmission,shouldContinue=()=>true,onClose}={}){
-  let disposed=false,status,requested=false,retried=false,generation=0,unsubscribe;
+  parent,deviceOnly=!!parent,returnTo='로비',trackBack=false,onRetrySubmission,onClearQueued,shouldContinue=()=>true,onClose}={}){
+  let disposed=false,status,requested=false,retried=false,generation=0,unsubscribe,localNotice;
   const refreshRegistration=async()=>{
     if(!current()||deviceOnly)return;
     const ticket=++generation;
     const next=await service.getStatus(query).catch(()=>({state:'FAILED'}));
     if(!current()||ticket!==generation)return;
-    const refresh=status?.state==='PENDING'&&!['PENDING','REJECTED'].includes(next.state);
+    const refresh=(status?.state==='PENDING'&&!['PENDING','REJECTED'].includes(next.state))||
+      (next.revision!==undefined&&next.revision!==status?.revision&&next.state!=='PENDING');
     status=next;showStatus();
+    if(localNotice)localNotice.textContent=hallStatusText(status);
+    if(next.state==='REJECTED'&&onRetrySubmission&&!dialog.querySelector('.retry-submission')){
+      const guide=dialog.querySelector('.hall-rules');
+      guide?.before(button('전송 다시 시도',retry,'secondary retry-submission'));
+    }
     if(!['PENDING','REJECTED'].includes(next.state))dialog.querySelector('.retry-submission')?.remove();
     if(refresh&&requested)void loadPublic(tabs.panels.get('public'));
   };
@@ -99,6 +107,48 @@ export function openHallOfFame(service,{profile,rulesetId=PLAY_FEEDBACK_RULESET,
     const footer=el('div',{class:'hall-summary'});
     panel.append(el('div',{class:'hall-device-list',tabIndex:0},local,board),footer);
     let generation=0;
+    function publishAction(run){
+      if(deviceOnly||!onClearQueued||!run.canRequestPublication)return null;
+      const box=el('div',{class:'hall-publish'});
+      const message=el('span',{role:'status'});
+      const active=()=>current()&&box.isConnected&&!panel.hidden;
+      const reset=()=>{message.textContent='';open.disabled=false;box.replaceChildren(open,message);};
+      const open=button('공용 랭킹에 등록',async()=>{
+        open.disabled=true;
+        message.textContent='완주 기록을 확인하고 있어요.';
+        try{
+          const check=confirmation=>service.reviewLocalClear(profile.playerId,run,{confirmation,shouldContinue:active});
+          const preview=await check();
+          if(!active()){reset();return;}
+          if(!preview)throw Error();
+          const {score}=preview;
+          const info=el('div',{},el('strong',{text:(score.nickname??score.alias)+' · 난이도 '+score.difficulty+' · '+stats(score)}),
+            starterBadge(score.starterDeckId,profile),
+            el('p',{text:'이 이름과 완주 기록, 시작 덱을 공개할까요? 기존 기록보다 높을 때만 등록됩니다.'}));
+          const cancel=button('취소',()=>{reset();open.focus();},'secondary');
+          const confirm=button('이 기록 공개',async()=>{
+            if(confirm.disabled||!active())return;
+            confirm.disabled=cancel.disabled=true;
+            try{
+              if(await check(preview)!==true)throw Error();
+              localNotice=message;
+              localNotice.textContent=hallStatusText('PENDING');
+              box.replaceChildren(localNotice);
+              local.querySelectorAll('.hall-publish').forEach(other=>{if(other!==box)other.remove();});
+              onClearQueued();
+              void refreshRegistration();
+            }catch{
+              reset();message.textContent='기록이나 참여 설정이 바뀌었어요. 다시 확인해 주세요.';
+            }
+          },'primary');
+          message.textContent='';box.replaceChildren(info,cancel,confirm,message);
+          cancel.focus();
+        }catch{
+          reset();message.textContent='완주 기록과 여행자 정보를 확인할 수 없어요. 기기 기록은 유지됩니다.';
+        }
+      },'secondary');
+      reset();return box;
+    }
     async function showOwn(){
       const request=++generation;
       local.replaceChildren();footer.textContent='기록을 읽는 중입니다.';
@@ -112,6 +162,10 @@ export function openHallOfFame(service,{profile,rulesetId=PLAY_FEEDBACK_RULESET,
         }
         footer.textContent=own?(profile.displayName||'여행자')+'의 최고 기록 · '+stats(own):'';
         if(own)local.append(el('h3',{text:'개인 최고'},versionNote(own.appVersion,own.rulesetId,own.starterDeckId,profile)),el('strong',{text:own.displayName+' · '+stats(own)}),el('p',{class:'hall-sentence',text:own.bestSentence||'아직 확정된 공격 문장이 없습니다.'}));
+        const action=own&&publishAction(own);
+        if(action)local.append(action);
+        if(!deviceOnly&&status.state==='OPTED_OUT'&&runs.some(r=>r.clearedBattles===50))
+          local.append(el('p',{text:'설정에서 공용 랭킹 참여를 켠 뒤 완주 기록을 직접 선택할 수 있어요.'}));
         if(runs.length){
           const history=el('details',{class:'device-history'},el('summary',{text:'내 원정 기록 · '+runs.length+'회'}));
           let offset=0;
@@ -121,6 +175,8 @@ export function openHallOfFame(service,{profile,rulesetId=PLAY_FEEDBACK_RULESET,
             for(const run of runs.slice(offset,offset+10)){
               const date=run.endedAt?new Date(run.endedAt).toLocaleDateString('ko-KR')+' · ':'';
               history.append(el('p',{text:date+run.displayName+' · '+stats(run)},versionNote(run.appVersion,run.rulesetId,run.starterDeckId,profile)));
+              const extra=run.runId!==own?.runId&&publishAction(run);
+              if(extra)history.append(extra);
             }
             offset+=10;
             if(offset<runs.length)history.append(more);
@@ -145,11 +201,11 @@ export function openHallOfFame(service,{profile,rulesetId=PLAY_FEEDBACK_RULESET,
     retried=true;
     const btn=event.currentTarget;
     btn.disabled=true;
-    message.textContent='전송 중입니다.';
+    message.textContent='기록을 등록하고 있어요.';
     try{
       await onRetrySubmission();
       await refreshRegistration();
-    }catch{if(current())message.textContent='온라인 전송 대기 · 나중에 다시 시도해 주세요.';}
+    }catch{if(current())message.textContent='기록을 전송하지 못했어요. 나중에 다시 시도해 주세요.';}
     finally{retried=false;btn.disabled=false;if(!['PENDING','REJECTED'].includes(status.state))btn.remove();}
   }
   let readTicket=0;

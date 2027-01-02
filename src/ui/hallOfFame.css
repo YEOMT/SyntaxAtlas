@@ -141,6 +141,11 @@ html[data-short-viewport=true] .hall-dialog .hall-entry>.hall-row{min-height:44p
 .hall-dialog .device-history summary {min-height:44px;color:var(--scene-bright)}
 .hall-dialog .device-history p {border-inline-start:2px solid var(--stage-accent);padding-inline-start:10px;overflow-wrap:anywhere}
 .hall-dialog .device-version {color:var(--stage-muted);opacity:1}
+.hall-dialog .hall-publish {display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;word-break:keep-all}
+.hall-dialog .hall-publish>div {flex-basis:100%;line-height:1.55}
+.hall-dialog .hall-publish strong {display:block;color:var(--record-gold)}
+.hall-dialog .hall-publish button {min-height:44px}
+.hall-dialog .hall-publish [role=status]:empty {display:none}
 
 .auto-rank{display:grid;gap:5px;padding:8px;line-height:1.5}
 .auto-rank label{display:flex;align-items:center;gap:8px;min-height:42px;cursor:pointer}
