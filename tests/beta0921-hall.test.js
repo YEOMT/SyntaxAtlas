@@ -18,10 +18,14 @@ function run(n=49,power=1000,id='run-ended'){
 function sandbox(){
  let state=emptyHallState(),remote=null;
  const uid='PRIVATE_UID',calls=[],history=new Set();
- const store={available:true,getHallState:async()=>structuredClone(state),async updateHallState(fn,archive){
+ const rows=new Map();
+ const store={available:true,rows,getDeviceRun:async(player,id)=>rows.get(JSON.stringify([player,id])),getHallState:async()=>structuredClone(state),async updateHallState(fn,archive){
   const id=archive?.deviceRun?.candidate.runId;
   state=fn(structuredClone(state),history.has(id));
-  if(id)history.add(id);
+  if(id&&!history.has(id)){
+   history.add(id);
+   rows.set(JSON.stringify([archive.deviceRun.playerId,id]),{kind:'DEVICE_RUN',...structuredClone(archive.deviceRun)});
+  }
   return structuredClone(state);
  }};
  const transport={configured:true,identity:async({alias,rowKey})=>({alias,rowKey,uid}),async submit(score,{allowed}){
@@ -203,4 +207,165 @@ test('0923 • invalid public names, tutorial and deleted profile outbox',async(
  await service.flush();
  assert.equal(calls.length,0);
  assert.equal((await store.getHallState()).public21.profiles[JSON.stringify(profile.playerId)],undefined);
+});
+
+const ownerId=profile.playerId;
+const readAccount=async(store,id=ownerId)=>(await store.getHallState()).public21.profiles[JSON.stringify(id)];
+const denied=()=>Object.assign(Error('test'),{code:'permission-denied'});
+
+test('0924 • offline first score and queued improvement use latest confirmed name, without renaming old score',async()=>{
+ const {store,service,restart,end,calls}=sandbox();
+ for(const [n,name] of [[31,'새별명'],[32,'BlueStar12']]){
+  await service.confirmNickname(ownerId,'예전별명');
+  await end('score'+n,n,1200);
+  assert.equal(await restart().confirmNickname(ownerId,name),true);
+  assert.equal((await readAccount(store)).pending.score.nickname,name);
+  await restart().flush();
+  assert.equal(calls.at(-1).nickname,name);
+  assert.equal(calls.at(-1).clearedBattles,n);
+  assert.equal((await readAccount(store)).rename,undefined);
+ }
+ assert.equal(calls.length,2);
+});
+
+test('0924 • committed old name converges across both submit and rename callbacks, without re-sending score',async()=>{
+ const {store,service,restart,end,calls,transport}=sandbox();
+ await service.confirmNickname(ownerId,'첫별');
+ await end('inflight',34,1300);
+ const send=transport.submit,renames=[];
+ transport.submit=async(...args)=>{
+  const result=await send(...args);
+  await restart().confirmNickname(ownerId,'두별');
+  return result;
+ };
+ transport.rename=async(expected,name,{allowed})=>{
+  assert(await allowed());renames.push([expected.nickname,name]);
+  if(name==='두별')await restart().confirmNickname(ownerId,'세별');
+  return 'UPDATED';
+ };
+ await service.flush();
+ assert.deepEqual(renames,[['첫별','두별'],['두별','세별']]);
+ assert.equal((await readAccount(store)).publicBest.nickname,'세별');
+ assert.equal(calls.length,1);
+});
+
+test('0924 • change before transaction validation, and stale TOP reads, cannot resurrect previous nickname',async()=>{
+ const {service,transport,restart,end,calls}=sandbox();
+ await service.confirmNickname(ownerId,'Blue');
+ await end('before-write',21,1500);
+ const send=transport.submit;
+ transport.submit=async(score,options)=>{
+  if(score.nickname==='Blue'){
+   await restart().confirmNickname(ownerId,'Green');
+   if(!await options.allowed())throw Object.assign(Error(),{code:'cancelled'});
+  }
+  return send(score,options);
+ };
+ transport.listTop=async()=>{await restart().flush();return {entries:[]};};
+ await assert.rejects(service.listTop(),{code:'cancelled'});
+ assert.equal(await service.cached(),null);
+ assert.deepEqual(calls.map(x=>x.nickname),['Green']);
+});
+
+async function from923(){
+ const box=sandbox(),{service,store,end}=box;
+ await service.confirmNickname(ownerId,'하늘7');
+ await end('prior-loss',22,1500);
+ await service.bind(()=>true);
+ // Old releases didn't store a failure reason. Use their exact device receipt + outbox format.
+ const row=store.rows.values().next().value;
+ row.appVersion='0.90.23';
+ await store.updateHallState(s=>{
+  const a=s.public21.profiles[JSON.stringify(ownerId)];
+  a.status='REJECTED';a.nickname='강물8';return s;
+ });
+ return {...box,row};
+}
+test('0924 • valid v23 rejection is recovered once across restarts, manual retry still available',async()=>{
+ const {restart,transport,store,calls}=await from923();
+ const send=transport.submit;
+ let count=0;
+ transport.submit=async()=>{count++;throw denied();};
+ for(let i=0;i<3;i++)await restart().flush();
+ assert.equal(count,1);
+ assert.equal((await readAccount(store)).status,'REJECTED');
+ transport.submit=send;await restart().retry(ownerId);await restart().flush();await restart().flush();
+ assert.deepEqual(calls.map(c=>c.nickname),['강물8']);
+ assert.equal((await readAccount(store)).status,'REGISTERED');
+});
+test('0924 • recovery does not promote private, missing, excluded, unrelated, invalid, imported or sent records',async()=>{
+ for(const change of ['off','missing','excluded','deleted','uid','device','alias','score','badName','restored','sent','otherVersion']){
+  const {restart,service,store,calls,row}=await from923();
+  if(change==='off')await service.setParticipation(ownerId,false);
+  if(change==='missing')store.rows.clear();
+  if(change==='deleted')store.getProfile=async()=>null;
+  if(change==='score')row.candidate.bestDamage++;
+  if(change==='restored')row.endedAt=null;
+  if(change==='otherVersion')row.appVersion='0.90.22';
+  await store.updateHallState(s=>{
+   const a=s.public21.profiles[JSON.stringify(ownerId)];
+   if(change==='excluded')s.excludedRunIds.push('prior-loss');
+   if(change==='uid'||change==='device')a.pending[change]='unrelated';
+   if(change==='alias')a.pending.score.alias='other';
+   if(change==='sent')a.sent=a.pending.runId;
+   if(change==='badName')a.pending.score.nickname='X Y';
+   return s;
+  });
+  await restart().flush();
+  assert.equal(calls.length,0,change);
+ }
+});
+test('0924 • rejection belongs to one request, even for identically named profiles',async()=>{
+ const {restart,service,transport,end,store,calls}=sandbox();
+ for(const [playerId,n] of [[ownerId,20],['B',21]]){
+  await service.confirmNickname(playerId,'같은이름');
+  await end('attempt'+n,n,1400,{...profile,playerId});
+ }
+ const send=transport.submit;
+ transport.submit=async(score,options)=>{
+  if(score.clearedBattles===20)throw denied();
+  return send(score,options);
+ };
+ await restart().flush();
+ assert.equal((await readAccount(store)).status,'REJECTED');
+ assert.equal((await readAccount(store,'B')).status,'REGISTERED');
+ assert.equal(calls.length,1);
+ assert.equal(await service.confirmNickname(ownerId,'바꾼이름'),false);
+ assert.equal(await service.confirmNickname('B','다른이름'),true);
+});
+
+test('0924 • a confirmed 0.9.23 pending name is reconciled before any network submission',async()=>{
+ const {restart,store,calls}=await from923();
+ await store.updateHallState(s=>{s.public21.profiles[JSON.stringify(ownerId)].status='PENDING';return s;});
+ await restart().flush();
+ assert.deepEqual(calls.map(x=>x.nickname),['강물8']);
+});
+test('0924 • legacy rejected rename uses the winning receipt once and never repeats a permanent failure',async()=>{
+ const {restart,store,calls,end,service,transport}=sandbox();
+ await end('alias',2,111);await service.flush();
+ await service.confirmNickname(ownerId,'은빛');
+ await store.updateHallState(s=>{s.public21.profiles[JSON.stringify(ownerId)].rename.rejected=true;return s;});
+ let attempts=0;
+ transport.rename=async(expected,name,{allowed})=>{
+  assert(await allowed());assert.deepEqual(expected,calls[0]);assert.equal(name,'은빛');
+  if(!attempts++)throw denied();
+  return 'UPDATED';
+ };
+ for(let i=0;i<3;i++)await restart().flush();
+ assert.equal(attempts,1);
+ await service.retry(ownerId);await restart().flush();
+ assert.equal((await readAccount(store)).publicBest.nickname,'은빛');
+ assert.equal(attempts,2);assert.equal(calls.length,1);
+});
+test('0924 • a better remote score cannot be claimed by a recovered profile',async()=>{
+ const {restart,store,calls,transport}=await from923();
+ transport.submit=async(score,{allowed})=>{
+  assert(await allowed());calls.push(score);return 'KEPT';
+ };
+ await restart().flush();
+ assert.equal((await readAccount(store)).status,'KEPT');
+ assert.equal(await restart().confirmNickname(ownerId,'새벽'),false);
+ await restart().flush();
+ assert.equal(calls.length,1);
+ assert.equal((await store.getHallState()).public21.winner,undefined);
 });

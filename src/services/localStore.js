@@ -647,6 +647,9 @@ export class LocalStore {
     if(!awards.some(a=>!normalized.unlockedStarterDeckIds.includes(a.id)))return normalized;
     return this._changeProfile(playerId,old=>grantStarterDecks(reviewProfileLearning(old),awards));
   }
+  async getDeviceRun(playerId,runId){
+    return this._transaction('slots','readonly',s=>s.get(deviceKey(playerId,runId)));
+  }
   async getHallState(){const row=await this._transaction('slots','readonly',s=>s.get('hall:state:v1'));return row?.state??{schemaVersion:1,best:{},pending:{},statuses:{}};}
   async updateHallState(reducer,{profile,completedRun,deviceRun}={}){
     if(completedRun){

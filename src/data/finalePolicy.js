@@ -19,7 +19,7 @@ export const FINALE_INITIAL=deepFreeze({
   finale:{baseTurnsPerPhase:6,regionMultiplier:{num:1,den:1},lastShopBeforeBattle:48},
 });
 export const STAGE_FINAL=deepFreeze({
-  id:'stage.final',nameKo:'마지막 문법',theme:'finale',focusFrames:[],regionLabelKo:'최종전 · 지역 배율 ×1.0',regionMultiplier:{num:1,den:1},
+  id:'stage.final',nameKo:'언어의 근원',theme:'finale',focusFrames:[],regionLabelKo:'최종전 · 지역 배율 ×1.0',regionMultiplier:{num:1,den:1},
   entryNoticeKo:'세 개의 구조를 넘어, 당신의 문장으로 원정을 완성하세요.',
   bossHintKo:'세 페이즈는 각각 새로운 전투 자원으로 시작합니다.',
   rounds:FINALE_CONFIRMED.phases.map((p,i)=>({id:`battle.final.0${i+1}`,battleNumber:p.battleNumber,enemyId:`boss.final.${p.phaseId.toLowerCase()}`,nameKo:p.name,nameEn:p.name,subtitleKo:p.nameKo,emoji:['🛡️','🔮','✨'][i],hp:p.hp,kind:'REGIONAL_BOSS',phaseId:p.phaseId,bossMechanic:{id:p.mechanicId,policyVersion:FINALE_INITIAL.policyVersion}})),

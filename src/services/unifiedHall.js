@@ -1,6 +1,6 @@
 import {HallOfFameService,hallEligible} from './hallOfFame.js';
-import {DIFFICULTY_RULESETS,selectHallCandidate} from '../../shared/hallLocalContract.js';
-import {canQueue,compareScores,createIdentity,publicScore,validScore,HALL_PROTOCOL,nicknameForInput} from '../../shared/unifiedHall.js';
+import {DIFFICULTY_RULESETS,selectHallCandidate,validateHallCandidate} from '../../shared/hallLocalContract.js';
+import {canQueue,compareScores,createIdentity,publicScore,validScore,HALL_PROTOCOL,nicknameForInput,validNickname,validKey} from '../../shared/unifiedHall.js';
 import {GRADING_POLICY,GRADING_0921,GRADING_0922} from '../data/betaPolicy.js';
 
 const key=id=>JSON.stringify(id??null);
@@ -25,6 +25,40 @@ function winner(root){
  return {profile:first[0],score:first[1].publicBest};
 }
 
+const queued=a=>a.status==='PENDING'&&a.pending;
+const hasWork=a=>queued(a)||a.rename&&!a.rename.rejected;
+const invalidate=root=>{delete root.cache;root.revision=(root.revision??0)+1;};
+const owns=(root,p)=>!!root.subject.uid&&p?.uid===root.subject.uid&&p.device===root.subject.rowKey;
+const matchesScore=(a,b)=>validScore(a)&&validScore(b)&&a.alias===b.alias&&
+ a.starterDeckId===b.starterDeckId&&a.nickname===b.nickname&&!compareScores(a,b);
+
+function planRename(root,id){
+ const a=root.profiles[key(id)],best=winner(root);
+ delete a.rename;
+ if(a.nickname&&root.subject.uid&&best?.profile===key(id)&&best.score.nickname!==a.nickname){
+  a.rename={expected:best.score,nickname:a.nickname,uid:root.subject.uid,device:root.subject.rowKey};
+ }
+}
+function canRename(root,id,job){
+ const best=winner(root);
+ return owns(root,job)&&best?.profile===key(id)&&matchesScore(best.score,job.expected)&&
+  job.expected.alias===root.subject.alias&&validNickname(job.nickname);
+}
+// A 0.9.23 refusal carried no error code. Require both the public outbox
+// (proof of participation) and an independently archived local end receipt.
+// Never construct a public submission from an archive or a restored save.
+function recoverable(s,id,row){
+ const root=data(s),a=root.profiles[key(id)],p=a?.pending,c=row?.candidate;
+ if(a?.status!=='REJECTED'||!owns(root,p)||p.rejectedCode||p.recovered||p.protocol!==HALL_PROTOCOL||
+    p.runId===a.sent||s.excludedRunIds?.includes(p.runId)||!enabled(s,id)||!validKey(p.device)||
+    !validNickname(a.nickname)||!validNickname(p.score?.nickname)||!validScore(p.score)||
+    p.score.alias!==root.subject.alias||row?.kind!=='DEVICE_RUN'||row.playerId!==id||row.appVersion!=='0.90.23'||
+    !Number.isSafeInteger(row.endedAt)||row.endedAt<=0||c?.runId!==p.runId)return false;
+ try{validateHallCandidate(c);}catch{return false;}
+ return p.score.difficulty===DIFFICULTY_RULESETS.indexOf(c.rulesetId)+1&&
+  p.score.bestDamage===c.bestDamage&&p.score.clearedBattles===c.clearedBattles&&p.score.starterDeckId===c.starterDeckId;
+}
+
 // Keep the device archive, clear receipt and private outbox in the existing
 // IndexedDB transaction. Never promote old bests, old queues or loaded saves.
 export class UnifiedHall extends HallOfFameService{
@@ -40,17 +74,19 @@ export class UnifiedHall extends HallOfFameService{
   if(!id||!this.configured||!this.persistent||(!nickname&&input!==null))throw fail('invalid-argument');
   const state=await this._update(s=>{
    if(!enabled(s,id)||this.blocked.has(id))throw fail('cancelled');
-   const root=data(s),a=account(s,id),best=winner(root);
+   const root=data(s),a=account(s,id);
    if(!nickname&&a.nickname)throw fail('invalid-argument');
    a.nickname=nickname;
-   delete a.rename;
-   if(nickname&&root.subject.uid&&best?.profile===key(id)&&best.score.nickname!==nickname){
-    a.rename={expected:best.score,nickname,uid:root.subject.uid,device:root.subject.rowKey};
+   if(nickname&&validScore(a.pending?.score)){
+    // Confirming a name now isn't evidence of a nickname refusal in 0.9.23.
+    if(a.status==='REJECTED'&&!a.pending.score.nickname)a.pending.rejectedCode??='unknown';
+    a.pending.score.nickname=nickname;
    }
+   planRename(root,id);invalidate(root);
    return s;
   });
   this._notify();
-  return !!account(state,id).rename;
+  return !!hasWork(account(state,id));
  }
  async setParticipation(id,on){
   if(typeof on!=='boolean'||!this.persistent)throw fail('invalid-argument');
@@ -106,7 +142,7 @@ export class UnifiedHall extends HallOfFameService{
  async getStatus({playerId}={}){
   const s=await this._read(),a=account(s,playerId);
   const state=!this.configured?'UNCONFIGURED':!this.persistent?'STORAGE_FAILED':!enabled(s,playerId)?'OPTED_OUT':a.rename?.rejected?'REJECTED':a.rename?'PENDING':a.status;
-  return {state,persistent:this.persistent};
+  return {state,persistent:this.persistent,revision:s.public21?.revision??0,sending:!!playerId&&this.sending===playerId};
  }
  async bind(guard){
   const initial=await this._update(s=>{data(s);return s;});
@@ -137,10 +173,11 @@ export class UnifiedHall extends HallOfFameService{
  async listTop({shouldContinue=()=>true}={}){
   if(!online())throw fail('OFFLINE');
   const subject=await this.bind(shouldContinue);
+  const revision=(await this._read()).public21.revision;
   const {entries,own}=await this.transport.listTop({subject,shouldContinue});
   if(!shouldContinue())throw fail('cancelled');
   const cache={entries,own:own??null,time:Date.now()};
-  await this._update(s=>{data(s).cache=cache;return s;});
+  await this._update(s=>{if(data(s).revision!==revision)throw fail('cancelled');data(s).cache=cache;return s;});
   return {...cache,key:subject.rowKey};
  }
  async _profilePresent(id){
@@ -150,85 +187,139 @@ export class UnifiedHall extends HallOfFameService{
   await this._update(s=>{delete data(s).profiles[key(id)];return s;});
   return false;
  }
+ async _restoreOutbox(){
+  const current=await this._read();
+  for(const [k,old] of Object.entries(current.public21?.profiles??{})){
+   const id=JSON.parse(k),p=old.pending;
+   if(!enabled(current,id)||this.blocked.has(id))continue;
+   const denied=p&&old.status==='REJECTED'&&!p.rejectedCode&&!p.recovered;
+   const legacyRename=old.rename?.rejected&&!old.rename.rejectedCode&&!old.rename.recovered;
+   const stale=queued(old)&&validNickname(old.nickname)&&p.score?.nickname!==old.nickname;
+   if(!denied&&!legacyRename&&!stale)continue;
+   if(!await this._profilePresent(id))continue;
+   const row=denied?await this.store.getDeviceRun?.(id,p.runId):null;
+   if(!stale&&!legacyRename&&!recoverable(current,id,row))continue;
+   await this._update(s=>{
+    const root=data(s),a=root.profiles[k];
+    if(!a||!enabled(s,id)||this.blocked.has(id))return s;
+    if(denied&&recoverable(s,id,row)){
+     a.pending.recovered=true;
+     a.status='PENDING';
+    }
+    if(queued(a)&&validNickname(a.nickname)&&validScore(a.pending.score))a.pending.score.nickname=a.nickname;
+    const j=a.rename;
+    if(j?.rejected&&!j.rejectedCode&&!j.recovered&&j.nickname===a.nickname&&canRename(root,id,j)){
+     j.recovered=true;delete j.rejected;
+    }
+    invalidate(root);return s;
+   });
+  }
+ }
  async _rename(id,job,subject,ready){
   const valid=s=>{
-   const a=account(s,id);
-   return ready()&&enabled(s,id)&&a.rename?.nickname===job.nickname&&
-    a.nickname===job.nickname&&job.device===subject.rowKey&&job.uid===subject.uid&&
-    winner(data(s))?.profile===key(id);
+   const root=data(s),a=root.profiles[key(id)];
+   return enabled(s,id)&&canRename(root,id,job)&&a?.rename?.nickname===job.nickname&&a.nickname===job.nickname;
   };
-  const allowed=async()=>await this._profilePresent(id)&&valid(await this._read());
-  if(!await allowed())return;
+  const allowed=async()=>ready()&&await this._profilePresent(id)&&valid(await this._read());
+  if(!await allowed())throw fail('cancelled');
   const result=await this.transport.rename(job.expected,job.nickname,{subject,shouldContinue:ready,allowed});
   if(!['UPDATED','STALE'].includes(result))throw fail('invalid-response');
   await this._update(s=>{
-   if(!valid(s))return s;
-   const root=data(s),a=account(s,id);
+   const root=data(s),a=root.profiles[key(id)];
+   if(!a||!enabled(s,id)||!canRename(root,id,job))return s;
    if(result==='UPDATED'){
     const score={...job.expected,nickname:job.nickname};
     root.winner={profile:key(id),score};a.publicBest=score;
+    if(!queued(a))a.status='REGISTERED';
    }else root.winner=null;
-   delete a.rename;delete root.cache;
+   planRename(root,id);invalidate(root);
    return s;
   });
  }
- async _flushPending(shouldContinue,drain=true){
+ async _submit(id,job,subject,ready){
+  const {score,runId}=job;
+  const eligible=s=>enabled(s,id)&&owns(data(s),job)&&job.protocol===HALL_PROTOCOL&&
+   !s.excludedRunIds?.includes(runId)&&score.alias===subject.alias&&validScore(score);
+  const allowed=async()=>{
+   if(!ready()||!await this._profilePresent(id))return false;
+   const s=await this._read(),a=data(s).profiles[key(id)];
+   return ready()&&eligible(s)&&a&&same(queued(a),job)&&matchesScore(a.pending.score,score)&&
+    (a.nickname??undefined)===score.nickname;
+  };
+  if(!eligible(await this._read()))throw fail('invalid-argument');
+  const result=await this.transport.submit(publicScore(score),{subject,shouldContinue:ready,allowed});
+  if(!['REGISTERED','KEPT'].includes(result))throw fail('invalid-response');
+  await this._update(s=>{
+   const root=data(s),a=root.profiles[key(id)];
+   if(!a||!eligible(s))return s;
+   // Record exactly what the transaction committed. A later name change
+   // needs an owner-checked rename, not a second score submission.
+   if(result==='REGISTERED'){
+    root.winner={profile:key(id),score};
+    for(const other of Object.values(root.profiles))delete other.rename;
+    planRename(root,id);
+   }
+   invalidate(root);
+   if(same(a.pending,job)){
+    a.sent=runId;a.publicBest=score;a.status=result;delete a.pending;
+   }
+   return s;
+  });
+ }
+ async _flushPending(shouldContinue){
   const guard=()=>this.configured&&this.persistent&&shouldContinue()&&online();
   if(!guard())return {status:'PENDING'};
-  const current=await this._read();
-  const candidates=Object.entries(current.public21?.profiles??{}).filter(([,a])=>a.pending&&a.status==='PENDING'||a.rename&&!a.rename.rejected);
+  await this._restoreOutbox();
+  const current=await this._read(),profiles=current.public21?.profiles??{};
+  const candidates=Object.keys(profiles).filter(k=>enabled(current,JSON.parse(k))&&hasWork(profiles[k]));
   if(!candidates.length)return {status:'COMPLETE'};
-  try{
-   const subject=await this.bind(guard);
-   for(const [k,prior] of candidates){
-    const id=JSON.parse(k);
-    const ready=()=>guard()&&!this.blocked.has(id);
-    if(!ready()||!await this._profilePresent(id))continue;
-    if(prior.rename&&!prior.rename.rejected)await this._rename(id,prior.rename,subject,ready);
-    if(!prior.pending||prior.status!=='PENDING')continue;
-    const valid=s=>{
-     const p=account(s,id).pending;
-     return ready()&&enabled(s,id)&&same(p,{...prior.pending,device:subject.rowKey})&&p.uid===subject.uid&&
-      p.score.alias===subject.alias&&validScore(p.score);
-    };
-    const state=await this._read();
-    if(!valid(state))continue;
-    const {score,runId}=account(state,id).pending;
-    const result=await this.transport.submit(publicScore(score),{subject,shouldContinue:ready,allowed:async()=>await this._profilePresent(id)&&valid(await this._read())});
-    if(!['REGISTERED','KEPT'].includes(result))throw fail('invalid-response');
-    await this._update(s=>{
-     const a=account(s,id);
-     if(ready()&&valid(s)){
-      const root=data(s);
-      if(result==='REGISTERED'){
-       root.winner={profile:k,score};
-       for(const other of Object.values(root.profiles))delete other.rename;
-      }
-      delete root.cache;
-      a.sent=runId;a.publicBest=score;a.status=result;delete a.pending;
-     }
-     return s;
-    });
-   }
-   this._notify();
-   if(drain&&guard()){
-    const latest=(await this._read()).public21?.profiles??{};
-    if(Object.entries(latest).some(([k,a])=>a.rename&&!a.rename.rejected&&a.rename.nickname!==current.public21?.profiles[k]?.rename?.nickname||a.status==='PENDING'&&a.pending&&
-      current.public21?.profiles[k]?.pending?.runId!==a.pending.runId))return this._flushPending(shouldContinue,false);
-   }
-   return {status:'COMPLETE'};
-  }catch(e){
-   const stop=terminal.has(e.code);
-   if(stop)await this._update(s=>{
-    for(const [k,old] of candidates){
-     const a=data(s).profiles[k];
-     if(a?.pending&&a.pending.runId===old.pending?.runId)a.status='REJECTED';
-     if(a?.rename&&a.rename.nickname===old.rename?.nickname)a.rename.rejected=true;
-    }
-    return s;
-   });
-   this._notify();return {status:'PENDING',retryable:!stop&&e.code!=='cancelled'};
+  let subject,rejected=false;
+  try{subject=await this.bind(guard);}
+  catch(e){
+   // An identity failure affects the device, a write failure only that job.
+   if(terminal.has(e.code))for(const k of candidates)await this._reject(k,queued(profiles[k])||profiles[k].rename,e.code);
+   this._notify();return {status:'PENDING',retryable:!terminal.has(e.code)&&e.code!=='cancelled'};
   }
+  for(const k of candidates){
+   const id=JSON.parse(k),ready=()=>guard()&&!this.blocked.has(id);
+   // Re-read after every write, including when a newer name arrived during
+   // the Firestore transaction. Bound churn from concurrent tabs.
+   for(let pass=0;pass<4&&ready();pass++){
+    if(!await this._profilePresent(id))break;
+    const state=await this._read(),a=data(state).profiles[k];
+    if(!a||!enabled(state,id)||!hasWork(a))break;
+    const job=queued(a)||a.rename;
+    this.sending=id;this._notify();
+    try{
+     if(!owns(data(state),job))throw fail('AUTH_CHANGED');
+     if(queued(a))await this._submit(id,job,subject,ready);
+     else await this._rename(id,job,subject,ready);
+    }catch(e){
+     if(e.code==='cancelled'){
+      const now=(await this._read()).public21?.profiles[k];
+      if(ready()&&now&&hasWork(now)&&(now.nickname!==a.nickname||now.pending?.runId!==a.pending?.runId))continue;
+      break;
+     }
+     if(!terminal.has(e.code))return {status:'PENDING',retryable:true};
+     await this._reject(k,job,e.code);rejected=true;break;
+    }finally{this.sending=null;this._notify();}
+   }
+  }
+  const latest=await this._read();
+  const more=guard()&&Object.entries(latest.public21?.profiles??{}).some(([k,a])=>
+   enabled(latest,JSON.parse(k))&&!this.blocked.has(JSON.parse(k))&&hasWork(a));
+  return more||rejected?{status:'PENDING',retryable:more}:{status:'COMPLETE'};
+ }
+ async _reject(k,job,code){
+  await this._update(s=>{
+   const a=data(s).profiles[k];
+   if(job.runId&&a?.pending?.runId===job.runId&&a.pending.score.nickname===job.score.nickname){
+    a.status='REJECTED';a.pending.rejectedCode=code;
+   }else if(!job.runId&&a?.rename?.nickname===job.nickname&&matchesScore(a.rename.expected,job.expected)){
+    a.rename.rejected=true;a.rename.rejectedCode=code;
+   }
+   return s;
+  });
  }
  async retry(playerId){
   await this._update(s=>{const a=account(s,playerId);if(enabled(s,playerId)){if(a.pending)a.status='PENDING';if(a.rename)delete a.rename.rejected;}return s;});

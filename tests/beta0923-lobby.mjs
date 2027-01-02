@@ -4,7 +4,7 @@ import {mkdirSync} from 'node:fs';
 import assert from 'node:assert/strict';
 const base=new URL(process.env.SB_BASE_URL);
 assert.equal(base.hostname,'127.0.0.1');
-const dir='.local-validation/beta0923/after';
+const dir=(process.env.SB_REVIEW_DIR||'.local-validation/beta0923')+'/after';
 mkdirSync(dir,{recursive:true});
 const browser=await chromium.launch(),errors=[];
 try{

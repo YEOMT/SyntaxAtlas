@@ -137,7 +137,7 @@ try{
         await expect(tab('내 기기 기록')).toHaveAttribute('aria-selected','true');
         await tab('공용 랭킹').click();
         await btn('전송 다시 시도').click();
-        await expect(page.locator('.hall-connection')).toHaveText('등록 완료');
+        await expect(page.locator('.hall-connection')).toHaveText('랭킹에 등록됐어요.');
         await expect.poll(()=>page.evaluate(()=>[fixture.reads,fixture.retries])).toEqual([2,1]);
         await close();
         await open({state:'PENDING',pos:null,retryError:true});

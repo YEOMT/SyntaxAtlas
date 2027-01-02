@@ -7,8 +7,10 @@ import {PLAY_FEEDBACK_RULESET} from '../data/playFeedbackPolicy.js';
 import {sceneBackdrop} from '../services/sceneAssets.js';
 import './hallOfFame.css';
 
-const labels={UNCONFIGURED:'공용 랭킹 준비 중',INELIGIBLE_RULESET:'이 규칙의 공용 랭킹은 지원하지 않습니다.',LOCAL_ONLY:'기기에 저장됨',OPTED_OUT:'참여 해제 · 이 기기에만 기록됩니다.',STORAGE_FAILED:'참여 설정 또는 기기 저장을 확인하지 못했습니다.',PENDING:'온라인 전송 대기',REGISTERED:'등록 완료',OUTSIDE_TOP50:'이번 기록은 등록 기준 밖',KEPT:'기존 등록 기록 유지',REJECTED:'기록을 등록하지 못했습니다'};
-export function hallRegistrationLabel(status){return labels[typeof status==='string'?status:status?.state]||'';}
+const labels={UNCONFIGURED:'공용 랭킹 준비 중',INELIGIBLE_RULESET:'이 규칙의 공용 랭킹은 지원하지 않습니다.',LOCAL_ONLY:'기기에 저장됨',OPTED_OUT:'참여 해제 · 이 기기에만 기록됩니다.',STORAGE_FAILED:'참여 설정 또는 기기 저장을 확인하지 못했습니다.',PENDING:'연결되면 자동으로 등록돼요.',REGISTERED:'랭킹에 등록됐어요.',OUTSIDE_TOP50:'이번 기록은 등록 기준 밖',KEPT:'기존 최고 기록을 유지했어요.',REJECTED:'기록을 전송하지 못했어요.'};
+export function hallRegistrationLabel(status){
+ if(status?.sending&&status.state==='PENDING')return '기록을 등록하고 있어요.';
+ return labels[typeof status==='string'?status:status?.state]||'';}
 export const hallStatusText=hallRegistrationLabel;
 const progress=record=>record.clearedBattles===50?'CLEAR':`${record.clearedBattles} / 50`;
 const stats=record=>`${progress(record)} · 최고 위력 ${record.bestDamage.toLocaleString('ko-KR')}`;
@@ -58,7 +60,8 @@ export function openHallOfFame(service,{profile,rulesetId=PLAY_FEEDBACK_RULESET,
     const ticket=++generation;
     const next=await service.getStatus(query).catch(()=>({state:'FAILED'}));
     if(!current()||ticket!==generation)return;
-    const refresh=status?.state==='PENDING'&&!['PENDING','REJECTED'].includes(next.state);
+    const refresh=(status?.state==='PENDING'&&!['PENDING','REJECTED'].includes(next.state))||
+      (next.revision!==undefined&&next.revision!==status?.revision&&next.state!=='PENDING');
     status=next;showStatus();
     if(!['PENDING','REJECTED'].includes(next.state))dialog.querySelector('.retry-submission')?.remove();
     if(refresh&&requested)void loadPublic(tabs.panels.get('public'));
@@ -145,11 +148,11 @@ export function openHallOfFame(service,{profile,rulesetId=PLAY_FEEDBACK_RULESET,
     retried=true;
     const btn=event.currentTarget;
     btn.disabled=true;
-    message.textContent='전송 중입니다.';
+    message.textContent='기록을 등록하고 있어요.';
     try{
       await onRetrySubmission();
       await refreshRegistration();
-    }catch{if(current())message.textContent='온라인 전송 대기 · 나중에 다시 시도해 주세요.';}
+    }catch{if(current())message.textContent='기록을 전송하지 못했어요. 나중에 다시 시도해 주세요.';}
     finally{retried=false;btn.disabled=false;if(!['PENDING','REJECTED'].includes(status.state))btn.remove();}
   }
   let readTicket=0;

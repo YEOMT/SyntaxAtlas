@@ -16,7 +16,7 @@ import {panoramaPreview} from './panoramaPreview.js';
 import './panorama.css';
 import {soundButton} from './soundControls.js';
 import {sceneBackdrop,warmSceneImages} from '../services/sceneAssets.js';
-import {enemyDisplayName,enemyEnglishName,stageDisplayName} from './displayText.js';
+import {enemyDisplayName,enemyEnglishName,stageDisplayName,stageEnglishName} from './displayText.js';
 import {usesPostBossShop,isPreparedShopIntro} from '../game/shopFlow.js';
 import {introViewport} from './viewport.js';
 import {hasBalance099,hasFairness} from '../data/betaPolicy.js';
@@ -75,6 +75,7 @@ export function renderIntro(root, state, { viewer, saveState=state, onStart, onL
   const canSave=canSaveRun(saveState);
   root.replaceChildren(nav({onLobby,onDictionary,onSaves:!canSave&&onSaves,saveLabel:'불러오기'}),el('main',{class:preparing?'shop-page harbor-page shop-entry-preparation':'intro-page'},
     preparing&&el('span',{class:'eyebrow',text:'행상인 · 다음 여정 준비'}),
+    !preparing&&el('span',{class:'region-english',lang:'en',text:stageEnglishName(stage)}),
     el('h1',{dataset:preparing?undefined:{chapter:stageId==='stage.final'?'FINAL STAGE':'STAGE '+stageId.slice(-2)},text:preparing?stageDisplayName(place)+' · 상점 입장 준비':stageDisplayName(stage)}),el('p',{text:preparing?stageDisplayName(stage)+' 준비 · 입장 카드를 선택하면 상점의 상품을 확인할 수 있습니다.':introductions[stageId]},runBadge(state,viewer)),
     el('div',{class:(preparing?'shop-footer':'intro-footer')+' flow-actions'},canSave&&saveAction(saveState,onSaves),button(choice||cityChoice?'입장 카드 선택':'입장하기',choice||cityChoice?openChoice:onStart,'primary start-button',{id:stageId==='stage.01'?'start-battle':'enter-stage'}))));
   if(!preparing)introViewport(root.querySelector('.intro-page'));

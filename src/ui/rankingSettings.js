@@ -3,7 +3,7 @@ import {nicknameForInput} from '../../shared/unifiedHall.js';
 
 const hint='실명 대신 한글·영문·숫자 1~12자로 별명을 정하세요.';
 const nameField=value=>el('input',{class:'public-name',type:'text',autocomplete:'off',
- 'aria-label':'공개 닉네임',value:nicknameForInput(value)??'',placeholder:'공개 닉네임'});
+ 'aria-label':'공개 닉네임',value:value??'',placeholder:'공개 닉네임'});
 
 export function confirmPublicName(hall,profile,current){
  return new Promise(resolve=>{

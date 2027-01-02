@@ -6,7 +6,7 @@ import {mkdirSync} from 'node:fs';
 import assert from 'node:assert/strict';
 assert.equal(new URL(base).hostname,'127.0.0.1');
 const before=process.argv.includes('--before');
-const dir='.local-validation/beta0923/'+(before?'before':'after');
+const dir=(process.env.SB_REVIEW_DIR||'.local-validation/beta0923')+'/' +(before?'before':'after');
 mkdirSync(dir,{recursive:true});
 const rows=[attack(1,37,'You improved questions that created habits',{inspectEdit:c=>c._state.combat.enemyState.hp=1}),
  attack(1,7,'I run'),attack(2,37,'You improved questions that I created')];

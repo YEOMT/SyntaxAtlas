@@ -6,7 +6,22 @@ const ENEMY_NAMES = Object.freeze({
   48:'서피스 스트럭처',49:'딥 스트럭처',50:'유니버셜 그래머'
 });
 export const enemyDisplayName = enemy => ENEMY_NAMES[enemy?.battleNumber] ?? enemy?.nameKo ?? '적';
-export const stageDisplayName = stage => stage?.id === 'stage.final' ? '통사의 근원' : stage?.nameKo;
+// Localized display data stays outside battle snapshots and old saves.
+const regionNames = {
+ 'stage.01':{nameKo:'시작의 초원',nameEn:'Meadow of Beginnings'},
+ 'stage.02':{nameKo:'전달의 항구',nameEn:'Harbor of Messages'},
+ 'stage.03':{nameKo:'시간의 협곡',nameEn:'Canyon of Time'},
+ 'stage.04':{nameKo:'이음의 하늘섬',nameEn:'Sky Isles of Connection'},
+ 'stage.05':{nameKo:'소원의 사막',nameEn:'Desert of Wishes'},
+ 'stage.06':{nameKo:'거울의 설원',nameEn:'Snowfields of Mirrors'},
+ 'stage.07':{nameKo:'잿불 동굴',nameEn:'Ember Caverns'},
+ 'stage.08':{nameKo:'고대의 수로도시',nameEn:'Ancient City of Waterways'},
+ 'stage.09':{nameKo:'몽환의 대서고',nameEn:'Grand Library of Dreams'},
+ 'stage.10':{nameKo:'별의 회랑',nameEn:'Corridor of Stars'},
+ 'stage.final':{nameKo:'언어의 근원',nameEn:'The Origin of Language'}
+};
+export const stageDisplayName = stage => regionNames[stage?.id]?.nameKo ?? stage?.nameKo;
+export const stageEnglishName = stage => regionNames[stage?.id]?.nameEn ?? '';
 
 // Display translations keyed by the actual Korean alias, including legacy names.
 // These never enter a run, encounter ID, reward or grammar policy.

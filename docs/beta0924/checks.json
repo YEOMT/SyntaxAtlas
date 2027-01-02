@@ -1,0 +1,920 @@
+{
+  "version": "0.9.24 베타",
+  "packageVersion": "0.90.24",
+  "base": "970ab96acce1d125c0d56c223591068938296ff1",
+  "node": "v24.19.0",
+  "platform": "win32",
+  "production": {
+    "status": "BLOCKED",
+    "project": "dsgames-fecef",
+    "error": "Firebase CLI login required",
+    "prepareExit": 1,
+    "backup": null,
+    "ruleset": null,
+    "updateTime": null,
+    "deploy": "BLOCKED",
+    "verify": "BLOCKED",
+    "rankingPreservation": "NOT RUN",
+    "publicWrite": "NOT RUN",
+    "hosting": "NOT RUN"
+  },
+  "tests": {
+    "tests": 3459,
+    "pass": 3459,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "duration_ms": 796412.693
+  },
+  "data": {
+    "status": "PASS",
+    "checks": 4705,
+    "lexemes": 222,
+    "runtimeLexemes": 221,
+    "forms": 591,
+    "activeForms": 590,
+    "frames": 21,
+    "rarityCounts": {
+      "COMMON": 157,
+      "UNCOMMON": 48,
+      "RARE": 3
+    },
+    "excluded": [
+      {
+        "lexemeId": "lex.recently.adverb",
+        "reasonKo": "현재형 초급 대표 용법으로 부적합. 과거/완료 pack 검증 전 덱·보상에서 제외."
+      }
+    ],
+    "languagePolicyVersion": "0.19.0"
+  },
+  "build": {
+    "exit": 0,
+    "id": "e468a559e2ddb8a31a2c3500"
+  },
+  "hall": {
+    "newChecksBefore": {
+      "tests": 6,
+      "pass": 1,
+      "fail": 5,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 194.0489
+    },
+    "after": {
+      "tests": 16,
+      "pass": 16,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "duration_ms": 445.6287
+    },
+    "emulator": "demo-syntax-atlas",
+    "coexistence": [
+      "PASS deployed V1 denies owner and list even with active config",
+      "PASS missing/inactive/active config, frozen legacy, no new legacy grants 4a61232eb0e55668da1c9e4ef04a5652fe975f8bda5f6f85dbcf45c3b106b7ca",
+      "PASS G: reserve a missing room and enforce host ownership",
+      "PASS H: check joined roster before and after entry, rejoin, full and kick",
+      "PASS I: fresh client reads, answers, allocation, role and votes stay student-scoped",
+      "PASS J: 30 players, simultaneous Hall submission, host mirrors and room cleanup",
+      "PASS K: invalid cross-game batches roll back both ways",
+      "PASS L: late arrival waits for a reopened lobby and retains host-only fields",
+      "PASS M: retired and unrelated paths deny clients without losing stored records"
+    ],
+    "denials": 55,
+    "nickname": [
+      {
+        "test": 1,
+        "description": "신규 한글",
+        "result": "PASS",
+        "source": "E",
+        "evidence": "에뮬레이터에서 별빛 등록·조회"
+      },
+      {
+        "test": 2,
+        "description": "신규 영문",
+        "result": "PASS",
+        "source": "E",
+        "evidence": "BlueSky 등록·조회"
+      },
+      {
+        "test": 3,
+        "description": "혼합",
+        "result": "PASS",
+        "source": "E/L",
+        "evidence": "별빛2026 및 로비에서 은하Blue7 입력·저장"
+      },
+      {
+        "test": 4,
+        "description": "12자",
+        "result": "PASS",
+        "source": "E",
+        "evidence": "SkyBlue별빛123 등록·조회"
+      },
+      {
+        "test": 5,
+        "description": "13자",
+        "result": "PASS",
+        "source": "L/E",
+        "evidence": "로비 진행 차단 및 쓰기 거부"
+      },
+      {
+        "test": 6,
+        "description": "빈 이름",
+        "result": "PASS",
+        "source": "U/E",
+        "evidence": "공백 입력 차단 및 쓰기 거부"
+      },
+      {
+        "test": 7,
+        "description": "숨은 문자·제어문자",
+        "result": "PASS",
+        "source": "U/E",
+        "evidence": "줄바꿈, 탭, U+200B, U+FEFF 거부"
+      },
+      {
+        "test": 8,
+        "description": "자동 별칭",
+        "result": "PASS",
+        "source": "B/E",
+        "evidence": "미등록 이름은 별칭으로 조회, 유지 선택 확인"
+      },
+      {
+        "test": 9,
+        "description": "기록 이름 변경",
+        "result": "PASS",
+        "source": "E/B",
+        "evidence": "본인 이름만 갱신, 동일 순위·시각·점수·덱"
+      },
+      {
+        "test": 10,
+        "description": "타인 수정",
+        "result": "PASS",
+        "source": "E",
+        "evidence": "다른 UID 및 비인증 변경 거부"
+      },
+      {
+        "test": 11,
+        "description": "순위 조작",
+        "result": "PASS",
+        "source": "E",
+        "evidence": "시간·난이도·진행도·덱 동시 변경 거부"
+      },
+      {
+        "test": 12,
+        "description": "최고 기록 하향",
+        "result": "PASS",
+        "source": "E/U",
+        "evidence": "하향 쓰기 거부 및 유리한 서버 기록 유지"
+      },
+      {
+        "test": 13,
+        "description": "오프라인 이름 변경",
+        "result": "PASS",
+        "source": "U",
+        "evidence": "종료 후 새 이름 저장, 재시작 뒤 최신 이름 제출"
+      },
+      {
+        "test": 14,
+        "description": "경신 대기 중 변경",
+        "result": "PASS",
+        "source": "U",
+        "evidence": "31전→32전 경신 기록에 변경된 이름 적용"
+      },
+      {
+        "test": 15,
+        "description": "전송 중 변경",
+        "result": "PASS",
+        "source": "U",
+        "evidence": "커밋 전 취소 및 재검사, 커밋 뒤 첫별→두별→세별 수렴"
+      },
+      {
+        "test": 16,
+        "description": "이전 거부 복구",
+        "result": "PASS",
+        "source": "M/U",
+        "evidence": "구버전 거부 후 후보 적용과 재시작으로 같은 기록 1회 복구"
+      },
+      {
+        "test": 17,
+        "description": "중복",
+        "result": "PASS",
+        "source": "M/C",
+        "evidence": "다음 부팅과 엔딩 다시보기에서 추가 기록 쓰기 0건"
+      },
+      {
+        "test": 18,
+        "description": "참여 해제",
+        "result": "PASS",
+        "source": "U",
+        "evidence": "전송 대상 폐기, 재참여로 종전 기록 소급 전송 없음"
+      },
+      {
+        "test": 19,
+        "description": "프로필 전환",
+        "result": "PASS",
+        "source": "U",
+        "evidence": "동일 기기의 다른 프로필은 우승자 이름을 수정하지 못함"
+      },
+      {
+        "test": 20,
+        "description": "재시작",
+        "result": "PASS",
+        "source": "B/M",
+        "evidence": "IndexedDB 종료 영수증·전송 대기 및 복구 확인"
+      },
+      {
+        "test": 21,
+        "description": "동명",
+        "result": "PASS",
+        "source": "E/U",
+        "evidence": "두 소유자의 동명 기록 각각 유지, 동일 기기 오류 격리"
+      },
+      {
+        "test": 22,
+        "description": "구버전",
+        "result": "PASS",
+        "source": "E",
+        "evidence": "닉네임 필드 없는 기존 클라이언트 갱신 허용"
+      },
+      {
+        "test": 23,
+        "description": "연결 실패",
+        "result": "PASS",
+        "source": "B/C/H",
+        "evidence": "전송 대기 중 패배·완주 저장, 조회 실패 시 캐시와 기기 기록"
+      },
+      {
+        "test": 24,
+        "description": "TOP 50",
+        "result": "PASS",
+        "source": "E/H",
+        "evidence": "동점 1·1·1·4, 50위 밖 소유자와 재진입, 정렬 확인"
+      },
+      {
+        "test": 25,
+        "description": "공유 게임 보호",
+        "result": "PASS",
+        "source": "S",
+        "evidence": "이전 공유 규칙의 타 게임 블록 일치와 G~M 동작 확인"
+      }
+    ],
+    "migration": [
+      "PASS 0.9.23 refused by old V2",
+      "PASS 0.9.24 IndexedDB recovered on restart, no second write",
+      "PASS new run, reload + resume, offline loss, auto progress retired, durable queue, one anonymous submission on return and no resubmit at boot"
+    ],
+    "offlineClear": [
+      "PASS offline school-7 [ 'CONTENT_COMPLETE', 50, 'FINAL_CLEAR', 'PENDING', 73 ]",
+      "PASS confirmed starter deck unlocks [ 'herald', 'storyteller' ]",
+      "PASS one authenticated submission on return, restored result, replay, skip, no resubmit"
+    ],
+    "leaderboardUI": [
+      "1920 1080 [ 0, 0, false ]",
+      "360 800 [ 0, 0, false ]",
+      "1366 768 [ 0, 0, false ]",
+      "1024 768 [ 0, 0, false ]",
+      "768 1024 [ 0, 0, false ]",
+      "844 390 [ 0, 0, false ]",
+      "390 844 [ 0, 0, false ]",
+      "320 568 [ 0, 0, false ]"
+    ]
+  },
+  "pwa": {
+    "status": "PASS",
+    "steps": [
+      {
+        "name": "static inventory",
+        "builds": [
+          {
+            "id": "ab9dbcb7f35a7380f259b5c1",
+            "files": 269,
+            "bytes": 133703351
+          },
+          {
+            "id": "e468a559e2ddb8a31a2c3500",
+            "files": 269,
+            "bytes": 133708797
+          }
+        ],
+        "unchangedMedia": 257,
+        "changedFiles": 3,
+        "corruptTarget": "assets/index-BxVmIclJ.js"
+      },
+      {
+        "name": "install online ab9dbcb7f35a7380f259b5c1"
+      },
+      {
+        "name": "offline new page ab9dbcb7f35a7380f259b5c1",
+        "files": 269
+      },
+      {
+        "name": "reject corrupted update",
+        "brokenResponses": 1
+      },
+      {
+        "name": "offline new page ab9dbcb7f35a7380f259b5c1",
+        "files": 269
+      },
+      {
+        "name": "retry and stage update",
+        "unchangedMediaDownloads": 0
+      },
+      {
+        "name": "apply update from lobby"
+      },
+      {
+        "name": "offline new page e468a559e2ddb8a31a2c3500",
+        "files": 269
+      }
+    ],
+    "browserErrors": [],
+    "externalRequests": [],
+    "blockedBuildResponses": 3,
+    "chromium": "134.0.6998.35",
+    "additionalChecks": [
+      "PASS A: old-version profile and active battle checkpoint",
+      "PASS B: profile + checkpoint intact, continued old battle offline",
+      "PASS B: new region title and bundled font offline",
+      "PASS B: returned to new traveler from active save"
+    ]
+  },
+  "grammar": {
+    "grid": 504,
+    "focus": 15,
+    "errors": [],
+    "objectOnly": [
+      {
+        "difficulty": 1,
+        "policy": "sameBattle",
+        "steps": [
+          {
+            "text": "You improved questions that I created",
+            "roles": [
+              "OBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          },
+          {
+            "text": "The solution that you improved will be valid",
+            "roles": [
+              "OBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          }
+        ],
+        "shouldUnlock": false,
+        "passed": true
+      },
+      {
+        "difficulty": 1,
+        "policy": "sameBattle",
+        "steps": [
+          {
+            "text": "The solution that you improved will be valid",
+            "roles": [
+              "OBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          },
+          {
+            "text": "You improved questions that I created",
+            "roles": [
+              "OBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          }
+        ],
+        "shouldUnlock": false,
+        "passed": true
+      },
+      {
+        "difficulty": 2,
+        "policy": "sameSentence",
+        "steps": [
+          {
+            "text": "You improved questions that I created",
+            "roles": [
+              "OBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          },
+          {
+            "text": "The solution that you improved will be valid",
+            "roles": [
+              "OBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          }
+        ],
+        "shouldUnlock": false,
+        "passed": true
+      },
+      {
+        "difficulty": 2,
+        "policy": "sameSentence",
+        "steps": [
+          {
+            "text": "The solution that you improved will be valid",
+            "roles": [
+              "OBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          },
+          {
+            "text": "You improved questions that I created",
+            "roles": [
+              "OBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          }
+        ],
+        "shouldUnlock": false,
+        "passed": true
+      }
+    ],
+    "seals": [
+      {
+        "difficulty": 1,
+        "policy": "sameBattle",
+        "steps": [
+          {
+            "text": "You improved questions that created habits",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          },
+          {
+            "text": "The solution that gives them purposes will be valid",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          }
+        ],
+        "shouldUnlock": false,
+        "passed": true
+      },
+      {
+        "difficulty": 1,
+        "policy": "sameBattle",
+        "steps": [
+          {
+            "text": "The solution that gives them purposes will be valid",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          },
+          {
+            "text": "You improved questions that created habits",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          }
+        ],
+        "shouldUnlock": false,
+        "passed": true
+      },
+      {
+        "difficulty": 1,
+        "policy": "sameBattle",
+        "steps": [
+          {
+            "text": "You improved questions that I created",
+            "roles": [
+              "OBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          },
+          {
+            "text": "The solution that gives them purposes will be valid",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 0,
+            "unlocked": true
+          }
+        ],
+        "shouldUnlock": true,
+        "passed": true
+      },
+      {
+        "difficulty": 1,
+        "policy": "sameBattle",
+        "steps": [
+          {
+            "text": "The solution that gives them purposes will be valid",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          },
+          {
+            "text": "You improved questions that I created",
+            "roles": [
+              "OBJECT"
+            ],
+            "hp": 0,
+            "unlocked": true
+          }
+        ],
+        "shouldUnlock": true,
+        "passed": true
+      },
+      {
+        "difficulty": 1,
+        "policy": "sameBattle",
+        "steps": [
+          {
+            "text": "You improved questions that created habits",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          },
+          {
+            "text": "The solution that you improved will be valid",
+            "roles": [
+              "OBJECT"
+            ],
+            "hp": 0,
+            "unlocked": true
+          }
+        ],
+        "shouldUnlock": true,
+        "passed": true
+      },
+      {
+        "difficulty": 1,
+        "policy": "sameBattle",
+        "steps": [
+          {
+            "text": "A child who runs likes a book I made",
+            "roles": [
+              "SUBJECT",
+              "OBJECT"
+            ],
+            "hp": 0,
+            "unlocked": true
+          }
+        ],
+        "shouldUnlock": true,
+        "passed": true
+      },
+      {
+        "difficulty": 1,
+        "policy": "sameBattle",
+        "steps": [
+          {
+            "text": "You improved questions that created habits I like",
+            "roles": [
+              "SUBJECT",
+              "OBJECT"
+            ],
+            "hp": 0,
+            "unlocked": true
+          }
+        ],
+        "shouldUnlock": true,
+        "passed": true
+      },
+      {
+        "difficulty": 2,
+        "policy": "sameSentence",
+        "steps": [
+          {
+            "text": "You improved questions that created habits",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          },
+          {
+            "text": "The solution that gives them purposes will be valid",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          }
+        ],
+        "shouldUnlock": false,
+        "passed": true
+      },
+      {
+        "difficulty": 2,
+        "policy": "sameSentence",
+        "steps": [
+          {
+            "text": "The solution that gives them purposes will be valid",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          },
+          {
+            "text": "You improved questions that created habits",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          }
+        ],
+        "shouldUnlock": false,
+        "passed": true
+      },
+      {
+        "difficulty": 2,
+        "policy": "sameSentence",
+        "steps": [
+          {
+            "text": "You improved questions that I created",
+            "roles": [
+              "OBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          },
+          {
+            "text": "The solution that gives them purposes will be valid",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          }
+        ],
+        "shouldUnlock": false,
+        "passed": true
+      },
+      {
+        "difficulty": 2,
+        "policy": "sameSentence",
+        "steps": [
+          {
+            "text": "The solution that gives them purposes will be valid",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          },
+          {
+            "text": "You improved questions that I created",
+            "roles": [
+              "OBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          }
+        ],
+        "shouldUnlock": false,
+        "passed": true
+      },
+      {
+        "difficulty": 2,
+        "policy": "sameSentence",
+        "steps": [
+          {
+            "text": "You improved questions that created habits",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          },
+          {
+            "text": "The solution that you improved will be valid",
+            "roles": [
+              "OBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          }
+        ],
+        "shouldUnlock": false,
+        "passed": true
+      },
+      {
+        "difficulty": 2,
+        "policy": "sameSentence",
+        "steps": [
+          {
+            "text": "A child who runs likes a book I made",
+            "roles": [
+              "SUBJECT",
+              "OBJECT"
+            ],
+            "hp": 0,
+            "unlocked": true
+          }
+        ],
+        "shouldUnlock": true,
+        "passed": true
+      },
+      {
+        "difficulty": 2,
+        "policy": "sameSentence",
+        "steps": [
+          {
+            "text": "You improved questions that created habits I like",
+            "roles": [
+              "SUBJECT",
+              "OBJECT"
+            ],
+            "hp": 0,
+            "unlocked": true
+          }
+        ],
+        "shouldUnlock": true,
+        "passed": true
+      }
+    ],
+    "phrases": [
+      "being happy",
+      "having a book",
+      "doing work",
+      "going",
+      "coming",
+      "running",
+      "living",
+      "working",
+      "playing",
+      "eating",
+      "reading books",
+      "liking a game",
+      "wanting a book",
+      "needing help",
+      "making a plan",
+      "giving me a book",
+      "seeing a friend",
+      "helping a friend",
+      "feeling happy",
+      "becoming a student",
+      "looking",
+      "taking a book",
+      "keeping a book",
+      "finding a book",
+      "showing me a book",
+      "creating a story",
+      "improving",
+      "developing",
+      "changing",
+      "answering a question",
+      "planning a game",
+      "sending me a book",
+      "picturing a dream",
+      "thinking",
+      "knowing the answer",
+      "saying that I run",
+      "enjoying a game",
+      "finishing a book",
+      "watching a game",
+      "noticing a change",
+      "allowing me to run",
+      "trying",
+      "remembering a story",
+      "smiling",
+      "writing a story",
+      "solving a problem",
+      "visiting a friend",
+      "protecting a friend",
+      "discovering a book",
+      "dreaming",
+      "buying a gift",
+      "meeting a friend",
+      "teaching a student",
+      "bringing me a book",
+      "lending me a book",
+      "inviting a friend",
+      "accepting a gift",
+      "admiring a friend",
+      "rejecting a plan",
+      "reducing work",
+      "achieving a goal",
+      "expecting a gift",
+      "cleaning the school"
+    ],
+    "beforeHash": "c58de0121846f8ed18f52ee524e11cbb34a03a74c0633311b2e8c67751eafd24",
+    "afterHash": "c58de0121846f8ed18f52ee524e11cbb34a03a74c0633311b2e8c67751eafd24"
+  },
+  "replay": [
+    "PASS D1 restored 0.90.23 #37, all attacks match 0.90.24: 73",
+    "PASS D2 restored 0.90.23 #37, all attacks match 0.90.24: 75"
+  ],
+  "region": {
+    "type": "Chromium · assigned STAGE_INTRO",
+    "before": 77,
+    "after": 77,
+    "fonts": [
+      "Hahmlet-Regular",
+      "CinzelRoman"
+    ],
+    "checks": "screen in CSS px, header, one-line titles, CDP fonts, normal tap or click, one callback, visible description and primary button",
+    "measurements": [
+      {"screen":[390,844],"region":"01","before":"시작의 초원","nameKo":"시작의 초원","nameEn":"Meadow of Beginnings","px":[12,34],"accent":"color(srgb 0.742275 0.834667 0.666902)","navClearance":57.53125,"bottom":49,"action":"tap","passed":true},
+      {"screen":[390,844],"region":"02","before":"전달의 항구","nameKo":"전달의 항구","nameEn":"Harbor of Messages","px":[12,34],"accent":"color(srgb 0.725255 0.944078 0.951373)","navClearance":57.53125,"bottom":49,"action":"tap","passed":true},
+      {"screen":[390,844],"region":"03","before":"시간의 협곡","nameKo":"시간의 협곡","nameEn":"Canyon of Time","px":[12,34],"accent":"color(srgb 0.839529 0.771451 0.696078)","navClearance":57.53125,"bottom":49,"action":"tap","passed":true},
+      {"screen":[390,844],"region":"04","before":"이음의 하늘섬","nameKo":"이음의 하늘섬","nameEn":"Sky Isles of Connection","px":[12,34],"accent":"color(srgb 0.824941 0.953804 1)","navClearance":57.53125,"bottom":49,"action":"tap","passed":true},
+      {"screen":[390,844],"region":"05","before":"소원의 사막","nameKo":"소원의 사막","nameEn":"Desert of Wishes","px":[12,34],"accent":"color(srgb 0.890588 0.783608 0.608549)","navClearance":57.53125,"bottom":49,"action":"tap","passed":true},
+      {"screen":[390,844],"region":"06","before":"거울의 설원","nameKo":"거울의 설원","nameEn":"Snowfields of Mirrors","px":[12,34],"accent":"color(srgb 0.778745 0.907608 0.956235)","navClearance":57.53125,"bottom":49,"action":"tap","passed":true},
+      {"screen":[390,844],"region":"07","before":"잿불 동굴","nameKo":"잿불 동굴","nameEn":"Ember Caverns","px":[12,34],"accent":"color(srgb 0.888157 0.68149 0.564784)","navClearance":57.53125,"bottom":49,"action":"tap","passed":true},
+      {"screen":[390,844],"region":"08","before":"고대의 수로도시","nameKo":"고대의 수로도시","nameEn":"Ancient City of Waterways","px":[12,34],"accent":"color(srgb 0.64502 0.827373 0.781177)","navClearance":57.53125,"bottom":49,"action":"tap","passed":true},
+      {"screen":[390,844],"region":"09","before":"몽환의 대서고","nameKo":"몽환의 대서고","nameEn":"Grand Library of Dreams","px":[12,34],"accent":"color(srgb 0.817647 0.76902 0.917333)","navClearance":57.53125,"bottom":49,"action":"tap","passed":true},
+      {"screen":[390,844],"region":"10","before":"별의 회랑","nameKo":"별의 회랑","nameEn":"Corridor of Stars","px":[12,34],"accent":"color(srgb 0.744706 0.759294 0.917333)","navClearance":57.53125,"bottom":49,"action":"tap","passed":true},
+      {"screen":[390,844],"region":"11","before":"통사의 근원","nameKo":"언어의 근원","nameEn":"The Origin of Language","px":[12,34],"accent":"color(srgb 0.846824 0.905176 0.907608)","navClearance":57.53125,"bottom":49,"action":"tap","passed":true},
+      {"screen":[360,740],"region":"01","before":"시작의 초원","nameKo":"시작의 초원","nameEn":"Meadow of Beginnings","px":[12,34],"accent":"color(srgb 0.742275 0.834667 0.666902)","navClearance":53.890625,"bottom":49,"action":"tap","passed":true},
+      {"screen":[360,740],"region":"02","before":"전달의 항구","nameKo":"전달의 항구","nameEn":"Harbor of Messages","px":[12,34],"accent":"color(srgb 0.725255 0.944078 0.951373)","navClearance":53.890625,"bottom":49,"action":"tap","passed":true},
+      {"screen":[360,740],"region":"03","before":"시간의 협곡","nameKo":"시간의 협곡","nameEn":"Canyon of Time","px":[12,34],"accent":"color(srgb 0.839529 0.771451 0.696078)","navClearance":53.890625,"bottom":49,"action":"tap","passed":true},
+      {"screen":[360,740],"region":"04","before":"이음의 하늘섬","nameKo":"이음의 하늘섬","nameEn":"Sky Isles of Connection","px":[12,34],"accent":"color(srgb 0.824941 0.953804 1)","navClearance":53.890625,"bottom":49,"action":"tap","passed":true},
+      {"screen":[360,740],"region":"05","before":"소원의 사막","nameKo":"소원의 사막","nameEn":"Desert of Wishes","px":[12,34],"accent":"color(srgb 0.890588 0.783608 0.608549)","navClearance":53.890625,"bottom":49,"action":"tap","passed":true},
+      {"screen":[360,740],"region":"06","before":"거울의 설원","nameKo":"거울의 설원","nameEn":"Snowfields of Mirrors","px":[12,34],"accent":"color(srgb 0.778745 0.907608 0.956235)","navClearance":53.890625,"bottom":49,"action":"tap","passed":true},
+      {"screen":[360,740],"region":"07","before":"잿불 동굴","nameKo":"잿불 동굴","nameEn":"Ember Caverns","px":[12,34],"accent":"color(srgb 0.888157 0.68149 0.564784)","navClearance":53.890625,"bottom":49,"action":"tap","passed":true},
+      {"screen":[360,740],"region":"08","before":"고대의 수로도시","nameKo":"고대의 수로도시","nameEn":"Ancient City of Waterways","px":[12,34],"accent":"color(srgb 0.64502 0.827373 0.781177)","navClearance":53.890625,"bottom":49,"action":"tap","passed":true},
+      {"screen":[360,740],"region":"09","before":"몽환의 대서고","nameKo":"몽환의 대서고","nameEn":"Grand Library of Dreams","px":[12,34],"accent":"color(srgb 0.817647 0.76902 0.917333)","navClearance":53.890625,"bottom":49,"action":"tap","passed":true},
+      {"screen":[360,740],"region":"10","before":"별의 회랑","nameKo":"별의 회랑","nameEn":"Corridor of Stars","px":[12,34],"accent":"color(srgb 0.744706 0.759294 0.917333)","navClearance":53.890625,"bottom":49,"action":"tap","passed":true},
+      {"screen":[360,740],"region":"11","before":"통사의 근원","nameKo":"언어의 근원","nameEn":"The Origin of Language","px":[12,34],"accent":"color(srgb 0.846824 0.905176 0.907608)","navClearance":53.890625,"bottom":49,"action":"tap","passed":true},
+      {"screen":[844,390],"region":"01","before":"시작의 초원","nameKo":"시작의 초원","nameEn":"Meadow of Beginnings","px":[12,32],"accent":"color(srgb 0.742275 0.834667 0.666902)","navClearance":14,"bottom":10,"action":"tap","passed":true},
+      {"screen":[844,390],"region":"02","before":"전달의 항구","nameKo":"전달의 항구","nameEn":"Harbor of Messages","px":[12,32],"accent":"color(srgb 0.725255 0.944078 0.951373)","navClearance":14,"bottom":10,"action":"tap","passed":true},
+      {"screen":[844,390],"region":"03","before":"시간의 협곡","nameKo":"시간의 협곡","nameEn":"Canyon of Time","px":[12,32],"accent":"color(srgb 0.839529 0.771451 0.696078)","navClearance":14,"bottom":10,"action":"tap","passed":true},
+      {"screen":[844,390],"region":"04","before":"이음의 하늘섬","nameKo":"이음의 하늘섬","nameEn":"Sky Isles of Connection","px":[12,32],"accent":"color(srgb 0.824941 0.953804 1)","navClearance":14,"bottom":10,"action":"tap","passed":true},
+      {"screen":[844,390],"region":"05","before":"소원의 사막","nameKo":"소원의 사막","nameEn":"Desert of Wishes","px":[12,32],"accent":"color(srgb 0.890588 0.783608 0.608549)","navClearance":14,"bottom":10,"action":"tap","passed":true},
+      {"screen":[844,390],"region":"06","before":"거울의 설원","nameKo":"거울의 설원","nameEn":"Snowfields of Mirrors","px":[12,32],"accent":"color(srgb 0.778745 0.907608 0.956235)","navClearance":14,"bottom":10,"action":"tap","passed":true},
+      {"screen":[844,390],"region":"07","before":"잿불 동굴","nameKo":"잿불 동굴","nameEn":"Ember Caverns","px":[12,32],"accent":"color(srgb 0.888157 0.68149 0.564784)","navClearance":14,"bottom":10,"action":"tap","passed":true},
+      {"screen":[844,390],"region":"08","before":"고대의 수로도시","nameKo":"고대의 수로도시","nameEn":"Ancient City of Waterways","px":[12,32],"accent":"color(srgb 0.64502 0.827373 0.781177)","navClearance":14,"bottom":10,"action":"tap","passed":true},
+      {"screen":[844,390],"region":"09","before":"몽환의 대서고","nameKo":"몽환의 대서고","nameEn":"Grand Library of Dreams","px":[12,32],"accent":"color(srgb 0.817647 0.76902 0.917333)","navClearance":14,"bottom":10,"action":"tap","passed":true},
+      {"screen":[844,390],"region":"10","before":"별의 회랑","nameKo":"별의 회랑","nameEn":"Corridor of Stars","px":[12,32],"accent":"color(srgb 0.744706 0.759294 0.917333)","navClearance":14,"bottom":10,"action":"tap","passed":true},
+      {"screen":[844,390],"region":"11","before":"통사의 근원","nameKo":"언어의 근원","nameEn":"The Origin of Language","px":[12,32],"accent":"color(srgb 0.846824 0.905176 0.907608)","navClearance":14,"bottom":14,"action":"tap","passed":true},
+      {"screen":[820,1180],"region":"01","before":"시작의 초원","nameKo":"시작의 초원","nameEn":"Meadow of Beginnings","px":[15,42],"accent":"color(srgb 0.742275 0.834667 0.666902)","navClearance":68,"bottom":49,"action":"tap","passed":true},
+      {"screen":[820,1180],"region":"02","before":"전달의 항구","nameKo":"전달의 항구","nameEn":"Harbor of Messages","px":[15,42],"accent":"color(srgb 0.725255 0.944078 0.951373)","navClearance":68,"bottom":49,"action":"tap","passed":true},
+      {"screen":[820,1180],"region":"03","before":"시간의 협곡","nameKo":"시간의 협곡","nameEn":"Canyon of Time","px":[15,42],"accent":"color(srgb 0.839529 0.771451 0.696078)","navClearance":68,"bottom":49,"action":"tap","passed":true},
+      {"screen":[820,1180],"region":"04","before":"이음의 하늘섬","nameKo":"이음의 하늘섬","nameEn":"Sky Isles of Connection","px":[15,42],"accent":"color(srgb 0.824941 0.953804 1)","navClearance":68,"bottom":49,"action":"tap","passed":true},
+      {"screen":[820,1180],"region":"05","before":"소원의 사막","nameKo":"소원의 사막","nameEn":"Desert of Wishes","px":[15,42],"accent":"color(srgb 0.890588 0.783608 0.608549)","navClearance":68,"bottom":49,"action":"tap","passed":true},
+      {"screen":[820,1180],"region":"06","before":"거울의 설원","nameKo":"거울의 설원","nameEn":"Snowfields of Mirrors","px":[15,42],"accent":"color(srgb 0.778745 0.907608 0.956235)","navClearance":68,"bottom":49,"action":"tap","passed":true},
+      {"screen":[820,1180],"region":"07","before":"잿불 동굴","nameKo":"잿불 동굴","nameEn":"Ember Caverns","px":[15,42],"accent":"color(srgb 0.888157 0.68149 0.564784)","navClearance":68,"bottom":49,"action":"tap","passed":true},
+      {"screen":[820,1180],"region":"08","before":"고대의 수로도시","nameKo":"고대의 수로도시","nameEn":"Ancient City of Waterways","px":[15,42],"accent":"color(srgb 0.64502 0.827373 0.781177)","navClearance":68,"bottom":49,"action":"tap","passed":true},
+      {"screen":[820,1180],"region":"09","before":"몽환의 대서고","nameKo":"몽환의 대서고","nameEn":"Grand Library of Dreams","px":[15,42],"accent":"color(srgb 0.817647 0.76902 0.917333)","navClearance":68,"bottom":49,"action":"tap","passed":true},
+      {"screen":[820,1180],"region":"10","before":"별의 회랑","nameKo":"별의 회랑","nameEn":"Corridor of Stars","px":[15,42],"accent":"color(srgb 0.744706 0.759294 0.917333)","navClearance":68,"bottom":49,"action":"tap","passed":true},
+      {"screen":[820,1180],"region":"11","before":"통사의 근원","nameKo":"언어의 근원","nameEn":"The Origin of Language","px":[15,42],"accent":"color(srgb 0.846824 0.905176 0.907608)","navClearance":68,"bottom":49,"action":"tap","passed":true},
+      {"screen":[1180,820],"region":"01","before":"시작의 초원","nameKo":"시작의 초원","nameEn":"Meadow of Beginnings","px":[17.11,47.2],"accent":"color(srgb 0.742275 0.834667 0.666902)","navClearance":64.6875,"bottom":20,"action":"tap","passed":true},
+      {"screen":[1180,820],"region":"02","before":"전달의 항구","nameKo":"전달의 항구","nameEn":"Harbor of Messages","px":[17.11,47.2],"accent":"color(srgb 0.725255 0.944078 0.951373)","navClearance":64.6875,"bottom":20,"action":"tap","passed":true},
+      {"screen":[1180,820],"region":"03","before":"시간의 협곡","nameKo":"시간의 협곡","nameEn":"Canyon of Time","px":[17.11,47.2],"accent":"color(srgb 0.839529 0.771451 0.696078)","navClearance":64.6875,"bottom":20,"action":"tap","passed":true},
+      {"screen":[1180,820],"region":"04","before":"이음의 하늘섬","nameKo":"이음의 하늘섬","nameEn":"Sky Isles of Connection","px":[17.11,47.2],"accent":"color(srgb 0.824941 0.953804 1)","navClearance":64.6875,"bottom":20,"action":"tap","passed":true},
+      {"screen":[1180,820],"region":"05","before":"소원의 사막","nameKo":"소원의 사막","nameEn":"Desert of Wishes","px":[17.11,47.2],"accent":"color(srgb 0.890588 0.783608 0.608549)","navClearance":64.6875,"bottom":20,"action":"tap","passed":true},
+      {"screen":[1180,820],"region":"06","before":"거울의 설원","nameKo":"거울의 설원","nameEn":"Snowfields of Mirrors","px":[17.11,47.2],"accent":"color(srgb 0.778745 0.907608 0.956235)","navClearance":64.6875,"bottom":20,"action":"tap","passed":true},
+      {"screen":[1180,820],"region":"07","before":"잿불 동굴","nameKo":"잿불 동굴","nameEn":"Ember Caverns","px":[17.11,47.2],"accent":"color(srgb 0.888157 0.68149 0.564784)","navClearance":64.6875,"bottom":20,"action":"tap","passed":true},
+      {"screen":[1180,820],"region":"08","before":"고대의 수로도시","nameKo":"고대의 수로도시","nameEn":"Ancient City of Waterways","px":[17.11,47.2],"accent":"color(srgb 0.64502 0.827373 0.781177)","navClearance":64.6875,"bottom":20,"action":"tap","passed":true},
+      {"screen":[1180,820],"region":"09","before":"몽환의 대서고","nameKo":"몽환의 대서고","nameEn":"Grand Library of Dreams","px":[17.11,47.2],"accent":"color(srgb 0.817647 0.76902 0.917333)","navClearance":64.6875,"bottom":20,"action":"tap","passed":true},
+      {"screen":[1180,820],"region":"10","before":"별의 회랑","nameKo":"별의 회랑","nameEn":"Corridor of Stars","px":[17.11,47.2],"accent":"color(srgb 0.744706 0.759294 0.917333)","navClearance":64.6875,"bottom":20,"action":"tap","passed":true},
+      {"screen":[1180,820],"region":"11","before":"통사의 근원","nameKo":"언어의 근원","nameEn":"The Origin of Language","px":[17.11,47.2],"accent":"color(srgb 0.846824 0.905176 0.907608)","navClearance":64.6875,"bottom":20,"action":"tap","passed":true},
+      {"screen":[1366,768],"region":"01","before":"시작의 초원","nameKo":"시작의 초원","nameEn":"Meadow of Beginnings","px":[19.807,54.64],"accent":"color(srgb 0.742275 0.834667 0.666902)","navClearance":62.875,"bottom":20,"action":"click","passed":true},
+      {"screen":[1366,768],"region":"02","before":"전달의 항구","nameKo":"전달의 항구","nameEn":"Harbor of Messages","px":[19.807,54.64],"accent":"color(srgb 0.725255 0.944078 0.951373)","navClearance":62.875,"bottom":20,"action":"click","passed":true},
+      {"screen":[1366,768],"region":"03","before":"시간의 협곡","nameKo":"시간의 협곡","nameEn":"Canyon of Time","px":[19.807,54.64],"accent":"color(srgb 0.839529 0.771451 0.696078)","navClearance":62.875,"bottom":20,"action":"click","passed":true},
+      {"screen":[1366,768],"region":"04","before":"이음의 하늘섬","nameKo":"이음의 하늘섬","nameEn":"Sky Isles of Connection","px":[19.807,54.64],"accent":"color(srgb 0.824941 0.953804 1)","navClearance":62.875,"bottom":20,"action":"click","passed":true},
+      {"screen":[1366,768],"region":"05","before":"소원의 사막","nameKo":"소원의 사막","nameEn":"Desert of Wishes","px":[19.807,54.64],"accent":"color(srgb 0.890588 0.783608 0.608549)","navClearance":62.875,"bottom":20,"action":"click","passed":true},
+      {"screen":[1366,768],"region":"06","before":"거울의 설원","nameKo":"거울의 설원","nameEn":"Snowfields of Mirrors","px":[19.807,54.64],"accent":"color(srgb 0.778745 0.907608 0.956235)","navClearance":62.875,"bottom":20,"action":"click","passed":true},
+      {"screen":[1366,768],"region":"07","before":"잿불 동굴","nameKo":"잿불 동굴","nameEn":"Ember Caverns","px":[19.807,54.64],"accent":"color(srgb 0.888157 0.68149 0.564784)","navClearance":62.875,"bottom":20,"action":"click","passed":true},
+      {"screen":[1366,768],"region":"08","before":"고대의 수로도시","nameKo":"고대의 수로도시","nameEn":"Ancient City of Waterways","px":[19.807,54.64],"accent":"color(srgb 0.64502 0.827373 0.781177)","navClearance":62.875,"bottom":20,"action":"click","passed":true},
+      {"screen":[1366,768],"region":"09","before":"몽환의 대서고","nameKo":"몽환의 대서고","nameEn":"Grand Library of Dreams","px":[19.807,54.64],"accent":"color(srgb 0.817647 0.76902 0.917333)","navClearance":62.875,"bottom":20,"action":"click","passed":true},
+      {"screen":[1366,768],"region":"10","before":"별의 회랑","nameKo":"별의 회랑","nameEn":"Corridor of Stars","px":[19.807,54.64],"accent":"color(srgb 0.744706 0.759294 0.917333)","navClearance":62.875,"bottom":20,"action":"click","passed":true},
+      {"screen":[1366,768],"region":"11","before":"통사의 근원","nameKo":"언어의 근원","nameEn":"The Origin of Language","px":[19.807,54.64],"accent":"color(srgb 0.846824 0.905176 0.907608)","navClearance":62.875,"bottom":20,"action":"click","passed":true},
+      {"screen":[1920,1080],"region":"01","before":"시작의 초원","nameKo":"시작의 초원","nameEn":"Meadow of Beginnings","px":[20,56],"accent":"color(srgb 0.742275 0.834667 0.666902)","navClearance":73.796875,"bottom":20,"action":"click","passed":true},
+      {"screen":[1920,1080],"region":"02","before":"전달의 항구","nameKo":"전달의 항구","nameEn":"Harbor of Messages","px":[20,56],"accent":"color(srgb 0.725255 0.944078 0.951373)","navClearance":73.796875,"bottom":20,"action":"click","passed":true},
+      {"screen":[1920,1080],"region":"03","before":"시간의 협곡","nameKo":"시간의 협곡","nameEn":"Canyon of Time","px":[20,56],"accent":"color(srgb 0.839529 0.771451 0.696078)","navClearance":73.796875,"bottom":20,"action":"click","passed":true},
+      {"screen":[1920,1080],"region":"04","before":"이음의 하늘섬","nameKo":"이음의 하늘섬","nameEn":"Sky Isles of Connection","px":[20,56],"accent":"color(srgb 0.824941 0.953804 1)","navClearance":73.796875,"bottom":20,"action":"click","passed":true},
+      {"screen":[1920,1080],"region":"05","before":"소원의 사막","nameKo":"소원의 사막","nameEn":"Desert of Wishes","px":[20,56],"accent":"color(srgb 0.890588 0.783608 0.608549)","navClearance":73.796875,"bottom":20,"action":"click","passed":true},
+      {"screen":[1920,1080],"region":"06","before":"거울의 설원","nameKo":"거울의 설원","nameEn":"Snowfields of Mirrors","px":[20,56],"accent":"color(srgb 0.778745 0.907608 0.956235)","navClearance":73.796875,"bottom":20,"action":"click","passed":true},
+      {"screen":[1920,1080],"region":"07","before":"잿불 동굴","nameKo":"잿불 동굴","nameEn":"Ember Caverns","px":[20,56],"accent":"color(srgb 0.888157 0.68149 0.564784)","navClearance":73.796875,"bottom":20,"action":"click","passed":true},
+      {"screen":[1920,1080],"region":"08","before":"고대의 수로도시","nameKo":"고대의 수로도시","nameEn":"Ancient City of Waterways","px":[20,56],"accent":"color(srgb 0.64502 0.827373 0.781177)","navClearance":73.796875,"bottom":20,"action":"click","passed":true},
+      {"screen":[1920,1080],"region":"09","before":"몽환의 대서고","nameKo":"몽환의 대서고","nameEn":"Grand Library of Dreams","px":[20,56],"accent":"color(srgb 0.817647 0.76902 0.917333)","navClearance":73.796875,"bottom":20,"action":"click","passed":true},
+      {"screen":[1920,1080],"region":"10","before":"별의 회랑","nameKo":"별의 회랑","nameEn":"Corridor of Stars","px":[20,56],"accent":"color(srgb 0.744706 0.759294 0.917333)","navClearance":73.796875,"bottom":20,"action":"click","passed":true},
+      {"screen":[1920,1080],"region":"11","before":"통사의 근원","nameKo":"언어의 근원","nameEn":"The Origin of Language","px":[20,56],"accent":"color(srgb 0.846824 0.905176 0.907608)","navClearance":73.796875,"bottom":20,"action":"click","passed":true}
+    ]
+  },
+  "notRun": [
+    "Physical iOS/Android/standalone installs",
+    "Manual natural playthrough",
+    "Production account, Firestore read/write and release verification",
+    "Pages deployment"
+  ]
+}

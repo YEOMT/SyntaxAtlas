@@ -107,7 +107,7 @@ try{
     await expect(page.locator('.hall-local-best .hall-sentence')).toHaveText('I go.');
     await closeHall();await page.evaluate(()=>{hallUI.state='PENDING';hallUI.open();});
     await expect(page.getByRole('button',{name:'전송 다시 시도',exact:true})).toBeVisible();const readsBeforeRetry=await page.evaluate(()=>hallUI.calls);
-    await page.getByRole('button',{name:'전송 다시 시도',exact:true}).tap();await expect(page.locator('.hall-connection')).toHaveText('등록 완료');assert.equal(await page.evaluate(()=>hallUI.calls),readsBeforeRetry);assert.equal(await page.evaluate(()=>hallUI.retries),1);
+    await page.getByRole('button',{name:'전송 다시 시도',exact:true}).tap();await expect(page.locator('.hall-connection')).toHaveText('랭킹에 등록됐어요.');assert.equal(await page.evaluate(()=>hallUI.calls),readsBeforeRetry);assert.equal(await page.evaluate(()=>hallUI.retries),1);
     await closeHall();await context.setOffline(true);await page.evaluate(()=>hallUI.open());await expect(page.locator('.hall-connection')).toContainText('오프라인');await context.setOffline(false);
     await closeHall();await page.evaluate(()=>{hallUI.fail=true;hallUI.open();});await expect(page.locator('.hall-connection')).toHaveText('랭킹을 불러오지 못했습니다');
     await closeHall();await page.evaluate(()=>{hallUI.fail=false;hallUI.slow=true;hallUI.open();});await page.waitForFunction(()=>typeof hallUI.resolve==='function');
