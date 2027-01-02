@@ -16,7 +16,7 @@ test('0.9.15 · release order and a 0.9.14 snapshot with an implicit noun/verb a
  const state=start('traveler').getState();
  assert.equal(GRADING_0911,'grading.0911.v1');
  assert.equal(GRADING_0915,'grading.0915.v1');
- assert.equal(GRADING_POLICY,'grading.0922.v1');
+ assert.equal(GRADING_POLICY,'grading.0923.v1');
  assert.ok(hasGrammar0915(GRADING_0915)&&hasGrammar0915(GRADING_POLICY));
  assert.ok(canFollowGrading(GRADING_0911,GRADING_0915)&&canFollowGrading(GRADING_0915,GRADING_POLICY));
  assert.ok(!canFollowGrading(GRADING_POLICY,GRADING_0915));

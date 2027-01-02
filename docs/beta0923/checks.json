@@ -1,0 +1,1910 @@
+{
+  "v0922": {
+    "version": "0.90.22",
+    "policy": "grading.0922.v1",
+    "gerunds": [
+      {
+        "text": "feeling will be useful",
+        "grade": "ZERO",
+        "frame": null,
+        "hits": [],
+        "issues": [
+          "CORE_WORD_ORDER"
+        ],
+        "power": 0,
+        "expectedFull": true,
+        "gerund": true,
+        "trialOnly": {
+          "grade": "FULL",
+          "frame": "frame.svc.adj",
+          "hits": [
+            "FRAME.SVC",
+            "CLAUSE.GERUND",
+            "TIME.FUTURE_WILL"
+          ],
+          "issues": []
+        }
+      },
+      {
+        "text": "feeling has been purposes",
+        "grade": "ZERO",
+        "frame": null,
+        "hits": [],
+        "issues": [
+          "CORE_WORD_ORDER"
+        ],
+        "power": 0,
+        "expectedFull": true,
+        "gerund": true,
+        "trialOnly": {
+          "grade": "FULL",
+          "frame": "frame.svc.np",
+          "hits": [
+            "FRAME.SVC",
+            "CLAUSE.GERUND",
+            "TIME.PERFECT"
+          ],
+          "issues": []
+        }
+      },
+      {
+        "text": "feeling has been useful",
+        "grade": "ZERO",
+        "frame": null,
+        "hits": [],
+        "issues": [
+          "CORE_WORD_ORDER"
+        ],
+        "power": 0,
+        "expectedFull": true,
+        "gerund": true,
+        "trialOnly": {
+          "grade": "FULL",
+          "frame": "frame.svc.adj",
+          "hits": [
+            "FRAME.SVC",
+            "CLAUSE.GERUND",
+            "TIME.PERFECT"
+          ],
+          "issues": []
+        }
+      },
+      {
+        "text": "feeling helps me",
+        "grade": "ZERO",
+        "frame": null,
+        "hits": [],
+        "issues": [
+          "CORE_WORD_ORDER"
+        ],
+        "power": 0,
+        "expectedFull": true,
+        "gerund": true,
+        "trialOnly": {
+          "grade": "FULL",
+          "frame": "frame.svo",
+          "hits": [
+            "FRAME.SVO",
+            "CLAUSE.GERUND"
+          ],
+          "issues": []
+        }
+      },
+      {
+        "text": "feeling deeply will be useful",
+        "grade": "ZERO",
+        "frame": null,
+        "hits": [],
+        "issues": [
+          "CORE_WORD_ORDER"
+        ],
+        "power": 0,
+        "expectedFull": true,
+        "gerund": true,
+        "trialOnly": {
+          "grade": "FULL",
+          "frame": "frame.svc.adj",
+          "hits": [
+            "FRAME.SVC",
+            "MODIFIER.ADVERB",
+            "CLAUSE.GERUND",
+            "TIME.FUTURE_WILL"
+          ],
+          "issues": []
+        }
+      },
+      {
+        "text": "I like feeling",
+        "grade": "ZERO",
+        "frame": null,
+        "hits": [],
+        "issues": [
+          "MISSING_REQUIRED_COMPLEMENT"
+        ],
+        "power": 0,
+        "expectedFull": true,
+        "gerund": true,
+        "trialOnly": {
+          "grade": "FULL",
+          "frame": "frame.svo",
+          "hits": [
+            "FRAME.SVO",
+            "CLAUSE.GERUND"
+          ],
+          "issues": []
+        }
+      },
+      {
+        "text": "feeling happy will be useful",
+        "grade": "FULL",
+        "frame": "frame.svc.adj",
+        "hits": [
+          "FRAME.SVC",
+          "CLAUSE.GERUND",
+          "TIME.FUTURE_WILL"
+        ],
+        "issues": [],
+        "power": 300,
+        "expectedFull": true,
+        "gerund": true,
+        "trialOnly": {
+          "grade": "FULL",
+          "frame": "frame.svc.adj",
+          "hits": [
+            "FRAME.SVC",
+            "CLAUSE.GERUND",
+            "TIME.FUTURE_WILL"
+          ],
+          "issues": []
+        }
+      },
+      {
+        "text": "feeling happy has been purposes",
+        "grade": "FULL",
+        "frame": "frame.svc.np",
+        "hits": [
+          "FRAME.SVC",
+          "CLAUSE.GERUND",
+          "TIME.PERFECT"
+        ],
+        "issues": [],
+        "power": 370,
+        "expectedFull": true,
+        "gerund": true,
+        "trialOnly": {
+          "grade": "FULL",
+          "frame": "frame.svc.np",
+          "hits": [
+            "FRAME.SVC",
+            "CLAUSE.GERUND",
+            "TIME.PERFECT"
+          ],
+          "issues": []
+        }
+      },
+      {
+        "text": "running will be useful",
+        "grade": "FULL",
+        "frame": "frame.svc.adj",
+        "hits": [
+          "FRAME.SVC",
+          "CLAUSE.GERUND",
+          "TIME.FUTURE_WILL"
+        ],
+        "issues": [],
+        "power": 267,
+        "expectedFull": true,
+        "gerund": true,
+        "trialOnly": {
+          "grade": "FULL",
+          "frame": "frame.svc.adj",
+          "hits": [
+            "FRAME.SVC",
+            "CLAUSE.GERUND",
+            "TIME.FUTURE_WILL"
+          ],
+          "issues": []
+        }
+      },
+      {
+        "text": "reading has been purposes",
+        "grade": "FULL",
+        "frame": "frame.svc.np",
+        "hits": [
+          "FRAME.SVC",
+          "CLAUSE.GERUND",
+          "TIME.PERFECT"
+        ],
+        "issues": [],
+        "power": 332,
+        "expectedFull": true,
+        "gerund": true,
+        "trialOnly": {
+          "grade": "FULL",
+          "frame": "frame.svc.np",
+          "hits": [
+            "FRAME.SVC",
+            "CLAUSE.GERUND",
+            "TIME.PERFECT"
+          ],
+          "issues": []
+        }
+      },
+      {
+        "text": "I feel happy",
+        "grade": "FULL",
+        "frame": "frame.svc.adj",
+        "hits": [
+          "FRAME.SVC"
+        ],
+        "issues": [],
+        "power": 130,
+        "expectedFull": true,
+        "gerund": false,
+        "trialOnly": {
+          "grade": "FULL",
+          "frame": "frame.svc.adj",
+          "hits": [
+            "FRAME.SVC"
+          ],
+          "issues": []
+        }
+      },
+      {
+        "text": "I feel like reading",
+        "grade": "FULL",
+        "frame": "frame.svc.np",
+        "hits": [
+          "FRAME.SVC",
+          "CLAUSE.GERUND",
+          "PHRASE.PP"
+        ],
+        "issues": [],
+        "power": 236,
+        "expectedFull": true,
+        "gerund": true,
+        "trialOnly": {
+          "grade": "FULL",
+          "frame": "frame.svc.np",
+          "hits": [
+            "FRAME.SVC",
+            "CLAUSE.GERUND",
+            "PHRASE.PP"
+          ],
+          "issues": []
+        }
+      },
+      {
+        "text": "I feel what people think",
+        "grade": "FULL",
+        "frame": "frame.svo",
+        "hits": [
+          "FRAME.SVO"
+        ],
+        "issues": [],
+        "power": 202,
+        "expectedFull": true,
+        "gerund": false,
+        "trialOnly": {
+          "grade": "FULL",
+          "frame": "frame.svo",
+          "hits": [
+            "FRAME.SVO"
+          ],
+          "issues": []
+        }
+      },
+      {
+        "text": "I am feeling happy",
+        "grade": "FULL",
+        "frame": "frame.svc.adj",
+        "hits": [
+          "FRAME.SVC",
+          "TIME.PROGRESSIVE"
+        ],
+        "issues": [],
+        "power": 207,
+        "expectedFull": true,
+        "gerund": false,
+        "trialOnly": {
+          "grade": "FULL",
+          "frame": "frame.svc.adj",
+          "hits": [
+            "FRAME.SVC",
+            "TIME.PROGRESSIVE"
+          ],
+          "issues": []
+        }
+      },
+      {
+        "text": "feeling happy",
+        "grade": "ZERO",
+        "frame": null,
+        "hits": [],
+        "issues": [
+          "MISSING_FINITE_VERB"
+        ],
+        "power": 0,
+        "expectedFull": false,
+        "gerund": false,
+        "trialOnly": {
+          "grade": "ZERO",
+          "frame": null,
+          "hits": [],
+          "issues": [
+            "MISSING_FINITE_VERB"
+          ]
+        }
+      },
+      {
+        "text": "feeling will be",
+        "grade": "ZERO",
+        "frame": null,
+        "hits": [],
+        "issues": [
+          "CORE_WORD_ORDER"
+        ],
+        "power": 0,
+        "expectedFull": false,
+        "gerund": false,
+        "trialOnly": {
+          "grade": "ZERO",
+          "frame": null,
+          "hits": [],
+          "issues": [
+            "MISSING_REQUIRED_COMPLEMENT"
+          ]
+        }
+      },
+      {
+        "text": "feel will be useful",
+        "grade": "ZERO",
+        "frame": null,
+        "hits": [],
+        "issues": [
+          "CORE_WORD_ORDER"
+        ],
+        "power": 0,
+        "expectedFull": false,
+        "gerund": false,
+        "trialOnly": {
+          "grade": "ZERO",
+          "frame": null,
+          "hits": [],
+          "issues": [
+            "CORE_WORD_ORDER"
+          ]
+        }
+      },
+      {
+        "text": "feeling have been useful",
+        "grade": "ZERO",
+        "frame": null,
+        "hits": [],
+        "issues": [
+          "CORE_WORD_ORDER"
+        ],
+        "power": 0,
+        "expectedFull": false,
+        "gerund": false,
+        "trialOnly": {
+          "grade": "MINOR",
+          "frame": "frame.svc.adj",
+          "hits": [
+            "FRAME.SVC",
+            "CLAUSE.GERUND"
+          ],
+          "issues": [
+            "SUBJECT_VERB_AGREEMENT"
+          ]
+        }
+      }
+    ],
+    "seals": [
+      {
+        "difficulty": 1,
+        "policy": "sameBattle",
+        "steps": [
+          {
+            "text": "You improved questions that created habits",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          },
+          {
+            "text": "The solution that gives them purposes will be valid",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          }
+        ],
+        "shouldUnlock": false,
+        "passed": true
+      },
+      {
+        "difficulty": 1,
+        "policy": "sameBattle",
+        "steps": [
+          {
+            "text": "The solution that gives them purposes will be valid",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          },
+          {
+            "text": "You improved questions that created habits",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          }
+        ],
+        "shouldUnlock": false,
+        "passed": true
+      },
+      {
+        "difficulty": 1,
+        "policy": "sameBattle",
+        "steps": [
+          {
+            "text": "You improved questions that I created",
+            "roles": [
+              "OBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          },
+          {
+            "text": "The solution that gives them purposes will be valid",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 0,
+            "unlocked": true
+          }
+        ],
+        "shouldUnlock": true,
+        "passed": true
+      },
+      {
+        "difficulty": 1,
+        "policy": "sameBattle",
+        "steps": [
+          {
+            "text": "The solution that gives them purposes will be valid",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          },
+          {
+            "text": "You improved questions that I created",
+            "roles": [
+              "OBJECT"
+            ],
+            "hp": 0,
+            "unlocked": true
+          }
+        ],
+        "shouldUnlock": true,
+        "passed": true
+      },
+      {
+        "difficulty": 1,
+        "policy": "sameBattle",
+        "steps": [
+          {
+            "text": "You improved questions that created habits",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          },
+          {
+            "text": "The solution that you improved will be valid",
+            "roles": [
+              "OBJECT"
+            ],
+            "hp": 0,
+            "unlocked": true
+          }
+        ],
+        "shouldUnlock": true,
+        "passed": true
+      },
+      {
+        "difficulty": 1,
+        "policy": "sameBattle",
+        "steps": [
+          {
+            "text": "A child who runs likes a book I made",
+            "roles": [
+              "SUBJECT",
+              "OBJECT"
+            ],
+            "hp": 0,
+            "unlocked": true
+          }
+        ],
+        "shouldUnlock": true,
+        "passed": true
+      },
+      {
+        "difficulty": 1,
+        "policy": "sameBattle",
+        "steps": [
+          {
+            "text": "You improved questions that created habits I like",
+            "roles": [
+              "SUBJECT",
+              "OBJECT"
+            ],
+            "hp": 0,
+            "unlocked": true
+          }
+        ],
+        "shouldUnlock": true,
+        "passed": true
+      },
+      {
+        "difficulty": 2,
+        "policy": "sameSentence",
+        "steps": [
+          {
+            "text": "You improved questions that created habits",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          },
+          {
+            "text": "The solution that gives them purposes will be valid",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          }
+        ],
+        "shouldUnlock": false,
+        "passed": true
+      },
+      {
+        "difficulty": 2,
+        "policy": "sameSentence",
+        "steps": [
+          {
+            "text": "The solution that gives them purposes will be valid",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          },
+          {
+            "text": "You improved questions that created habits",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          }
+        ],
+        "shouldUnlock": false,
+        "passed": true
+      },
+      {
+        "difficulty": 2,
+        "policy": "sameSentence",
+        "steps": [
+          {
+            "text": "You improved questions that I created",
+            "roles": [
+              "OBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          },
+          {
+            "text": "The solution that gives them purposes will be valid",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          }
+        ],
+        "shouldUnlock": false,
+        "passed": true
+      },
+      {
+        "difficulty": 2,
+        "policy": "sameSentence",
+        "steps": [
+          {
+            "text": "The solution that gives them purposes will be valid",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          },
+          {
+            "text": "You improved questions that I created",
+            "roles": [
+              "OBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          }
+        ],
+        "shouldUnlock": false,
+        "passed": true
+      },
+      {
+        "difficulty": 2,
+        "policy": "sameSentence",
+        "steps": [
+          {
+            "text": "You improved questions that created habits",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          },
+          {
+            "text": "The solution that you improved will be valid",
+            "roles": [
+              "OBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          }
+        ],
+        "shouldUnlock": false,
+        "passed": true
+      },
+      {
+        "difficulty": 2,
+        "policy": "sameSentence",
+        "steps": [
+          {
+            "text": "A child who runs likes a book I made",
+            "roles": [
+              "SUBJECT",
+              "OBJECT"
+            ],
+            "hp": 0,
+            "unlocked": true
+          }
+        ],
+        "shouldUnlock": true,
+        "passed": true
+      },
+      {
+        "difficulty": 2,
+        "policy": "sameSentence",
+        "steps": [
+          {
+            "text": "You improved questions that created habits I like",
+            "roles": [
+              "SUBJECT",
+              "OBJECT"
+            ],
+            "hp": 0,
+            "unlocked": true
+          }
+        ],
+        "shouldUnlock": true,
+        "passed": true
+      }
+    ],
+    "scanSummary": {
+      "ZERO": 32,
+      "FULL": 31
+    },
+    "errors": [
+      "feeling will be useful",
+      "feeling has been purposes",
+      "feeling has been useful",
+      "feeling helps me",
+      "feeling deeply will be useful",
+      "I like feeling"
+    ]
+  },
+  "v0923": {
+    "version": "0.90.23",
+    "policy": "grading.0923.v1",
+    "gerunds": [
+      {
+        "text": "feeling will be useful",
+        "grade": "FULL",
+        "frame": "frame.svc.adj",
+        "hits": [
+          "FRAME.SVC",
+          "CLAUSE.GERUND",
+          "TIME.FUTURE_WILL"
+        ],
+        "issues": [],
+        "power": 267,
+        "expectedFull": true,
+        "gerund": true
+      },
+      {
+        "text": "feeling has been purposes",
+        "grade": "FULL",
+        "frame": "frame.svc.np",
+        "hits": [
+          "FRAME.SVC",
+          "CLAUSE.GERUND",
+          "TIME.PERFECT"
+        ],
+        "issues": [],
+        "power": 332,
+        "expectedFull": true,
+        "gerund": true
+      },
+      {
+        "text": "feeling has been useful",
+        "grade": "FULL",
+        "frame": "frame.svc.adj",
+        "hits": [
+          "FRAME.SVC",
+          "CLAUSE.GERUND",
+          "TIME.PERFECT"
+        ],
+        "issues": [],
+        "power": 332,
+        "expectedFull": true,
+        "gerund": true
+      },
+      {
+        "text": "feeling helps me",
+        "grade": "FULL",
+        "frame": "frame.svo",
+        "hits": [
+          "FRAME.SVO",
+          "CLAUSE.GERUND"
+        ],
+        "issues": [],
+        "power": 220,
+        "expectedFull": true,
+        "gerund": true
+      },
+      {
+        "text": "feeling deeply will be useful",
+        "grade": "FULL",
+        "frame": "frame.svc.adj",
+        "hits": [
+          "FRAME.SVC",
+          "MODIFIER.ADVERB",
+          "CLAUSE.GERUND",
+          "TIME.FUTURE_WILL"
+        ],
+        "issues": [],
+        "power": 306,
+        "expectedFull": true,
+        "gerund": true
+      },
+      {
+        "text": "I like feeling",
+        "grade": "FULL",
+        "frame": "frame.svo",
+        "hits": [
+          "FRAME.SVO",
+          "CLAUSE.GERUND"
+        ],
+        "issues": [],
+        "power": 220,
+        "expectedFull": true,
+        "gerund": true
+      },
+      {
+        "text": "feeling happy will be useful",
+        "grade": "FULL",
+        "frame": "frame.svc.adj",
+        "hits": [
+          "FRAME.SVC",
+          "CLAUSE.GERUND",
+          "TIME.FUTURE_WILL"
+        ],
+        "issues": [],
+        "power": 300,
+        "expectedFull": true,
+        "gerund": true
+      },
+      {
+        "text": "feeling happy has been purposes",
+        "grade": "FULL",
+        "frame": "frame.svc.np",
+        "hits": [
+          "FRAME.SVC",
+          "CLAUSE.GERUND",
+          "TIME.PERFECT"
+        ],
+        "issues": [],
+        "power": 370,
+        "expectedFull": true,
+        "gerund": true
+      },
+      {
+        "text": "running will be useful",
+        "grade": "FULL",
+        "frame": "frame.svc.adj",
+        "hits": [
+          "FRAME.SVC",
+          "CLAUSE.GERUND",
+          "TIME.FUTURE_WILL"
+        ],
+        "issues": [],
+        "power": 267,
+        "expectedFull": true,
+        "gerund": true
+      },
+      {
+        "text": "reading has been purposes",
+        "grade": "FULL",
+        "frame": "frame.svc.np",
+        "hits": [
+          "FRAME.SVC",
+          "CLAUSE.GERUND",
+          "TIME.PERFECT"
+        ],
+        "issues": [],
+        "power": 332,
+        "expectedFull": true,
+        "gerund": true
+      },
+      {
+        "text": "I feel happy",
+        "grade": "FULL",
+        "frame": "frame.svc.adj",
+        "hits": [
+          "FRAME.SVC"
+        ],
+        "issues": [],
+        "power": 130,
+        "expectedFull": true,
+        "gerund": false
+      },
+      {
+        "text": "I feel like reading",
+        "grade": "FULL",
+        "frame": "frame.svc.np",
+        "hits": [
+          "FRAME.SVC",
+          "CLAUSE.GERUND",
+          "PHRASE.PP"
+        ],
+        "issues": [],
+        "power": 236,
+        "expectedFull": true,
+        "gerund": true
+      },
+      {
+        "text": "I feel what people think",
+        "grade": "FULL",
+        "frame": "frame.svo",
+        "hits": [
+          "FRAME.SVO"
+        ],
+        "issues": [],
+        "power": 202,
+        "expectedFull": true,
+        "gerund": false
+      },
+      {
+        "text": "I am feeling happy",
+        "grade": "FULL",
+        "frame": "frame.svc.adj",
+        "hits": [
+          "FRAME.SVC",
+          "TIME.PROGRESSIVE"
+        ],
+        "issues": [],
+        "power": 207,
+        "expectedFull": true,
+        "gerund": false
+      },
+      {
+        "text": "feeling happy",
+        "grade": "ZERO",
+        "frame": null,
+        "hits": [],
+        "issues": [
+          "MISSING_FINITE_VERB"
+        ],
+        "power": 0,
+        "expectedFull": false,
+        "gerund": false
+      },
+      {
+        "text": "feeling will be",
+        "grade": "ZERO",
+        "frame": null,
+        "hits": [],
+        "issues": [
+          "MISSING_REQUIRED_COMPLEMENT"
+        ],
+        "power": 0,
+        "expectedFull": false,
+        "gerund": false
+      },
+      {
+        "text": "feel will be useful",
+        "grade": "ZERO",
+        "frame": null,
+        "hits": [],
+        "issues": [
+          "CORE_WORD_ORDER"
+        ],
+        "power": 0,
+        "expectedFull": false,
+        "gerund": false
+      },
+      {
+        "text": "feeling have been useful",
+        "grade": "MINOR",
+        "frame": "frame.svc.adj",
+        "hits": [
+          "FRAME.SVC",
+          "CLAUSE.GERUND"
+        ],
+        "issues": [
+          "SUBJECT_VERB_AGREEMENT"
+        ],
+        "power": 143,
+        "expectedFull": false,
+        "gerund": false
+      }
+    ],
+    "seals": [
+      {
+        "difficulty": 1,
+        "policy": "sameBattle",
+        "steps": [
+          {
+            "text": "You improved questions that created habits",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          },
+          {
+            "text": "The solution that gives them purposes will be valid",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          }
+        ],
+        "shouldUnlock": false,
+        "passed": true
+      },
+      {
+        "difficulty": 1,
+        "policy": "sameBattle",
+        "steps": [
+          {
+            "text": "The solution that gives them purposes will be valid",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          },
+          {
+            "text": "You improved questions that created habits",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          }
+        ],
+        "shouldUnlock": false,
+        "passed": true
+      },
+      {
+        "difficulty": 1,
+        "policy": "sameBattle",
+        "steps": [
+          {
+            "text": "You improved questions that I created",
+            "roles": [
+              "OBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          },
+          {
+            "text": "The solution that gives them purposes will be valid",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 0,
+            "unlocked": true
+          }
+        ],
+        "shouldUnlock": true,
+        "passed": true
+      },
+      {
+        "difficulty": 1,
+        "policy": "sameBattle",
+        "steps": [
+          {
+            "text": "The solution that gives them purposes will be valid",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          },
+          {
+            "text": "You improved questions that I created",
+            "roles": [
+              "OBJECT"
+            ],
+            "hp": 0,
+            "unlocked": true
+          }
+        ],
+        "shouldUnlock": true,
+        "passed": true
+      },
+      {
+        "difficulty": 1,
+        "policy": "sameBattle",
+        "steps": [
+          {
+            "text": "You improved questions that created habits",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          },
+          {
+            "text": "The solution that you improved will be valid",
+            "roles": [
+              "OBJECT"
+            ],
+            "hp": 0,
+            "unlocked": true
+          }
+        ],
+        "shouldUnlock": true,
+        "passed": true
+      },
+      {
+        "difficulty": 1,
+        "policy": "sameBattle",
+        "steps": [
+          {
+            "text": "A child who runs likes a book I made",
+            "roles": [
+              "SUBJECT",
+              "OBJECT"
+            ],
+            "hp": 0,
+            "unlocked": true
+          }
+        ],
+        "shouldUnlock": true,
+        "passed": true
+      },
+      {
+        "difficulty": 1,
+        "policy": "sameBattle",
+        "steps": [
+          {
+            "text": "You improved questions that created habits I like",
+            "roles": [
+              "SUBJECT",
+              "OBJECT"
+            ],
+            "hp": 0,
+            "unlocked": true
+          }
+        ],
+        "shouldUnlock": true,
+        "passed": true
+      },
+      {
+        "difficulty": 2,
+        "policy": "sameSentence",
+        "steps": [
+          {
+            "text": "You improved questions that created habits",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          },
+          {
+            "text": "The solution that gives them purposes will be valid",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          }
+        ],
+        "shouldUnlock": false,
+        "passed": true
+      },
+      {
+        "difficulty": 2,
+        "policy": "sameSentence",
+        "steps": [
+          {
+            "text": "The solution that gives them purposes will be valid",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          },
+          {
+            "text": "You improved questions that created habits",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          }
+        ],
+        "shouldUnlock": false,
+        "passed": true
+      },
+      {
+        "difficulty": 2,
+        "policy": "sameSentence",
+        "steps": [
+          {
+            "text": "You improved questions that I created",
+            "roles": [
+              "OBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          },
+          {
+            "text": "The solution that gives them purposes will be valid",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          }
+        ],
+        "shouldUnlock": false,
+        "passed": true
+      },
+      {
+        "difficulty": 2,
+        "policy": "sameSentence",
+        "steps": [
+          {
+            "text": "The solution that gives them purposes will be valid",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          },
+          {
+            "text": "You improved questions that I created",
+            "roles": [
+              "OBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          }
+        ],
+        "shouldUnlock": false,
+        "passed": true
+      },
+      {
+        "difficulty": 2,
+        "policy": "sameSentence",
+        "steps": [
+          {
+            "text": "You improved questions that created habits",
+            "roles": [
+              "SUBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          },
+          {
+            "text": "The solution that you improved will be valid",
+            "roles": [
+              "OBJECT"
+            ],
+            "hp": 1,
+            "unlocked": false
+          }
+        ],
+        "shouldUnlock": false,
+        "passed": true
+      },
+      {
+        "difficulty": 2,
+        "policy": "sameSentence",
+        "steps": [
+          {
+            "text": "A child who runs likes a book I made",
+            "roles": [
+              "SUBJECT",
+              "OBJECT"
+            ],
+            "hp": 0,
+            "unlocked": true
+          }
+        ],
+        "shouldUnlock": true,
+        "passed": true
+      },
+      {
+        "difficulty": 2,
+        "policy": "sameSentence",
+        "steps": [
+          {
+            "text": "You improved questions that created habits I like",
+            "roles": [
+              "SUBJECT",
+              "OBJECT"
+            ],
+            "hp": 0,
+            "unlocked": true
+          }
+        ],
+        "shouldUnlock": true,
+        "passed": true
+      }
+    ],
+    "scanSummary": {
+      "ZERO": 22,
+      "FULL": 41
+    },
+    "errors": []
+  },
+  "fixed": {
+    "routes": [
+      {
+        "testId": "school-7-d1",
+        "difficulty": 1,
+        "seed": "school-7",
+        "commands": 1336,
+        "attacks": 73,
+        "battles": 50,
+        "rewards": 47,
+        "bosses": [
+          3,
+          7,
+          12,
+          17,
+          22,
+          27,
+          32,
+          37,
+          42,
+          47
+        ],
+        "shopAfter": [
+          3,
+          12,
+          22,
+          32,
+          42,
+          47
+        ],
+        "choices": [
+          "card.and",
+          "WHICH"
+        ],
+        "restores": 25,
+        "duplicates": 53,
+        "final": "FINAL50_CLEAR"
+      },
+      {
+        "testId": "school-7-d2",
+        "difficulty": 2,
+        "seed": "school-7",
+        "commands": 1351,
+        "attacks": 75,
+        "battles": 50,
+        "rewards": 47,
+        "bosses": [
+          3,
+          7,
+          12,
+          17,
+          22,
+          27,
+          32,
+          37,
+          42,
+          47
+        ],
+        "shopAfter": [
+          3,
+          12,
+          22,
+          32,
+          42,
+          47
+        ],
+        "choices": [
+          "card.and",
+          "WHICH"
+        ],
+        "restores": 25,
+        "duplicates": 53,
+        "final": "FINAL50_CLEAR"
+      }
+    ],
+    "firstDelta": []
+  },
+  "bosses": [
+    {
+      "difficulty": 1,
+      "rows": [
+        {
+          "n": 3,
+          "power": 521,
+          "loss": 380,
+          "grade": "FULL",
+          "reason": null,
+          "won": true
+        },
+        {
+          "n": 7,
+          "power": 1256,
+          "loss": 620,
+          "grade": "FULL",
+          "reason": null,
+          "review": [
+            "보호 장막 때문에 위력이 2512에서 1256로 줄었어요."
+          ],
+          "won": true
+        },
+        {
+          "n": 12,
+          "power": 1382,
+          "loss": 200,
+          "grade": "FULL",
+          "reason": null,
+          "won": false
+        },
+        {
+          "n": 12,
+          "power": 183,
+          "loss": 183,
+          "grade": "FULL",
+          "reason": null,
+          "won": false
+        },
+        {
+          "n": 12,
+          "power": 574,
+          "loss": 17,
+          "grade": "FULL",
+          "reason": null,
+          "won": false
+        },
+        {
+          "n": 12,
+          "power": 316,
+          "loss": 200,
+          "grade": "FULL",
+          "reason": null,
+          "won": true
+        },
+        {
+          "n": 17,
+          "power": 4451,
+          "loss": 1000,
+          "grade": "FULL",
+          "reason": null,
+          "review": [
+            "연결 보호막 해제 · 이번 공격부터 피해가 줄지 않아요."
+          ],
+          "won": true
+        },
+        {
+          "n": 22,
+          "power": 873,
+          "loss": 873,
+          "grade": "FULL",
+          "reason": null,
+          "won": false
+        },
+        {
+          "n": 22,
+          "power": 581,
+          "loss": 427,
+          "grade": "FULL",
+          "reason": null,
+          "won": true
+        },
+        {
+          "n": 27,
+          "power": 1495,
+          "loss": 1495,
+          "grade": "FULL",
+          "reason": null,
+          "review": [
+            "빙결핵 2개 파괴 · 남은 빙결핵 2개"
+          ],
+          "won": false
+        },
+        {
+          "n": 27,
+          "power": 421,
+          "loss": 104,
+          "grade": "FULL",
+          "reason": null,
+          "review": [
+            "빙결핵 1개 파괴 · 남은 빙결핵 1개",
+            "조건이 남아 체력 1을 보호했어요. 막힌 피해 317"
+          ],
+          "won": false
+        },
+        {
+          "n": 27,
+          "power": 1687,
+          "loss": 1,
+          "grade": "FULL",
+          "reason": null,
+          "review": [
+            "빙결핵 1개 파괴 · 남은 빙결핵 0개"
+          ],
+          "won": true
+        },
+        {
+          "n": 32,
+          "power": 4843,
+          "loss": 1900,
+          "grade": "FULL",
+          "reason": null,
+          "review": [
+            "검댕 비늘 해제 · 이번 공격부터 피해가 줄지 않아요."
+          ],
+          "won": true
+        },
+        {
+          "n": 37,
+          "power": 1882,
+          "loss": 1882,
+          "grade": "FULL",
+          "reason": null,
+          "review": [
+            "이중 인장을 해제했어요."
+          ],
+          "won": false
+        },
+        {
+          "n": 37,
+          "power": 791,
+          "loss": 318,
+          "grade": "FULL",
+          "reason": null,
+          "review": [
+            "이중 인장을 이미 해제했어요."
+          ],
+          "won": true
+        },
+        {
+          "n": 42,
+          "power": 2761,
+          "loss": 2761,
+          "grade": "FULL",
+          "reason": null,
+          "review": [
+            "공격 후 적이 체력을 600 회복했어요."
+          ],
+          "won": false
+        },
+        {
+          "n": 42,
+          "power": 4345,
+          "loss": 1439,
+          "grade": "FULL",
+          "reason": null,
+          "won": true
+        },
+        {
+          "n": 47,
+          "power": 3476,
+          "loss": 3476,
+          "grade": "FULL",
+          "reason": null,
+          "review": [
+            "남은 실 · 가정법"
+          ],
+          "won": false
+        },
+        {
+          "n": 47,
+          "power": 3360,
+          "loss": 1024,
+          "grade": "FULL",
+          "reason": null,
+          "won": true
+        },
+        {
+          "n": 48,
+          "power": 340,
+          "loss": 340,
+          "grade": "FULL",
+          "reason": null,
+          "review": [
+            "방어막 한 겹 해제 · 남은 방어막 1겹"
+          ],
+          "won": false
+        },
+        {
+          "n": 48,
+          "power": 9978,
+          "loss": 4500,
+          "grade": "FULL",
+          "reason": null,
+          "review": [
+            "방어막 한 겹 해제 · 남은 방어막 0겹"
+          ],
+          "won": true
+        },
+        {
+          "n": 49,
+          "power": 1381,
+          "loss": 1381,
+          "grade": "FULL",
+          "reason": null,
+          "won": false
+        },
+        {
+          "n": 49,
+          "power": 1195,
+          "loss": 1195,
+          "grade": "FULL",
+          "reason": null,
+          "won": false
+        },
+        {
+          "n": 49,
+          "power": 5389,
+          "loss": 2824,
+          "grade": "FULL",
+          "reason": null,
+          "won": true
+        },
+        {
+          "n": 50,
+          "power": 4661,
+          "loss": 4661,
+          "grade": "FULL",
+          "reason": null,
+          "won": false
+        },
+        {
+          "n": 50,
+          "power": 2727,
+          "loss": 2727,
+          "grade": "FULL",
+          "reason": null,
+          "won": false
+        },
+        {
+          "n": 50,
+          "power": 3720,
+          "loss": 1612,
+          "grade": "FULL",
+          "reason": null,
+          "won": true
+        }
+      ]
+    },
+    {
+      "difficulty": 2,
+      "rows": [
+        {
+          "n": 3,
+          "power": 521,
+          "loss": 400,
+          "grade": "FULL",
+          "reason": null,
+          "won": true
+        },
+        {
+          "n": 7,
+          "power": 1567,
+          "loss": 750,
+          "grade": "FULL",
+          "reason": null,
+          "review": [
+            "보호 장막 해제 · 이번 공격부터 피해가 줄지 않아요."
+          ],
+          "won": true
+        },
+        {
+          "n": 12,
+          "power": 495,
+          "loss": 260,
+          "grade": "FULL",
+          "reason": null,
+          "won": false
+        },
+        {
+          "n": 12,
+          "power": 552,
+          "loss": 260,
+          "grade": "FULL",
+          "reason": null,
+          "won": false
+        },
+        {
+          "n": 12,
+          "power": 813,
+          "loss": 260,
+          "grade": "FULL",
+          "reason": null,
+          "won": true
+        },
+        {
+          "n": 17,
+          "power": 6300,
+          "loss": 1000,
+          "grade": "FULL",
+          "reason": null,
+          "review": [
+            "연결 보호막 해제 · 이번 공격부터 피해가 줄지 않아요."
+          ],
+          "won": true
+        },
+        {
+          "n": 22,
+          "power": 1371,
+          "loss": 1300,
+          "grade": "FULL",
+          "reason": null,
+          "won": true
+        },
+        {
+          "n": 27,
+          "power": 661,
+          "loss": 661,
+          "grade": "FULL",
+          "reason": null,
+          "review": [
+            "빙결핵 2개 파괴 · 남은 빙결핵 3개"
+          ],
+          "won": false
+        },
+        {
+          "n": 27,
+          "power": 1076,
+          "loss": 938,
+          "grade": "FULL",
+          "reason": null,
+          "review": [
+            "빙결핵 1개 파괴 · 남은 빙결핵 2개",
+            "조건이 남아 체력 1을 보호했어요. 막힌 피해 138"
+          ],
+          "won": false
+        },
+        {
+          "n": 27,
+          "power": 330,
+          "loss": 0,
+          "grade": "FULL",
+          "reason": null,
+          "review": [
+            "빙결핵 1개 파괴 · 남은 빙결핵 1개",
+            "조건이 남아 체력 1을 보호했어요. 막힌 피해 330"
+          ],
+          "won": false
+        },
+        {
+          "n": 27,
+          "power": 1745,
+          "loss": 1,
+          "grade": "FULL",
+          "reason": null,
+          "review": [
+            "빙결핵 1개 파괴 · 남은 빙결핵 0개"
+          ],
+          "won": true
+        },
+        {
+          "n": 32,
+          "power": 3328,
+          "loss": 1900,
+          "grade": "FULL",
+          "reason": null,
+          "review": [
+            "검댕 비늘 해제 · 이번 공격부터 피해가 줄지 않아요."
+          ],
+          "won": true
+        },
+        {
+          "n": 37,
+          "power": 2025,
+          "loss": 2025,
+          "grade": "FULL",
+          "reason": null,
+          "review": [
+            "이중 인장을 해제했어요."
+          ],
+          "won": false
+        },
+        {
+          "n": 37,
+          "power": 1617,
+          "loss": 175,
+          "grade": "FULL",
+          "reason": null,
+          "review": [
+            "이중 인장을 이미 해제했어요."
+          ],
+          "won": true
+        },
+        {
+          "n": 42,
+          "power": 5426,
+          "loss": 3000,
+          "grade": "FULL",
+          "reason": null,
+          "won": true
+        },
+        {
+          "n": 47,
+          "power": 1495,
+          "loss": 1495,
+          "grade": "FULL",
+          "reason": null,
+          "won": false
+        },
+        {
+          "n": 47,
+          "power": 9157,
+          "loss": 3505,
+          "grade": "FULL",
+          "reason": null,
+          "won": true
+        },
+        {
+          "n": 48,
+          "power": 3538,
+          "loss": 3538,
+          "grade": "FULL",
+          "reason": null,
+          "review": [
+            "방어막 한 겹 해제 · 남은 방어막 1겹"
+          ],
+          "won": false
+        },
+        {
+          "n": 48,
+          "power": 988,
+          "loss": 988,
+          "grade": "FULL",
+          "reason": null,
+          "review": [
+            "방어막 한 겹 해제 · 남은 방어막 0겹"
+          ],
+          "won": false
+        },
+        {
+          "n": 48,
+          "power": 2805,
+          "loss": 1674,
+          "grade": "FULL",
+          "reason": null,
+          "won": true
+        },
+        {
+          "n": 49,
+          "power": 4396,
+          "loss": 4396,
+          "grade": "FULL",
+          "reason": null,
+          "won": false
+        },
+        {
+          "n": 49,
+          "power": 2566,
+          "loss": 1604,
+          "grade": "FULL",
+          "reason": null,
+          "won": true
+        },
+        {
+          "n": 50,
+          "power": 5088,
+          "loss": 5088,
+          "grade": "FULL",
+          "reason": null,
+          "won": false
+        },
+        {
+          "n": 50,
+          "power": 6068,
+          "loss": 4912,
+          "grade": "FULL",
+          "reason": null,
+          "won": true
+        }
+      ]
+    }
+  ],
+  "offline": {
+    "status": "PASS",
+    "steps": [
+      {
+        "name": "static inventory",
+        "builds": [
+          {
+            "id": "3a7eafa0771e27f1aab1603a",
+            "files": 269,
+            "bytes": 133691681
+          },
+          {
+            "id": "ab9dbcb7f35a7380f259b5c1",
+            "files": 269,
+            "bytes": 133703351
+          }
+        ],
+        "unchangedMedia": 257,
+        "changedFiles": 3,
+        "corruptTarget": "assets/index-BzvOARkR.js"
+      },
+      {
+        "name": "install online 3a7eafa0771e27f1aab1603a"
+      },
+      {
+        "name": "offline new page 3a7eafa0771e27f1aab1603a",
+        "files": 269
+      },
+      {
+        "name": "reject corrupted update",
+        "brokenResponses": 1
+      },
+      {
+        "name": "offline new page 3a7eafa0771e27f1aab1603a",
+        "files": 269
+      },
+      {
+        "name": "retry and stage update",
+        "unchangedMediaDownloads": 0
+      },
+      {
+        "name": "apply update from lobby"
+      },
+      {
+        "name": "offline new page ab9dbcb7f35a7380f259b5c1",
+        "files": 269
+      }
+    ],
+    "browserErrors": [],
+    "externalRequests": [],
+    "blockedBuildResponses": 2,
+    "chromium": "134.0.6998.35"
+  }
+}

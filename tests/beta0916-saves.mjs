@@ -57,10 +57,10 @@ function read(run,r,policy,runePolicy){
  assert.equal(record.actualHpLoss,r.actualHpLoss);
  const original=verdict(record);
  assert.equal(original.gradingPolicy,policy);
- assert.equal(original.appVersion,policy===fresh?'0.90.22':'0.90.15');
+ assert.equal(original.appVersion,policy===fresh?'0.90.23':'0.90.15');
  const trial=createPractice(record).check();
- assert.equal(trial.analysis.credit.policy,'grading.0922.v1');
- assert.equal(verdict(record,trial).appVersion,'0.90.22');
+ assert.equal(trial.analysis.credit.policy,'grading.0923.v1');
+ assert.equal(verdict(record,trial).appVersion,'0.90.23');
  assert.deepEqual(verdict(record,trial).tokens,original.tokens);
  return trial.analysis.credit.grade;
 }

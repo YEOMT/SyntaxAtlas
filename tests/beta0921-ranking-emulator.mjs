@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {initializeApp,deleteApp} from 'firebase/app';
 import {getAuth,connectAuthEmulator,signInAnonymously} from 'firebase/auth';
-import {getFirestore,connectFirestoreEmulator,doc,getDoc,setDoc,deleteDoc,serverTimestamp,collection,getDocs,limit,query,setLogLevel} from 'firebase/firestore';
+import {getFirestore,connectFirestoreEmulator,doc,getDoc,setDoc,updateDoc,deleteDoc,serverTimestamp,collection,getDocs,limit,query,setLogLevel} from 'firebase/firestore';
 import {createRequire} from 'node:module';
 import {resolve} from 'node:path';
 import {createUnifiedTransport} from '../src/services/unifiedTransport.js';
@@ -113,6 +113,40 @@ try{
  assert.equal((await list()).own.rank,undefined);
  assert.equal(await submit({clearedBattles:26,bestDamage:101}),'REGISTERED');
  assert.equal((await list()).own.rank,4);
+ const original=(await list()).own;
+ assert.equal(original.nickname,undefined);
+ const rename=(score,nickname)=>a.rename(score,nickname,{...options,subject});
+ const mine=doc(a.db,entry);
+ const accepted=(await getDoc(mine)).data();
+ assert.equal(await rename(original,'푸른별7'),'UPDATED');
+ const named=(await b.listTop({...options,subject:other})).entries.find(r=>r.owner===subject.rowKey);
+ assert.deepEqual(named,{...original,nickname:'푸른별7'});
+ assert.deepEqual((await getDoc(mine)).data(),{...accepted,nickname:'푸른별7'});
+ assert.equal(await rename(named,'Blue7'),'UPDATED');
+ assert.equal(await rename(named,'OldClient'),'STALE');
+ assert.equal(await a.rename(named,'Retry',{...options,subject,allowed:async()=>false}).catch(e=>e.code),'cancelled');
+ await deny(updateDoc(doc(b.db,entry),{nickname:'Other'}));
+ await deny(updateDoc(doc(guest.db,entry),{nickname:'Guest'}));
+ for(const nickname of ['',null,7,'<b>','별 명',' 기린','fox\n','a\u200Bb','a\uFEFF','abc1234567890']){
+  await deny(updateDoc(mine,{nickname}));
+  await deny(write({nickname}));
+ }
+ for(const patch of [{acceptedAt:serverTimestamp()},{uid:a.uid},{displayName:'private'},
+   {bestDamage:1},{starterDeckId:'herald'},{clearedBattles:0},{difficulty:2,tier:2}]){
+  await deny(updateDoc(mine,{nickname:'변경',...patch}));
+ }
+ assert.equal((await list()).own.nickname,'Blue7');
+ assert.equal(await submit({clearedBattles:27,difficulty:2,bestDamage:801,nickname:'동명이인'}),'REGISTERED');
+ assert.equal(await submit({clearedBattles:27,difficulty:2,bestDamage:801,nickname:'동명이인'},b,other),'REGISTERED');
+ assert.equal((await list()).entries.filter(r=>r.nickname==='동명이인').length,2);
+ assert.equal(await rename({...original,nickname:'동명이인'},'Earlier'),'STALE');
+ // A pre-upgrade client can still improve a named row without leaking it
+ // onto a new profile's result.
+ assert.equal(await submit({clearedBattles:27,difficulty:2,bestDamage:802}),'REGISTERED');
+ assert.equal((await list()).own.nickname,undefined);
+ assert.equal(await submit({clearedBattles:27,difficulty:2,bestDamage:803,nickname:'NewUser'}),'REGISTERED');
+ assert.equal((await list()).own.nickname,'NewUser');
+ console.log('PASS cross-device nickname, immutable rank/time, duplicate names, consent and old clients');
  await configure(false);
  await deny(submit({clearedBattles:50}));
  console.log(JSON.stringify({denials,changes,report:plan.report,rows:board.entries.length,auth:'anonymous',concurrency:true}));

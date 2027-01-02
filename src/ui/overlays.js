@@ -1,3 +1,4 @@
+import {bossReview,relativeExplanations} from '../engine/bossReview.js';
 import {GRADING_POLICY,BALANCE_099,BETA_POLICY,hasGrammar098,hasIndividualParticiples} from '../data/betaPolicy.js';
 import {impactHaptics} from '../services/haptics.js';
 import {effectLabel} from './displayText.js';
@@ -169,6 +170,7 @@ function attackRecord(resolution) {
   const record=resolution.analysis?learningRecord(resolution):resolution;
   const tokens=record.sentenceSnapshot?.orderedTokens;
   const sentence=tokens?.length?submitted(record):el('span',{text:sentenceText(record)});
+  const defense=record.bossReview??(resolution.analysis?bossReview(resolution):null);
   const score=record.credit?.score?.clauses;
   const status=score?.length===1&&score[0].rate>0&&score[0].rate<100
     ? '부분 점수 · '+score[0].rate+'% 인정'+(record.zeroReason==='BOSS_BLOCKED'?' · 방어에 막힘':'')
@@ -193,13 +195,15 @@ function attackRecord(resolution) {
     ))),
   );
   const item=el('details',{class:'dictionary-entry attack-receipt'},
-    el('summary',{},el('span',{class:'player-sentence'},sentence),el('small',{class:'record-status',text:status}),
+    el('summary',{},el('span',{class:'player-sentence'},sentence),el('small',{class:'record-status',text:[status,defense?.headline].filter(Boolean).join(' · ')}),
       el('small',{class:'collapsed-power',text:result})),
+    defense?.notes.map(text=>el('div',{class:'boss-review',text})),
     el('div',{class:'review-quick'},feedback||
       (record.complete&&small([primary&&recordGrammarLabel(primary,record),...(rewards||[])].filter(Boolean).join(' · '))),
       jump,actions),
     el('div',{class:'review-power'},small(result),healthLine(resolution,record)),
     el('details',{class:'review-details'},el('summary',{text:'점수와 문장 구조'}),
+      relativeExplanations(record).map(text=>el('p',{class:'relative-review',text})),
       Number.isFinite(record.phaseExcess)&&record.phaseId?small('부위 초과 '+number(record.phaseExcess)+' (이월 없음)'):
         Number.isFinite(resolution.overkill)&&small('초과 위력 '+number(resolution.overkill)),
       resolution.resistanceResult?.applied&&small(`저항 전 ${number(resolution.preResistancePower)} → 저항 후 ${number(resolution.postResistancePower)} · ${resolution.resistanceResult.breakthrough?resolution.resistanceResult.labelKo:'저항 '+resolution.resistanceResult.percent+'%'}`),
