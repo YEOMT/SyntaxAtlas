@@ -27,6 +27,8 @@ $env:FIREBASE_CLI_JS = "$t\firebase-cli-0921\node_modules\firebase-tools\lib\bin
 node $env:FIREBASE_CLI_JS login
 ```
 
+PR #110 추가 작업에서도 Firebase CLI의 기본 세션과 등록 계정은 0개였고 `prepare`가 인증 단계에서 중단됐습니다. 로컬 에뮬레이터에서는 이전 규칙의 수동 등록 거부, 후보 규칙 적용, 같은 기록의 명시적 재전송과 중복 방지를 확인했습니다. [검사 결과](NICKNAME_QA.md)
+
 로그인 후 [기존 배포·복구 절차](../beta0923/FIRESTORE.md)를 따릅니다.
 
 1. `node tools/beta0923/rules.mjs prepare`가 성공해야 합니다. `.local-validation/beta0923-live`에 보관한 원본과 신규 후보의 차이, 릴리스 ID, 문서 수·갱신 시각 및 순위 지문을 확인합니다. 예상하지 못한 기존 규칙이거나 이미 운영에 반영된 경우 배포하지 말고 대조합니다.

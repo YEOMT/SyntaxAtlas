@@ -369,3 +369,99 @@ test('0924 • a better remote score cannot be claimed by a recovered profile',a
  assert.equal(calls.length,1);
  assert.equal((await store.getHallState()).public21.winner,undefined);
 });
+
+// Reported student totals are a synthetic service fixture. The browser test
+// separately uses the game's real school-7 controller and validated IDB saves.
+async function localStudent(){
+ const ctx=sandbox(),{store,service}=ctx;
+ const clear=run(50,3257,'student-local');
+ clear.stats={attacks:110,totalPower:100320,bestAttack:3257};
+ clear.activeCardIds=Array.from({length:46},(_,i)=>'card-'+i);
+ clear.combat={settled:true,enemyState:{hp:0}};
+ clear.finale.clearRecord.starterDeckId='traveler';
+ const player={...profile,finalClearIds:[clear.finale.clearRecord.clearId]};
+ await service.begin(ownerId,clear,{newProfile:true,nickname:'구름3'});
+ await service.capture(clear,player,{participate:false});
+ const row=store.rows.get(JSON.stringify([ownerId,clear.runId]));
+ row.appVersion='0.90.23';
+ const slot={playerId:ownerId,slot:3,localOnly:true,run:clear};
+ const receipt={kind:'FINAL_CLEAR',endedAt:row.endedAt,appVersion:row.appVersion,
+  record:{...structuredClone(clear.finale.clearRecord),storedSequence:7}};
+ const proof={row,receipt,profile:player,run:slot.run};
+ store.reviewHallClear=async(id,runId,ruleset,fn,commit)=>{
+  let result;
+  if(commit)await store.updateHallState(s=>{result=fn(s,proof);return s;});
+  else result=fn(await store.getHallState(),proof);
+  return result;
+ };
+ const ref={runId:clear.runId,rulesetId:receipt.record.rulesetId};
+ const review=(confirmation,shouldContinue)=>service.reviewLocalClear(ownerId,ref,{confirmation,shouldContinue});
+ return {...ctx,slot,proof,review,ref};
+}
+
+test('0924 • traveler D1 local clear on slot 3 needs explicit consent once, no replay or private payload',async()=>{
+ const {slot,review,calls,service,restart,store,proof}=await localStudent();
+ assert.deepEqual([slot.slot,slot.run.stats.attacks,slot.run.activeCardIds.length,slot.run.stats.totalPower],[3,110,46,100320]);
+ const before=structuredClone(slot);
+ await service.capture(slot.run,proof.profile,{restored:true,participate:true});
+ const preview=await review();
+ assert.equal((await readAccount(store)).status,'LOCAL_ONLY');
+ await restart().flush();
+ assert.equal(calls.length,0);
+ assert.equal(await review(preview,()=>false),null);
+ assert.equal(await review({...preview,score:{...preview.score,bestDamage:99999}}),null);
+ assert.equal(await review(preview),true);
+ assert.equal(await review(preview),null);
+ assert.equal((await readAccount(store)).status,'PENDING');
+ await restart().flush();await restart().flush();
+ assert.deepEqual(calls,[{alias:preview.score.alias,nickname:'구름3',clearedBattles:50,difficulty:1,bestDamage:3257,starterDeckId:'traveler'}]);
+ assert.equal(await review(),null);
+ assert.deepEqual(slot,before);
+});
+
+test('0924 • no publication from a slot alone, unowned, unverified, partial, debug or excluded clears',async()=>{
+ for(const change of [
+  p=>p.receipt=null,p=>p.row=null,p=>p.row.endedAt=null,p=>p.receipt.endedAt=null,
+  p=>p.profile.finalClearIds=[],p=>p.profile.playerId='other',p=>p.row.playerId='other',
+  p=>p.receipt.record.playerId='other',p=>p.row.candidate.runId='other',
+  p=>p.row.candidate.bestDamage++,p=>p.run.settlementIds.splice(2,1),p=>p.run.status='DEFEAT',
+  p=>p.receipt.record.completionEvidence.phaseClearReceipts.pop(),p=>p.run.config.debug=true,
+  p=>p.run.config.qaFixture=true,p=>p.run.config.practice=true,p=>p.run.config.replay=true
+ ]){
+  const {proof,review,service,calls}=await localStudent();
+  const confirmed=await review();change(proof);
+  assert.equal(await review(confirmed),null,String(change));
+  await service.flush();assert.equal(calls.length,0);
+ }
+ const {review,store,ref}=await localStudent();
+ await store.updateHallState(s=>({...s,excludedRunIds:[ref.runId]}));
+ assert.equal(await review(),null);
+});
+
+test('0924 • opt-out, stale confirmation, stronger or tied best, pending work and permission errors are safe',async()=>{
+ const {review,service,store,calls,transport}=await localStudent();
+ const old=await review();
+ await service.setParticipation(ownerId,false);
+ assert.equal(await review(old),null);
+ await service.setParticipation(ownerId,true);
+ await service.flush();assert.equal(calls.length,0);
+ await service.confirmNickname(ownerId,'새별명');
+ assert.equal(await review(old),null);
+ for(const bestDamage of [3257,8000]){
+  await store.updateHallState(s=>{
+   s.public21.profiles[JSON.stringify(ownerId)].publicBest={...old.score,bestDamage};return s;
+  });
+  assert.equal(await review(),null);
+ }
+ await store.updateHallState(s=>{delete s.public21.profiles[JSON.stringify(ownerId)].publicBest;return s;});
+ assert.equal(await review(await review()),true);
+ transport.submit=async(score,{allowed})=>{
+  assert(await allowed());calls.push(score);throw Object.assign(Error(),{code:'permission-denied'});
+ };
+ await service.flush();await service.flush();
+ assert.equal(calls.length,1);
+ assert.equal((await readAccount(store)).status,'REJECTED');
+ assert.equal(await review(),null);
+ await service.setParticipation(ownerId,false);await service.flush();
+ assert.equal(calls.length,1);
+});

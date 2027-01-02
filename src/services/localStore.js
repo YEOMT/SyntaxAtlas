@@ -23,7 +23,7 @@ import {validateFinaleRun} from '../game/finaleState.js';
 import {hasFinaleCampaign} from '../data/campaignFeatures.js';
 import {FINALE_VERSIONS,LEARNING012_VERSIONS} from '../contracts.js';
 import {validateForesightRun} from '../engine/foresight.js';
-import {rulesetForRun,validateClearRecord,clearStorageKey,bestStorageKey,FINALE_SEQUENCE_KEY,topClearRecords,FINALE_RULESET_ID,CLAUSE_RULESET_ID} from './clearLeaderboard.js';
+import {rulesetForRun,validateClearRecord,finaleClearId,clearStorageKey,bestStorageKey,FINALE_SEQUENCE_KEY,topClearRecords,FINALE_RULESET_ID,CLAUSE_RULESET_ID} from './clearLeaderboard.js';
 import {validateCorridorEntry} from '../game/starCorridor.js';
 import {CORRIDOR_PACK} from '../data/corridorPolicy.js';
 import {validateLibraryTurnEnds} from '../engine/libraryTurnEnd.js';
@@ -649,6 +649,45 @@ export class LocalStore {
   }
   async getDeviceRun(playerId,runId){
     return this._transaction('slots','readonly',s=>s.get(deviceKey(playerId,runId)));
+  }
+  // Only an explicit request from the device history reads a completed body.
+  // Resolve its independent receipts and consent in the same transaction as
+  // the outbox write. Do not load it into the controller or rewrite a save.
+  async reviewHallClear(playerId,runId,rulesetId,review,commit=false){
+    const clearId=finaleClearId(runId,rulesetId);
+    return new Promise((resolve,reject)=>{
+      const tx=this.db.transaction(['profiles','slots'],commit?'readwrite':'readonly');
+      const slots=tx.objectStore('slots'),owner=tx.objectStore('profiles').get(playerId);
+      const hall=slots.get('hall:state:v1'),device=slots.get(deviceKey(playerId,runId));
+      const receipt=slots.get(clearStorageKey(clearId)),loss=slots.get(defeatKey(playerId,runId));
+      let result,failure;
+      tx.onabort=()=>reject(failure??tx.error??Error('완주 기록을 확인하지 못했습니다.'));
+      tx.oncomplete=()=>resolve(result);
+      const lookup=slot=>{
+        const request=slots.get(slot?`${playerId}:${slot}`:`hall:completed:${playerId}`);
+        request.onsuccess=()=>{
+          try{
+            const row=request.result,run=row?.run;
+            if(loss.result||!device.result||receipt.result?.kind!=='FINAL_CLEAR'||
+               !owner.result?.finalClearIds?.includes(clearId))return;
+            // A later completion may have replaced the replay archive.
+            if(run?.runId!==runId||run.status!=='CONTENT_COMPLETE'){
+              if(slot<3)lookup(slot+1);
+              return;
+            }
+            if(row.playerId!==playerId||(slot?row.slot!==slot||!supportedVersion(row.version):row.kind!=='HALL_COMPLETED_RUN'))return;
+            validateRunState(run,this.registry);
+            const state=hall.result?.state;
+            result=review(state,{profile:owner.result,row:device.result,receipt:receipt.result,run});
+            if(commit&&result){
+              assertSerializable(state);
+              slots.put(hall.result);
+            }
+          }catch(e){failure=e;tx.abort();}
+        };
+      };
+      lookup(0);
+    });
   }
   async getHallState(){const row=await this._transaction('slots','readonly',s=>s.get('hall:state:v1'));return row?.state??{schemaVersion:1,best:{},pending:{},statuses:{}};}
   async updateHallState(reducer,{profile,completedRun,deviceRun}={}){

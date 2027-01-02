@@ -1,4 +1,5 @@
-import {HallOfFameService,hallEligible} from './hallOfFame.js';
+import {HallOfFameService,hallEligible,buildHallCandidate} from './hallOfFame.js';
+import {validateClearRecord} from './clearLeaderboard.js';
 import {DIFFICULTY_RULESETS,selectHallCandidate,validateHallCandidate} from '../../shared/hallLocalContract.js';
 import {canQueue,compareScores,createIdentity,publicScore,validScore,HALL_PROTOCOL,nicknameForInput,validNickname,validKey} from '../../shared/unifiedHall.js';
 import {GRADING_POLICY,GRADING_0921,GRADING_0922} from '../data/betaPolicy.js';
@@ -46,7 +47,7 @@ function canRename(root,id,job){
 }
 // A 0.9.23 refusal carried no error code. Require both the public outbox
 // (proof of participation) and an independently archived local end receipt.
-// Never construct a public submission from an archive or a restored save.
+// Automatic recovery never constructs a submission from a save.
 function recoverable(s,id,row){
  const root=data(s),a=root.profiles[key(id)],p=a?.pending,c=row?.candidate;
  if(a?.status!=='REJECTED'||!owns(root,p)||p.rejectedCode||p.recovered||p.protocol!==HALL_PROTOCOL||
@@ -59,9 +60,77 @@ function recoverable(s,id,row){
   p.score.bestDamage===c.bestDamage&&p.score.clearedBattles===c.clearedBattles&&p.score.starterDeckId===c.starterDeckId;
 }
 
-// Keep the device archive, clear receipt and private outbox in the existing
-// IndexedDB transaction. Never promote old bests, old queues or loaded saves.
+// LOCAL_ONLY describes the latest profile action, not each run. Determine
+// which clears are still local from their own evidence and the public best.
+function localScore(s,id,c){
+ const root=s?.public21,a=root?.profiles[key(id)],subject=root?.subject;
+ if(!a||!subject||!enabled(s,id)||!validKey(subject.rowKey)||!c?.runId||c.clearedBattles!==50||
+    s.excludedRunIds?.includes(c.runId)||a.pending||a.rename||a.sent===c.runId||
+    !Object.hasOwn(a,'nickname'))return null;
+ const score=publicScore({...c,alias:subject.alias,nickname:a.nickname??undefined,
+  difficulty:DIFFICULTY_RULESETS.indexOf(c.rulesetId)+1});
+ if(!validScore(score)||score.bestDamage<=0)return null;
+ const bests=[a.publicBest,winner(root)?.score,root.cache?.own];
+ return bests.some(best=>validScore(best,true)&&compareScores(score,best)>=0)?null:score;
+}
+
+// A restored slot alone can't supply a dated ledger entry. The candidate
+// is rebuilt from all 50 settlements and checked against both original rows.
+function verifiedClear(id,ref,{profile,row,receipt,run}){
+ const r=receipt?.record,c=row?.candidate;
+ if(profile?.playerId!==id||row?.kind!=='DEVICE_RUN'||row.playerId!==id||receipt?.kind!=='FINAL_CLEAR'||
+    !Number.isSafeInteger(row.endedAt)||row.endedAt<=0||row.endedAt!==receipt.endedAt||
+    !row.appVersion||row.appVersion!==receipt.appVersion||!Number.isSafeInteger(r?.storedSequence)||
+    !Array.isArray(profile.finalClearIds)||!profile.finalClearIds.includes(r.clearId)||
+    r.playerId!==id||r.runId!==ref.runId||r.rulesetId!==ref.rulesetId||run?.runId!==ref.runId||
+    run.status!=='CONTENT_COMPLETE'||run.progress?.battleNumber!==50||run.combat?.enemyState?.hp!==0||
+    !run.combat?.settled||!hallEligible(run))return null;
+ try{
+  validateClearRecord(r);validateHallCandidate(c);
+  const actual=buildHallCandidate(run,profile);
+  const {storedSequence,...original}=r;
+  if(JSON.stringify(original)!==JSON.stringify(run.finale.clearRecord)||
+     actual?.clearedBattles!==50||actual.rulesetId!==r.rulesetId||actual.starterDeckId!==r.starterDeckId||
+     actual.bestDamage!==r.bestAttackSnapshot.finalPower||
+     ['runId','rulesetId','clearedBattles','starterDeckId','bestDamage','bestAttackId','bestAttackBattle','bestSentence']
+      .some(field=>actual[field]!==c[field]))return null;
+  return {candidate:actual,sequence:storedSequence,endedAt:row.endedAt};
+ }catch{return null;}
+}
+
 export class UnifiedHall extends HallOfFameService{
+ async deviceSummary(id){
+  const summary=await super.deviceSummary(id);
+  if(!id||!this.configured||!this.persistent||this.blocked.has(id))return summary;
+  const s=await this._read();
+  for(const run of [summary.best,...summary.runs].filter(Boolean)){
+   if(run.endedAt&&run.appVersion&&localScore(s,id,run))run.canRequestPublication=true;
+  }
+  return summary;
+ }
+ // Only the second, explicit confirmation creates an outbox job. Re-read
+ // identity, preference, receipts and competing jobs under the IDB lock.
+ async reviewLocalClear(id,ref,{confirmation,shouldContinue=()=>true}={}){
+  if(!id||!ref?.runId||!DIFFICULTY_RULESETS.includes(ref.rulesetId)||!this.persistent||
+     !this.configured||this.blocked.has(id)||!shouldContinue())return null;
+  const result=await this.store.reviewHallClear(id,ref.runId,ref.rulesetId,(s,proof)=>{
+   if(this.blocked.has(id)||!shouldContinue())return null;
+   const checked=verifiedClear(id,ref,proof);
+   const score=checked&&localScore(s,id,checked.candidate);
+   if(!score)return null;
+   const root=s.public21,a=root.profiles[key(id)];
+   const preview={playerId:id,runId:ref.runId,rulesetId:ref.rulesetId,sequence:checked.sequence,
+    endedAt:checked.endedAt,device:root.subject.rowKey,score};
+   if(!confirmation)return preview;
+   if(JSON.stringify(confirmation)!==JSON.stringify(preview))return null;
+   a.pending={protocol:HALL_PROTOCOL,device:preview.device,uid:root.subject.uid,runId:ref.runId,score,
+    manualClear:{rulesetId:ref.rulesetId,sequence:checked.sequence,endedAt:checked.endedAt}};
+   a.status='PENDING';invalidate(root);
+   return true;
+  },!!confirmation);
+  if(result===true)this._notify();
+  return result??null;
+ }
  async preference(id){
   if(!this.persistent)return {allowed:false,alias:null};
   const s=await this._update(s=>{data(s);return s;});
@@ -247,6 +316,16 @@ export class UnifiedHall extends HallOfFameService{
     (a.nickname??undefined)===score.nickname;
   };
   if(!eligible(await this._read()))throw fail('invalid-argument');
+  if(job.manualClear){
+   const ref={...job.manualClear,runId};
+   const verified=await this.store.reviewHallClear(id,runId,ref.rulesetId,(s,proof)=>{
+    const checked=verifiedClear(id,ref,proof),c=checked?.candidate;
+    return checked&&checked.sequence===ref.sequence&&checked.endedAt===ref.endedAt&&
+     c.bestDamage===score.bestDamage&&score.clearedBattles===50&&c.starterDeckId===score.starterDeckId&&
+     DIFFICULTY_RULESETS.indexOf(c.rulesetId)+1===score.difficulty;
+   });
+   if(!verified)throw fail('failed-precondition');
+  }
   const result=await this.transport.submit(publicScore(score),{subject,shouldContinue:ready,allowed});
   if(!['REGISTERED','KEPT'].includes(result))throw fail('invalid-response');
   await this._update(s=>{

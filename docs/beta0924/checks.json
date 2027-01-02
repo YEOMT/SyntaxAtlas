@@ -19,12 +19,12 @@
     "hosting": "NOT RUN"
   },
   "tests": {
-    "tests": 3459,
-    "pass": 3459,
+    "tests": 3462,
+    "pass": 3462,
     "fail": 0,
     "cancelled": 0,
     "skipped": 0,
-    "duration_ms": 796412.693
+    "duration_ms": 816298.256
   },
   "data": {
     "status": "PASS",
@@ -49,7 +49,7 @@
   },
   "build": {
     "exit": 0,
-    "id": "e468a559e2ddb8a31a2c3500"
+    "id": "b01aacbbd1f0de87aaf5a6c7"
   },
   "hall": {
     "newChecksBefore": {
@@ -61,12 +61,12 @@
       "duration_ms": 194.0489
     },
     "after": {
-      "tests": 16,
-      "pass": 16,
+      "tests": 19,
+      "pass": 19,
       "fail": 0,
       "cancelled": 0,
       "skipped": 0,
-      "duration_ms": 445.6287
+      "duration_ms": 520.5587
     },
     "emulator": "demo-syntax-atlas",
     "coexistence": [
@@ -291,14 +291,14 @@
             "bytes": 133703351
           },
           {
-            "id": "e468a559e2ddb8a31a2c3500",
+            "id": "b01aacbbd1f0de87aaf5a6c7",
             "files": 269,
-            "bytes": 133708797
+            "bytes": 133714913
           }
         ],
         "unchangedMedia": 257,
         "changedFiles": 3,
-        "corruptTarget": "assets/index-BxVmIclJ.js"
+        "corruptTarget": "assets/index-Bzx4tyug.js"
       },
       {
         "name": "install online ab9dbcb7f35a7380f259b5c1"
@@ -323,13 +323,13 @@
         "name": "apply update from lobby"
       },
       {
-        "name": "offline new page e468a559e2ddb8a31a2c3500",
+        "name": "offline new page b01aacbbd1f0de87aaf5a6c7",
         "files": 269
       }
     ],
     "browserErrors": [],
     "externalRequests": [],
-    "blockedBuildResponses": 3,
+    "blockedBuildResponses": 5,
     "chromium": "134.0.6998.35",
     "additionalChecks": [
       "PASS A: old-version profile and active battle checkpoint",
@@ -910,6 +910,47 @@
       {"screen":[1920,1080],"region":"10","before":"별의 회랑","nameKo":"별의 회랑","nameEn":"Corridor of Stars","px":[20,56],"accent":"color(srgb 0.744706 0.759294 0.917333)","navClearance":73.796875,"bottom":20,"action":"click","passed":true},
       {"screen":[1920,1080],"region":"11","before":"통사의 근원","nameKo":"언어의 근원","nameEn":"The Origin of Language","px":[20,56],"accent":"color(srgb 0.846824 0.905176 0.907608)","navClearance":73.796875,"bottom":20,"action":"click","passed":true}
     ]
+  },
+  "manualClear": {
+    "previousCommit": "e2517346483ece6d8cfc1de54d255f64e64a33bd",
+    "studentExample": {
+      "source": "synthetic unit fixture",
+      "slot": 3,
+      "difficulty": 1,
+      "starterDeck": "traveler",
+      "attacks": 110,
+      "deckSize": 46,
+      "totalPower": 100320,
+      "bestDamage": 3257,
+      "automaticSubmissions": 0,
+      "confirmedSubmissions": 1
+    },
+    "manualBrowser": [
+      "PASS offline school-7 [ 'CONTENT_COMPLETE', 50, 'FINAL_CLEAR', 'LOCAL_ONLY', 73 ]",
+      "PASS confirmed starter deck unlocks [ 'herald', 'storyteller' ]",
+      "PASS manual preview and cancel 1366 768",
+      "PASS manual preview and cancel 820 1180",
+      "PASS manual preview and cancel 844 390",
+      "PASS manual preview and cancel 360 740",
+      "PASS 0.9.23 LOCAL_ONLY, cancel, manual consent offline, slot 3 preserved, restart { power: 12986, version: '0.90.23' }",
+      "PASS one authenticated submission on return, restored result, replay, skip, no resubmit"
+    ],
+    "deniedThenRetry": [
+      "PASS offline school-7 [ 'CONTENT_COMPLETE', 50, 'FINAL_CLEAR', 'LOCAL_ONLY', 73 ]",
+      "PASS confirmed starter deck unlocks [ 'herald', 'storyteller' ]",
+      "PASS manual preview and cancel 1366 768",
+      "PASS manual preview and cancel 820 1180",
+      "PASS manual preview and cancel 844 390",
+      "PASS manual preview and cancel 360 740",
+      "PASS first attempt denied by old rules, same record accepted on explicit retry",
+      "PASS 0.9.23 LOCAL_ONLY, cancel, manual consent offline, slot 3 preserved, restart { power: 12986, version: '0.90.23' }",
+      "PASS one authenticated submission on return, restored result, replay, skip, no resubmit"
+    ],
+    "originalStudentStorage": "NOT RUN",
+    "historicalChecks": {
+      "tests/ending-hall-ui-browser.mjs --section=B": "FAIL on e251734 and current (.hall-name)",
+      "tests/records-hall0201-browser.mjs": "FAIL on e251734 and current (V1 public tab)"
+    }
   },
   "notRun": [
     "Physical iOS/Android/standalone installs",
